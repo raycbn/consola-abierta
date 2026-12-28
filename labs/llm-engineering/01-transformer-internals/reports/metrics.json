@@ -1,7 +1,7 @@
 {
   "lab": "Consola Abierta - Transformer Internals 01",
   "run_timestamp_local": "2026-11-14 00:13:58",
-  "host": "PCRAY",
+  "host": "lab-workstation",
   "platform": "Windows-11-10.0.26300-SP0",
   "python": "3.12.10",
   "pytorch": "2.14.0+cpu",

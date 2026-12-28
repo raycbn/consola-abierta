@@ -7,11 +7,11 @@
     <description>Ingeniería y tecnología explicadas desde dentro.</description>
     <language>es</language>
     <generator>Consola Abierta</generator>
-    <lastBuildDate>Fri, 20 Nov 2026 10:45:00 +0100</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 20:00:00 +0100</lastBuildDate>
     <atom:link href="https://consolaabierta.com/feed.xml" rel="self" type="application/rss+xml"/>
     <item><title>DR Programme Assurance: cómo gobernar un programa anual de pruebas de recuperación</title><link>https://consolaabierta.com/es/analisis/aseguramiento-programa-anual-disaster-recovery/</link><guid isPermaLink="true">https://consolaabierta.com/es/analisis/aseguramiento-programa-anual-disaster-recovery/</guid><pubDate>Fri, 20 Nov 2026 10:45:00 +0100</pubDate><description>Inventario de servicios, cobertura, cadencia basada en riesgo, métricas RTO/RPO, excepciones y gobierno del programa DR.</description><category>Resilience &amp; Recovery</category></item>
     <item>
-      <title>Recovery Evidence Pack & After-Action Report: evidencias, hallazgos y acciones correctivas</title>
+      <title>Recovery Evidence Pack &amp; After-Action Report: evidencias, hallazgos y acciones correctivas</title>
       <link>https://consolaabierta.com/es/analisis/expediente-evidencias-disaster-recovery-aar-ip/</link>
       <guid isPermaLink="true">https://consolaabierta.com/es/analisis/expediente-evidencias-disaster-recovery-aar-ip/</guid>
       <pubDate>Fri, 20 Nov 2026 10:45:00 +0100</pubDate>
@@ -118,10 +118,13 @@
       <description>Diagnóstico reproducible en Windows Server 2025: CPU, memoria, DiskSpd, correlación ETW, tres transferencias TCP repetidas con conteo exacto de bytes y captura PerfMon de red; límites de muestreo y causa raíz de I/O no confirmada.</description>
       <category>Windows Server</category>
     </item>
-
-
-
-
-
+    <item>
+      <title>PowerShell 7.4 y 7.5: fin de soporte y migración empresarial a 7.6 LTS</title>
+      <link>https://consolaabierta.com/es/analisis/powershell-7-6-migracion-empresarial/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/es/analisis/powershell-7-6-migracion-empresarial/</guid>
+      <pubDate>Wed, 11 Nov 2026 19:00:00 +0100</pubDate>
+      <description>Inventario de instalaciones, compatibilidad de módulos, validación de automatizaciones y despliegue controlado hacia PowerShell 7.6 LTS.</description>
+      <category>PowerShell</category>
+    </item>
   </channel>
 </rss>

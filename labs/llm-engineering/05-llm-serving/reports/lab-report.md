@@ -1,6 +1,6 @@
 # Lab report — Paged KV allocation and continuous batching
 
-- Host: PCRAY
+- Host: lab-workstation
 - OS: Windows-11-10.0.26300-SP0
 - Python: 3.12.10
 - Dependencies: Python standard library only

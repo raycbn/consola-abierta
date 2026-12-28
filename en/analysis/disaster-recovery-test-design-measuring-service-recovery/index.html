@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Design a Disaster Recovery Test and Measure Service Recovery | Consola Abierta</title>
+<title>Design and Measure a Disaster Recovery Test | Consola Abierta</title>
 <meta name="description" content="A practical method to scope a DR exercise, measure RTO and RPO, validate dependencies, test the service and close with traceable evidence.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://consolaabierta.com/en/analysis/disaster-recovery-test-design-measuring-service-recovery/">
@@ -18,7 +18,7 @@
   "headline": "Designing a Disaster Recovery Test: How to Measure Service Recovery",
   "description": "A practical method to scope a DR exercise, measure RTO and RPO, validate dependencies, test the service and close with traceable evidence.",
   "datePublished": "2026-11-20",
-  "dateModified": "2026-11-20",
+  "dateModified": "2026-12-28",
   "inLanguage": "en",
   "author": {
     "@type": "Person",
@@ -58,13 +58,13 @@
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
-<header class="masthead"><div class="site-shell"><div class="masthead-top"><a class="brand" href="/en/" aria-label="Consola Abierta home"><img class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering & technology</span></span></a><div class="header-meta"><span>Independent publication</span><a href="/es/analisis/disenar-prueba-disaster-recovery-medir-recuperacion-servicio/" lang="es">ES</a></div></div>
-<nav class="primary-nav" aria-label="Primary navigation"><div class="nav-links"><a href="/en/">Home</a><a href="/en/articles/">Articles</a><a data-catalog-nav href="/en/labs/">Labs</a><a data-path-nav href="/en/paths/">Learning paths</a><a href="/en/#topics>Topics</a><a href="/en/about/">About</a></div><div class="nav-tools"><span class="edition">RESILIENCE &amp; RECOVERY</span><a class="text-link" href="/en/articles/">Back to articles ↗</a></div></nav></div></header>
+<header class="masthead"><div class="site-shell"><div class="masthead-top"><a class="brand" href="/en/" aria-label="Consola Abierta home"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering & technology</span></span></a><div class="header-meta"><span>Independent publication</span><a href="/es/analisis/disenar-prueba-disaster-recovery-medir-recuperacion-servicio/" lang="es">ES</a></div></div>
+<nav class="primary-nav" aria-label="Primary navigation"><div class="nav-links"><a href="/en/">Home</a><a href="/en/articles/">Articles</a><a data-catalog-nav href="/en/labs/">Labs</a><a data-path-nav href="/en/paths/">Learning paths</a><a href="/en/#topics">Topics</a><a href="/en/about/">About</a></div><div class="nav-tools"><span class="edition">RESILIENCE &amp; RECOVERY</span><a class="text-link" href="/en/articles/">Back to articles ↗</a></div></nav></div></header>
 <main id="content" class="site-shell">
 <header class="article-header"><div class="breadcrumbs"><a href="/en/">Home</a> / <a href="/en/articles/?topic=resilience-recovery">Resilience &amp; Recovery</a> / DR testing</div><div class="kicker">Resilience & Recovery · Test Engineering · Practical guide</div>
 <h1>Designing a Disaster Recovery Test: How to Measure Service Recovery</h1>
 <p class="article-deck">A practical method to scope a DR exercise, measure RTO and RPO, validate dependencies, test the service and close with traceable evidence.</p>
-<div class="article-meta"><span>By Ray Vega</span><span>Published 20 November 2026</span><span>16–20 min read</span><span>Mid-senior · Senior · IT continuity</span></div>
+<div class="article-meta"><span>By Ray Vega</span><span>Published 20 November 2026</span><span>Updated 28 December 2026</span><span>16–20 min read</span><span>Mid-senior · Senior · IT continuity</span></div>
 <div class="status-line">DOCUMENTATION REVIEWED · NIST · AWS · MICROSOFT · CISA · SCORECARD LAB VERIFIED · 7 TESTS · NO FAILOVER PERFORMED</div></header>
 <div class="article-layout">
 <nav class="toc" aria-label="Article contents"><div class="toc-title">In this investigation</div><ol>
@@ -180,8 +180,8 @@
 <h2 id="lab">10. Lab: Recovery Test Scorecard</h2>
 <p>The download contains an offline Python-standard-library analyser, synthetic data, a README and seven unit tests. Enter the agreed timestamps and evidence references; the tool calculates RTO and RPO separately, checks milestone ordering and generates JSON and Markdown reports.</p>
 <div class="article-note"><strong>Lab scope</strong>The scorecard validates the entered data. It does not execute restores, failovers, replication, monitoring queries or functional tests. It cannot prove that a recovery point is valid. Use synthetic data or approved metadata; do not export sensitive information.</div>
-<pre><code>python recovery_scorecard.py sample-test.json \\
-  --json-out report.json \\
+<pre><code>python recovery_scorecard.py sample-test.json \
+  --json-out report.json \
   --markdown-out report.md</code></pre>
 <p>Requirements: Python 3.10 or later, no third-party packages. Exit code <code>0</code> means objectives and evidence checks pass, <code>1</code> means a report was produced with a failure, and <code>2</code> means the input is invalid. The included example deliberately returns FAIL because the observed RPO exceeds the objective.</p>
 <p><a class="text-link" href="/assets/labs/recovery-test-scorecard/recovery-test-scorecard-01-lab.zip" download>Download Recovery Test Scorecard — Lab 01 ↗</a> · <a class="text-link" href="/assets/labs/recovery-test-scorecard/README.md">Read README ↗</a></p>
@@ -196,7 +196,7 @@
 <li><a href="https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-active-directory" target="_blank" rel="noopener">Microsoft Learn — Set up Active Directory/DNS disaster recovery with Azure Site Recovery</a>. Network isolation and prior identity/DNS recovery considerations.</li>
 <li><a href="https://www.cisa.gov/sites/default/files/publications/3%20-%20CTEP%20Facilitator%20Evaluator%20Handbook%20%282020%29%20FINAL_508.pdf" target="_blank" rel="noopener">CISA Tabletop Exercise Package — Facilitator / Evaluator Handbook</a>. After-Action Report / Improvement Plan for recording outcomes and actions.</li>
 </ul>
-<p class="page-end">Documentation reviewed 20 November 2026. The scorecard was run locally with seven automated tests. No infrastructure failover or restore was performed or claimed. All numeric example data is synthetic.</p>
+<p class="page-end">Documentation reviewed 20 November 2026. The scorecard was run locally with seven automated tests. No infrastructure failover or restore was performed or claimed. All numeric example data is synthetic. <strong>Correction, 28 December 2026: the lab command used an incorrect line-continuation character.</strong></p>
 
 <div class="author-card"><span class="avatar">RV</span><div><strong>Ray Vega</strong><p>Founder and editor of Consola Abierta. Writes about systems, IT operations, technology continuity, automation and engineering.</p></div></div>
 <section class="references"><h3>Related reading</h3><ol><li><a href="/en/analysis/windows-server-performance-diagnostics/">Advanced Windows Server Performance Diagnostics</a>: correlate technical signals and timestamps before setting a service baseline.</li><li><a href="/en/analysis/sql-server-tempdb-log-growth-open-transaction/">SQL Server tempdb: log growth caused by an open transaction</a>: reproduce, diagnose and validate a data-component recovery.</li></ol></section>
@@ -212,6 +212,6 @@
 <aside class="article-aside"><div class="toc-title">Technical brief</div><p><strong>Topic</strong><br>Resilience &amp; Recovery</p><p><strong>Focus</strong><br>DR exercise design and measurement</p><p><strong>RTO / RPO</strong><br>Target vs observed result</p><p><strong>Lab</strong><br>Python 3.10+ · stdlib · 7 tests</p><p><strong>Boundary</strong><br>No failover or production access</p><p><a class="text-link" href="/en/labs/">Browse technical labs ↗</a></p></aside>
 </div>
 </main>
-<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/en/"><img class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering & technology</span></span></a><p>Independent technical publication.</p></div><div class="footer-links"><a href="/en/articles/">Articles</a><a href="/en/labs/">Labs</a><a href="/en/paths/">Learning paths</a><a href="/en/about/">About</a><a href="/en/contact/">Editorial contact</a><a href="/en/legal-notice/">Legal notice</a><a href="/en/privacy/">Privacy</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Cookie &amp; privacy settings</a><a href="/en/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© 2026 Consola Abierta.</div></footer>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering & technology</span></span></a><p>Independent technical publication.</p></div><div class="footer-links"><a href="/en/articles/">Articles</a><a href="/en/labs/">Labs</a><a href="/en/paths/">Learning paths</a><a href="/en/about/">About</a><a href="/en/contact/">Editorial contact</a><a href="/en/legal-notice/">Legal notice</a><a href="/en/privacy/">Privacy</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Cookie &amp; privacy settings</a><a href="/en/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© 2026 Consola Abierta.</div></footer>
 <script src="/assets/site.js" defer></script>
 </body></html>

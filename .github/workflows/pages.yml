@@ -49,6 +49,17 @@ jobs:
         run: node validate-internal-links.cjs
       - name: Validate privacy and consent implementation
         run: node validate-privacy-implementation.cjs
+      - name: Validate page quality
+        run: node validate-page-quality.cjs
+      - name: Check LLM lab ZIPs
+        run: python build-llm-labs.py --check
+      - name: Assemble public site
+        run: |
+          mkdir _site
+          tar -c --anchored --exclude='./_site' --exclude='./.git' --exclude='./.github' --exclude='./.gitignore' \
+            --exclude='./README.md' --exclude='./DEPLOY_GITHUB_PAGES.md' --exclude='./EDITORIAL_STANDARD.md' \
+            --exclude='./validate-*.cjs' --exclude='./build-llm-labs.py' --exclude='./*/__pycache__' . | tar -x -C _site
+          test -f _site/index.html && test -f _site/CNAME
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
@@ -56,7 +67,7 @@ jobs:
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
