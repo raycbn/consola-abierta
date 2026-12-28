@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Actualizar Windows Server 2016 sin reinstalar | Consola Abierta</title>
+<meta name="description" content="Cuándo actualizar Windows Server 2016 sobre el mismo servidor, qué guardar antes, cómo preparar la vuelta atrás y qué comprobar después.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://consolaabierta.com/es/analisis/actualizar-windows-server-2016-in-situ/">
+<link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/analisis/actualizar-windows-server-2016-in-situ/">
+<link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/analysis/windows-server-2016-in-place-upgrade/">
+<link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/analisis/actualizar-windows-server-2016-in-situ/">
+<link rel="icon" type="image/svg+xml" href="/assets/brand.svg">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Actualizar Windows Server 2016 sin reinstalar: qué comprobar y cómo volver atrás">
+<meta property="og:description" content="Cuándo actualizar Windows Server 2016 sobre el mismo servidor, qué guardar antes, cómo preparar la vuelta atrás y qué comprobar después.">
+<meta property="og:url" content="https://consolaabierta.com/es/analisis/actualizar-windows-server-2016-in-situ/">
+<meta property="og:site_name" content="Consola Abierta"><link rel="alternate" type="application/rss+xml" title="Consola Abierta — RSS" href="/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Actualizar Windows Server 2016 sin reinstalar: qué comprobar y cómo volver atrás",
+  "description": "Cuándo actualizar Windows Server 2016 sobre el mismo servidor, qué guardar antes, cómo preparar la vuelta atrás y qué comprobar después.",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "inLanguage": "es",
+  "author": {
+    "@type": "Person",
+    "@id": "https://consolaabierta.com/#ray-vega",
+    "name": "Ray Vega",
+    "url": "https://consolaabierta.com/es/sobre/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://consolaabierta.com/#organization",
+    "name": "Consola Abierta",
+    "url": "https://consolaabierta.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://consolaabierta.com/es/analisis/actualizar-windows-server-2016-in-situ/"
+  },
+  "@id": "https://consolaabierta.com/es/analisis/actualizar-windows-server-2016-in-situ/#article",
+  "image": ["https://consolaabierta.com/assets/og/articles/es-actualizar-windows-server-2016-in-situ.png"],
+  "articleSection": "Systems Engineering"
+}
+</script>
+<meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://consolaabierta.com/assets/og/articles/es-actualizar-windows-server-2016-in-situ.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5250134414402941"
+     crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/assets/article-continuity.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://consolaabierta.com/es/analisis/actualizar-windows-server-2016-in-situ/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://consolaabierta.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Systems Engineering",
+      "item": "https://consolaabierta.com/#especialidades"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Actualización sin reinstalar"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="masthead"><div class="site-shell">
+  <div class="masthead-top">
+    <a class="brand" href="/" aria-label="Consola Abierta, inicio"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a>
+    <div class="header-meta"><span>Publicación independiente</span><a href="/en/analysis/windows-server-2016-in-place-upgrade/" lang="en">EN</a></div>
+  </div>
+  <nav class="primary-nav" aria-label="Navegación principal">
+    <div class="nav-links"><a href="/">Inicio</a><a href="/es/articulos/">Artículos</a><a data-catalog-nav href="/es/laboratorios/">Laboratorios</a><a data-path-nav href="/es/rutas/">Rutas</a><a href="/es/recursos/">Recursos</a><a href="/#especialidades">Especialidades</a><a href="/#criterio">Criterio editorial</a></div>
+    <div class="nav-tools"><span class="edition">ANÁLISIS TÉCNICO</span><a class="text-link" href="/">Volver a portada ↗</a></div>
+  </nav>
+</div></header>
+
+<main id="contenido" class="site-shell">
+  <header class="article-header">
+    <div class="breadcrumbs"><a href="/">Inicio</a> / <a href="/#especialidades">Systems Engineering</a> / Actualización sin reinstalar</div>
+    <div class="kicker">Systems Engineering · Lifecycle Management</div>
+    <h1>Actualizar Windows Server 2016 sin reinstalar: qué comprobar y cómo volver atrás</h1>
+    <p class="article-deck">El instalador hace la parte fácil. Lo que decide si acabas bien es lo que guardaste antes y la hora a la que aceptas volver atrás.</p>
+    <div class="article-meta"><span>Por Ray Vega</span><span>28 diciembre 2026</span><span>5 min de lectura</span></div>
+    <div class="status-line">Documentación oficial contrastada · procedimientos sin ejecutar en laboratorio</div>
+  </header>
+
+  <div class="article-layout">
+    <nav class="toc" aria-label="Contenido del artículo">
+      <div class="toc-title">En este análisis</div>
+      <ol><li><a href="#when">Cuándo sirve</a></li><li><a href="#before">Antes</a></li><li><a href="#state">Guardar el estado</a></li><li><a href="#back">Vuelta atrás</a></li><li><a href="#after">Después</a></li><li><a href="#sources">Fuentes</a></li></ol>
+    </nav>
+
+    <article class="article-body"><div class="callout"><strong>En resumen</strong><p>Desde Windows Server 2016 se puede pasar directamente a 2019, 2022 o 2025. Descártalo en controladores de dominio y en clústeres. Antes de empezar, restaura de verdad una copia y fija una hora límite para volver atrás.</p></div>
+<h2 id="when">1. Cuándo sirve y cuándo no</h2>
+<p>Actualizar sobre el mismo servidor conserva archivos, configuración y aplicaciones. Microsoft admite el <a href="https://learn.microsoft.com/en-us/windows-server/get-started/upgrade-overview" target="_blank" rel="noopener">salto directo</a> desde 2016 hasta 2025. Que la ruta exista no significa que convenga en todos los casos:</p>
+<table class="data-table"><thead><tr><th>Situación</th><th>Qué hacer</th></tr></thead><tbody><tr><td>Servidor de aplicación sano, con soporte del fabricante en la versión nueva</td><td>Buen candidato</td></tr><tr><td>Controlador de dominio</td><td>No: <a href="https://learn.microsoft.com/en-us/windows-server/get-started/perform-in-place-upgrade" target="_blank" rel="noopener">Microsoft indica</a> instalar uno nuevo y degradar el antiguo</td></tr><tr><td>Nodo de un clúster</td><td>No por esta vía: usa la actualización gradual, versión a versión</td></tr><tr><td>Hay que pasar de Server Core a escritorio, o cambiar de idioma</td><td>No se puede: instala de nuevo</td></tr><tr><td>Servidor que arranca desde un VHD o edición Storage Server</td><td>No admitido</td></tr><tr><td>Nadie sabe qué hace el servidor</td><td>Primero averígualo; quizá toque retirarlo</td></tr></tbody></table>
+<p>Si todavía no has decidido el destino de cada máquina, empieza por la <a href="/es/analisis/fin-soporte-windows-server-2016/">guía para decidir servidor a servidor</a>.</p>
+<h2 id="before">2. Antes de tocar nada</h2>
+<ol><li><strong>Confirmación del fabricante</strong> de cada aplicación, por escrito y con la versión exacta.</li><li><strong>Copia completa</strong> de sistema, aplicaciones y datos, guardada fuera del servidor.</li><li><strong>Restauración de esa copia</strong> en un entorno aislado. Una copia que no se ha restaurado es una suposición.</li><li><strong>Clave y método de activación</strong> de la versión nueva.</li><li><strong>NIC Teaming desactivado</strong>, si lo usas. Se vuelve a activar al terminar.</li><li><strong>Máquinas virtuales apagadas o movidas</strong>, si el servidor es un host.</li><li><strong>Parada acordada</strong> con quien usa el servicio. El servidor se reinicia varias veces.</li></ol>
+<h2 id="state">3. Guardar el estado para poder comparar</h2>
+<p>«Parece que va bien» no es una comprobación. Guarda una foto del servidor antes y otra después, y compara. Copia la carpeta fuera del equipo antes de seguir.</p>
+<pre><code># No cambia la configuración: solo escribe en la carpeta de destino.
+# Ejecuta esto antes y después, cambiando la carpeta.
+$destino = &#x27;.\antes&#x27;          # después: &#x27;.\despues&#x27;
+New-Item -ItemType Directory -Path $destino -Force | Out-Null
+Get-ComputerInfo -Property WindowsBuildLabEx,WindowsEditionID | Out-File &quot;$destino\version.txt&quot;
+ipconfig /all | Out-File &quot;$destino\red.txt&quot;
+Get-WindowsFeature | Where-Object Installed | Select-Object -ExpandProperty Name |
+    Sort-Object | Set-Content &quot;$destino\roles.txt&quot;
+Get-Service | Where-Object Status -eq &#x27;Running&#x27; | Select-Object -ExpandProperty Name |
+    Sort-Object | Set-Content &quot;$destino\servicios.txt&quot;
+Get-ScheduledTask | Where-Object State -ne &#x27;Disabled&#x27; |
+    ForEach-Object { $_.TaskPath + $_.TaskName } | Sort-Object | Set-Content &quot;$destino\tareas.txt&quot;
+Get-ChildItem Cert:\LocalMachine\My | Select-Object Subject, Thumbprint, NotAfter |
+    Export-Csv &quot;$destino\certificados.csv&quot; -NoTypeInformation
+
+# Después de actualizar: qué falta (&lt;=) y qué es nuevo (=&gt;)
+Compare-Object (Get-Content .\antes\servicios.txt) (Get-Content .\despues\servicios.txt)</code></pre>
+<p>No todas las diferencias son errores: la versión nueva trae servicios propios. Lo que hay que explicar es todo lo que <strong>falta</strong>.</p>
+<h2 id="back">4. La vuelta atrás se decide antes</h2>
+<p>La documentación de Microsoft se apoya en la copia previa como camino de recuperación. Eso obliga a hacer una cuenta sencilla:</p>
+<div class="callout"><strong>Hora límite = fin de la parada − tiempo de restauración − margen</strong><p>Ejemplo: la parada acaba a las 06:00, la restauración de prueba tardó 90 minutos y quieres 30 de margen. Si a las 04:00 el servicio no está validado, se restaura.</p></div>
+<p>Escribe esa hora y quién toma la decisión. A las cuatro de la mañana siempre parece que faltan diez minutos.</p>
+<p>Una instantánea de la máquina virtual acorta la vuelta atrás, pero no sustituye a la copia: suele vivir en el mismo almacenamiento. Y si el servidor guarda datos, volver atrás también pierde lo escrito desde entonces. Por eso el servicio se abre a los usuarios <strong>después</strong> de validar, no antes.</p>
+<h2 id="after">5. Después: validar el servicio, no el arranque</h2>
+<table class="data-table"><thead><tr><th>Comprobación</th><th>La das por buena cuando</th></tr></thead><tbody><tr><td>Versión y edición</td><td><code>Get-ComputerInfo -Property WindowsProductName</code> muestra la esperada</td></tr><tr><td>Roles, servicios y tareas</td><td>Cada elemento que falta tiene explicación</td></tr><tr><td>Aplicación</td><td>Su responsable completa una operación real</td></tr><tr><td>Clientes</td><td>Se conectan desde otra red, no desde el propio servidor</td></tr><tr><td>Copia de seguridad</td><td>La primera copia termina y se puede restaurar</td></tr><tr><td>Supervisión y parches</td><td>El servidor informa con su versión nueva</td></tr></tbody></table>
+<p>Si el instalador falla, los registros están en <code>C:\Windows\Panther</code> y la herramienta SetupDiag ayuda a interpretarlos.</p>
+<p>Queda un paso que casi siempre se olvida: el plan de recuperación describe el servidor antiguo. Aquí tienes <a href="/es/analisis/plan-recuperacion-despues-de-migrar/">qué revisar en él después de migrar</a>.</p><h2 id="sources">6. Fuentes y límites</h2><ol class="reference-list"><li><a href="https://learn.microsoft.com/en-us/windows-server/get-started/perform-in-place-upgrade" target="_blank" rel="noopener">Microsoft — Realizar una actualización en contexto</a>: requisitos, copia, pasos y comprobaciones.</li><li><a href="https://learn.microsoft.com/en-us/windows-server/get-started/upgrade-overview" target="_blank" rel="noopener">Microsoft — Rutas de actualización de Windows Server</a>: versiones admitidas y restricciones.</li><li><a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/upgrade-domain-controllers" target="_blank" rel="noopener">Microsoft — Actualizar controladores de dominio</a>: instalación nueva y retirada del antiguo.</li></ol><p class="page-end">Revisión documental: 28 de diciembre de 2026. Los comandos y procedimientos no se han ejecutado en un entorno real para este artículo: pruébalos antes de usarlos en producción.</p><section class="article-continuity" aria-label="Continúa tu recorrido"><div class="article-continuity-head"><span class="article-continuity-kicker">SIGUIENTE PASO</span><h2>Continúa tu recorrido</h2></div><div class="article-continuity-grid"><div class="article-continuity-card"><p class="article-continuity-label">Siguiente lectura</p><h3><a href="/es/analisis/plan-recuperacion-despues-de-migrar/">El plan de recuperación después de migrar</a></h3><p>Ocho puntos que se quedan obsoletos y la prueba mínima.</p></div><div class="article-continuity-card"><p class="article-continuity-label">Decidir</p><h3><a href="/es/analisis/fin-soporte-windows-server-2016/">Windows Server 2016 sin soporte</a></h3><p>Cuatro salidas y calculadora de coste de la ESU.</p></div><div class="article-continuity-card"><p class="article-continuity-label">Referencia</p><h3><a href="/es/versiones/">Versiones y fin de soporte</a></h3><p>Fechas de Windows Server, SQL Server, PowerShell y .NET.</p></div></div></section></article>
+    <aside class="article-aside"><div class="toc-title">Ficha técnica</div><p><strong>Producto</strong><br>Windows Server 2016 a 2025</p><p><strong>Audiencia</strong><br>Administración de sistemas</p><p><strong>Riesgo principal</strong><br>No poder volver atrás a tiempo</p><p><strong>Validación</strong><br>Documentación oficial contrastada</p></aside>
+  </div>
+</main>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a><p>Una publicación independiente fundada y editada por Ray Vega.</p></div><div class="footer-links"><a href="/es/articulos/">Artículos</a><a data-catalog-footer href="/es/laboratorios/">Laboratorios</a><a data-path-footer href="/es/rutas/">Rutas</a><a href="/es/recursos/">Recursos</a><a href="/es/sobre/">Sobre</a><a href="/es/contacto/">Contacto editorial</a><a href="/es/aviso-legal/">Aviso legal</a><a href="/es/privacidad/">Privacidad</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Configurar cookies y privacidad</a><a href="/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© <span data-year>2026</span> Consola Abierta · Contenido técnico con fuentes y contexto.</div></footer>
+<script src="/assets/site.js" defer></script>
+
+</body></html>

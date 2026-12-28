@@ -10,6 +10,22 @@
     <lastBuildDate>Mon, 28 Dec 2026 21:30:00 +0100</lastBuildDate>
     <atom:link href="https://consolaabierta.com/en/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Upgrading Windows Server 2016 in place: what to check and how to go back</title>
+      <link>https://consolaabierta.com/en/analysis/windows-server-2016-in-place-upgrade/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/en/analysis/windows-server-2016-in-place-upgrade/</guid>
+      <pubDate>Mon, 28 Dec 2026 21:30:00 +0100</pubDate>
+      <description>When to upgrade in place, what to save, how to set the deadline for going back and what to validate.</description>
+      <category>Windows Server</category>
+    </item>
+    <item>
+      <title>You migrated the server: your recovery plan describes one that no longer exists</title>
+      <link>https://consolaabierta.com/en/analysis/recovery-plan-after-migration/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/en/analysis/recovery-plan-after-migration/</guid>
+      <pubDate>Mon, 28 Dec 2026 21:30:00 +0100</pubDate>
+      <description>Eight points to review in the plan, the minimum test and how to check that the report tells the truth.</description>
+      <category>Disaster Recovery</category>
+    </item>
+    <item>
       <title>Windows Server 2016 support ends on 12 January 2027: how to decide server by server</title>
       <link>https://consolaabierta.com/en/analysis/windows-server-2016-end-of-support/</link>
       <guid isPermaLink="true">https://consolaabierta.com/en/analysis/windows-server-2016-end-of-support/</guid>

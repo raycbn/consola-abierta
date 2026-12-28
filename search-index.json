@@ -4,6 +4,58 @@
     {
       "labels": "Systems & Infrastructure · IT Operations",
       "lang": "es",
+      "title": "Actualizar Windows Server 2016 sin reinstalar: qué comprobar y cómo volver atrás",
+      "url": "/es/analisis/actualizar-windows-server-2016-in-situ/",
+      "summary": "Cuándo actualizar sobre el mismo servidor, qué guardar, cómo fijar la hora de vuelta atrás y qué validar.",
+      "topics": [
+        "systems-infrastructure",
+        "it-operations"
+      ],
+      "date": "2026-12-28",
+      "read": "5 min"
+    },
+    {
+      "labels": "Systems & Infrastructure · IT Operations",
+      "lang": "en",
+      "title": "Upgrading Windows Server 2016 in place: what to check and how to go back",
+      "url": "/en/analysis/windows-server-2016-in-place-upgrade/",
+      "summary": "When to upgrade in place, what to save, how to set the deadline for going back and what to validate.",
+      "topics": [
+        "systems-infrastructure",
+        "it-operations"
+      ],
+      "date": "2026-12-28",
+      "read": "5 min"
+    },
+    {
+      "labels": "Resilience & Recovery · IT Operations",
+      "lang": "es",
+      "title": "Has migrado el servidor: tu plan de recuperación describe uno que ya no existe",
+      "url": "/es/analisis/plan-recuperacion-despues-de-migrar/",
+      "summary": "Ocho puntos que revisar en el plan, la prueba mínima y cómo comprobar que el informe dice la verdad.",
+      "topics": [
+        "resilience-recovery",
+        "it-operations"
+      ],
+      "date": "2026-12-28",
+      "read": "4 min"
+    },
+    {
+      "labels": "Resilience & Recovery · IT Operations",
+      "lang": "en",
+      "title": "You migrated the server: your recovery plan describes one that no longer exists",
+      "url": "/en/analysis/recovery-plan-after-migration/",
+      "summary": "Eight points to review in the plan, the minimum test and how to check that the report tells the truth.",
+      "topics": [
+        "resilience-recovery",
+        "it-operations"
+      ],
+      "date": "2026-12-28",
+      "read": "4 min"
+    },
+    {
+      "labels": "Systems & Infrastructure · IT Operations",
+      "lang": "es",
       "title": "Windows Server 2016 se queda sin soporte el 12 de enero de 2027: cómo decidir servidor a servidor",
       "url": "/es/analisis/fin-soporte-windows-server-2016/",
       "summary": "Inventario, rutas de actualización, coste de la ESU con calculadora y plan de dos semanas antes del 12 de enero de 2027.",
