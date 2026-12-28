@@ -7,8 +7,16 @@
     <description>Ingeniería y tecnología explicadas desde dentro.</description>
     <language>es</language>
     <generator>Consola Abierta</generator>
-    <lastBuildDate>Mon, 28 Dec 2026 20:00:00 +0100</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 21:30:00 +0100</lastBuildDate>
     <atom:link href="https://consolaabierta.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Windows Server 2016 se queda sin soporte el 12 de enero de 2027: cómo decidir servidor a servidor</title>
+      <link>https://consolaabierta.com/es/analisis/fin-soporte-windows-server-2016/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/es/analisis/fin-soporte-windows-server-2016/</guid>
+      <pubDate>Mon, 28 Dec 2026 21:30:00 +0100</pubDate>
+      <description>Inventario, rutas de actualización, coste de la ESU con calculadora y plan de dos semanas antes del 12 de enero de 2027.</description>
+      <category>Windows Server</category>
+    </item>
     <item><title>DR Programme Assurance: cómo gobernar un programa anual de pruebas de recuperación</title><link>https://consolaabierta.com/es/analisis/aseguramiento-programa-anual-disaster-recovery/</link><guid isPermaLink="true">https://consolaabierta.com/es/analisis/aseguramiento-programa-anual-disaster-recovery/</guid><pubDate>Fri, 20 Nov 2026 10:45:00 +0100</pubDate><description>Inventario de servicios, cobertura, cadencia basada en riesgo, métricas RTO/RPO, excepciones y gobierno del programa DR.</description><category>Resilience &amp; Recovery</category></item>
     <item>
       <title>Recovery Evidence Pack &amp; After-Action Report: evidencias, hallazgos y acciones correctivas</title>
