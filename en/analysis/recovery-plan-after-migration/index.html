@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Recovery plan after a server migration | Consola Abierta</title>
+<meta name="description" content="What to review in the recovery plan after migrating a server, how to repeat the minimum test and how to know the result is true.">
+<link rel="canonical" href="https://consolaabierta.com/en/analysis/recovery-plan-after-migration/">
+<link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/analisis/plan-recuperacion-despues-de-migrar/">
+<link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/analysis/recovery-plan-after-migration/">
+<link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/analisis/plan-recuperacion-despues-de-migrar/">
+<link rel="icon" href="/assets/brand.svg"><script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="article"><meta property="og:title" content="You migrated the server: your recovery plan describes one that no longer exists"><meta property="og:site_name" content="Consola Abierta">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "You migrated the server: your recovery plan describes one that no longer exists",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "@id": "https://consolaabierta.com/#ray-vega",
+    "name": "Ray Vega",
+    "url": "https://consolaabierta.com/en/about/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://consolaabierta.com/#organization",
+    "name": "Consola Abierta",
+    "url": "https://consolaabierta.com/"
+  },
+  "@id": "https://consolaabierta.com/en/analysis/recovery-plan-after-migration/#article",
+  "description": "What to review in the recovery plan after migrating a server, how to repeat the minimum test and how to know the result is true.",
+  "image": ["https://consolaabierta.com/assets/og/articles/en-recovery-plan-after-migration.png"],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://consolaabierta.com/en/analysis/recovery-plan-after-migration/"
+  },
+  "articleSection": "Systems Engineering"
+}
+</script>
+<link rel="alternate" type="application/rss+xml" title="Consola Abierta — RSS" href="/feed.xml">
+<meta name="twitter:card" content="summary_large_image"><meta property="og:description" content="What to review in the recovery plan after migrating a server, how to repeat the minimum test and how to know the result is true."><meta property="og:url" content="https://consolaabierta.com/en/analysis/recovery-plan-after-migration/"><meta property="og:image" content="https://consolaabierta.com/assets/og/articles/en-recovery-plan-after-migration.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5250134414402941"
+     crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/assets/article-continuity.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://consolaabierta.com/en/analysis/recovery-plan-after-migration/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://consolaabierta.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Systems Engineering",
+      "item": "https://consolaabierta.com/en/#topics"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Recovery after migration"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead"><div class="site-shell"><div class="masthead-top"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering & technology</span></span></a><div class="header-meta"><span>Independent publication</span><a href="/es/analisis/plan-recuperacion-despues-de-migrar/" lang="es">ES</a></div></div><nav class="primary-nav" aria-label="Primary navigation"><div class="nav-links"><a href="/en/">Home</a><a href="/en/articles/">Articles</a><a data-catalog-nav href="/en/labs/">Labs</a><a data-path-nav href="/en/paths/">Learning paths</a><a href="/en/resources/">Resources</a><a href="/en/#topics">Specialties</a><a href="/en/about/#editorial">Editorial standard</a></div><div class="nav-tools"><span class="edition">TECHNICAL ANALYSIS</span><a class="text-link" href="/en/">Back to edition ↗</a></div></nav></div></header>
+<main id="content" class="site-shell">
+<header class="article-header"><div class="breadcrumbs"><a href="/en/">Home</a> / <a href="/en/#topics">Systems Engineering</a> / Recovery after migration</div><div class="kicker">Resilience &amp; Recovery · Server Migration</div><h1>You migrated the server: your recovery plan describes one that no longer exists</h1><p class="article-deck">A migration is finished when the service works and when you have shown you could recover it tomorrow. The second part is rarely checked.</p><div class="article-meta"><span>By Ray Vega</span><span>28 December 2026</span><span>4 min read</span></div><div class="status-line">Official documentation reviewed · procedures not run in a lab</div></header>
+<div class="article-layout">
+<nav class="toc" aria-label="Article contents"><div class="toc-title">In this analysis</div><ol><li><a href="#changed">What changed</a></li><li><a href="#test">Minimum test</a></li><li><a href="#example">An example</a></li><li><a href="#report">The report</a></li><li><a href="#close">Closing</a></li><li><a href="#sources">Sources</a></li></ol></nav>
+<article class="article-body"><div class="callout"><strong>In short</strong><p>Treat the last recovery test as expired as soon as the server changes. Review eight points in the plan, restore the new server in an isolated environment and measure until the service responds, not until Windows boots.</p></div>
+<h2 id="changed">1. What changed without anyone touching the plan</h2>
+<p>This applies to any migration: from <a href="/en/analysis/windows-server-2016-end-of-support/">Windows Server 2016 to a newer version</a>, from physical to virtual, or to the cloud.</p>
+<table class="data-table"><thead><tr><th>Point in the plan</th><th>What usually goes out of date</th></tr></thead><tbody><tr><td>Server</td><td>Name, IP address, edition and size</td></tr><tr><td>Backup</td><td>The job still points at the old machine, or the agent does not support the new version</td></tr><tr><td>Restore time</td><td>Different disk, data volume and network</td></tr><tr><td>Start order</td><td>New dependencies: authentication, DNS, database</td></tr><tr><td>Credentials</td><td>Changed service accounts, encryption keys and certificates</td></tr><tr><td>Network</td><td>Firewall rules and routes that only exist in production</td></tr><tr><td>People</td><td>Whoever did the migration knows things that are not written down</td></tr><tr><td>Old server</td><td>Deletion date, and which of its backups are kept</td></tr></tbody></table>
+<h2 id="test">2. The minimum test worth the name</h2>
+<ol><li>Restore the backup of the <strong>new</strong> server on an isolated network, so it cannot talk to production.</li><li>Record the time at which the simulated outage is declared.</li><li>Follow the plan exactly as written. Every improvisation is a fault in the plan.</li><li>Ask the service owner to complete a real operation.</li><li>Record the time of that validation and of the last recovered data.</li></ol>
+<p>Microsoft also asks for a <a href="https://learn.microsoft.com/en-us/windows-server/get-started/perform-in-place-upgrade" target="_blank" rel="noopener">restore test</a> before an upgrade. That one covers the old server; this one covers the server you have now.</p>
+<h2 id="example">3. An example: it booted in 41 minutes and still missed the target</h2>
+<p>Fictional data. Service targets: 60 minutes to recover (RTO) and at most 15 minutes of lost data (RPO).</p>
+<table class="data-table"><thead><tr><th>Time</th><th>Milestone</th></tr></thead><tbody><tr><td>09:50</td><td>Last data present in the backup</td></tr><tr><td>10:00</td><td>Outage declared</td></tr><tr><td>10:41</td><td>Windows boots</td></tr><tr><td>11:14</td><td>The owner validates a real operation</td></tr></tbody></table>
+<p>RPO is 10 minutes and meets the target. RTO is <strong>74 minutes</strong> and does not. Anyone who measures up to the boot will write 41 and pass a test that failed.</p>
+<h2 id="report">4. The report needs checking too</h2>
+<p>An AI writes this report well. The risk is that it puts 41 where there were 74, or turns “failed” into “passed with remarks”. Before you sign it:</p>
+<ul><li>Recalculate the times from the recorded hours, not from the text.</li><li>Check that every service that failed is shown as a failure.</li><li>Count as tested only what was restored. A meeting to go through the plan is not a technical test.</li></ul>
+<p>You can do this by hand with the <a href="/en/resources/dr-checklist/">free checklist</a>. If you test several services a year, the <a href="/en/verifiable-dr-kit/">verifiable DR kit</a> does the comparison with a program and flags every figure that does not add up.</p>
+<h2 id="close">5. When the migration is closed</h2>
+<ul><li>The plan describes the new server and has been followed by someone who did not write it.</li><li>There is a recent restore of the new server with recorded times.</li><li>Whatever failed has an owner and a date.</li><li>The old server has a deletion date, and the backup you keep can be read.</li></ul><h2 id="sources">6. Sources and limits</h2><ol class="reference-list"><li><a href="https://learn.microsoft.com/en-us/windows-server/get-started/perform-in-place-upgrade" target="_blank" rel="noopener">Microsoft — Perform an in-place upgrade</a>: earlier backup and restore test.</li><li><a href="https://learn.microsoft.com/en-us/windows-server/get-started/upgrade-overview" target="_blank" rel="noopener">Microsoft — Windows Server upgrade paths</a>: versions and restrictions.</li></ol><p class="page-end">Documentation review: 28 December 2026. The commands and procedures have not been run in a real environment for this article: test them before using them in production.</p><section class="article-continuity" aria-label="Keep learning"><div class="article-continuity-head"><span class="article-continuity-kicker">NEXT STEP</span><h2>Keep learning</h2></div><div class="article-continuity-grid"><div class="article-continuity-card"><p class="article-continuity-label">Next reading</p><h3><a href="/en/analysis/disaster-recovery-test-design-measuring-service-recovery/">Design a recovery test</a></h3><p>How to measure RTO and RPO separately and validate dependencies.</p></div><div class="article-continuity-card"><p class="article-continuity-label">Free</p><h3><a href="/en/resources/dr-checklist/">DR test checklist</a></h3><p>Twenty checks to prepare and close a test.</p></div><div class="article-continuity-card"><p class="article-continuity-label">Check the report</p><h3><a href="/en/verifiable-dr-kit/">Verifiable DR kit</a></h3><p>Compares what the report says with the recorded times.</p></div></div></section></article>
+<aside class="article-aside"><div class="toc-title">Technical brief</div><p><strong>Scope</strong><br>Any migrated server</p><p><strong>Audience</strong><br>System administration · Continuity</p><p><strong>Main risk</strong><br>A plan that recovers the wrong server</p><p><strong>Validation</strong><br>Own analysis · documentation reviewed</p></aside>
+</div></main>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering & technology</span></span></a><p>An independent publication founded and edited by Ray Vega.</p></div><div class="footer-links"><a href="/en/articles/">Articles</a><a data-catalog-footer href="/en/labs/">Labs</a><a data-path-footer href="/en/paths/">Learning paths</a><a href="/en/resources/">Resources</a><a href="/en/about/">About</a><a href="/en/contact/">Editorial contact</a><a href="/en/legal-notice/">Legal notice</a><a href="/en/privacy/">Privacy</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Cookie &amp; privacy settings</a><a href="/en/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© 2026 Consola Abierta.</div></footer>
+<script src="/assets/site.js" defer></script>
+
+</body></html>
