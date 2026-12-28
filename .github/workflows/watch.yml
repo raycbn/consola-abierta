@@ -1,0 +1,21 @@
+name: Weekly watch
+
+# A failed run means a source has gone or a version is out of date.
+on:
+  schedule:
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Check external links and versions
+        run: python watch-external.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

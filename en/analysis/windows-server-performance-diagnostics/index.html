@@ -9,7 +9,7 @@
 <link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/analisis/diagnostico-rendimiento-windows-server/">
 <link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/analysis/windows-server-performance-diagnostics/">
 <link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/analisis/diagnostico-rendimiento-windows-server/">
-<link rel="icon" type="image/svg+xml" href="/assets/brand.svg"><link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" type="image/svg+xml" href="/assets/brand.svg"><script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
 <meta property="og:type" content="article"><meta property="og:title" content="Advanced Windows Server Performance Diagnostics"><meta property="og:description" content="Correlating CPU, memory, storage, network and ETW evidence to identify the actual constraint."><meta property="og:url" content="https://consolaabierta.com/en/analysis/windows-server-performance-diagnostics/"><meta property="og:site_name" content="Consola Abierta">
 <link rel="alternate" type="application/rss+xml" title="Consola Abierta — RSS" href="/feed.xml">
 <script type="application/ld+json">
@@ -38,13 +38,11 @@
     "@id": "https://consolaabierta.com/en/analysis/windows-server-performance-diagnostics/"
   },
   "@id": "https://consolaabierta.com/en/analysis/windows-server-performance-diagnostics/#article",
-  "image": [
-    "https://consolaabierta.com/assets/og/og-windows-server.png"
-  ],
+  "image": ["https://consolaabierta.com/assets/og/articles/en-windows-server-performance-diagnostics.png"],
   "articleSection": "Systems & Infrastructure"
 }
 </script>
-<meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://consolaabierta.com/assets/og/og-windows-server.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5250134414402941"
+<meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://consolaabierta.com/assets/og/articles/en-windows-server-performance-diagnostics.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5250134414402941"
      crossorigin="anonymous"></script>
 <link rel="stylesheet" href="/assets/article-continuity.css">
 
@@ -80,7 +78,7 @@
 <header class="masthead"><div class="site-shell"><div class="masthead-top">
 <a class="brand" href="/en/" aria-label="Consola Abierta, home"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering & technology</span></span></a>
 <div class="header-meta"><span>Independent publication</span><a href="/es/analisis/diagnostico-rendimiento-windows-server/" lang="es">ES</a></div></div>
-<nav class="primary-nav" aria-label="Primary navigation"><div class="nav-links"><a href="/en/">Home</a><a href="/en/articles/">Articles</a><a data-catalog-nav href="/en/labs/">Labs</a><a data-path-nav href="/en/paths/">Learning paths</a><a href="/en/#topics">Specialties</a><a href="/en/about/#editorial">Editorial standard</a><a href="/en/about/">About</a></div><div class="nav-tools"><span class="edition">TECHNICAL ANALYSIS</span><a class="text-link" href="/en/">Back to edition ↗</a></div></nav></div></header>
+<nav class="primary-nav" aria-label="Primary navigation"><div class="nav-links"><a href="/en/">Home</a><a href="/en/articles/">Articles</a><a data-catalog-nav href="/en/labs/">Labs</a><a data-path-nav href="/en/paths/">Learning paths</a><a href="/en/resources/">Resources</a><a href="/en/#topics">Specialties</a><a href="/en/about/#editorial">Editorial standard</a><a href="/en/about/">About</a></div><div class="nav-tools"><span class="edition">TECHNICAL ANALYSIS</span><a class="text-link" href="/en/">Back to edition ↗</a></div></nav></div></header>
 <main id="content" class="site-shell">
 <header class="article-header"><div class="breadcrumbs"><a href="/en/">Home</a> / <a href="/en/#topics">Systems & Infrastructure</a> / Windows Server</div><div class="kicker">Systems Engineering · Performance Diagnostics</div>
 <h1>Windows Server under pressure: advanced CPU, memory, storage and network diagnostics</h1>
@@ -351,6 +349,6 @@ wpr -stop C:\PerfLogs\cpu-investigation.etl "CPU contention during request laten
 <p><strong>Platform</strong><br>Windows Server 2019 / 2022 / 2025</p><p><strong>Scope</strong><br>CPU · Memory · Storage · Network</p><p><strong>Tooling</strong><br>PerfMon · logman · PowerShell · WPR/WPA · Pktmon</p><p><strong>Audience</strong><br>Senior · Specialist · Infrastructure / SRE</p><p><strong>Validation</strong><br>CPU, memory, storage and guest-to-guest TCP measured; ETW correlated; storage I/O root cause unconfirmed</p><p><strong>Operational risk</strong><br>Capture overhead, log volume and sensitive data</p>
 </aside>
 </div></main>
-<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering & technology</span></span></a><p>An independent publication founded and edited by Ray Vega.</p></div><div class="footer-links"><a href="/en/articles/">Articles</a><a data-catalog-footer href="/en/labs/">Labs</a><a data-path-footer href="/en/paths/">Learning paths</a><a href="/en/about/">About</a><a href="/en/contact/">Editorial contact</a><a href="/en/legal-notice/">Legal notice</a><a href="/en/privacy/">Privacy</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Cookie &amp; privacy settings</a><a href="/en/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© 2026 Consola Abierta.</div></footer>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering & technology</span></span></a><p>An independent publication founded and edited by Ray Vega.</p></div><div class="footer-links"><a href="/en/articles/">Articles</a><a data-catalog-footer href="/en/labs/">Labs</a><a data-path-footer href="/en/paths/">Learning paths</a><a href="/en/resources/">Resources</a><a href="/en/about/">About</a><a href="/en/contact/">Editorial contact</a><a href="/en/legal-notice/">Legal notice</a><a href="/en/privacy/">Privacy</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Cookie &amp; privacy settings</a><a href="/en/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© 2026 Consola Abierta.</div></footer>
 <script src="/assets/site.js" defer></script>
 </body></html>

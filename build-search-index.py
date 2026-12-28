@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Build assets/search-es.json and search-en.json, the full-text search data.
+
+Each entry holds title, summary and the unique accent-free words of the page.
+Use --check in CI to confirm the committed files are current.
+"""
+import html
+import json
+import re
+import sys
+import unicodedata
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+ORIGIN = "https://consolaabierta.com"
+SKIP = re.compile(r"/(contacto|contact|sobre|about|articulos|articles)/$")
+
+
+def fold(text):
+    text = unicodedata.normalize("NFD", text)
+    return "".join(c for c in text if not unicodedata.combining(c)).lower()
+
+
+def words(page):
+    main = page[page.index("<main"):page.index("</main>")]
+    main = re.sub(r"<(script|style)[\s\S]*?</\1>", " ", main)
+    text = fold(html.unescape(re.sub(r"<[^>]+>", " ", main)))
+    return " ".join(sorted({w.strip("_.-") for w in re.findall(r"[a-z0-9_.-]{3,}", text)} - {""}))
+
+
+def build():
+    known = {a["url"]: a for a in json.loads((ROOT / "search-index.json").read_text("utf-8"))["articles"]}
+    out = {"es": [], "en": []}
+    for path in re.findall(rf"<loc>{ORIGIN}([^<]+)</loc>", (ROOT / "sitemap.xml").read_text("utf-8")):
+        if path in ("/", "/en/") or SKIP.search(path):
+            continue
+        page = (ROOT / path.strip("/") / "index.html").read_text("utf-8")
+        meta = known.get(path)
+        title = meta["title"] if meta else html.unescape(re.search(r"<h1[^>]*>(.*?)</h1>", page, re.S)[1])
+        summary = meta["summary"] if meta else html.unescape(re.search(r'name="description" content="([^"]*)"', page)[1])
+        out["en" if path.startswith("/en/") else "es"].append(
+            {"url": path, "title": title, "summary": summary, "words": words(page)})
+    return {f"assets/search-{k}.json": json.dumps(v, ensure_ascii=False, separators=(",", ":")) + "\n" for k, v in out.items()}
+
+
+files = build()
+if "--check" in sys.argv[1:]:
+    stale = [f for f, data in files.items() if not (ROOT / f).exists() or (ROOT / f).read_text("utf-8") != data]
+    if stale:
+        sys.exit("Outdated search data, run build-search-index.py: " + ", ".join(stale))
+    print("SEARCH DATA IS CURRENT")
+else:
+    for f, data in files.items():
+        (ROOT / f).write_text(data, "utf-8")
+        print(f"Built {f} ({len(data) // 1024} KB)")

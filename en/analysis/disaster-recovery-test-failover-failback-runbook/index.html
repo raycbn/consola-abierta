@@ -6,9 +6,9 @@
 <meta name="description" content="An enterprise runbook for test failover and failback: approvals, isolation, dependencies, abort conditions, data reconciliation, cleanup and evidence."><meta name="robots" content="index,follow">
 <link rel="canonical" href="https://consolaabierta.com/en/analysis/disaster-recovery-test-failover-failback-runbook/">
 <link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/analisis/runbook-test-failover-failback-recuperacion-controlada/"><link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/analysis/disaster-recovery-test-failover-failback-runbook/"><link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/analisis/runbook-test-failover-failback-recuperacion-controlada/">
-<link rel="icon" type="image/svg+xml" href="/assets/brand.svg"><link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" type="image/svg+xml" href="/assets/brand.svg"><script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
 <meta property="og:type" content="article"><meta property="og:title" content="A Disaster Recovery Test Failover and Failback Runbook: Isolation, Validation and Controlled Return | Consola Abierta"><meta property="og:description" content="An enterprise runbook for test failover and failback: approvals, isolation, dependencies, abort conditions, data reconciliation, cleanup and evidence."><meta property="og:url" content="https://consolaabierta.com/en/analysis/disaster-recovery-test-failover-failback-runbook/"><meta property="og:site_name" content="Consola Abierta">
-<meta property="og:image" content="https://consolaabierta.com/assets/og/og-default.png"><meta property="og:image:type" content="image/png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://consolaabierta.com/assets/og/articles/en-disaster-recovery-test-failover-failback-runbook.png"><meta property="og:image:type" content="image/png"><meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="Consola Abierta RSS" href="/en/feed.xml">
 <script type="application/ld+json">
 {
@@ -36,9 +36,7 @@
     "@id": "https://consolaabierta.com/en/analysis/disaster-recovery-test-failover-failback-runbook/"
   },
   "@id": "https://consolaabierta.com/en/analysis/disaster-recovery-test-failover-failback-runbook/#article",
-  "image": [
-    "https://consolaabierta.com/assets/og/og-default.png"
-  ],
+  "image": ["https://consolaabierta.com/assets/og/articles/en-disaster-recovery-test-failover-failback-runbook.png"],
   "articleSection": "Resilience & Recovery"
 }
 </script>
@@ -74,7 +72,7 @@
 <a class="skip-link" href="#content">Skip to content</a>
 <header class="masthead"><div class="site-shell">
 <div class="masthead-top"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering & technology</span></span></a><div class="header-meta"><span>Independent technical publication</span><a href="/es/analisis/runbook-test-failover-failback-recuperacion-controlada/">ES</a></div></div>
-<nav class="primary-nav" aria-label="Primary navigation"><div class="nav-links"><a href="/en/">Home</a><a href="/en/articles/" aria-current="page">Articles</a><a data-catalog-nav href="/en/labs/">Labs</a><a data-path-nav href="/en/paths/">Paths</a><a href="/en/series/llm-engineering/">LLM Engineering</a><a href="/en/about/">About</a><a href="/en/contact/">Contact</a></div><div class="nav-tools"><form class="search-form" data-search-form data-search-lang="en"><input data-search-input type="search" placeholder="Search all articles" aria-label="Search all articles"><button>Search ↗</button></form></div></nav>
+<nav class="primary-nav" aria-label="Primary navigation"><div class="nav-links"><a href="/en/">Home</a><a href="/en/articles/" aria-current="page">Articles</a><a data-catalog-nav href="/en/labs/">Labs</a><a data-path-nav href="/en/paths/">Paths</a><a href="/en/resources/">Resources</a><a href="/en/series/llm-engineering/">LLM Engineering</a><a href="/en/about/">About</a><a href="/en/contact/">Contact</a></div><div class="nav-tools"><form class="search-form" data-search-form data-search-lang="en"><input data-search-input type="search" placeholder="Search all articles" aria-label="Search all articles"><button>Search ↗</button></form></div></nav>
 </div></header>
 <main class="site-shell" id="content">
 <header class="article-header"><div class="breadcrumbs"><a href="/en/">Home</a> / <a href="/en/paths/#resilience">Resilience &amp; Recovery</a> / DR runbook</div><div class="kicker">Resilience &amp; Recovery · Operational runbook · Practical guide</div>
