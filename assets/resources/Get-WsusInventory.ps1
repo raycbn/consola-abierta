@@ -62,7 +62,7 @@ function Export-Table($Rows, [string]$Name, [string[]]$Columns) {
 New-Item -ItemType Directory -Path $OutputPath -Force | Out-Null
 $now = [datetime]::UtcNow
 $warnings = New-Object System.Collections.Generic.List[object]
-function Add-Warning8([string]$Type, [string]$Subject, [string]$Detail) {
+function Add-Finding([string]$Type, [string]$Subject, [string]$Detail) {
     $warnings.Add([pscustomobject]@{ Type = $Type; Subject = $Subject; Detail = $Detail })
 }
 
@@ -80,7 +80,7 @@ $server = [pscustomobject]@{
     LastSyncEndUtc     = if ($sync) { Get-Date8601 $sync.EndTime } else { '' }
     LastSyncResult     = if ($sync) { $sync.Result.ToString() } else { 'NeverRun' }
 }
-if ($server.LastSyncResult -ne 'Succeeded') { Add-Warning8 'SyncNotSuccessful' $server.Server $server.LastSyncResult }
+if ($server.LastSyncResult -ne 'Succeeded') { Add-Finding 'SyncNotSuccessful' $server.Server $server.LastSyncResult }
 
 # Downstream servers
 $downstream = @($wsus.GetDownstreamServers() | ForEach-Object {
@@ -97,7 +97,7 @@ $groupNames = @{}
 $groups = @($wsus.GetComputerTargetGroups() | ForEach-Object {
     $groupNames[$_.Id] = Get-Code 'GROUP' $_.Name
     $count = @($_.GetComputerTargets()).Count
-    if ($count -eq 0) { Add-Warning8 'EmptyGroup' $groupNames[$_.Id] '' }
+    if ($count -eq 0) { Add-Finding 'EmptyGroup' $groupNames[$_.Id] '' }
     [pscustomobject]@{ GroupId = $_.Id; Group = $groupNames[$_.Id]; Computers = $count }
 })
 
@@ -111,8 +111,8 @@ $computers = @($wsus.GetComputerTargets($computerScope) | ForEach-Object {
     $s = $summaries[$_.Id]
     $name = Get-Code 'PC' $_.FullDomainName
     $contact = [datetime]$_.LastSyncTime
-    if ($contact -le [datetime]'1900-01-01') { Add-Warning8 'NeverContacted' $name '' }
-    elseif (($now - $contact).TotalDays -gt $StaleDays) { Add-Warning8 'NoRecentContact' $name (Get-Date8601 $contact) }
+    if ($contact -le [datetime]'1900-01-01') { Add-Finding 'NeverContacted' $name '' }
+    elseif (($now - $contact).TotalDays -gt $StaleDays) { Add-Finding 'NoRecentContact' $name (Get-Date8601 $contact) }
     [pscustomobject]@{
         Computer = $name
         IPAddress = Get-Code 'IP' ([string]$_.IPAddress)
@@ -127,7 +127,7 @@ $computers = @($wsus.GetComputerTargets($computerScope) | ForEach-Object {
         ApprovedUnknown = if ($s) { $s.UnknownCount } else { '' }
     }
 })
-$computers | Group-Object Computer | Where-Object Count -gt 1 | ForEach-Object { Add-Warning8 'DuplicateName' $_.Name ([string]$_.Count) }
+$computers | Group-Object Computer | Where-Object Count -gt 1 | ForEach-Object { Add-Finding 'DuplicateName' $_.Name ([string]$_.Count) }
 
 # Approvals. The administrator's name is left out on purpose.
 $approvals = @(foreach ($update in $wsus.GetUpdates($updateScope)) {
@@ -150,7 +150,7 @@ Export-Table $downstream 'downstream.csv' @('Server','IsReplica','WsusVersion','
 Export-Table $groups 'groups.csv' @('GroupId','Group','Computers')
 Export-Table $computers 'computers.csv' @('Computer','IPAddress','OperatingSystem','ClientVersion','Groups','LastContactUtc','LastReportUtc','ApprovedInstalled','ApprovedPending','ApprovedFailed','ApprovedUnknown')
 Export-Table $approvals 'approvals.csv' @('UpdateId','Title','KB','Classification','Group','Action','ApprovedUtc','DeadlineUtc')
-Export-Table $warnings 'warnings.csv' @('Type','Subject','Detail')
+Export-Table $warnings.ToArray() 'warnings.csv' @('Type','Subject','Detail')
 if ($Pseudonymize) { Export-Table @($map.Values | Sort-Object Kind, Code) 'private-map.csv' @('Kind','Code','Original') }
 
 $summary = [ordered]@{

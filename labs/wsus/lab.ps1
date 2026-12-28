@@ -7,7 +7,7 @@ $script = Join-Path $PSScriptRoot '..\..\assets\resources\Get-WsusInventory.ps1'
 $errors = $null
 $ast = [System.Management.Automation.Language.Parser]::ParseFile($script, [ref]$null, [ref]$errors)
 if ($errors) { throw "Syntax: $errors" }
-$allowed = 'GetUpdateServer','GetConfiguration','GetSubscription','GetLastSynchronizationInfo','GetDatabaseConfiguration','GetDownstreamServers','GetComputerTargetGroups','GetComputerTargets','GetSummariesPerComputerTarget','GetUpdates','GetUpdateApprovals','ToString','ToLowerInvariant','ContainsKey','IsNullOrEmpty','Add'
+$allowed = 'GetUpdateServer','GetConfiguration','GetSubscription','GetLastSynchronizationInfo','GetDatabaseConfiguration','GetDownstreamServers','GetComputerTargetGroups','GetComputerTargets','GetSummariesPerComputerTarget','GetUpdates','GetUpdateApprovals','ToString','ToArray','ToLowerInvariant','ContainsKey','IsNullOrEmpty','Add'
 $calls = $ast.FindAll({ $args[0] -is [System.Management.Automation.Language.InvokeMemberExpressionAst] }, $true) | ForEach-Object { $_.Member.Extent.Text } | Sort-Object -Unique
 $bad = $calls | Where-Object { $_ -notin $allowed }
 if ($bad) { throw "Unexpected method calls: $bad" }
