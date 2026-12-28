@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Sustituir WSUS: plazos, alternativas y cómo decidir | Consola Abierta</title>
+<meta name="description" content="Windows Server 2028 no incluirá WSUS, pero sigue con soporte en 2025. Plazos, alternativas para servidores y equipos, costes y plan de migración por fases.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://consolaabierta.com/es/analisis/sustituir-wsus/">
+<link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/analisis/sustituir-wsus/">
+<link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/analysis/replace-wsus/">
+<link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/analisis/sustituir-wsus/">
+<link rel="icon" type="image/svg+xml" href="/assets/brand.svg">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sustituir WSUS: cuánto tiempo tienes de verdad y cómo decidir">
+<meta property="og:description" content="Windows Server 2028 no incluirá WSUS, pero sigue con soporte en 2025. Plazos, alternativas para servidores y equipos, costes y plan de migración por fases.">
+<meta property="og:url" content="https://consolaabierta.com/es/analisis/sustituir-wsus/">
+<meta property="og:site_name" content="Consola Abierta"><link rel="alternate" type="application/rss+xml" title="Consola Abierta — RSS" href="/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Sustituir WSUS: cuánto tiempo tienes de verdad y cómo decidir",
+  "description": "Windows Server 2028 no incluirá WSUS, pero sigue con soporte en 2025. Plazos, alternativas para servidores y equipos, costes y plan de migración por fases.",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "inLanguage": "es",
+  "author": {
+    "@type": "Person",
+    "@id": "https://consolaabierta.com/#ray-vega",
+    "name": "Ray Vega",
+    "url": "https://consolaabierta.com/es/sobre/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://consolaabierta.com/#organization",
+    "name": "Consola Abierta",
+    "url": "https://consolaabierta.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://consolaabierta.com/es/analisis/sustituir-wsus/"
+  },
+  "@id": "https://consolaabierta.com/es/analisis/sustituir-wsus/#article",
+  "image": ["https://consolaabierta.com/assets/og/articles/es-sustituir-wsus.png"],
+  "articleSection": "Systems Engineering"
+}
+</script>
+<meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://consolaabierta.com/assets/og/articles/es-sustituir-wsus.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5250134414402941"
+     crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/assets/article-continuity.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://consolaabierta.com/es/analisis/sustituir-wsus/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://consolaabierta.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Systems Engineering",
+      "item": "https://consolaabierta.com/#especialidades"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Sustituir WSUS"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="masthead"><div class="site-shell">
+  <div class="masthead-top">
+    <a class="brand" href="/" aria-label="Consola Abierta, inicio"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a>
+    <div class="header-meta"><span>Publicación independiente</span><a href="/en/analysis/replace-wsus/" lang="en">EN</a></div>
+  </div>
+  <nav class="primary-nav" aria-label="Navegación principal">
+    <div class="nav-links"><a href="/">Inicio</a><a href="/es/articulos/">Artículos</a><a data-catalog-nav href="/es/laboratorios/">Laboratorios</a><a data-path-nav href="/es/rutas/">Rutas</a><a href="/es/recursos/">Recursos</a><a href="/#especialidades">Especialidades</a><a href="/#criterio">Criterio editorial</a></div>
+    <div class="nav-tools"><span class="edition">ANÁLISIS TÉCNICO</span><a class="text-link" href="/">Volver a portada ↗</a></div>
+  </nav>
+</div></header>
+
+<main id="contenido" class="site-shell">
+  <header class="article-header">
+    <div class="breadcrumbs"><a href="/">Inicio</a> / <a href="/#especialidades">Systems Engineering</a> / Sustituir WSUS</div>
+    <div class="kicker">Systems Engineering · Lifecycle Management</div>
+    <h1>Sustituir WSUS: cuánto tiempo tienes de verdad y cómo decidir</h1>
+    <p class="article-deck">WSUS no deja de funcionar mañana. Lo que se acaba es la posibilidad de instalarlo en la próxima versión de Windows Server, y eso te da margen para elegir bien.</p>
+    <div class="article-meta"><span>Por Ray Vega</span><span>28 diciembre 2026</span><span>7 min de lectura</span></div>
+    <div class="status-line">Documentación oficial contrastada · procedimientos sin ejecutar en laboratorio</div>
+  </header>
+
+  <div class="article-layout">
+    <nav class="toc" aria-label="Contenido del artículo">
+      <div class="toc-title">En este análisis</div>
+      <ol><li><a href="#change">Qué cambia</a></li><li><a href="#time">Cuánto tiempo</a></li><li><a href="#options">Alternativas</a></li><li><a href="#decide">Decidir</a></li><li><a href="#plan">Migrar por fases</a></li><li><a href="#left">Equipos olvidados</a></li><li><a href="#sources">Fuentes</a></li></ol>
+    </nav>
+
+    <article class="article-body"><div class="callout"><strong>En resumen</strong><p>Si tu WSUS corre sobre Windows Server 2025, puedes seguir con él hasta noviembre de 2034. Si corre sobre 2016, el sistema pierde el soporte el 12 de enero de 2027 y eso sí es urgente. Servidores y equipos de usuario tienen sustitutos distintos: no busques una sola herramienta para todo.</p></div>
+<h2 id="change">1. Qué cambia y qué no</h2>
+<p>Microsoft <a href="https://learn.microsoft.com/en-us/windows-server/get-started/removed-deprecated-features-windows-server" target="_blank" rel="noopener">retira el rol de WSUS en Windows Server 2028</a>, todavía en versión preliminar. La misma página avisa de que los planes de retirada pueden cambiar antes del lanzamiento.</p>
+<table tabindex="0" class="data-table"><thead><tr><th>Cambia</th><th>Sigue igual</th></tr></thead><tbody><tr><td>No podrás instalar WSUS en Windows Server 2028</td><td>WSUS mantiene el soporte en Windows Server 2025 y anteriores, según el ciclo de vida de cada versión</td></tr><tr><td>No habrá funciones nuevas: Microsoft ya no lo desarrolla</td><td>Puede seguir repartiendo actualizaciones a clientes y servidores compatibles, incluido Windows Server 2028</td></tr></tbody></table>
+<p>Para redes sin conexión a internet, Microsoft dice que trabaja en una solución y que dará detalles más adelante. Si es tu caso, no migres a ciegas: espera a conocerla.</p>
+<h2 id="time">2. Cuánto tiempo tienes</h2>
+<p>La fecha que importa es la del sistema donde está instalado WSUS, no la de WSUS.</p>
+<table tabindex="0" class="data-table"><thead><tr><th>WSUS instalado en</th><th>Fin del soporte extendido</th><th>Qué significa</th></tr></thead><tbody><tr><td>Windows Server 2016</td><td>12 de enero de 2027</td><td>Urgente: mira <a href="/es/analisis/wsus-windows-server-2016/">qué hacer con WSUS en 2016</a></td></tr><tr><td>Windows Server 2019</td><td>9 de enero de 2029</td><td>Decide durante 2027</td></tr><tr><td>Windows Server 2022</td><td>14 de octubre de 2031</td><td>Hay margen</td></tr><tr><td>Windows Server 2025</td><td>14 de noviembre de 2034</td><td>Puedes esperar</td></tr></tbody></table>
+<h2 id="options">3. Qué ofrece cada alternativa</h2>
+<table tabindex="0" class="data-table"><thead><tr><th>Opción</th><th>Sirve para</th><th>Coste público</th><th>Lo que conviene saber</th></tr></thead><tbody><tr><td>Seguir con WSUS</td><td>Servidores y equipos</td><td>El del servidor y tu tiempo</td><td>Válido mientras el sistema tenga soporte</td></tr><tr><td>Azure Update Manager</td><td>Servidores Windows y Linux</td><td>Gratis en Azure. <a href="https://azure.microsoft.com/pricing/details/azure-update-management-center/" target="_blank" rel="noopener">5 USD al mes</a> por servidor conectado con Azure Arc</td><td>No admite Windows 10 ni 11</td></tr><tr><td>Intune con Windows Autopatch</td><td>Windows 10 y 11</td><td>Incluido en varias licencias de Microsoft 365</td><td>Exige inscribir los equipos y Entra ID P1 o P2</td></tr><tr><td>Otra herramienta de parches</td><td>Depende del producto</td><td>Según contrato</td><td>Comprueba que cubre tus versiones de Windows Server</td></tr></tbody></table>
+<p>Tres detalles cambian la decisión más que cualquier comparativa:</p>
+<ul><li><strong>Puede que no pagues por los servidores.</strong> Azure Update Manager no cobra por servidores con <a href="https://learn.microsoft.com/en-us/azure/update-manager/update-manager-faq" target="_blank" rel="noopener">Software Assurance activa, suscripción de Windows Server o pago por uso con Arc</a>. Tampoco si tienen ESU con Azure Arc o Defender para servidores Plan 2.</li><li><strong>Puede que ya tengas Autopatch.</strong> Está disponible con <a href="https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/prepare/windows-autopatch-prerequisites" target="_blank" rel="noopener">Microsoft 365 Empresa Premium, F3, E3 y E5</a>, y con las licencias educativas A3 y A5.</li><li><strong>No siempre hay que elegir.</strong> Azure Update Manager <a href="https://learn.microsoft.com/en-us/azure/update-manager/configure-wu-agent" target="_blank" rel="noopener">puede usar WSUS como origen</a>. En ese caso las actualizaciones tienen que estar aprobadas en WSUS, o el despliegue puede fallar.</li></ul>
+<p>La <a href="/es/recursos/calculadora-coste-wsus/">calculadora de coste</a> compara los tres caminos con tus números.</p>
+<h2 id="decide">4. Cuatro preguntas para decidir</h2>
+<ol><li><strong>¿Tus servidores pueden conectarse a Azure?</strong> Si no pueden o no deben, sigue con WSUS sobre una versión con soporte.</li><li><strong>¿Tus equipos ya están en Intune?</strong> Si lo están, muévelos primero: es la parte con menos trabajo.</li><li><strong>¿Qué te da WSUS que perderías?</strong> Aprobar cada actualización a mano, informes para auditoría o ahorro de ancho de banda en sedes remotas.</li><li><strong>¿Quién aprueba hoy los parches?</strong> Si nadie los revisa, no necesitas copiar ese proceso: necesitas anillos de despliegue y un aviso cuando algo falla.</li></ol>
+<h2 id="plan">5. Migrar por fases y poder volver</h2>
+<table tabindex="0" class="data-table"><thead><tr><th>Fase</th><th>Qué haces</th><th>Cuándo pasas a la siguiente</th><th>Cómo vuelves atrás</th></tr></thead><tbody><tr><td>Inventario</td><td>Lista de equipos, grupos y aprobaciones con el <a href="/es/recursos/inventario-wsus-powershell/">script de solo lectura</a></td><td>Cada equipo tiene responsable y destino</td><td>No has cambiado nada</td></tr><tr><td>Piloto</td><td>Entre 5 y 10 equipos poco críticos en la herramienta nueva</td><td>Un ciclo mensual completo sin incidencias</td><td>Vuelve a aplicar la directiva que apunta a WSUS</td></tr><tr><td>Por grupos</td><td>Un grupo de WSUS cada vez, de menor a mayor impacto</td><td>El grupo aparece entero en el destino y con parches al día</td><td>Igual, grupo a grupo</td></tr><tr><td>Convivencia</td><td>WSUS encendido, sin equipos nuevos</td><td>Dos ciclos sin que nadie contacte con WSUS</td><td>WSUS sigue disponible</td></tr><tr><td>Retirada</td><td>Copia de la base de datos, retirada de directivas y apagado</td><td>Se cumple el plazo que fijaste para guardar la copia</td><td>Restaurar la copia</td></tr></tbody></table>
+<p>Los números del piloto y de los ciclos son una propuesta razonable, no un requisito de Microsoft. Durante la convivencia, mantén WSUS como siempre. En una jerarquía, Microsoft indica <a href="https://learn.microsoft.com/en-us/troubleshoot/mem/configmgr/update-management/wsus-maintenance-guide" target="_blank" rel="noopener">rechazar de arriba abajo y limpiar de abajo arriba</a>, con copia previa de la base de datos.</p>
+<h2 id="left">6. Los equipos que se quedan atrás</h2>
+<p>El fallo típico no es que la herramienta nueva falle. Es el servidor que nadie movió y que sigue apuntando a un WSUS apagado: no da error a la vista, simplemente deja de recibir parches.</p>
+<p>La dirección de WSUS se guarda en <a href="https://learn.microsoft.com/en-us/windows/deployment/update/waas-wu-settings" target="_blank" rel="noopener">dos valores del registro</a> que suele escribir una directiva de grupo:</p>
+<pre><code># Solo lectura. Muestra a qué WSUS apunta este equipo, si apunta a alguno.
+$ruta = &#x27;HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate&#x27;
+Get-ItemProperty $ruta -ErrorAction SilentlyContinue | Select-Object WUServer, WUStatusServer
+Get-ItemProperty &quot;$ruta\AU&quot; -ErrorAction SilentlyContinue | Select-Object UseWUServer</code></pre>
+<p>Antes de apagar WSUS, cruza tres listas: equipos que estaban en WSUS, equipos que aparecen en el destino y equipos cuyo registro todavía apunta a WSUS. Las dos primeras deben coincidir y la tercera debe estar vacía.</p>
+<div class="callout"><strong>Si una IA te escribe el informe de migración</strong><p>Pídele que cite el archivo de donde sale cada cifra. Una frase como «se han migrado todos los servidores» solo vale si alguien ha comparado las listas. Estamos valorando hacer un <a href="/es/comprobador-wsus/">comprobador</a> para ese cruce.</p></div><h2 id="sources">7. Fuentes y límites</h2><ol class="reference-list"><li><a href="https://learn.microsoft.com/en-us/windows-server/get-started/removed-deprecated-features-windows-server" target="_blank" rel="noopener">Microsoft — Características eliminadas en Windows Server</a>: retirada del rol en 2028 y soporte en versiones anteriores.</li><li><a href="https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2025" target="_blank" rel="noopener">Microsoft — Ciclo de vida de Windows Server 2025</a>: fechas de soporte.</li><li><a href="https://learn.microsoft.com/en-us/azure/update-manager/update-manager-faq" target="_blank" rel="noopener">Microsoft — Preguntas frecuentes de Azure Update Manager</a>: cobro, excepciones y sistemas admitidos.</li><li><a href="https://azure.microsoft.com/pricing/details/azure-update-management-center/" target="_blank" rel="noopener">Microsoft — Precios de Azure Update Manager</a>: servidores en Azure y con Azure Arc.</li><li><a href="https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/prepare/windows-autopatch-prerequisites" target="_blank" rel="noopener">Microsoft — Requisitos de Windows Autopatch</a>: licencias e inscripción.</li><li><a href="https://learn.microsoft.com/en-us/azure/update-manager/configure-wu-agent" target="_blank" rel="noopener">Microsoft — Configurar el cliente de Windows Update</a>: WSUS como origen y aprobaciones.</li><li><a href="https://learn.microsoft.com/en-us/windows/deployment/update/waas-wu-settings" target="_blank" rel="noopener">Microsoft — Configuración de Windows Update</a>: valores del registro y directivas.</li><li><a href="https://learn.microsoft.com/en-us/troubleshoot/mem/configmgr/update-management/wsus-maintenance-guide" target="_blank" rel="noopener">Microsoft — Guía de mantenimiento de WSUS</a>: orden en jerarquías y copias.</li></ol><p class="page-end">Revisión documental: 28 de diciembre de 2026. Los procedimientos no se han ejecutado en un entorno real para este artículo: pruébalos antes de usarlos en producción. Precios y condiciones pueden cambiar.</p><section class="article-continuity" aria-label="Continúa tu recorrido"><div class="article-continuity-head"><span class="article-continuity-kicker">SIGUIENTE PASO</span><h2>Continúa tu recorrido</h2></div><div class="article-continuity-grid"><div class="article-continuity-card"><p class="article-continuity-label">Con tus números</p><h3><a href="/es/recursos/calculadora-coste-wsus/">Calculadora de coste</a></h3><p>Seguir con WSUS, Azure Update Manager e Intune con Autopatch.</p></div><div class="article-continuity-card"><p class="article-continuity-label">Empezar</p><h3><a href="/es/recursos/inventario-wsus-powershell/">Inventario de WSUS con PowerShell</a></h3><p>Script de solo lectura para saber qué tienes.</p></div><div class="article-continuity-card"><p class="article-continuity-label">En estudio</p><h3><a href="/es/comprobador-wsus/">Comprobador de migración</a></h3><p>Avisaría de los equipos que se queden atrás.</p></div></div></section></article>
+    <aside class="article-aside"><div class="toc-title">Ficha técnica</div><p><strong>Producto</strong><br>WSUS</p><p><strong>Fecha clave</strong><br>Fin de soporte del servidor que lo aloja</p><p><strong>Audiencia</strong><br>Administración de sistemas</p><p><strong>Riesgo principal</strong><br>Equipos sin parches que nadie echa en falta</p><p><strong>Validación</strong><br>Documentación oficial contrastada</p></aside>
+  </div>
+</main>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a><p>Una publicación independiente fundada y editada por Ray Vega.</p></div><div class="footer-links"><a href="/es/articulos/">Artículos</a><a data-catalog-footer href="/es/laboratorios/">Laboratorios</a><a data-path-footer href="/es/rutas/">Rutas</a><a href="/es/recursos/">Recursos</a><a href="/es/sobre/">Sobre</a><a href="/es/contacto/">Contacto editorial</a><a href="/es/aviso-legal/">Aviso legal</a><a href="/es/privacidad/">Privacidad</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Configurar cookies y privacidad</a><a href="/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© <span data-year>2026</span> Consola Abierta · Contenido técnico con fuentes y contexto.</div></footer>
+<script src="/assets/site.js" defer></script>
+
+</body></html>

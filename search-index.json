@@ -4,6 +4,58 @@
     {
       "labels": "Systems & Infrastructure · IT Operations",
       "lang": "es",
+      "title": "Sustituir WSUS: cuánto tiempo tienes de verdad y cómo decidir",
+      "url": "/es/analisis/sustituir-wsus/",
+      "summary": "Qué cambia con Windows Server 2028, cuánto tiempo tienes, qué opción sirve para servidores y para equipos, y un plan por fases.",
+      "topics": [
+        "systems-infrastructure",
+        "it-operations"
+      ],
+      "date": "2026-12-28",
+      "read": "7 min"
+    },
+    {
+      "labels": "Systems & Infrastructure · IT Operations",
+      "lang": "en",
+      "title": "Replacing WSUS: how much time you really have and how to decide",
+      "url": "/en/analysis/replace-wsus/",
+      "summary": "What changes with Windows Server 2028, how long you have, which option suits servers and PCs, and a phased plan.",
+      "topics": [
+        "systems-infrastructure",
+        "it-operations"
+      ],
+      "date": "2026-12-28",
+      "read": "7 min"
+    },
+    {
+      "labels": "Systems & Infrastructure · IT Operations",
+      "lang": "es",
+      "title": "WSUS sobre Windows Server 2016: tres salidas antes y después del 12 de enero",
+      "url": "/es/analisis/wsus-windows-server-2016/",
+      "summary": "Actualizar, migrar o empezar de cero; el error de versiones en jerarquías y cómo comprobar que no pierdes clientes.",
+      "topics": [
+        "systems-infrastructure",
+        "it-operations"
+      ],
+      "date": "2026-12-28",
+      "read": "5 min"
+    },
+    {
+      "labels": "Systems & Infrastructure · IT Operations",
+      "lang": "en",
+      "title": "WSUS on Windows Server 2016: three ways out before and after 12 January",
+      "url": "/en/analysis/wsus-on-windows-server-2016/",
+      "summary": "Upgrade, migrate or start again; the version mistake in hierarchies and how to check you lose no clients.",
+      "topics": [
+        "systems-infrastructure",
+        "it-operations"
+      ],
+      "date": "2026-12-28",
+      "read": "5 min"
+    },
+    {
+      "labels": "Systems & Infrastructure · IT Operations",
+      "lang": "es",
       "title": "Actualizar Windows Server 2016 sin reinstalar: qué comprobar y cómo volver atrás",
       "url": "/es/analisis/actualizar-windows-server-2016-in-situ/",
       "summary": "Cuándo actualizar sobre el mismo servidor, qué guardar, cómo fijar la hora de vuelta atrás y qué validar.",

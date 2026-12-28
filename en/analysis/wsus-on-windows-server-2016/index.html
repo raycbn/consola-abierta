@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>WSUS on Windows Server 2016: what to do | Consola Abierta</title>
+<meta name="description" content="What to do with WSUS on Windows Server 2016: upgrade the server, migrate or start again, and the version mistake that breaks hierarchies.">
+<link rel="canonical" href="https://consolaabierta.com/en/analysis/wsus-on-windows-server-2016/">
+<link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/analisis/wsus-windows-server-2016/">
+<link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/analysis/wsus-on-windows-server-2016/">
+<link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/analisis/wsus-windows-server-2016/">
+<link rel="icon" href="/assets/brand.svg"><script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="article"><meta property="og:title" content="WSUS on Windows Server 2016: three ways out before and after 12 January"><meta property="og:site_name" content="Consola Abierta">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "WSUS on Windows Server 2016: three ways out before and after 12 January",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "@id": "https://consolaabierta.com/#ray-vega",
+    "name": "Ray Vega",
+    "url": "https://consolaabierta.com/en/about/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://consolaabierta.com/#organization",
+    "name": "Consola Abierta",
+    "url": "https://consolaabierta.com/"
+  },
+  "@id": "https://consolaabierta.com/en/analysis/wsus-on-windows-server-2016/#article",
+  "description": "What to do with WSUS on Windows Server 2016: upgrade the server, migrate or start again, and the version mistake that breaks hierarchies.",
+  "image": ["https://consolaabierta.com/assets/og/articles/en-wsus-on-windows-server-2016.png"],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://consolaabierta.com/en/analysis/wsus-on-windows-server-2016/"
+  },
+  "articleSection": "Systems Engineering"
+}
+</script>
+<link rel="alternate" type="application/rss+xml" title="Consola Abierta — RSS" href="/feed.xml">
+<meta name="twitter:card" content="summary_large_image"><meta property="og:description" content="What to do with WSUS on Windows Server 2016: upgrade the server, migrate or start again, and the version mistake that breaks hierarchies."><meta property="og:url" content="https://consolaabierta.com/en/analysis/wsus-on-windows-server-2016/"><meta property="og:image" content="https://consolaabierta.com/assets/og/articles/en-wsus-on-windows-server-2016.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5250134414402941"
+     crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/assets/article-continuity.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://consolaabierta.com/en/analysis/wsus-on-windows-server-2016/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://consolaabierta.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Systems Engineering",
+      "item": "https://consolaabierta.com/en/#topics"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "WSUS on 2016"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead"><div class="site-shell"><div class="masthead-top"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering & technology</span></span></a><div class="header-meta"><span>Independent publication</span><a href="/es/analisis/wsus-windows-server-2016/" lang="es">ES</a></div></div><nav class="primary-nav" aria-label="Primary navigation"><div class="nav-links"><a href="/en/">Home</a><a href="/en/articles/">Articles</a><a data-catalog-nav href="/en/labs/">Labs</a><a data-path-nav href="/en/paths/">Learning paths</a><a href="/en/resources/">Resources</a><a href="/en/#topics">Specialties</a><a href="/en/about/#editorial">Editorial standard</a></div><div class="nav-tools"><span class="edition">TECHNICAL ANALYSIS</span><a class="text-link" href="/en/">Back to edition ↗</a></div></nav></div></header>
+<main id="content" class="site-shell">
+<header class="article-header"><div class="breadcrumbs"><a href="/en/">Home</a> / <a href="/en/#topics">Systems Engineering</a> / WSUS on 2016</div><div class="kicker">Systems Engineering · Lifecycle Management</div><h1>WSUS on Windows Server 2016: three ways out before and after 12 January</h1><p class="article-deck">The server that hands out patches is about to stop getting them. It can be fixed, but the shortcut most often repeated in forums contradicts Microsoft’s documentation.</p><div class="article-meta"><span>By Ray Vega</span><span>28 December 2026</span><span>5 min read</span></div><div class="status-line">Official documentation reviewed · procedures not run in a lab</div></header>
+<div class="article-layout">
+<nav class="toc" aria-label="Article contents"><div class="toc-title">In this analysis</div><ol><li><a href="#ends">What ends</a></li><li><a href="#routes">Three ways out</a></li><li><a href="#trap">The trap</a></li><li><a href="#steps">Steps</a></li><li><a href="#after">Checks</a></li><li><a href="#sources">Sources</a></li></ol></nav>
+<article class="article-body"><div class="callout"><strong>In short</strong><p>The shortest way out is usually to upgrade the server itself to Windows Server 2022 or 2025, which is supported for WSUS. If you run several WSUS servers in a chain, start at the top: a downstream server cannot run a newer version than its upstream.</p></div>
+<h2 id="ends">1. What ends on 12 January</h2>
+<p><a href="https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016" target="_blank" rel="noopener">Extended support for Windows Server 2016</a> ends, not WSUS. The service will keep synchronising and delivering. The problem is that a server every other one depends on stops getting security fixes, unless you buy <a href="/en/analysis/windows-server-2016-end-of-support/#esu">ESU</a>.</p>
+<h2 id="routes">2. Three ways out</h2>
+<table tabindex="0" class="data-table"><thead><tr><th>Way out</th><th>Advantage</th><th>Drawback</th><th>Choose it if</th></tr></thead><tbody><tr><td>Upgrade the same server</td><td>Keeps the database, groups and approvals. <a href="https://learn.microsoft.com/en-us/windows-server/get-started/upgrade-migrate-roles-features" target="_blank" rel="noopener">Microsoft supports it</a> for this role</td><td>Downtime, and you need a tested backup</td><td>The server is healthy</td></tr><tr><td>Migrate to a new server</td><td>Clean system, with your data</td><td>Downtime, and <a href="https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/hh852339(v=ws.11)" target="_blank" rel="noopener">Microsoft’s guide</a> was written for Windows Server 2012</td><td>You want a new machine without losing history</td></tr><tr><td>Start again</td><td>No years of accumulated updates</td><td>Groups and approvals must be redone, and everything synchronised again</td><td>WSUS is slow or nobody has maintained it</td></tr></tbody></table>
+<p>There is a fourth: use the moment to <a href="/en/analysis/replace-wsus/">replace WSUS</a>. Two weeks is not enough to do that well. If it is your plan, first move the server to a supported version or buy ESU.</p>
+<h2 id="trap">3. The trap: hanging a new WSUS from the old one</h2>
+<p>A widely repeated method is to install a new WSUS as a replica of the old one, wait for it to copy everything and promote it. With a newer server it clashes with the documentation: <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-server-update-services/plan/plan-your-wsus-deployment" target="_blank" rel="noopener">a downstream WSUS must run the same version as its upstream, or an earlier one</a>. Windows Server 2025 hanging from 2016 breaks that rule.</p>
+<p>The same rule sets the order in a hierarchy: <strong>upgrade from the top down</strong>. First the server that synchronises with Microsoft, then those that depend on it.</p>
+<h2 id="steps">4. Upgrading the server, step by step</h2>
+<ol><li><strong>Inventory.</strong> Save machines, groups and approvals with the <a href="/en/resources/wsus-inventory-powershell/">read-only script</a>. It will be your baseline.</li><li><strong>Back up SUSDB</strong>, the WSUS database, and the whole server. Restore the latter in an isolated environment.</li><li><strong>Clean up, if due.</strong> A smaller database upgrades better. Decline first on the upstream server and clean up starting with the downstream ones, as <a href="https://learn.microsoft.com/en-us/troubleshoot/mem/configmgr/update-management/wsus-maintenance-guide" target="_blank" rel="noopener">the maintenance guide</a> says.</li><li><strong>Pause automatic synchronisation</strong> until you finish.</li><li><strong>Upgrade</strong> using the <a href="/en/analysis/windows-server-2016-in-place-upgrade/">in-place upgrade checklist</a>, with a deadline for going back.</li><li><strong>Open the WSUS console</strong> and, if it asks to complete post-installation, do that first.</li><li><strong>Synchronise by hand</strong> and wait for a successful result before turning the schedule back on.</li></ol>
+<h2 id="after">5. How to know it went well</h2>
+<table tabindex="0" class="data-table"><thead><tr><th>Check</th><th>It passes when</th></tr></thead><tbody><tr><td>Inventory</td><td>The script returns the same machines, groups and approvals as before</td></tr><tr><td>Synchronisation</td><td>The last result is successful and dated today</td></tr><tr><td>Clients</td><td>One machine from each group makes contact and reports</td></tr><tr><td>Downstream servers</td><td>They synchronise with the upgraded upstream</td></tr><tr><td>This month’s patch</td><td>It is approved, downloaded and installed on a test machine</td></tr></tbody></table>
+<p>The machine count is the check most often skipped. A WSUS whose console opens fine may have lost sight of half its clients.</p><h2 id="sources">6. Sources and limits</h2><ol class="reference-list"><li><a href="https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016" target="_blank" rel="noopener">Microsoft — Windows Server 2016 lifecycle</a>: end-of-support date.</li><li><a href="https://learn.microsoft.com/en-us/windows-server/get-started/upgrade-migrate-roles-features" target="_blank" rel="noopener">Microsoft — Role upgrade and migration matrix</a>: WSUS supports upgrade and migration, with downtime.</li><li><a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-server-update-services/plan/plan-your-wsus-deployment" target="_blank" rel="noopener">Microsoft — Plan your WSUS deployment</a>: versions in hierarchies, replicas and database.</li><li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/hh852339(v=ws.11)" target="_blank" rel="noopener">Microsoft — Migrate WSUS</a>: procedure for Windows Server 2012 and 2012 R2.</li><li><a href="https://learn.microsoft.com/en-us/troubleshoot/mem/configmgr/update-management/wsus-maintenance-guide" target="_blank" rel="noopener">Microsoft — WSUS maintenance guide</a>: order and backups.</li><li><a href="https://learn.microsoft.com/en-us/windows-server/get-started/perform-in-place-upgrade" target="_blank" rel="noopener">Microsoft — Perform an in-place upgrade</a>: backup, steps and checks.</li></ol><p class="page-end">Documentation review: 28 December 2026. The procedures have not been run in a real environment for this article: test them before using them in production. Prices and terms may change.</p><section class="article-continuity" aria-label="Keep learning"><div class="article-continuity-head"><span class="article-continuity-kicker">NEXT STEP</span><h2>Keep learning</h2></div><div class="article-continuity-grid"><div class="article-continuity-card"><p class="article-continuity-label">Before you start</p><h3><a href="/en/resources/wsus-inventory-powershell/">WSUS inventory with PowerShell</a></h3><p>Your baseline to compare before and after.</p></div><div class="article-continuity-card"><p class="article-continuity-label">Upgrading</p><h3><a href="/en/analysis/windows-server-2016-in-place-upgrade/">Upgrade in place</a></h3><p>What to check and when to go back.</p></div><div class="article-continuity-card"><p class="article-continuity-label">In the medium term</p><h3><a href="/en/analysis/replace-wsus/">Replacing WSUS</a></h3><p>Deadlines, options and a phased plan.</p></div></div></section></article>
+<aside class="article-aside"><div class="toc-title">Technical brief</div><p><strong>Product</strong><br>WSUS on Windows Server 2016</p><p><strong>Deadline</strong><br>12 January 2027</p><p><strong>Audience</strong><br>System administration</p><p><strong>Main risk</strong><br>Losing clients without noticing</p><p><strong>Validation</strong><br>Official documentation reviewed</p></aside>
+</div></main>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering & technology</span></span></a><p>An independent publication founded and edited by Ray Vega.</p></div><div class="footer-links"><a href="/en/articles/">Articles</a><a data-catalog-footer href="/en/labs/">Labs</a><a data-path-footer href="/en/paths/">Learning paths</a><a href="/en/resources/">Resources</a><a href="/en/about/">About</a><a href="/en/contact/">Editorial contact</a><a href="/en/legal-notice/">Legal notice</a><a href="/en/privacy/">Privacy</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Cookie &amp; privacy settings</a><a href="/en/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© 2026 Consola Abierta.</div></footer>
+<script src="/assets/site.js" defer></script>
+
+</body></html>

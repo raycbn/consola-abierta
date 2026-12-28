@@ -10,6 +10,22 @@
     <lastBuildDate>Mon, 28 Dec 2026 21:30:00 +0100</lastBuildDate>
     <atom:link href="https://consolaabierta.com/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Sustituir WSUS: cuánto tiempo tienes de verdad y cómo decidir</title>
+      <link>https://consolaabierta.com/es/analisis/sustituir-wsus/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/es/analisis/sustituir-wsus/</guid>
+      <pubDate>Mon, 28 Dec 2026 21:30:00 +0100</pubDate>
+      <description>Qué cambia con Windows Server 2028, cuánto tiempo tienes, qué opción sirve para servidores y para equipos, y un plan por fases.</description>
+      <category>Windows Server</category>
+    </item>
+    <item>
+      <title>WSUS sobre Windows Server 2016: tres salidas antes y después del 12 de enero</title>
+      <link>https://consolaabierta.com/es/analisis/wsus-windows-server-2016/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/es/analisis/wsus-windows-server-2016/</guid>
+      <pubDate>Mon, 28 Dec 2026 21:30:00 +0100</pubDate>
+      <description>Actualizar, migrar o empezar de cero; el error de versiones en jerarquías y cómo comprobar que no pierdes clientes.</description>
+      <category>Windows Server</category>
+    </item>
+    <item>
       <title>Actualizar Windows Server 2016 sin reinstalar: qué comprobar y cómo volver atrás</title>
       <link>https://consolaabierta.com/es/analisis/actualizar-windows-server-2016-in-situ/</link>
       <guid isPermaLink="true">https://consolaabierta.com/es/analisis/actualizar-windows-server-2016-in-situ/</guid>

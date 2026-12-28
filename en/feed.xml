@@ -10,6 +10,22 @@
     <lastBuildDate>Mon, 28 Dec 2026 21:30:00 +0100</lastBuildDate>
     <atom:link href="https://consolaabierta.com/en/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Replacing WSUS: how much time you really have and how to decide</title>
+      <link>https://consolaabierta.com/en/analysis/replace-wsus/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/en/analysis/replace-wsus/</guid>
+      <pubDate>Mon, 28 Dec 2026 21:30:00 +0100</pubDate>
+      <description>What changes with Windows Server 2028, how long you have, which option suits servers and PCs, and a phased plan.</description>
+      <category>Windows Server</category>
+    </item>
+    <item>
+      <title>WSUS on Windows Server 2016: three ways out before and after 12 January</title>
+      <link>https://consolaabierta.com/en/analysis/wsus-on-windows-server-2016/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/en/analysis/wsus-on-windows-server-2016/</guid>
+      <pubDate>Mon, 28 Dec 2026 21:30:00 +0100</pubDate>
+      <description>Upgrade, migrate or start again; the version mistake in hierarchies and how to check you lose no clients.</description>
+      <category>Windows Server</category>
+    </item>
+    <item>
       <title>Upgrading Windows Server 2016 in place: what to check and how to go back</title>
       <link>https://consolaabierta.com/en/analysis/windows-server-2016-in-place-upgrade/</link>
       <guid isPermaLink="true">https://consolaabierta.com/en/analysis/windows-server-2016-in-place-upgrade/</guid>
