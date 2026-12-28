@@ -29,17 +29,18 @@ $wsus = Get-WsusServer -Name localhost -PortNumber 8530
 $out = 'C:\lab'; & $script -OutputPath "$out\empty"
 
 # 4. Metadata: categories, then one small product. No update files are downloaded.
-$c = $wsus.GetConfiguration(); $c.AllUpdateLanguagesEnabled = $false; $c.SetEnabledUpdateLanguages('en'); $c.DownloadUpdateBinariesAsNeeded = $true; $c.OobeInitialized = $true; $c.TargetingMode = 'Server'; $c.Save()
+$c = $wsus.GetConfiguration(); $c.AllUpdateLanguagesEnabled = $false; $c.SetEnabledUpdateLanguages('en'); $c.HostBinariesOnMicrosoftUpdate = $true; $c.OobeInitialized = $true; $c.TargetingMode = 'Server'; $c.Save()
 $sub = $wsus.GetSubscription()
 function Wait-Sync($max) { $end=(Get-Date).AddMinutes($max); do { Start-Sleep 15; $s=$sub.GetSynchronizationStatus() } while ($s -ne 'NotProcessing' -and (Get-Date) -lt $end); "Sync: $s / $($sub.GetLastSynchronizationInfo().Result) $($sub.GetLastSynchronizationInfo().Error)" }
 $sub.StartSynchronizationForCategoryOnly(); Wait-Sync 40
 "Categories: $(@($wsus.GetUpdateCategories()).Count)"
-$product = if ($env:LAB_PRODUCT) { $env:LAB_PRODUCT } else { 'Windows Admin Center' }
-$p = @($wsus.GetUpdateCategories() | Where-Object Title -eq $product)
+$titles = @($wsus.GetUpdateCategories() | ForEach-Object Title | Sort-Object -Unique); "Titles: $($titles -join ' | ')"
+$p = @($wsus.GetUpdateCategories() | Where-Object { $_.Type -eq 'Product' -and $_.Title -in 'Microsoft Defender Antivirus','Windows Defender' })
+if (-not $p) { throw 'Test product not found in the catalogue' }
 "Product: $($p.Title)"
 if ($p) {
   $pc = New-Object Microsoft.UpdateServices.Administration.UpdateCategoryCollection; $p | ForEach-Object { [void]$pc.Add($_) }; $sub.SetUpdateCategories($pc)
-  $cc = New-Object Microsoft.UpdateServices.Administration.UpdateClassificationCollection; $wsus.GetUpdateClassifications() | ForEach-Object { [void]$cc.Add($_) }; $sub.SetUpdateClassifications($cc)
+  $cc = New-Object Microsoft.UpdateServices.Administration.UpdateClassificationCollection; $wsus.GetUpdateClassifications() | Where-Object Title -in 'Definition Updates','Updates' | ForEach-Object { [void]$cc.Add($_) }; $sub.SetUpdateClassifications($cc)
   $sub.Save(); $sub.StartSynchronization(); Wait-Sync 30
 }
 "Updates: $($wsus.GetUpdateCount())"
@@ -50,7 +51,7 @@ $k = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate'; New-Item "$k\AU"
 'WUServer','WUStatusServer' | ForEach-Object { Set-ItemProperty $k $_ 'http://localhost:8530' }; Set-ItemProperty "$k\AU" UseWUServer 1 -Type DWord; Set-ItemProperty "$k\AU" NoAutoUpdate 1 -Type DWord
 Set-Service wuauserv -StartupType Manual; Restart-Service wuauserv -Force
 $updates = @($wsus.GetUpdates() | Where-Object { -not $_.IsDeclined } | Select-Object -First 3)
-foreach ($u in $updates) { try { if ($u.RequiresLicenseAgreementAcceptance) { $u.AcceptLicenseAgreement() }; [void]$u.Approve('Install', $g1) } catch { "Approve: $($_.Exception.Message)" } }
+foreach ($u in $updates) { try { if ($u.RequiresLicenseAgreementAcceptance) { $u.AcceptLicenseAgreement() }; [void]$u.Approve('Install', $g1, (Get-Date).AddDays(30)) } catch { "Approve: $($_.Exception.Message)" } }
 try { $s=New-Object -ComObject Microsoft.Update.Session; $f=$s.CreateUpdateSearcher(); $f.ServerSelection=1; $x=$f.Search('IsInstalled=0'); "Client search: $($x.ResultCode) / $($x.Updates.Count)" } catch { "Client search failed: $($_.Exception.Message)" }
 for ($i=0; $i -lt 12 -and -not @($wsus.GetComputerTargets()).Count; $i++) { Start-Sleep 10 }
 $me = @($wsus.GetComputerTargets()); "Clients: $($me.Count)"; if ($me) { $g1.AddComputerTarget($me[0]) }
@@ -72,8 +73,9 @@ if ($before -ne $after) { throw 'State changed' }
 # 7. Output matches WSUS, and coded files do not leak the machine name.
 $n = Import-Csv "$out\plain\computers.csv"; if (@($n).Count -ne $me.Count) { throw 'Computer count' }
 $a = @(Import-Csv "$out\plain\approvals.csv"); $real = @($wsus.GetUpdates() | ForEach-Object { $_.GetUpdateApprovals() }).Count
-"Approvals: file=$($a.Count) wsus=$real"; if ($a.Count -ne $real) { throw 'Approval count' }
-$leak = Get-ChildItem "$out\coded" -Exclude private-map.csv | Select-String -SimpleMatch $env:COMPUTERNAME
+"Approvals: file=$($a.Count) wsus=$real"; if ($a.Count -ne $real -or -not $a.Count) { throw 'Approval count' }
+if (-not ($a | Where-Object { $_.Group -eq 'Lab servers' -and $_.DeadlineUtc })) { throw 'Approval details' }
+$leak = Get-ChildItem "$out\coded" -Exclude private-map.csv | Select-String -SimpleMatch $env:COMPUTERNAME, 'Lab servers'
 if ($leak) { $leak; throw 'Name leaked in coded output' }
 'OUTPUT CHECK: PASSED'
 Get-ChildItem $out -Recurse -File | Select-Object @{n='File';e={$_.FullName.Replace($out,'')}}, Length | Format-Table -AutoSize | Out-String
