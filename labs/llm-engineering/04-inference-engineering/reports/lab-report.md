@@ -1,6 +1,6 @@
 # Lab report — Prefill, Decode and KV Cache
 
-- Host: PCRAY
+- Host: lab-workstation
 - Python: 3.12.10
 - PyTorch: 2.14.0+cpu
 - Device: CPU · float32 · 4 configured CPU threads

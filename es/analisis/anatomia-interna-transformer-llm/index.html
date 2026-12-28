@@ -76,17 +76,17 @@
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
 <header class="masthead"><div class="site-shell"><div class="masthead-top">
-<a class="brand" href="/" aria-label="Consola Abierta, inicio"><img class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a>
+<a class="brand" href="/" aria-label="Consola Abierta, inicio"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a>
 <div class="header-meta"><span>Publicación independiente</span><a href="/en/analysis/inside-transformer-anatomy-llm/" lang="en">EN</a></div></div>
 <nav class="primary-nav" aria-label="Navegación principal"><div class="nav-links"><a href="/">Inicio</a><a href="/es/articulos/">Artículos</a><a data-catalog-nav href="/es/laboratorios/">Laboratorios</a><a data-path-nav href="/es/rutas/">Rutas</a><a href="/es/series/llm-engineering/">Serie LLM Engineering</a><a href="/es/sobre/">Sobre</a></div><div class="nav-tools"><span class="edition">LLM ENGINEERING · 01 / 08</span><a class="text-link" href="/es/series/llm-engineering/">Ver la serie ↗</a></div></nav></div></header>
 <main id="contenido" class="site-shell">
 <header class="article-header">
 <div class="breadcrumbs"><a href="/">Inicio</a> / <a href="/es/series/llm-engineering/">LLM Engineering</a> / Transformer Internals</div>
-<div class="kicker">LLM Engineering · Model Architecture · Lab verified</div>
+<div class="kicker">LLM Engineering · Model Architecture · Verificado en laboratorio</div>
 <h1>Anatomía interna de un Transformer: de los tokens a un LLM decoder-only</h1>
 <p class="article-deck">Un LLM no es una caja negra mágica ni una simple cadena de prompts. Es una red neuronal con tensores, proyecciones, productos matriciales, normalizaciones, conexiones residuales y un objetivo estadístico muy concreto. Vamos a desmontar su recorrido interno y a reproducir una versión pequeña desde cero con PyTorch.</p>
 <div class="article-meta"><span>Por Ray Vega</span><span>Publicado 14 noviembre 2026</span><span>30–35 min de lectura</span><span>Mid-senior · Senior · Specialist</span></div>
-<div class="status-line">LAB VERIFIED · TinyGPT desde cero · Python 3.12.10 · PyTorch 2.14.0+cpu · Windows 11 · Intel Core i5-1155G7 · 110.464 parámetros · 14 noviembre 2026</div>
+<div class="status-line">VERIFICADO EN LABORATORIO · TinyGPT desde cero · Python 3.12.10 · PyTorch 2.14.0+cpu · Windows 11 · Intel Core i5-1155G7 · 110.464 parámetros · 14 noviembre 2026</div>
 </header>
 <div class="article-layout">
 <nav class="toc" aria-label="Contenido del artículo"><div class="toc-title">En este análisis</div><ol>
@@ -121,7 +121,7 @@
 <li>Una proyección final produce logits sobre el vocabulario.</li>
 <li>La función de pérdida compara los logits con el siguiente token correcto y backpropagation actualiza los pesos.</li>
 </ol>
-<figure class="evidence-figure"><img src="/assets/labs/transformer-internals/decoder-only-architecture.svg" alt="Diagrama de la arquitectura decoder-only TinyGPT desde los token IDs hasta los logits"><figcaption>Arquitectura simplificada del decoder-only empleado en el laboratorio. Se muestra un bloque representativo; en el experimento se apilan dos. El esquema omite algunos detalles de reshape y ramas residuales para facilitar la lectura.</figcaption></figure>
+<figure class="evidence-figure"><img loading="lazy" decoding="async" width="1400" height="860" src="/assets/labs/transformer-internals/decoder-only-architecture.svg" alt="Diagrama de la arquitectura decoder-only TinyGPT desde los token IDs hasta los logits"><figcaption>Arquitectura simplificada del decoder-only empleado en el laboratorio. Se muestra un bloque representativo; en el experimento se apilan dos. El esquema omite algunos detalles de reshape y ramas residuales para facilitar la lectura.</figcaption></figure>
 
 <h2 id="families">2. Encoder, decoder y encoder-decoder no son intercambiables</h2>
 <p>Conviene distinguir tres patrones arquitectónicos porque de ellos dependen la dirección de la atención y el objetivo de entrenamiento.</p>
@@ -149,7 +149,7 @@ input_ids.dtype = torch.int64</code></pre>
 <p>La intuición de atención es que una posición construye una representación combinando información de otras posiciones. Para cada vector oculto <code>X</code> se calculan tres proyecciones aprendidas:</p>
 <p><code>Q = X W_Q</code>, <code>K = X W_K</code> y <code>V = X W_V</code>.</p>
 <p>Query (Q) representa el patrón que una posición utiliza para buscar información; Key (K) representa con qué se compara cada posición; Value (V) contiene el vector que se mezcla una vez calculados los pesos. Esta explicación es una guía conceptual, no una interpretación literal de lo que “piensa” cada cabeza. Las matrices <code>W_Q</code>, <code>W_K</code> y <code>W_V</code> son parámetros aprendidos por el modelo.</p>
-<figure class="evidence-figure"><img src="/assets/labs/transformer-internals/attention-dataflow.svg" alt="Flujo de tensores Q K V desde las proyecciones lineales hasta scaled dot-product attention y concatenación de cabezas"><figcaption>Flujo tensorial de <a href="/es/analisis/self-attention-en-profundidad/">Q/K/V</a>. El diagrama es un esquema explicativo de las operaciones, no una captura de una herramienta ni una visualización de los pesos aprendidos.</figcaption></figure>
+<figure class="evidence-figure"><img loading="lazy" decoding="async" width="1500" height="760" src="/assets/labs/transformer-internals/attention-dataflow.svg" alt="Flujo de tensores Q K V desde las proyecciones lineales hasta scaled dot-product attention y concatenación de cabezas"><figcaption>Flujo tensorial de <a href="/es/analisis/self-attention-en-profundidad/">Q/K/V</a>. El diagrama es un esquema explicativo de las operaciones, no una captura de una herramienta ni una visualización de los pesos aprendidos.</figcaption></figure>
 <h3>4.1 Scaled dot-product attention</h3>
 <p>Primero se calcula la compatibilidad de cada Query con cada Key mediante un producto matricial. Después se escala por la raíz cuadrada de la dimensión de la cabeza, se normaliza con softmax y se aplica el resultado a Values:</p>
 <pre class="equation"><code>Attention(Q, K, V) = softmax((Q · Kᵀ) / √dₖ) · V</code></pre>
@@ -176,7 +176,7 @@ head_i = Attention(Q @ W_Q^(i), K @ W_K^(i), V @ W_V^(i))</code></pre>
 
 <h2 id="causal">6. Causal masking: impedir que el modelo vea el futuro</h2>
 <p>Un decoder autoregresivo debe predecir el siguiente token usando solo el prefijo disponible. La posición <code>t</code> puede consultar posiciones <code>s ≤ t</code>, pero no posiciones posteriores. La máscara causal tiene una estructura triangular inferior:</p>
-<figure class="evidence-figure"><img src="/assets/labs/transformer-internals/causal-mask.svg" alt="Matriz triangular causal que muestra las posiciones anteriores y actuales visibles para cada query"><figcaption>Máscara causal de 16 posiciones. Cada fila representa una query; las celdas iluminadas son keys permitidas. Es la estructura aplicada por el decoder en el laboratorio.</figcaption></figure>
+<figure class="evidence-figure"><img loading="lazy" decoding="async" width="643" height="678" src="/assets/labs/transformer-internals/causal-mask.svg" alt="Matriz triangular causal que muestra las posiciones anteriores y actuales visibles para cada query"><figcaption>Máscara causal de 16 posiciones. Cada fila representa una query; las celdas iluminadas son keys permitidas. Es la estructura aplicada por el decoder en el laboratorio.</figcaption></figure>
 <p>En la implementación manual, una máscara booleana determina qué pares son legales. Las puntuaciones de posiciones futuras se sustituyen por <code>−∞</code> antes de softmax. Así la atención no puede transferir información del futuro al pasado.</p>
 <pre><code>scores = (q @ k.transpose(-2, -1)) / math.sqrt(head_dim)
 scores = scores.masked_fill(~causal_mask, float("-inf"))
@@ -264,7 +264,7 @@ optimizer.step()</code></pre>
 <tr><td>Validation loss</td><td>4,2222</td><td>2,3091</td><td>−45,31 %</td></tr>
 <tr><td>Wall time</td><td>—</td><td>53,383 s</td><td>600 pasos</td></tr>
 </tbody></table>
-<figure class="evidence-figure"><img src="/assets/labs/transformer-internals/training-validation-loss.svg" alt="Curvas de pérdida de entrenamiento y validación del TinyGPT durante 600 pasos"><figcaption>Curvas generadas desde el historial real de la ejecución. La validación se calcula con batches separados y no se utiliza para actualizar los pesos.</figcaption></figure>
+<figure class="evidence-figure"><img loading="lazy" decoding="async" width="1200" height="620" src="/assets/labs/transformer-internals/training-validation-loss.svg" alt="Curvas de pérdida de entrenamiento y validación del TinyGPT durante 600 pasos"><figcaption>Curvas generadas desde el historial real de la ejecución. La validación se calcula con batches separados y no se utiliza para actualizar los pesos.</figcaption></figure>
 <h3>13.1 Qué verificamos automáticamente</h3>
 <table class="data-table"><thead><tr><th>Control</th><th>Resultado medido</th><th>Estado</th></tr></thead><tbody>
 <tr><td>Forma de logits</td><td><code>(2, 24, 66)</code></td><td>PASS</td></tr>
@@ -275,9 +275,9 @@ optimizer.step()</code></pre>
 <tr><td>Diferencia manual vs. PyTorch SDPA</td><td><code>2,9802322 × 10⁻⁷</code></td><td>PASS</td></tr>
 </tbody></table>
 <p>La prueba de fuga causal es especialmente importante. Se construye una secuencia y una copia donde se cambian todos los tokens desde una posición de corte en adelante. Los logits de las posiciones anteriores deben permanecer iguales en modo evaluación. En esta ejecución, el delta máximo del prefijo fue exactamente cero.</p>
-<figure class="evidence-figure"><img src="/assets/labs/transformer-internals/attention-heads-heatmap.svg" alt="Mapa de calor medido de los pesos de las cuatro cabezas de atención del primer bloque del TinyGPT"><figcaption>Mapa de calor real de los pesos softmax del primer bloque, calculado sobre las primeras 24 posiciones de un fragmento de validación. Cada panel corresponde a una cabeza. No es una atribución semántica ni una explicación completa del modelo.</figcaption></figure>
-<figure class="evidence-figure"><img src="/assets/labs/transformer-internals/causal-mask.svg" alt="Matriz causal triangular usada por el decoder"><figcaption>Visibilidad causal: las posiciones futuras no se consultan. La comprobación numérica de la ejecución registró masa futura igual a cero.</figcaption></figure>
-<figure class="evidence-figure"><img src="/assets/labs/transformer-internals/attention-dataflow.svg" alt="Diagrama tensorial del cálculo de atención Q K V"><figcaption>Diagrama explicativo del flujo Q/K/V, scores, mask, softmax, combinación con V y concatenación de cabezas.</figcaption></figure>
+<figure class="evidence-figure"><img loading="lazy" decoding="async" width="1120" height="900" src="/assets/labs/transformer-internals/attention-heads-heatmap.svg" alt="Mapa de calor medido de los pesos de las cuatro cabezas de atención del primer bloque del TinyGPT"><figcaption>Mapa de calor real de los pesos softmax del primer bloque, calculado sobre las primeras 24 posiciones de un fragmento de validación. Cada panel corresponde a una cabeza. No es una atribución semántica ni una explicación completa del modelo.</figcaption></figure>
+<figure class="evidence-figure"><img loading="lazy" decoding="async" width="643" height="678" src="/assets/labs/transformer-internals/causal-mask.svg" alt="Matriz causal triangular usada por el decoder"><figcaption>Visibilidad causal: las posiciones futuras no se consultan. La comprobación numérica de la ejecución registró masa futura igual a cero.</figcaption></figure>
+<figure class="evidence-figure"><img loading="lazy" decoding="async" width="1500" height="760" src="/assets/labs/transformer-internals/attention-dataflow.svg" alt="Diagrama tensorial del cálculo de atención Q K V"><figcaption>Diagrama explicativo del flujo Q/K/V, scores, mask, softmax, combinación con V y concatenación de cabezas.</figcaption></figure>
 <p>El texto generado se incluye en el paquete como evidencia de que el bucle autoregresivo funciona. Es fragmentario y no fluido: con 110 mil parámetros, tokenización por caracteres y un corpus pequeño, no debe interpretarse como calidad lingüística ni capacidad general.</p>
 <p><a class="text-link" href="/assets/labs/transformer-internals/transformer-internals-01-lab.zip" download>Descargar laboratorio completo, código, checkpoint y evidencias ↗</a></p>
 <p>El checkpoint es una demostración de reproducibilidad, no un modelo listo para desplegar. El paquete conserva también <code>training-log.csv</code>, <code>loss-history.json</code>, <code>metrics.json</code> y la salida íntegra de la consola.</p>
@@ -333,9 +333,9 @@ optimizer.step()</code></pre>
 <p><strong>Parámetros</strong><br>110.464</p>
 <p><strong>Training</strong><br>600 steps · 53,383 s</p>
 <p><strong>Validación causal</strong><br>Future mass = 0 · prefix delta = 0</p>
-<p><strong>Evidencia</strong><br>Lab verified · CPU-only</p>
+<p><strong>Evidencia</strong><br>Verificado en laboratorio · CPU-only</p>
 </aside>
 </div></main>
-<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/"><img class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a><p>Publicación técnica independiente.</p></div><div class="footer-links"><a href="/es/articulos/">Artículos</a><a data-catalog-footer href="/es/laboratorios/">Laboratorios</a><a data-path-footer href="/es/rutas/">Rutas</a><a href="/es/series/llm-engineering/">LLM Engineering</a><a href="/es/sobre/">Sobre</a><a href="/es/contacto/">Contacto editorial</a><a href="/es/aviso-legal/">Aviso legal</a><a href="/es/privacidad/">Privacidad</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Configurar cookies y privacidad</a><a href="/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© 2026 Consola Abierta.</div></footer>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a><p>Publicación técnica independiente.</p></div><div class="footer-links"><a href="/es/articulos/">Artículos</a><a data-catalog-footer href="/es/laboratorios/">Laboratorios</a><a data-path-footer href="/es/rutas/">Rutas</a><a href="/es/series/llm-engineering/">LLM Engineering</a><a href="/es/sobre/">Sobre</a><a href="/es/contacto/">Contacto editorial</a><a href="/es/aviso-legal/">Aviso legal</a><a href="/es/privacidad/">Privacidad</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Configurar cookies y privacidad</a><a href="/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© 2026 Consola Abierta.</div></footer>
 <script src="/assets/site.js" defer></script>
 </body></html>

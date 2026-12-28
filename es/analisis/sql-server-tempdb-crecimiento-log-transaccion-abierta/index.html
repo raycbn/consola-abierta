@@ -18,7 +18,7 @@
   "headline": "SQL Server tempdb: diagnosticar el crecimiento del log provocado por una transacción abierta",
   "description": "Reproduce en SQL Server 2022 cómo una transacción abierta impide reutilizar el log de tempdb y provoca autogrowth. Diagnóstico con DMVs y SSMS.",
   "datePublished": "2026-11-13",
-  "dateModified": "2026-11-13",
+  "dateModified": "2026-12-28",
   "inLanguage": "es",
   "author": {
     "@type": "Person",
@@ -75,14 +75,14 @@
 </head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
-<header class="masthead"><div class="site-shell"><div class="masthead-top"><a class="brand" href="/" aria-label="Consola Abierta, inicio"><img class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a><div class="header-meta"><span>Publicación independiente</span><a href="/en/analysis/sql-server-tempdb-log-growth-open-transaction/" lang="en">EN</a></div></div>
+<header class="masthead"><div class="site-shell"><div class="masthead-top"><a class="brand" href="/" aria-label="Consola Abierta, inicio"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a><div class="header-meta"><span>Publicación independiente</span><a href="/en/analysis/sql-server-tempdb-log-growth-open-transaction/" lang="en">EN</a></div></div>
 <nav class="primary-nav" aria-label="Navegación principal"><div class="nav-links"><a href="/">Inicio</a><a href="/es/articulos/">Artículos</a><a data-catalog-nav href="/es/laboratorios/">Laboratorios</a><a data-path-nav href="/es/rutas/">Rutas</a><a href="/#especialidades">Especialidades</a><a href="/#criterio">Criterio editorial</a><a href="/es/sobre/">Sobre</a></div><div class="nav-tools"><span class="edition">LABORATORIO · SQL SERVER</span><a class="text-link" href="/es/articulos/">Volver al índice ↗</a></div></nav></div></header>
 <main id="contenido" class="site-shell">
-<header class="article-header"><div class="breadcrumbs"><a href="/">Inicio</a> / <a href="/#especialidades">Systems & Infrastructure</a> / SQL Server</div><div class="kicker">Database Engineering · Troubleshooting · Lab verified</div>
+<header class="article-header"><div class="breadcrumbs"><a href="/">Inicio</a> / <a href="/#especialidades">Systems & Infrastructure</a> / SQL Server</div><div class="kicker">Database Engineering · Troubleshooting · Verificado en laboratorio</div>
 <h1>SQL Server tempdb: diagnosticar el crecimiento del log provocado por una transacción abierta</h1>
 <p class="article-deck">Un log de tempdb que crece no se resuelve reduciendo el fichero a ciegas. Primero hay que entender por qué SQL Server no puede reutilizar su espacio. Reproducimos el escenario, identificamos la transacción que mantiene activo el log y validamos la recuperación desde SQLCMD y SQL Server Management Studio.</p>
-<div class="article-meta"><span>Por Ray Vega</span><span>Publicado 13 noviembre 2026</span><span>15–18 min de lectura</span><span>Mid-senior · Senior · Specialist</span></div>
-<div class="status-line">Lab verified · Windows Server 2025 Standard Evaluation · SQL Server 2022 Developer RTM 16.0.1000.6 · SSMS 22.12.0 · entorno aislado · pruebas reproducidas el 13 noviembre 2026</div></header>
+<div class="article-meta"><span>Por Ray Vega</span><span>Publicado 13 noviembre 2026</span><span>Actualizado 28 diciembre 2026</span><span>15–18 min de lectura</span><span>Mid-senior · Senior · Specialist</span></div>
+<div class="status-line">Verificado en laboratorio · Windows Server 2025 Standard Evaluation · SQL Server 2022 Developer RTM 16.0.1000.6 · SSMS 22.12.0 · entorno aislado · pruebas reproducidas el 13 noviembre 2026</div></header>
 <div class="article-layout">
 <nav class="toc" aria-label="Contenido del artículo"><div class="toc-title">En este análisis</div><ol>
 <li><a href="#finding">Qué estaba ocurriendo</a></li><li><a href="#environment">Entorno y alcance</a></li><li><a href="#baseline">Establecer baseline</a></li><li><a href="#reproduce">Reproducir la transacción</a></li><li><a href="#diagnose">Diagnosticar en caliente</a></li><li><a href="#growth">Contabilizar autogrowth</a></li><li><a href="#recovery">Rollback y validación</a></li><li><a href="#runbook">Runbook de producción</a></li><li><a href="#lessons">Qué no hacer</a></li><li><a href="#sources">Fuentes y laboratorio</a></li>
@@ -123,7 +123,7 @@ SELECT name, state_desc, recovery_model_desc, log_reuse_wait_desc
 FROM sys.databases
 WHERE database_id = DB_ID(N'tempdb');</code></pre>
 <p><code>sys.dm_db_log_space_usage</code> devuelve el tamaño total y el espacio ocupado del log. En SQL Server 2022, las DMVs utilizadas en este artículo requieren <code>VIEW SERVER PERFORMANCE STATE</code> o un rol de servidor que incluya ese permiso, como <code>sysadmin</code>. Comprueba los permisos en la versión y edición de destino.</p>
-<figure class="evidence-figure"><img src="/assets/labs/tempdb-log-growth/console-baseline.png" alt="Captura real de SQLCMD con el estado inicial del log tempdb de 8 MB"><figcaption>Baseline inicial capturado con SQLCMD: log de 8 MB y uso aproximado del 5,13 %.</figcaption></figure>
+<figure class="evidence-figure"><img loading="lazy" decoding="async" width="1600" height="900" src="/assets/labs/tempdb-log-growth/console-baseline.webp" alt="Captura real de SQLCMD con el estado inicial del log tempdb de 8 MB"><figcaption>Baseline inicial capturado con SQLCMD: log de 8 MB y uso aproximado del 5,13 %.</figcaption></figure>
 
 <h2 id="reproduce">4. Reproducir una transacción abierta</h2>
 <p>La carga inserta 12.000 filas con una columna <code>char(7000)</code>: 84.000.000 bytes de payload, antes de contar el resto de estructuras y registros. La transacción permanece abierta durante tres minutos para que una segunda sesión pueda diagnosticarla.</p>
@@ -163,7 +163,7 @@ WAITFOR DELAY '00:03:00';
 ROLLBACK TRANSACTION CA_TempdbLogGrowthLab;
 DROP TABLE dbo.CA_TempdbLogGrowthLab;</code></pre>
 <p><strong>Uso exclusivo en laboratorio desechable.</strong> Esta carga inserta datos y mantiene una transacción abierta durante tres minutos. No la ejecutes en producción ni en una instancia compartida. El paquete descargable contiene los scripts y estas advertencias.</p>
-<figure class="evidence-figure"><img src="/assets/labs/tempdb-log-growth/ssms-visual-reproduction.png" alt="SSMS ejecutando la sesión A que reproduce el crecimiento del log de tempdb"><figcaption>Sesión A en SSMS: carga controlada y transacción abierta; el diagnóstico se realiza desde una segunda conexión.</figcaption></figure>
+<figure class="evidence-figure"><img loading="lazy" decoding="async" width="1600" height="900" src="/assets/labs/tempdb-log-growth/ssms-visual-reproduction.webp" alt="SSMS ejecutando la sesión A que reproduce el crecimiento del log de tempdb"><figcaption>Sesión A en SSMS: carga controlada y transacción abierta; el diagnóstico se realiza desde una segunda conexión.</figcaption></figure>
 
 <h2 id="diagnose">5. Diagnosticar mientras la transacción sigue abierta</h2>
 <p>Primero mide el tamaño y la ocupación. Después correlaciona el motivo de espera con la transacción, la sesión, el login, el host y la aplicación:</p>
@@ -193,7 +193,7 @@ JOIN sys.dm_exec_sessions AS s
 WHERE dt.database_id = DB_ID(N'tempdb')
 ORDER BY at.transaction_begin_time;</code></pre>
 <p>La combinación de estas consultas responde cuánto log está ocupado, qué impide reutilizarlo, desde cuándo existe la transacción y qué sesión/aplicación debemos investigar. No mates un SPID hasta entender qué trabajo está ejecutando y quién es su propietario funcional.</p>
-<figure class="evidence-figure"><img src="/assets/labs/tempdb-log-growth/ssms-visual-diagnosis-active.png" alt="Captura real de SSMS: log tempdb 216 MB, 99,16 por ciento ocupado y ACTIVE_TRANSACTION asociado a la sesión 52"><figcaption>Diagnóstico en caliente: 216 MB, 99,16 % ocupado y <code>ACTIVE_TRANSACTION</code>. La sesión 52 aparece asociada a la transacción de laboratorio.</figcaption></figure>
+<figure class="evidence-figure"><img loading="lazy" decoding="async" width="1600" height="900" src="/assets/labs/tempdb-log-growth/ssms-visual-diagnosis-active.webp" alt="Captura real de SSMS: log tempdb 216 MB, 99,16 por ciento ocupado y ACTIVE_TRANSACTION asociado a la sesión 52"><figcaption>Diagnóstico en caliente: 216 MB, 99,16 % ocupado y <code>ACTIVE_TRANSACTION</code>. La sesión 52 aparece asociada a la transacción de laboratorio.</figcaption></figure>
 
 <h2 id="growth">6. Cuantificar los eventos de autogrowth</h2>
 <p>El tamaño final no muestra cuántas ampliaciones ocurrieron. En este laboratorio el default trace estaba disponible y se utilizó para contar los eventos históricos. Los identificadores 93 y 92 corresponden a <em>Log File Auto Grow</em> y <em>Data File Auto Grow</em>, respectivamente.</p>
@@ -212,11 +212,11 @@ SELECT EventClass,
 FROM sys.fn_trace_gettable(@trace, DEFAULT)
 WHERE EventClass IN (92,93)
   AND DatabaseName = 'tempdb'
-  AND StartTime >= '2026-11-13T20:00:00'
+  AND StartTime >= DATEADD(MINUTE, -15, GETDATE())
 GROUP BY EventClass
 ORDER BY EventClass;</code></pre>
 <p>El default trace puede no estar habilitado o no conservar ya los eventos de la ventana investigada; valida su disponibilidad antes de usar la consulta. Para instrumentación nueva y persistente, diseña una sesión de Extended Events con filtros y retención adecuados.</p>
-<figure class="evidence-figure"><img src="/assets/labs/tempdb-log-growth/ssms-visual-autogrowth-trace.png" alt="Resultados reales del default trace con eventos de autogrowth de los ficheros de tempdb"><figcaption>Default trace del laboratorio: 26 ampliaciones de log de 8 MB (208 MB) y dos ampliaciones de data files de 64 MB (128 MB).</figcaption></figure>
+<figure class="evidence-figure"><img loading="lazy" decoding="async" width="1600" height="900" src="/assets/labs/tempdb-log-growth/ssms-visual-autogrowth-trace.webp" alt="Resultados reales del default trace con eventos de autogrowth de los ficheros de tempdb"><figcaption>Default trace del laboratorio: 26 ampliaciones de log de 8 MB (208 MB) y dos ampliaciones de data files de 64 MB (128 MB).</figcaption></figure>
 
 <h2 id="recovery">7. Resolver y validar: rollback y reutilización</h2>
 <p>La corrección no consiste en reducir el fichero. Consiste en resolver la transacción que mantiene activo el log, de acuerdo con el propietario de la carga y el impacto funcional. En esta reproducción la sesión que abrió la transacción ejecutó <code>ROLLBACK</code>; después se ejecutó <code>CHECKPOINT</code> en <code>tempdb</code>.</p>
@@ -244,7 +244,7 @@ SELECT CASE WHEN OBJECT_ID(N'dbo.CA_TempdbLogGrowthLab', N'U') IS NULL
 <table class="data-table"><thead><tr><th>Comprobación</th><th>Durante la transacción</th><th>Después del rollback</th></tr></thead><tbody>
 <tr><td>Tamaño físico del log</td><td>216 MB</td><td>216 MB</td></tr><tr><td>Espacio utilizado</td><td>99,16 %</td><td>1,78 %</td></tr><tr><td><code>log_reuse_wait_desc</code></td><td><code>ACTIVE_TRANSACTION</code></td><td><code>NOTHING</code></td></tr><tr><td>Transacciones de usuario en tempdb</td><td>Transacción de laboratorio activa</td><td>0</td></tr><tr><td>Tabla de prueba</td><td>Existe</td><td>Eliminada</td></tr>
 </tbody></table>
-<figure class="evidence-figure"><img src="/assets/labs/tempdb-log-growth/ssms-visual-after-rollback.png" alt="Captura real de SSMS tras rollback: 216 MB físicos, 1,78 por ciento de uso y NOTHING"><figcaption>Validación final: el espacio vuelve a ser reutilizable; el fichero físico conserva su tamaño.</figcaption></figure>
+<figure class="evidence-figure"><img loading="lazy" decoding="async" width="1600" height="900" src="/assets/labs/tempdb-log-growth/ssms-visual-after-rollback.webp" alt="Captura real de SSMS tras rollback: 216 MB físicos, 1,78 por ciento de uso y NOTHING"><figcaption>Validación final: el espacio vuelve a ser reutilizable; el fichero físico conserva su tamaño.</figcaption></figure>
 <p><strong>Reutilizar espacio de log no equivale a reducir el fichero.</strong> El truncamiento lógico libera VLF inactivos para reutilización; un shrink intenta devolver capacidad al sistema de archivos. Son operaciones diferentes. No reduzcas el fichero como respuesta automática a este síntoma.</p>
 
 <h2 id="runbook">8. Runbook de producción</h2>
@@ -280,7 +280,7 @@ SELECT CASE WHEN OBJECT_ID(N'dbo.CA_TempdbLogGrowthLab', N'U') IS NULL
 <li><a href="https://learn.microsoft.com/en-us/sql/relational-databases/event-classes/data-file-auto-grow-event-class?view=sql-server-ver17" target="_blank" rel="noopener">Microsoft Learn — Data File Auto Grow</a>. Evento 92.</li>
 </ul>
 <p><a class="text-link" href="/assets/labs/tempdb-log-growth/tempdb-log-growth-lab.zip" download>Descargar scripts y README del laboratorio ↗</a></p>
-<p class="page-end">Entorno validado: Windows Server 2025 Standard Evaluation · SQL Server 2022 Developer RTM 16.0.1000.6 · SSMS 22.12.0 · 13 noviembre 2026. La carga se ejecutó independientemente mediante SQLCMD y SSMS. No es un benchmark ni un incidente de producción. El autogrowth de 8 MB es intencionado para la reproducción. Las capturas son evidencias reales del entorno aislado. Revisión documental: 13 noviembre 2026.</p>
+<p class="page-end">Entorno validado: Windows Server 2025 Standard Evaluation · SQL Server 2022 Developer RTM 16.0.1000.6 · SSMS 22.12.0 · 13 noviembre 2026. La carga se ejecutó independientemente mediante SQLCMD y SSMS. No es un benchmark ni un incidente de producción. El autogrowth de 8 MB es intencionado para la reproducción. Las capturas son evidencias reales del entorno aislado. Revisión documental: 13 noviembre 2026. <strong>Corrección del 28 de diciembre de 2026: la consulta de autogrowth usa una ventana relativa, como el paquete descargable, en lugar de la fecha del laboratorio.</strong></p>
 <section class="article-continuity" aria-label="Continúa tu recorrido" data-learning-route="systems" data-learning-step="3">
 <div class="article-continuity-head"><span class="article-continuity-kicker">SIGUIENTE PASO DE APRENDIZAJE</span><h2>Continúa tu recorrido</h2></div>
 <div class="article-continuity-grid">
@@ -289,8 +289,8 @@ SELECT CASE WHEN OBJECT_ID(N'dbo.CA_TempdbLogGrowthLab', N'U') IS NULL
 <div class="article-continuity-card is-complete"><p class="article-continuity-label">Tu ruta</p><h3><a href="/es/rutas/#systems-03">Systems &amp; IT Operations · etapa 3 de 3</a></h3><p>Diagnosticar una causa concreta: medir el estado activo del log y validar la recuperación.</p><a class="article-continuity-link" href="/es/rutas/#systems-03">Ver esta etapa en la ruta ↗</a></div>
 </div></section>
 </article>
-<aside class="article-aside"><div class="toc-title">Ficha técnica</div><p><strong>Plataforma</strong><br>SQL Server 2022 Developer RTM</p><p><strong>Base de datos</strong><br>tempdb · recuperación SIMPLE</p><p><strong>Herramientas</strong><br>SQLCMD · SSMS · DMVs · default trace</p><p><strong>Resultado</strong><br>216 MB · 99,16 % · ACTIVE_TRANSACTION</p><p><strong>Validación</strong><br>1,78 % usado · NOTHING · cero transacciones activas</p><p><strong>Etiqueta de evidencia</strong><br>Lab verified · no es producción</p></aside>
+<aside class="article-aside"><div class="toc-title">Ficha técnica</div><p><strong>Plataforma</strong><br>SQL Server 2022 Developer RTM</p><p><strong>Base de datos</strong><br>tempdb · recuperación SIMPLE</p><p><strong>Herramientas</strong><br>SQLCMD · SSMS · DMVs · default trace</p><p><strong>Resultado</strong><br>216 MB · 99,16 % · ACTIVE_TRANSACTION</p><p><strong>Validación</strong><br>1,78 % usado · NOTHING · cero transacciones activas</p><p><strong>Etiqueta de evidencia</strong><br>Verificado en laboratorio · no es producción</p></aside>
 </div></main>
-<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/"><img class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a><p>Publicación técnica independiente.</p></div><div class="footer-links"><a href="/es/articulos/">Artículos</a><a data-catalog-footer href="/es/laboratorios/">Laboratorios</a><a data-path-footer href="/es/rutas/">Rutas</a><a href="/es/sobre/">Sobre</a><a href="/es/contacto/">Contacto editorial</a><a href="/es/aviso-legal/">Aviso legal</a><a href="/es/privacidad/">Privacidad</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Configurar cookies y privacidad</a><a href="/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© 2026 Consola Abierta.</div></footer>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a><p>Publicación técnica independiente.</p></div><div class="footer-links"><a href="/es/articulos/">Artículos</a><a data-catalog-footer href="/es/laboratorios/">Laboratorios</a><a data-path-footer href="/es/rutas/">Rutas</a><a href="/es/sobre/">Sobre</a><a href="/es/contacto/">Contacto editorial</a><a href="/es/aviso-legal/">Aviso legal</a><a href="/es/privacidad/">Privacidad</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Configurar cookies y privacidad</a><a href="/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© 2026 Consola Abierta.</div></footer>
 <script src="/assets/site.js" defer></script>
 </body></html>

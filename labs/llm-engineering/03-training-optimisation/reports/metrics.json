@@ -1,7 +1,7 @@
 {
   "lab": "Consola Abierta - How an LLM Learns 03",
   "run_timestamp_local": "2026-11-14 20:44:32",
-  "host": "PCRAY",
+  "host": "lab-workstation",
   "platform": "Windows-11-10.0.26300-SP0",
   "python": "3.12.10",
   "pytorch": "2.14.0+cpu",

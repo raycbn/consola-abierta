@@ -20,3 +20,4 @@
 # Python local bytecode
 __pycache__/
 *.py[cod]
+/_site/

@@ -24,7 +24,7 @@
   "headline": "PowerShell 7.4 y 7.5 llegan al fin de soporte: cómo planificar la migración empresarial a 7.6 LTS",
   "description": "Guía para migrar PowerShell 7.4 y 7.5 a 7.6 LTS: inventario, compatibilidad de módulos, despliegue por anillos, validación y rollback.",
   "datePublished": "2026-11-11",
-  "dateModified": "2026-11-11",
+  "dateModified": "2026-12-28",
   "inLanguage": "es",
   "author": {
     "@type": "Person",
@@ -84,7 +84,7 @@
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
 <header class="masthead"><div class="site-shell">
   <div class="masthead-top">
-    <a class="brand" href="/" aria-label="Consola Abierta, inicio"><img class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a>
+    <a class="brand" href="/" aria-label="Consola Abierta, inicio"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a>
     <div class="header-meta"><span>Publicación independiente</span><a href="/en/analysis/powershell-7-6-enterprise-migration/" lang="en">EN</a></div>
   </div>
   <nav class="primary-nav" aria-label="Navegación principal">
@@ -99,7 +99,7 @@
     <div class="kicker">Systems Engineering · Lifecycle Management</div>
     <h1>PowerShell 7.4 y 7.5 llegan al fin de soporte: cómo planificar la migración empresarial a 7.6 LTS</h1>
     <p class="article-deck">El 10 de noviembre de 2026 se cerró el soporte de PowerShell 7.4 y 7.5. La respuesta profesional no es ejecutar un instalador a escala: es identificar dónde se ejecuta PowerShell, qué depende de él y cómo validar el cambio antes de extenderlo.</p>
-    <div class="article-meta"><span>Por Ray Vega</span><span>11 noviembre 2026</span><span>12–15 min de lectura</span><span>Mid-senior · Senior</span></div>
+    <div class="article-meta"><span>Por Ray Vega</span><span>11 noviembre 2026</span><span>Actualizado 28 diciembre 2026</span><span>12–15 min de lectura</span><span>Mid-senior · Senior</span></div>
     <div class="status-line">Documentación oficial contrastada · comandos de inventario revisables · no declarado como lab verified</div>
   </header>
 
@@ -128,14 +128,17 @@
         <tbody>
           <tr><td>7.4</td><td>LTS</td><td>.NET 8</td><td>10 nov 2026</td><td>Fuera de soporte</td></tr>
           <tr><td>7.5</td><td>Stable</td><td>.NET 9</td><td>10 nov 2026</td><td>Fuera de soporte</td></tr>
-          <tr><td>7.6.6</td><td>LTS</td><td>.NET 10.0.12</td><td>14 nov 2028</td><td>Destino recomendado para cargas que requieren LTS</td></tr>
+          <tr><td>7.6</td><td>LTS</td><td>.NET 10</td><td>14 nov 2028</td><td>Destino recomendado para cargas que requieren LTS</td></tr>
+          <tr><td>7.7</td><td>STS</td><td>.NET 11</td><td>Consultar el ciclo de vida oficial</td><td>Rama más reciente, de soporte estándar; no sustituye a 7.6 como destino LTS</td></tr>
         </tbody>
       </table>
-      <p>A fecha de esta revisión, la versión LTS vigente es <strong>PowerShell 7.6.6</strong>, basada en .NET 10.0.12. La documentación de Microsoft recoge esa versión como referencia para las novedades de 7.6 y el repositorio oficial publica el artefacto <strong>v7.6.6</strong>. Conviene separar la versión del producto de su disponibilidad en cada canal de distribución: las páginas de instalación y los feeds pueden actualizarse en momentos distintos. En un despliegue gobernado, fija artefacto, versión, arquitectura, origen y SHA-256; no dejes que una pipeline elija silenciosamente “la última versión”.</p>
+      <p>A 28 de diciembre de 2026, la última actualización de la rama LTS es <a href="https://github.com/PowerShell/PowerShell/releases/tag/v7.6.11" target="_blank" rel="noopener"><strong>PowerShell 7.6.11</strong></a>, publicada el 8 de diciembre. Microsoft solo da soporte a la actualización más reciente de cada rama, así que comprueba el <a href="https://github.com/PowerShell/PowerShell/releases" target="_blank" rel="noopener">historial de releases</a> antes de aprobar el paquete. Conviene separar la versión del producto de su disponibilidad en cada canal de distribución: las páginas de instalación y los feeds pueden actualizarse en momentos distintos. En un despliegue gobernado, fija artefacto, versión, arquitectura, origen y SHA-256; no dejes que una pipeline elija silenciosamente “la última versión”.</p>
+      <p>El mismo 10 de noviembre Microsoft publicó <a href="https://devblogs.microsoft.com/powershell/announcing-powershell-7-7/" target="_blank" rel="noopener">PowerShell 7.7</a>, una versión de soporte estándar (STS) basada en .NET 11. Es la rama más nueva, pero no la LTS: elegirla implica asumir un ciclo de soporte distinto y volver a planificar la siguiente actualización.</p>
       <p>El fin de soporte significa que esa rama deja de recibir nuevas actualizaciones bajo su ciclo de mantenimiento. Puede existir una excepción temporal por compatibilidad, pero debe tener propietario, riesgo aceptado, controles compensatorios y fecha de salida.</p>
 
       <h2 id="scope">2. Primero separa PowerShell 7 de Windows PowerShell 5.1</h2>
       <p>PowerShell 7 no sustituye a Windows PowerShell 5.1. Se instala en otra ubicación y ambos pueden convivir. Esto es relevante en <a href="/es/analisis/diagnostico-rendimiento-windows-server/">Windows Server</a>, donde todavía existen módulos o herramientas que dependen de .NET Framework, componentes del sistema o comportamientos específicos de Windows PowerShell.</p>
+      <p>Microsoft ha anunciado que <a href="https://devblogs.microsoft.com/powershell/powershell-7-coming-to-windows/" target="_blank" rel="noopener">PowerShell 7 se incluirá en Windows</a> a partir de la próxima versión del sistema. Las versiones actuales conservan Windows PowerShell 5.1, que mantiene su soporte según el ciclo de vida de cada Windows. El anuncio no concreta el caso de Windows Server, de modo que no lo uses como motivo para aplazar la migración.</p>
       <p>El alcance no debería definirse como “actualizar todos los servidores Windows”, sino como “identificar cada ejecución de PowerShell 7.4/7.5 y migrar las cargas compatibles, manteniendo una ruta controlada para las que todavía dependen de 5.1”.</p>
       <ul>
         <li>Consolas y estaciones administrativas.</li>
@@ -181,16 +184,22 @@ $inventory = Invoke-Command -ComputerName $computers -ScriptBlock {
     Get-ItemProperty $root -ErrorAction SilentlyContinue |
       Where-Object { $_.DisplayName -match '^PowerShell 7' } |
       Select-Object @{n='ComputerName';e={$env:COMPUTERNAME}},
-        DisplayName, DisplayVersion, InstallLocation
+        @{n='Evidence';e={'Uninstall registry'}},
+        @{n='Name';e={$_.DisplayName}},
+        @{n='Version';e={$_.DisplayVersion}},
+        @{n='Path';e={$_.InstallLocation}}
   }
 
   Get-Command pwsh -All -ErrorAction SilentlyContinue |
     Select-Object @{n='ComputerName';e={$env:COMPUTERNAME}},
-      @{n='DisplayName';e={'Command resolution'}}, Source, Version
+      @{n='Evidence';e={'Command resolution'}},
+      Name, Version, @{n='Path';e={$_.Source}}
 }
 
 $inventory |
+  Select-Object ComputerName, Evidence, Name, Version, Path |
   Export-Csv .\powershell-inventory.csv -NoTypeInformation -Encoding utf8</code></pre>
+      <p>Las dos fuentes devuelven las mismas columnas a propósito: <code>Export-Csv</code> toma las propiedades del primer objeto y descarta sin aviso las que solo existen en los siguientes.</p>
       <p>Este ejemplo es una primera fotografía, no un sistema exhaustivo de discovery. Correlaciona sus resultados con CMDB, Intune/Configuration Manager, inventario de software, repositorios, definiciones de pipeline, tareas programadas y configuración de servicios.</p>
 
       <h2 id="compatibility">4. Compatibilidad: donde se concentran los riesgos</h2>
@@ -229,7 +238,7 @@ $inventory |
       </ul>
       <p>Para que el cambio sea reproducible, conserva el instalador aprobado, SHA-256, versión, arquitectura, fuente de descarga, opciones de instalación e identificador del cambio. La página de instalación de Microsoft y los feeds de paquetes pueden mostrar una versión distinta de la última release publicada en GitHub: registra cuál has decidido desplegar y por qué.</p>
       <pre><code># Verificar el hash del paquete antes de distribuirlo
-Get-FileHash .\PowerShell-7.6.6-win-x64.msi -Algorithm SHA256
+Get-FileHash .\PowerShell-7.6.11-win-x64.msi -Algorithm SHA256
 
 # Confirmar la versión después de instalar
 & "$env:ProgramFiles\PowerShell\7\pwsh.exe" -NoLogo -NoProfile -Command '$PSVersionTable | Format-List'</code></pre>
@@ -265,12 +274,12 @@ Get-FileHash .\PowerShell-7.6.6-win-x64.msi -Algorithm SHA256
       <h2 id="sources">8. Fuentes primarias y notas de verificación</h2>
       <ol class="reference-list">
         <li><a href="https://learn.microsoft.com/en-us/powershell/scripting/install/powershell-support-lifecycle?view=powershell-7.6" target="_blank" rel="noopener">Microsoft Learn — PowerShell Support Lifecycle</a>. Fechas de soporte, canales LTS/Stable y plataformas admitidas.</li>
-        <li><a href="https://github.com/PowerShell/PowerShell/releases/tag/v7.6.6" target="_blank" rel="noopener">PowerShell/PowerShell — Release v7.6.6</a>. Release publicado el 8 de septiembre de 2026, artefactos y hashes oficiales.</li>
-        <li><a href="https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows?view=powershell-7.6" target="_blank" rel="noopener">Microsoft Learn — Installing PowerShell on Windows</a>. MSI, MSIX, WinGet, ZIP, actualización y coexistencia con Windows PowerShell 5.1.</li>
+        <li><a href="https://github.com/PowerShell/PowerShell/releases/tag/v7.6.11" target="_blank" rel="noopener">PowerShell/PowerShell — Release v7.6.11</a>. Release publicado el 8 de diciembre de 2026, artefactos y hashes oficiales.</li>
+        <li><a href="https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-windows?view=powershell-7.6" target="_blank" rel="noopener">Microsoft Learn — Installing PowerShell on Windows</a>. MSI, MSIX, WinGet, ZIP, actualización y coexistencia con Windows PowerShell 5.1.</li>
         <li><a href="https://learn.microsoft.com/en-us/powershell/scripting/whats-new/what-s-new-in-powershell-76?view=powershell-7.6" target="_blank" rel="noopener">Microsoft Learn — What's New in PowerShell 7.6</a>. Cambios documentados, incluido ThreadJob.</li>
         <li><a href="https://github.com/PowerShell/PowerShell/releases" target="_blank" rel="noopener">PowerShell/PowerShell — Releases</a>. Historial de releases y artefactos.</li>
       </ol>
-      <p class="page-end">Última revisión documental: 11 noviembre 2026. Guía de planificación contrastada con documentación pública; no se afirma validación práctica en una flota real. Prueba los comandos en un entorno representativo antes de usarlos en producción.</p>
+      <p class="page-end">Última revisión documental: 11 noviembre 2026. Guía de planificación contrastada con documentación pública; no se afirma validación práctica en una flota real. Prueba los comandos en un entorno representativo antes de usarlos en producción. <strong>Actualización del 28 de diciembre de 2026: versión LTS vigente, PowerShell 7.7, anuncio de PowerShell 7 en Windows y corrección del inventario remoto, que perdía columnas al exportar a CSV.</strong></p>
     <section class="article-continuity" aria-label="Continúa tu recorrido" data-learning-route="systems" data-learning-step="2">
 <div class="article-continuity-head"><span class="article-continuity-kicker">SIGUIENTE PASO DE APRENDIZAJE</span><h2>Continúa tu recorrido</h2></div>
 <div class="article-continuity-grid">
@@ -282,7 +291,7 @@ Get-FileHash .\PowerShell-7.6.6-win-x64.msi -Algorithm SHA256
     <aside class="article-aside"><div class="toc-title">Ficha técnica</div><p><strong>Producto</strong><br>PowerShell 7.x</p><p><strong>Cambio</strong><br>Lifecycle / actualización</p><p><strong>Audiencia</strong><br>Mid-senior · Senior · Platform</p><p><strong>Riesgo principal</strong><br>Compatibilidad de módulos y automatizaciones</p><p><strong>Validación</strong><br>Documentación oficial contrastada</p></aside>
   </div>
 </main>
-<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/"><img class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a><p>Una publicación independiente fundada y editada por Ray Vega.</p></div><div class="footer-links"><a href="/es/articulos/">Artículos</a><a data-catalog-footer href="/es/laboratorios/">Laboratorios</a><a data-path-footer href="/es/rutas/">Rutas</a><a href="/es/sobre/">Sobre</a><a href="/es/contacto/">Contacto editorial</a><a href="/es/aviso-legal/">Aviso legal</a><a href="/es/privacidad/">Privacidad</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Configurar cookies y privacidad</a><a href="/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© <span data-year>2026</span> Consola Abierta · Contenido técnico con fuentes y contexto.</div></footer>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a><p>Una publicación independiente fundada y editada por Ray Vega.</p></div><div class="footer-links"><a href="/es/articulos/">Artículos</a><a data-catalog-footer href="/es/laboratorios/">Laboratorios</a><a data-path-footer href="/es/rutas/">Rutas</a><a href="/es/sobre/">Sobre</a><a href="/es/contacto/">Contacto editorial</a><a href="/es/aviso-legal/">Aviso legal</a><a href="/es/privacidad/">Privacidad</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Configurar cookies y privacidad</a><a href="/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© <span data-year>2026</span> Consola Abierta · Contenido técnico con fuentes y contexto.</div></footer>
 <script src="/assets/site.js" defer></script>
 
 </body></html>

@@ -35,6 +35,8 @@ Then open http://127.0.0.1:4173/.
 - `node validate-text-encoding.cjs` checks text sources for common mojibake and known accent-replacement regressions.
 - `node validate-structured-data.cjs` checks sitemap routes, canonicals, JSON-LD and visible breadcrumbs.
 - `node validate-internal-links.cjs` checks contextual article links and article/lab/learning-path relationships.
+- `node validate-page-quality.cjs` checks unclosed attributes, absolute and reciprocal hreflang, RSS completeness, XML escaping, image dimensions and machine names in lab reports.
+- `python build-llm-labs.py` rebuilds the eight LLM lab ZIPs from `labs/llm-engineering`; `--check` verifies them.
 - `node validate-privacy-implementation.cjs` checks AdSense identifiers, legal-page publication gates and consent-preference wiring.
 - `node --check assets/site.js` checks client-side JavaScript syntax.
 - Responsive/mobile QA is currently a manual check; there is no `mobile-check.cjs` in the repository.
