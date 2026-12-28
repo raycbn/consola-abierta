@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Fin de soporte de Windows Server 2016: qué hacer | Consola Abierta</title>
+<meta name="description" content="Qué hacer con Windows Server 2016 antes del 12 de enero de 2027: inventario, actualización, ESU con calculadora de coste y plan de dos semanas.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://consolaabierta.com/es/analisis/fin-soporte-windows-server-2016/">
+<link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/analisis/fin-soporte-windows-server-2016/">
+<link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/analysis/windows-server-2016-end-of-support/">
+<link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/analisis/fin-soporte-windows-server-2016/">
+<link rel="icon" type="image/svg+xml" href="/assets/brand.svg">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Windows Server 2016 se queda sin soporte el 12 de enero de 2027: cómo decidir servidor a servidor">
+<meta property="og:description" content="Qué hacer con Windows Server 2016 antes del 12 de enero de 2027: inventario, actualización, ESU con calculadora de coste y plan de dos semanas.">
+<meta property="og:url" content="https://consolaabierta.com/es/analisis/fin-soporte-windows-server-2016/">
+<meta property="og:site_name" content="Consola Abierta"><link rel="alternate" type="application/rss+xml" title="Consola Abierta — RSS" href="/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Windows Server 2016 se queda sin soporte el 12 de enero de 2027: cómo decidir servidor a servidor",
+  "description": "Qué hacer con Windows Server 2016 antes del 12 de enero de 2027: inventario, actualización, ESU con calculadora de coste y plan de dos semanas.",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "inLanguage": "es",
+  "author": {
+    "@type": "Person",
+    "@id": "https://consolaabierta.com/#ray-vega",
+    "name": "Ray Vega",
+    "url": "https://consolaabierta.com/es/sobre/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://consolaabierta.com/#organization",
+    "name": "Consola Abierta",
+    "url": "https://consolaabierta.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://consolaabierta.com/es/analisis/fin-soporte-windows-server-2016/"
+  },
+  "@id": "https://consolaabierta.com/es/analisis/fin-soporte-windows-server-2016/#article",
+  "image": ["https://consolaabierta.com/assets/og/articles/es-fin-soporte-windows-server-2016.png"],
+  "articleSection": "Systems Engineering"
+}
+</script>
+<meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://consolaabierta.com/assets/og/articles/es-fin-soporte-windows-server-2016.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5250134414402941"
+     crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/assets/article-continuity.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://consolaabierta.com/es/analisis/fin-soporte-windows-server-2016/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://consolaabierta.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Systems Engineering",
+      "item": "https://consolaabierta.com/#especialidades"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Windows Server 2016"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="masthead"><div class="site-shell">
+  <div class="masthead-top">
+    <a class="brand" href="/" aria-label="Consola Abierta, inicio"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a>
+    <div class="header-meta"><span>Publicación independiente</span><a href="/en/analysis/windows-server-2016-end-of-support/" lang="en">EN</a></div>
+  </div>
+  <nav class="primary-nav" aria-label="Navegación principal">
+    <div class="nav-links"><a href="/">Inicio</a><a href="/es/articulos/">Artículos</a><a data-catalog-nav href="/es/laboratorios/">Laboratorios</a><a data-path-nav href="/es/rutas/">Rutas</a><a href="/es/recursos/">Recursos</a><a href="/#especialidades">Especialidades</a><a href="/#criterio">Criterio editorial</a></div>
+    <div class="nav-tools"><span class="edition">ANÁLISIS TÉCNICO</span><a class="text-link" href="/">Volver a portada ↗</a></div>
+  </nav>
+</div></header>
+
+<main id="contenido" class="site-shell">
+  <header class="article-header">
+    <div class="breadcrumbs"><a href="/">Inicio</a> / <a href="/#especialidades">Systems Engineering</a> / Windows Server 2016</div>
+    <div class="kicker">Systems Engineering · Lifecycle Management</div>
+    <h1>Windows Server 2016 se queda sin soporte el 12 de enero de 2027: cómo decidir servidor a servidor</h1>
+    <p class="article-deck">Quedan dos semanas. No da tiempo a migrar un parque entero, pero sí a saber qué tienes, decidir el destino de cada servidor y no dejar ninguno sin cobertura por descuido.</p>
+    <div class="article-meta"><span>Por Ray Vega</span><span>28 diciembre 2026</span><span>12 min de lectura</span></div>
+    <div class="status-line">Documentación oficial contrastada · calculadora con tarifa pública · no declarado como lab verified</div>
+  </header>
+
+  <div class="article-layout">
+    <nav class="toc" aria-label="Contenido del artículo">
+      <div class="toc-title">En este análisis</div>
+      <ol><li><a href="#decision">Qué cambia</a></li><li><a href="#inventory">Inventario</a></li><li><a href="#options">Cuatro salidas</a></li><li><a href="#upgrade">Actualizar</a></li><li><a href="#esu">ESU y coste</a></li><li><a href="#plan">Plan de dos semanas</a></li><li><a href="#checks">Comprobaciones</a></li><li><a href="#sources">Fuentes</a></li></ol>
+    </nav>
+
+    <article class="article-body"><div class="callout"><strong>Conclusión ejecutiva</strong><p>Asigna a cada servidor una de cuatro salidas: retirar, sustituir, actualizar o pagar ESU. Si un servidor va a seguir en 2016 después del 12 de enero, prepara ya la ESU: contratarla más tarde no ahorra dinero. Mover la máquina a Azure tampoco la hace gratuita, a diferencia de lo que ocurrió con Windows Server 2012.</p></div>
+<h2 id="decision">1. Qué cambia el 12 de enero</h2>
+<p>El <a href="https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016" target="_blank" rel="noopener">soporte extendido de Windows Server 2016</a> termina el <strong>12 de enero de 2027</strong>, que coincide con el segundo martes del mes. Los servidores seguirán funcionando. Lo que se acaba son las actualizaciones de seguridad incluidas y el soporte normal de Microsoft.</p>
+<p>El riesgo no aparece de golpe ese día. Crece con cada vulnerabilidad que se corrija en versiones posteriores y siga abierta en la tuya. Por eso importa más el tiempo que un servidor vaya a quedarse en 2016 que la fecha en sí.</p>
+<h2 id="inventory">2. Inventario: saber qué tienes</h2>
+<p>Empieza por Active Directory, pero no termines ahí. Este script localiza los equipos, anota edición, núcleos y roles, y deja constancia de los que no responden. No cambia nada en los servidores.</p>
+<pre><code># Solo lectura. Requiere el módulo ActiveDirectory y WinRM en los servidores.
+$equipos = Get-ADComputer -Filter &#x27;OperatingSystem -like &quot;*Server 2016*&quot;&#x27; `
+    -Properties OperatingSystem, LastLogonTimestamp
+
+$detalle = foreach ($equipo in $equipos) {
+    $base = [ordered]@{
+        Servidor       = $equipo.Name
+        UltimoLogonAD  = [DateTime]::FromFileTime([long]$equipo.LastLogonTimestamp)
+        Edicion = &#x27;&#x27;; Instalacion = &#x27;&#x27;; EsVirtual = &#x27;&#x27;; Nucleos = &#x27;&#x27;
+        Procesadores = &#x27;&#x27;; Roles = &#x27;&#x27;; Estado = &#x27;Sin respuesta&#x27;
+    }
+    try {
+        $d = Invoke-Command -ComputerName $equipo.DNSHostName -ErrorAction Stop -ScriptBlock {
+            $cv  = Get-ItemProperty &#x27;HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion&#x27;
+            $cpu = @(Get-CimInstance Win32_Processor)
+            [pscustomobject]@{
+                Edicion      = $cv.EditionID
+                Instalacion  = $cv.InstallationType
+                EsVirtual    = (Get-CimInstance Win32_ComputerSystem).Model -match &#x27;Virtual|VMware|KVM|HVM&#x27;
+                Nucleos      = ($cpu | Measure-Object NumberOfCores -Sum).Sum
+                Procesadores = $cpu.Count
+                Roles        = ((Get-WindowsFeature | Where-Object {
+                                  $_.Installed -and $_.FeatureType -eq &#x27;Role&#x27; }).Name) -join &#x27;; &#x27;
+            }
+        }
+        foreach ($campo in &#x27;Edicion&#x27;,&#x27;Instalacion&#x27;,&#x27;EsVirtual&#x27;,&#x27;Nucleos&#x27;,&#x27;Procesadores&#x27;,&#x27;Roles&#x27;) {
+            $base[$campo] = $d.$campo
+        }
+        $base.Estado = &#x27;Leído&#x27;
+    } catch { $base.Estado = &quot;Error: $($_.Exception.Message)&quot; }
+    [pscustomobject]$base
+}
+$detalle | Export-Csv .\ws2016.csv -NoTypeInformation -Encoding UTF8 -Delimiter &#x27;;&#x27;
+$detalle | Group-Object Estado -NoElement</code></pre>
+<p>Tres límites que conviene tener presentes:</p>
+<ul><li><strong>Fuera del dominio no llega.</strong> Revisa también el hipervisor, las cuentas de nube, la DMZ y el catálogo de copias de seguridad.</li><li><strong>«Sin respuesta» no significa «apagado».</strong> Puede ser un firewall o WinRM desactivado. Trátalo como pendiente.</li><li><strong>Un clúster o un controlador de dominio no se decide solo.</strong> Agrupa las máquinas por servicio antes de elegir.</li></ul>
+<h2 id="options">3. Cuatro salidas, y cuándo elegir cada una</h2>
+<table class="data-table"><thead><tr><th>Salida</th><th>Elígela cuando</th><th>Cuidado con</th></tr></thead><tbody><tr><td><strong>Retirar</strong></td><td>Nadie reclama el servicio y no hay tráfico útil</td><td>Guardar una copia recuperable y fijar cuándo se borra</td></tr><tr><td><strong>Sustituir</strong></td><td>Es un controlador de dominio, un rol fácil de mover o un servidor con mucha deuda acumulada</td><td>Nombres, certificados, cuentas de servicio y reglas de firewall</td></tr><tr><td><strong>Actualizar</strong></td><td>La aplicación admite la versión nueva y el servidor está sano</td><td>No hay vuelta atrás sin una copia o instantánea probada</td></tr><tr><td><strong>Pagar ESU</strong></td><td>No puede moverse antes del 12 de enero y hay una fecha real de salida</td><td>Es un puente: sin fecha de salida se convierte en coste fijo</td></tr></tbody></table>
+<p>Pregunta primero por el fabricante de la aplicación, no por el sistema operativo. Un «compatible con Windows Server 2025» por escrito resuelve más dudas que cualquier matriz genérica.</p>
+<h2 id="upgrade">4. Actualizar: qué rutas son válidas</h2>
+<p>Desde Windows Server 2016 se puede <a href="https://learn.microsoft.com/en-us/windows-server/get-started/upgrade-overview" target="_blank" rel="noopener">actualizar directamente</a> a 2019, 2022 o 2025. Para no repetir el proyecto pronto, mira la fecha de llegada: el soporte de 2019 termina en enero de 2029, el de 2022 en octubre de 2031 y el de 2025 en noviembre de 2034. Las tienes todas en <a href="/es/versiones/">versiones y fin de soporte</a>.</p>
+<p>Antes de lanzar una actualización sobre el propio servidor, ten en cuenta estas restricciones:</p>
+<ul><li>No se puede cambiar entre Server Core y experiencia de escritorio, ni de idioma.</li><li>Se puede pasar de Standard a Datacenter, pero no al revés.</li><li>Microsoft pide desactivar NIC Teaming antes y volver a activarlo después.</li><li>Los clústeres con actualización gradual avanzan de versión en versión, sin saltos.</li><li>No todos los roles admiten la actualización. Consulta la matriz de migración.</li></ul>
+<div class="callout"><strong>Controladores de dominio</strong><p>Microsoft <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/upgrade-domain-controllers" target="_blank" rel="noopener">recomienda</a> instalar un servidor nuevo, promoverlo y después degradar el antiguo, en lugar de actualizar el sistema de un controlador existente. Antes de retirar uno, comprueba la replicación, los roles FSMO y qué equipos lo usan como DNS.</p></div>
+<h2 id="esu">5. ESU: qué cubre y cuánto cuesta</h2>
+<p>Las <a href="https://learn.microsoft.com/en-us/windows-server/get-started/extended-security-updates-windows-server-2016" target="_blank" rel="noopener">actualizaciones de seguridad extendidas</a> entregan los parches de Windows Server 2016 clasificados como críticos e importantes durante un máximo de tres años, hasta el 8 de enero de 2030. Solo existen para las ediciones Standard y Datacenter. No incluyen funciones nuevas ni soporte general.</p>
+<table class="data-table"><thead><tr><th>Dónde está el servidor</th><th>Cómo se activa</th><th>Requisito que suele faltar</th></tr></thead><tbody><tr><td>Máquina virtual en Azure</td><td>Etiqueta de activación en cada máquina</td><td>No es automática ni gratuita</td></tr><tr><td>Centro de datos u otra nube</td><td>Azure Arc, sin claves</td><td>Software Assurance, suscripción o SPLA, y agente 1.62 o posterior</td></tr><tr><td>Sin conexión a Azure</td><td>Clave MAK por licencia por volumen</td><td>Actualizaciones de diciembre de 2026 ya instaladas</td></tr></tbody></table>
+<p>Dos reglas cambian la cuenta. La primera es el mínimo: 8 núcleos virtuales por máquina virtual o 16 físicos por servidor. Una máquina virtual de 2 núcleos paga 8. La segunda es el <a href="https://learn.microsoft.com/en-us/azure/azure-arc/servers/billing-extended-security-updates" target="_blank" rel="noopener">cobro retroactivo</a>: si contratas con Azure Arc después del 12 de enero, pagas desde esa fecha igualmente.</p>
+<form class="esu-calc" id="esu-calc"><label>Cómo licencias<select name="m"><option value="v">Máquinas virtuales, Standard</option><option value="s">Servidores físicos, Standard</option><option value="d">Servidores físicos, Datacenter</option></select></label><label>Número de máquinas<input name="n" type="number" min="1" max="100000" value="10" inputmode="numeric"></label><label>Núcleos por máquina<input name="c" type="number" min="1" max="1024" value="4" inputmode="numeric"></label><label>Meses hasta retirarlas<input name="t" type="number" min="1" max="36" value="6" inputmode="numeric"></label><output name="o" aria-live="polite">Activa JavaScript para calcular el coste.</output></form>
+<script>(()=>{const f=document.getElementById("esu-calc"),e=f.elements,P={v:[.007132,8],s:[.007132,16],d:[.041067,16]},$=x=>new Intl.NumberFormat("es-ES",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(x);const r=()=>{const [p,min]=P[e.m.value],n=+e.n.value,c=+e.c.value,t=+e.t.value;if(!(n>=1&&c>=1&&t>=1&&t<=36)){e.o.textContent="Revisa los valores: hasta 36 meses y al menos una máquina y un núcleo.";return;}const b=Math.max(c,min),m=n*b*p*730;e.o.textContent=""+$(m)+" al mes · "+$(m*t)+" en "+t+(t===1?" mes":" meses")+". Se facturan "+b+" núcleos por máquina"+(b>c?", el mínimo.":".");};f.addEventListener("input",r);f.addEventListener("submit",x=>x.preventDefault());r();})();</script>
+<p class="page-end">Estimación con la <a href="https://prices.azure.com/api/retail/prices?$filter=contains(productName,%27Extended%20Security%20Updates%27)" target="_blank" rel="noopener">tarifa pública de Azure Arc</a> consultada el 28 de diciembre de 2026: 0,007132 USD por núcleo y hora en Standard y 0,041067 en Datacenter, con meses de 730 horas. No incluye impuestos, descuentos ni el coste de Software Assurance. No sirve para máquinas virtuales de Azure ni para licencias por volumen.</p>
+<p>Contratar no equivale a estar protegido. Tras activar la ESU, comprueba que el servidor aparece cubierto y que sigue recibiendo parches por el canal habitual, sea WSUS, Configuration Manager o Windows Update.</p>
+<h2 id="plan">6. Plan para las dos semanas que quedan</h2>
+<table class="data-table"><thead><tr><th>Cuándo</th><th>Qué hacer</th><th>Sabes que está hecho cuando</th></tr></thead><tbody><tr><td>Hasta el 31 de diciembre</td><td>Inventario y responsable de cada servidor</td><td>No quedan máquinas sin dueño</td></tr><tr><td>Del 2 al 5 de enero</td><td>Elegir salida para cada servicio y pedir confirmación a los fabricantes</td><td>Cada fila tiene salida y fecha</td></tr><tr><td>Del 7 al 9 de enero</td><td>Preparar la ESU de los que se quedan; instalar las actualizaciones de diciembre donde falten</td><td>Las licencias están creadas y vinculadas, o la clave está disponible</td></tr><tr><td>12 de enero</td><td>Aplicar el último parche incluido</td><td>El informe de cumplimiento no tiene huecos</td></tr><tr><td>Desde el 13 de enero</td><td>Activar, verificar y reducir exposición</td><td>Cada servidor tiene cobertura o una excepción firmada con caducidad</td></tr></tbody></table>
+<p>Para los que se quedan sin cobertura, aunque sean pocos días, limita el acceso desde internet, restringe la administración remota, revisa las cuentas con privilegios y asegúrate de que la copia se puede restaurar. Eso reduce el riesgo, pero no sustituye al parche.</p>
+<h2 id="checks">7. Cómo comprobar que ha salido bien</h2>
+<p>Para una ESU con Azure Arc, ejecuta <code>azcmagent show</code> en el servidor: el apartado de actualizaciones extendidas debe figurar como activo. Con clave MAK, <code>slmgr.vbs /dlv</code> debe mostrar el programa ESU con licencia. En febrero, confirma además que se ha instalado el parche del mes: es la prueba definitiva.</p>
+<p>Para una actualización o sustitución, no te quedes en que el servidor arranca. Valida el servicio con su responsable, la copia de seguridad, la supervisión, las tareas programadas y los certificados. Si pasa a <a href="/es/analisis/powershell-7-6-migracion-empresarial/">PowerShell 7.6</a>, revisa los módulos aparte. Si después va lento, el <a href="/es/analisis/diagnostico-rendimiento-windows-server/">método de diagnóstico de rendimiento</a> te ayuda a distinguir la causa.</p>
+<div class="callout"><strong>Si usas una IA para el plan</strong><p>Pídele que separe los datos de tu inventario de sus suposiciones y contrasta tres puntos con las fuentes: que la ESU en Azure es de pago, los mínimos de núcleos y el cobro retroactivo. Son reglas distintas de las de Windows Server 2012, y es fácil que las mezcle.</p></div><h2 id="sources">8. Fuentes y límites de esta guía</h2><ol class="reference-list"><li><a href="https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016" target="_blank" rel="noopener">Microsoft — Ciclo de vida de Windows Server 2016</a>: fecha de fin de soporte y periodos de ESU.</li><li><a href="https://learn.microsoft.com/en-us/windows-server/get-started/extended-security-updates-windows-server-2016" target="_blank" rel="noopener">Microsoft — Obtener la ESU de Windows Server 2016</a>: activación, requisitos y verificación.</li><li><a href="https://learn.microsoft.com/en-us/lifecycle/faq/extended-security-updates" target="_blank" rel="noopener">Microsoft — Preguntas frecuentes sobre la ESU</a>: ediciones, coste en Azure, mínimos y exclusiones.</li><li><a href="https://learn.microsoft.com/en-us/azure/azure-arc/servers/billing-extended-security-updates" target="_blank" rel="noopener">Microsoft — Facturación de la ESU con Azure Arc</a>: inicio del cobro y cargos retroactivos.</li><li><a href="https://learn.microsoft.com/en-us/windows-server/get-started/upgrade-overview" target="_blank" rel="noopener">Microsoft — Rutas de actualización de Windows Server</a>: versiones admitidas y restricciones.</li><li><a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/upgrade-domain-controllers" target="_blank" rel="noopener">Microsoft — Actualizar controladores de dominio</a>: instalación limpia y adprep.</li><li><a href="https://techcommunity.microsoft.com/blog/windowsservernewsandbestpractices/ready-for-january-12-2027-prepare-for-your-windows-server-2016-end-of-support/4583435" target="_blank" rel="noopener">Microsoft — Preparación para el 12 de enero de 2027</a>: opciones de activación y mínimos de núcleos.</li><li><a href="https://prices.azure.com/api/retail/prices?$filter=contains(productName,%27Extended%20Security%20Updates%27)" target="_blank" rel="noopener">Microsoft — API pública de precios de Azure</a>: tarifas usadas en la calculadora.</li></ol><p class="page-end">Revisión documental: 28 de diciembre de 2026. Guía elaborada con documentación pública. El script y los procedimientos no se han ejecutado en un entorno real para este artículo: pruébalos antes de usarlos en producción. Los precios y condiciones pueden cambiar; confirma tu caso con Microsoft o tu proveedor de licencias.</p><section class="article-continuity" aria-label="Continúa tu recorrido"><div class="article-continuity-head"><span class="article-continuity-kicker">SIGUIENTE PASO</span><h2>Continúa tu recorrido</h2></div><div class="article-continuity-grid">
+<div class="article-continuity-card"><p class="article-continuity-label">Siguiente lectura</p><h3><a href="/es/analisis/powershell-7-6-migracion-empresarial/">Migración empresarial a PowerShell 7.6 LTS</a></h3><p>El mismo método aplicado a tus automatizaciones: inventario, compatibilidad y despliegue por anillos.</p></div>
+<div class="article-continuity-card"><p class="article-continuity-label">Referencia</p><h3><a href="/es/versiones/">Versiones y fin de soporte</a></h3><p>Fechas de Windows Server, SQL Server, PowerShell y .NET, con estado al día.</p></div>
+<div class="article-continuity-card"><p class="article-continuity-label">Antes de cambiar nada</p><h3><a href="/es/recursos/lista-comprobacion-dr/">Lista de comprobación de DR</a></h3><p>Comprueba que la copia se puede restaurar antes de actualizar.</p></div></div></section></article>
+    <aside class="article-aside"><div class="toc-title">Ficha técnica</div><p><strong>Producto</strong><br>Windows Server 2016</p><p><strong>Fecha límite</strong><br>12 de enero de 2027</p><p><strong>Audiencia</strong><br>Administración de sistemas · Responsables de TI</p><p><strong>Riesgo principal</strong><br>Servidores sin parches ni responsable</p><p><strong>Validación</strong><br>Documentación oficial contrastada</p></aside>
+  </div>
+</main>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a><p>Una publicación independiente fundada y editada por Ray Vega.</p></div><div class="footer-links"><a href="/es/articulos/">Artículos</a><a data-catalog-footer href="/es/laboratorios/">Laboratorios</a><a data-path-footer href="/es/rutas/">Rutas</a><a href="/es/recursos/">Recursos</a><a href="/es/sobre/">Sobre</a><a href="/es/contacto/">Contacto editorial</a><a href="/es/aviso-legal/">Aviso legal</a><a href="/es/privacidad/">Privacidad</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Configurar cookies y privacidad</a><a href="/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© <span data-year>2026</span> Consola Abierta · Contenido técnico con fuentes y contexto.</div></footer>
+<script src="/assets/site.js" defer></script>
+
+</body></html>
