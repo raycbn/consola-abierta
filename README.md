@@ -51,3 +51,10 @@ The GitHub issue tracker accepts public corrections only; private correspondence
 
 ## DNS
 DNS was not changed during the November 2026 structural work. Keep DNS, nameservers and mail records unchanged unless the owner explicitly authorises a separately verified change.
+
+## Buscador, comprobaciones y vigilancia
+
+- `build-search-index.py` genera `assets/search-es.json` y `assets/search-en.json`. Ejecútalo después de cambiar cualquier página; `--check` comprueba que están al día.
+- `.github/workflows/checks.yml` ejecuta todas las comprobaciones en cada pull request, sin publicar.
+- `.github/workflows/watch.yml` revisa cada lunes los enlaces externos y las versiones de PowerShell. Si falla, abre la ejecución para ver qué ha cambiado.
+- `assets/og/articles/` contiene una imagen social por artículo.

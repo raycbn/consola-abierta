@@ -66,7 +66,7 @@ function expect(condition, message) { if (!condition) fail(message); }
 
 const sitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(function(m) { return m[1]; });
-expect(urls.length === 44, "Expected 44 sitemap URLs; got " + urls.length);
+expect(urls.length >= 54 && new Set(urls).size === urls.length, "Sitemap must list at least 54 unique URLs; got " + urls.length);
 for (const url of urls) {
   const file = pathToFile(url);
   const rel = path.relative(ROOT, file);
@@ -120,7 +120,7 @@ for (const url of urls) {
     expect(!!findType(objects, "Person"), rel + ": missing Person");
   } else if (pagePath === "/en/") {
     expect(!!findType(objects, "WebPage"), rel + ": missing WebPage");
-  } else if (/\/(articulos|articles|series\/llm-engineering|laboratorios|labs|rutas|paths)\/$/.test(pagePath)) {
+  } else if (/\/(articulos|articles|series\/llm-engineering|laboratorios|labs|rutas|paths|recursos|resources|especialidades\/[a-z-]+|topics\/[a-z-]+)\/$/.test(pagePath)) {
     const collection = findType(objects, "CollectionPage");
     expect(!!collection, rel + ": missing CollectionPage");
     if (collection) {
