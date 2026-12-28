@@ -1,0 +1,23 @@
+name: WSUS lab
+on:
+  workflow_dispatch:
+  push:
+    branches: [wsus-fase-1]
+    paths: [assets/resources/Get-WsusInventory.ps1, labs/wsus/**, .github/workflows/wsus-lab.yml]
+  pull_request:
+    paths: [assets/resources/Get-WsusInventory.ps1, labs/wsus/**]
+permissions:
+  contents: read
+jobs:
+  lab:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install WSUS and test the inventory script
+        shell: powershell
+        run: ./labs/wsus/lab.ps1
