@@ -45,6 +45,8 @@ jobs:
         run: node --test connector/check-versions.test.mjs
       - name: Check LLM lab ZIPs
         run: python build-llm-labs.py --check
+      - name: Check exposure data
+        run: python build-exposure.py --check
       - name: Check full-text search data
         run: python build-search-index.py --check
       - name: Assemble public site

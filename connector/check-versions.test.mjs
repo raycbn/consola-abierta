@@ -88,3 +88,15 @@ test("the dates match the public version tables", () => {
   }
   assert.ok(rows >= 30, `only ${rows} rows found`);
 });
+
+const exposure = JSON.parse(readFileSync(new URL("../assets/data/exposure.json", import.meta.url)));
+const risk = (text, language = "en") => checkVersions(text, data, { today: "2026-12-29", language, exposure }).results[0];
+test("a server from June 2021 lacks PrintNightmare, and July's emergency update has it", () => {
+  assert.ok(risk("Windows Server 2019 17763.1999").exposure.exploitedList.some((x) => x.cve === "CVE-2021-34527" && x.fixedIn === "17763.2029"));
+  assert.ok(!risk("Windows Server 2019 17763.2029").exposure.exploitedList.some((x) => x.cve === "CVE-2021-34527"));
+});
+test("an unpatched server is marked even while it has support", () => { const r = risk("Windows Server 2019 17763.8000"); assert.equal(r.status, "patch"); assert.match(r.notes.join(), /lacks \d+ security updates.*confirmed exploitation/); });
+test("the newest build lacks nothing", () => { for (const [id, s] of Object.entries(exposure.servers)) { const last = s.releases.filter((r) => r[3]).at(-1), r = risk(`Windows Server 10.0.${s.build}.${last[0]}`); assert.equal(r.exposure.missingUpdates, 0, id); assert.notEqual(r.status, "patch"); } });
+test("a hotpatched server counts as that month's update", () => { const s = exposure.servers.ws2025, [rev, full] = s.hotpatch.at(-1); assert.deepEqual(risk(`Windows Server 2025 26100.${rev}`).exposure.vulnerabilities, risk(`Windows Server 2025 26100.${full}`).exposure.vulnerabilities); });
+test("newer builds never lack more", () => { for (const [id, s] of Object.entries(exposure.servers)) { let before = Infinity; for (const [rev] of s.releases) { const n = risk(`Windows Server 10.0.${s.build}.${rev}`).exposure.vulnerabilities; assert.ok(n <= before, id + rev); before = n; } } });
+test("without a revision or without data there is no exposure", () => { assert.equal(risk("Windows Server 2019").exposure, undefined); assert.equal(one("Windows Server 2019 17763.8000").exposure, undefined); assert.equal(risk("Windows Server 2012 R2 6.3.9600.21000").exposure, undefined); });

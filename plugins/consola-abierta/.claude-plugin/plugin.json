@@ -1,7 +1,7 @@
 {
   "name": "consola-abierta",
-  "version": "1.1.2",
-  "description": "Checked support dates, 2027 deadlines and tested guides for Windows Server, SQL Server and Exchange. Read-only.",
+  "version": "1.2.0",
+  "description": "See which exploited vulnerabilities your Windows Server builds still have, what loses support and what to do first. Microsoft and CISA data, updated daily. Read-only.",
   "author": {
     "name": "Consola Abierta",
     "url": "https://consolaabierta.com/"

@@ -13,6 +13,8 @@ const T = {
     psOld: (v) => `Sin soporte. Es anterior a la ${v}, que también terminó`,
     editions: (p, e) => `Home y Pro: hasta el ${p}. Enterprise y Education: hasta el ${e}`, w10Old: "Sin soporte. Es anterior a la 22H2, la última, que también terminó",
     w10Any: "Vale para las versiones normales. Las LTSC tienen otras fechas", iot: (d) => `La edición IoT Enterprise tiene soporte hasta el ${d}`,
+    behind: (x) => `Le ${x.missingUpdates === 1 ? "falta 1 actualización" : `faltan ${x.missingUpdates} actualizaciones`} de seguridad${x.since ? ` (la suya es del ${x.since})` : ""}: ${x.atLeast ? "al menos " : ""}${x.vulnerabilities} ${x.vulnerabilities === 1 ? "vulnerabilidad corregida" : "vulnerabilidades corregidas"} después${x.exploited ? `, ${x.exploited} con explotación confirmada${x.ransomware ? ` y ${x.ransomware} usadas en ransomware` : ""}` : ""}. Al día con la ${x.latest} (${x.latestKb})`,
+    current: (d) => `Tiene todas las correcciones de seguridad de Windows publicadas hasta el ${d}`,
     netOld: "Sin soporte. Es anterior a .NET 8, que también terminó",
     ps5: "Es parte de Windows: su soporte es el del sistema operativo",
   },
@@ -26,6 +28,8 @@ const T = {
     psOld: (v) => `Out of support. It is older than ${v}, which has also ended`,
     editions: (p, e) => `Home and Pro: until ${p}. Enterprise and Education: until ${e}`, w10Old: "Out of support. It is older than 22H2, the last one, which has also ended",
     w10Any: "This is for the regular versions. LTSC editions have other dates", iot: (d) => `The IoT Enterprise edition is supported until ${d}`,
+    behind: (x) => `It lacks ${x.missingUpdates} security ${x.missingUpdates === 1 ? "update" : "updates"}${x.since ? ` (its own is from ${x.since})` : ""}: ${x.atLeast ? "at least " : ""}${x.vulnerabilities} ${x.vulnerabilities === 1 ? "vulnerability" : "vulnerabilities"} fixed since then${x.exploited ? `, ${x.exploited} with confirmed exploitation${x.ransomware ? ` and ${x.ransomware} used in ransomware` : ""}` : ""}. Up to date with ${x.latest} (${x.latestKb})`,
+    current: (d) => `It has every Windows security fix published up to ${d}`,
     netOld: "Out of support. It is older than .NET 8, which has also ended",
     ps5: "It is part of Windows: its support is that of the operating system",
   },
@@ -59,7 +63,18 @@ function desktop(line, list) {
   return release || build ? { old: release || build } : { p: mine.find((p) => p.release === "22H2"), any: true };
 }
 
-export function checkVersions(text, data, { language = "es", today = new Date().toISOString().slice(0, 10) } = {}) {
+// What a Windows Server build still lacks. Updates are cumulative, so a lower build number lacks every later fix.
+export function exposureOf(id, revision, data) {
+  const s = data && data.servers[id];
+  if (!s) return null;
+  // A hotpatch has a lower number than the full update of its month, with the same security fixes.
+  const own = new Map(s.hotpatch).get(revision) || revision, missing = s.releases.filter((r) => r[0] > own && r[3]), last = s.releases.filter((r) => r[3]).at(-1);
+  const list = s.exploited.filter((x) => x[1] > own).map(([cve, fixedIn]) => ({ cve, name: data.cves[cve][0], listed: data.cves[cve][1], ransomware: data.cves[cve][2], fixedIn: `${s.build}.${fixedIn}`, link: `https://msrc.microsoft.com/update-guide/vulnerability/${cve}` })).sort((a, b) => b.listed.localeCompare(a.listed));
+  return { missingUpdates: missing.length, vulnerabilities: missing.reduce((n, r) => n + r[3], 0), exploited: list.length, ransomware: list.filter((x) => x.ransomware).length, exploitedList: list, atLeast: own < s.releases[0][0],
+    since: (s.releases.filter((r) => r[0] <= own).at(-1) || [])[1] || null, latest: `${s.build}.${last[0]}`, latestKb: last[2], latestDate: last[1], dataVersion: data.version };
+}
+
+export function checkVersions(text, data, { exposure = null, language = "es", today = new Date().toISOString().slice(0, 10) } = {}) {
   const t = T[language] || T.es, now = Date.parse(today);
   const status = (date) => (!date ? "ok" : Date.parse(date) < now ? "expired" : Date.parse(date) - now <= YEAR ? "soon" : "ok");
   const support = (p) => {
@@ -71,7 +86,7 @@ export function checkVersions(text, data, { language = "es", today = new Date().
   const lines = String(text || "").split(/\r?\n/).map((l) => l.trim().slice(0, 400)).filter(Boolean);
   for (const line of lines.slice(0, MAX_LINES)) {
     const before = found.length;
-    const add = (product, state, notes, date, guide, source, version, item) => found.push({ line, product, item: item || [product.replace(/ LTS$/, ""), version].filter(Boolean).join(" "), version: version || null, status: state, date: date || null, notes, guide: guide[language] || guide.es, source });
+    const add = (product, state, notes, date, guide, source, version, item, risk) => found.push({ line, ...(risk && { exposure: risk }), product, item: item || [product.replace(/ LTS$/, ""), version].filter(Boolean).join(" "), version: version || null, status: state, date: date || null, notes, guide: guide[language] || guide.es, source });
 
     const pc = desktop(line, data.windowsClient);
     if (pc && pc.p) {
@@ -105,7 +120,12 @@ export function checkVersions(text, data, { language = "es", today = new Date().
         } else s.notes.push(t.wuAsk(needed));
       }
       if (build && !/server|srv|ws\s*20/i.test(line) && [26100, 17763, 14393, 9600, 9200, 7601].includes(os.build)) s.notes.push(t.client);
-      add(os.name, s.state, s.notes, date, os.guide, os.source, build ? build[1] + (build[2] ? "." + build[2] : "") : null);
+      const risk = build && build[2] ? exposureOf(os.id, Number(build[2]), exposure) : null;
+      if (risk) {
+        s.notes.push(risk.missingUpdates ? t.behind(risk) : t.current(risk.latestDate));
+        if (risk.exploited && s.state !== "expired") s.state = "patch";
+      }
+      add(os.name, s.state, s.notes, date, os.guide, os.source, build ? build[1] + (build[2] ? "." + build[2] : "") : null, null, risk);
     }
 
     const sqlName = line.match(/\bsql(?:[\s-]*server)?[\s-]*(2012|2014|2016|2017|2019|2022|2025)\b/i), sqlBuild = line.match(/(?:^|[^\d.])(1[1-7])\.0\.\d{4}(?:\.\d+)?(?![\d.])/);
@@ -137,10 +157,10 @@ export function checkVersions(text, data, { language = "es", today = new Date().
 
     if (found.length === before) unknown.push(line);
   }
-  const rank = { expired: 0, soon: 1, ok: 2 };
+  const rank = { expired: 0, patch: 1, soon: 2, ok: 3 };
   found.sort((a, b) => rank[a.status] - rank[b.status] || String(a.date || "9999").localeCompare(String(b.date || "9999")));
   return {
     dataVersion: data.version, today, results: found, notRecognised: unknown, skippedLines: Math.max(0, lines.length - MAX_LINES),
-    counts: { expired: found.filter((f) => f.status === "expired").length, soon: found.filter((f) => f.status === "soon").length, ok: found.filter((f) => f.status === "ok").length },
+    counts: { expired: found.filter((f) => f.status === "expired").length, patch: found.filter((f) => f.status === "patch").length, soon: found.filter((f) => f.status === "soon").length, ok: found.filter((f) => f.status === "ok").length },
   };
 }
