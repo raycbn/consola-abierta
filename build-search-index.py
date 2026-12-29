@@ -37,6 +37,7 @@ Support dates change. Read them from the data file or the connector instead of r
 ## For assistants
 
 - [MCP connector](https://qulqexysemiutguedwny.supabase.co/functions/v1/mcp): read-only, no account. Checks versions, lists deadlines, gives an inventory script, and searches and reads the guides
+- [Add to Claude](https://claude.ai/customize/plugins/id/fd43cfae-1d5e-4154-a136-6d74f6def28d%40anthropic-plugin-directory?via=directory): the listing in Claude's directory
 - [How to add the connector](https://consolaabierta.com/en/ai-connector/)
 - [Support dates (JSON)](https://consolaabierta.com/assets/data/support-dates.json): products, end dates, minimum patches and 2027 deadlines, with official sources. CC BY 4.0
 
