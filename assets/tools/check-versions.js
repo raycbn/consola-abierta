@@ -12,6 +12,7 @@ const T = {
     psOld: (v) => `Sin soporte. Es anterior a la ${v}, que también terminó`,
     editions: (p, e) => `Home y Pro: hasta el ${p}. Enterprise y Education: hasta el ${e}`, w10Old: "Sin soporte. Es anterior a la 22H2, la última, que también terminó",
     w10Any: "Vale para las versiones normales. Las LTSC tienen otras fechas", iot: (d) => `La edición IoT Enterprise tiene soporte hasta el ${d}`,
+    netOld: "Sin soporte. Es anterior a .NET 8, que también terminó",
     ps5: "Es parte de Windows: su soporte es el del sistema operativo",
   },
   en: {
@@ -24,6 +25,7 @@ const T = {
     psOld: (v) => `Out of support. It is older than ${v}, which has also ended`,
     editions: (p, e) => `Home and Pro: until ${p}. Enterprise and Education: until ${e}`, w10Old: "Out of support. It is older than 22H2, the last one, which has also ended",
     w10Any: "This is for the regular versions. LTSC editions have other dates", iot: (d) => `The IoT Enterprise edition is supported until ${d}`,
+    netOld: "Out of support. It is older than .NET 8, which has also ended",
     ps5: "It is part of Windows: its support is that of the operating system",
   },
 };
@@ -123,6 +125,7 @@ export function checkVersions(text, data, { language = "es", today = new Date().
     const net = line.match(/(?:^|\s|,|;)(?:\.net|dotnet)(?:\s+(?:core|runtime|sdk))*[\s:v-]*(\d+)(?:\.\d+)*/i);
     const n = net && !/framework/i.test(line) && data.dotnet.find((x) => x.branch === net[1]);
     if (n) { const s = support(n); add(n.name, s.state, s.notes, s.date, n.guide, n.source, null); }
+    else if (net && !/framework/i.test(line) && (/^[567]$/.test(net[1]) || (Number(net[1]) < 5 && /core/i.test(net[0])))) add(`.NET${/core/i.test(net[0]) ? " Core" : ""} ${net[1]}`, "expired", [t.netOld], null, data.dotnet[0].guide, data.dotnet[0].source, null);
 
     const entra = line.match(/\b(?:entra|azure\s*ad|aad)\s*connect(?:\s+sync)?\D{0,12}(\d+\.\d+\.\d+(?:\.\d+)?)/i);
     if (entra) {
