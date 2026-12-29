@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Certificados Secure Boot en Windows Server | Consola Abierta</title>
+<meta name="description" content="Los certificados de Secure Boot de 2011 ya han caducado. Script de solo lectura para saber qué servidores tienen los de 2023 y pasos para actualizarlos.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://consolaabierta.com/es/analisis/certificados-secure-boot-windows-server/">
+<link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/analisis/certificados-secure-boot-windows-server/">
+<link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/analysis/secure-boot-certificates-windows-server/">
+<link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/analisis/certificados-secure-boot-windows-server/">
+<link rel="icon" type="image/svg+xml" href="/assets/brand.svg">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Certificados de Secure Boot en Windows Server: cómo saber si tus servidores ya tienen los de 2023">
+<meta property="og:description" content="Los certificados de Secure Boot de 2011 ya han caducado. Script de solo lectura para saber qué servidores tienen los de 2023 y pasos para actualizarlos.">
+<meta property="og:url" content="https://consolaabierta.com/es/analisis/certificados-secure-boot-windows-server/">
+<meta property="og:site_name" content="Consola Abierta"><link rel="alternate" type="application/rss+xml" title="Consola Abierta — RSS" href="/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Certificados de Secure Boot en Windows Server: cómo saber si tus servidores ya tienen los de 2023",
+  "description": "Los certificados de Secure Boot de 2011 ya han caducado. Script de solo lectura para saber qué servidores tienen los de 2023 y pasos para actualizarlos.",
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "inLanguage": "es",
+  "author": {
+    "@type": "Person",
+    "@id": "https://consolaabierta.com/#ray-vega",
+    "name": "Ray Vega",
+    "url": "https://consolaabierta.com/es/sobre/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://consolaabierta.com/#organization",
+    "name": "Consola Abierta",
+    "url": "https://consolaabierta.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://consolaabierta.com/es/analisis/certificados-secure-boot-windows-server/"
+  },
+  "@id": "https://consolaabierta.com/es/analisis/certificados-secure-boot-windows-server/#article",
+  "image": ["https://consolaabierta.com/assets/og/articles/es-certificados-secure-boot-windows-server.png"],
+  "articleSection": "Systems Engineering"
+}
+</script>
+<meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://consolaabierta.com/assets/og/articles/es-certificados-secure-boot-windows-server.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5250134414402941"
+     crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/assets/article-continuity.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://consolaabierta.com/es/analisis/certificados-secure-boot-windows-server/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://consolaabierta.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Systems Engineering",
+      "item": "https://consolaabierta.com/#especialidades"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Certificados de Secure Boot"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="masthead"><div class="site-shell">
+  <div class="masthead-top">
+    <a class="brand" href="/" aria-label="Consola Abierta, inicio"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a>
+    <div class="header-meta"><span>Publicación independiente</span><a href="/en/analysis/secure-boot-certificates-windows-server/" lang="en">EN</a></div>
+  </div>
+  <nav class="primary-nav" aria-label="Navegación principal">
+    <div class="nav-links"><a href="/">Inicio</a><a href="/es/articulos/">Artículos</a><a data-catalog-nav href="/es/laboratorios/">Laboratorios</a><a data-path-nav href="/es/rutas/">Rutas</a><a href="/es/recursos/">Recursos</a><a href="/#especialidades">Especialidades</a><a href="/#criterio">Criterio editorial</a></div>
+    <div class="nav-tools"><span class="edition">ANÁLISIS TÉCNICO</span><a class="text-link" href="/">Volver a portada ↗</a></div>
+  </nav>
+</div></header>
+
+<main id="contenido" class="site-shell">
+  <header class="article-header">
+    <div class="breadcrumbs"><a href="/">Inicio</a> / <a href="/#especialidades">Systems Engineering</a> / Certificados de Secure Boot</div><div class="kicker">Systems &amp; Infrastructure · IT Operations</div><h1>Certificados de Secure Boot en Windows Server: cómo saber si tus servidores ya tienen los de 2023</h1><p class="article-deck">El valor del registro que todos consultan puede decir «Updated» en un servidor con Secure Boot apagado. Lo vimos en el laboratorio. Esta es una comprobación más fiable.</p><div class="article-meta"><span>Por Ray Vega</span><span>29 diciembre 2026</span><span>6 min de lectura</span></div><div class="status-line">Script probado en Windows Server 2022 y 2025 con Secure Boot apagado · los demás casos, con firmware simulado</div>
+  </header>
+
+  <div class="article-layout">
+    <nav class="toc" aria-label="Contenido del artículo"><div class="toc-title">En este análisis</div><ol><li><a href="#expired">Qué ha caducado</a></li><li><a href="#automatic">¿Es automático?</a></li><li><a href="#registry">El registro engaña</a></li><li><a href="#check">Comprobarlo</a></li><li><a href="#update">Actualizar</a></li><li><a href="#events">Si se atasca</a></li><li><a href="#sources">Fuentes</a></li></ol></nav>
+
+    <article class="article-body"><div class="callout"><strong>En resumen</strong><p>Un servidor con los certificados de 2011 sigue arrancando y recibiendo parches, pero deja de recibir protecciones nuevas para el arranque. No te fíes solo de <code>UEFICA2023Status</code>: comprueba también que Secure Boot está encendido y qué certificados hay en el firmware. El script de esta página hace las tres cosas.</p></div>
+<h2 id="expired">1. Qué ha caducado y qué pasa ahora</h2>
+<p>Secure Boot (arranque seguro) solo deja arrancar programas firmados por alguien de confianza. Esa confianza son certificados guardados en el firmware de cada máquina, física o virtual. <a href="https://support.microsoft.com/en-us/servicing/os/secure-boot/2025/06/windows-secure-boot-certificate-expiration-and-ca-updates" target="_blank" rel="noopener">Los de 2011 ya han caducado</a>:</p>
+<table tabindex="0" class="data-table"><thead><tr><th>Certificado de 2011</th><th>Caducó</th><th>Sustituto de 2023</th></tr></thead><tbody><tr><td>Microsoft Corporation KEK CA 2011</td><td>24 de junio de 2026</td><td>Microsoft Corporation KEK 2K CA 2023</td></tr><tr><td>Microsoft UEFI CA 2011 (terceros)</td><td>27 de junio de 2026</td><td>Microsoft UEFI CA 2023 y Microsoft Option ROM UEFI CA 2023</td></tr><tr><td>Microsoft Windows Production PCA 2011</td><td>19 de octubre de 2026</td><td>Windows UEFI CA 2023</td></tr></tbody></table>
+<p>No es una avería inmediata. <a href="https://support.microsoft.com/en-US/servicing/os/secure-boot/2026/02/when-secure-boot-certificates-expire-on-windows-devices" target="_blank" rel="noopener">Según Microsoft</a>, el equipo arranca y se actualiza con normalidad, pero ya no recibe protecciones nuevas para el gestor de arranque ni para las listas de firmas revocadas.</p>
+<h2 id="automatic">2. ¿Se actualizan solos los servidores?</h2>
+<p>No cuentes con ello. Hay dos vías automáticas y es fácil confundirlas:</p>
+<ul><li><strong>Despliegue gradual de Microsoft (CFR).</strong> <a href="https://www.microsoft.com/en-us/windows-server/blog/2026/02/23/prepare-your-servers-for-secure-boot-certificate-updates/" target="_blank" rel="noopener">Windows Server queda fuera</a>. Por eso Microsoft pide a los administradores que inicien el cambio a mano en los servidores que no salieron de fábrica con los certificados nuevos.</li><li><strong>Parches mensuales.</strong> Los de Windows Server 2025, <a href="https://support.microsoft.com/en-us/servicing/os/windows-server/2026/10/kb5126646-windows-server-2025-security-update" target="_blank" rel="noopener">como el de octubre</a>, sí amplían la entrega automática, pero solo a equipos que Microsoft considera de «alta confianza».</li></ul>
+<p>Es decir: algunos servidores ya estarán hechos y otros no. Hay que medirlo.</p>
+<h2 id="registry">3. Por qué el registro no basta</h2>
+<p>La comprobación habitual es leer <code>UEFICA2023Status</code> y esperar <code>Updated</code>. La probamos en dos máquinas públicas de GitHub, las dos con Secure Boot <strong>apagado</strong> y con los mismos cuatro certificados en KEK y DB:</p>
+<table tabindex="0" class="data-table"><thead><tr><th></th><th>Windows Server 2022</th><th>Windows Server 2025</th></tr></thead><tbody><tr><td>Secure Boot</td><td>Apagado</td><td>Apagado</td></tr><tr><td>Certificados de 2023 en KEK y DB</td><td>Sí</td><td>Sí</td></tr><tr><td><code>UEFICA2023Status</code></td><td><code>Updated</code></td><td><code>InProgress</code></td></tr><tr><td><code>UEFICA2023Error</code></td><td>Ninguno</td><td><code>0x80071149</code></td></tr></tbody></table>
+<p>El primer servidor parece terminado, pero Secure Boot no lo está protegiendo. El segundo parece averiado, pero ese código solo significa «Secure Boot no está activado en esta máquina». No sabemos por qué cada uno acabó en un estado distinto.</p>
+<h2 id="check">4. Comprueba tus servidores</h2>
+<p>El script solo lee. Mira si Secure Boot está encendido, extrae los certificados del firmware, traduce el error y muestra el último evento. <a href="/assets/resources/Get-SecureBootCertStatus.ps1">Descargar Get-SecureBootCertStatus.ps1</a></p>
+<pre><code># Windows PowerShell 5.1, como administrador
+.\Get-SecureBootCertStatus.ps1
+
+# Varios servidores a la vez, con el resultado en un archivo
+Invoke-Command -ComputerName (Get-Content .\servers.txt) -FilePath .\Get-SecureBootCertStatus.ps1 |
+  Export-Csv .\secure-boot.csv -NoTypeInformation -Encoding UTF8</code></pre>
+<p>Resultado real en Windows Server 2025, sin el nombre del equipo ni los campos vacíos:</p>
+<pre><code>System           : Windows Server 2025 Datacenter
+Verdict          : Not applicable: Secure Boot is off
+SecureBoot       : Off
+Status           : InProgress
+BootManager2023  : False
+Error            : 0x80071149 Secure Boot is not enabled on this machine
+AvailableUpdates : 0x8402
+Task             : Disabled</code></pre>
+<table tabindex="0" class="data-table"><thead><tr><th><code>Verdict</code></th><th>Qué significa</th><th>Qué hacer</th></tr></thead><tbody><tr><td><code>Done</code></td><td>Certificados puestos y Windows lo confirma</td><td>Nada</td></tr><tr><td><code>Pending</code></td><td>Faltan certificados; mira <code>Missing</code></td><td>Iniciar el cambio</td></tr><tr><td><code>In progress</code></td><td>Empezado y sin errores</td><td>Esperar a la tarea o reiniciar</td></tr><tr><td><code>Almost</code></td><td>Falta el gestor de arranque nuevo</td><td>Reiniciar y volver a mirar</td></tr><tr><td><code>Blocked</code></td><td>Hay un error</td><td>Ver la tabla de eventos</td></tr><tr><td><code>Check</code></td><td>Certificados presentes, pero Windows no informa</td><td>Confirmar con el fabricante</td></tr><tr><td><code>Not applicable</code></td><td>Arranque BIOS o Secure Boot apagado</td><td>Decidir si debe seguir así</td></tr></tbody></table>
+<h2 id="update">5. Inicia el cambio</h2>
+<div class="callout"><strong>Esto sí modifica el firmware</strong><p>Empieza por servidores de prueba. Instala antes los parches de Windows y el firmware del fabricante, y ten a mano la clave de recuperación de BitLocker. En las páginas de Microsoft que hemos leído no hay un procedimiento para deshacerlo.</p></div>
+<p>Es <a href="https://support.microsoft.com/en-us/servicing/os/secure-boot/2025/09/registry-key-updates-for-secure-boot-windows-devices-with-it-managed-updates" target="_blank" rel="noopener">el procedimiento de Microsoft</a>, y necesita Secure Boot encendido:</p>
+<pre><code>reg add HKLM\SYSTEM\CurrentControlSet\Control\SecureBoot /v AvailableUpdates /t REG_DWORD /d 0x5944 /f
+Start-ScheduledTask -TaskName "\Microsoft\Windows\PI\Secure-Boot-Update"</code></pre>
+<ol><li>Espera a que <code>AvailableUpdates</code> baje a <code>0x4100</code>: los certificados ya están y falta el gestor de arranque.</li><li>Reinicia el servidor y lanza otra vez la tarea.</li><li>El valor final es <code>0x4000</code>. Pasa el script: debe decir <code>Done</code>, y el registro del sistema debe tener el evento 1808.</li></ol>
+<p>Si no lanzas la tarea a mano, se ejecuta al arrancar y cada 12 horas. Para muchos servidores hay <a href="https://support.microsoft.com/en-us/servicing/os/secure-boot/2025/09/group-policy-objects-gpo-method-of-secure-boot-for-windows-devices-with-it-managed-updates" target="_blank" rel="noopener">una directiva de grupo</a>. Usa un solo método por servidor.</p>
+<h2 id="events">6. Si se atasca</h2>
+<p>Los eventos están en el registro del sistema, casi todos con origen TPM-WMI:</p>
+<table tabindex="0" class="data-table"><thead><tr><th>Evento</th><th>Significado</th><th>Qué hacer</th></tr></thead><tbody><tr><td>1032</td><td>Choca con la configuración de BitLocker</td><td>Suspenderlo durante dos reinicios y reactivarlo</td></tr><tr><td>1795</td><td>El firmware rechazó el cambio</td><td>Actualizar el firmware. En Hyper-V, ver abajo</td></tr><tr><td>1796</td><td>Error inesperado; el mensaje dice cuál</td><td>Leer el código. Windows reintenta al reiniciar</td></tr><tr><td>1800</td><td>Hace falta reiniciar</td><td>Reiniciar</td></tr><tr><td>1802</td><td>Fallo de firmware conocido</td><td>Preguntar al fabricante</td></tr><tr><td>1803</td><td>Falta una clave KEK firmada por el fabricante</td><td>Preguntar al fabricante. En Hyper-V, parchear la máquina virtual</td></tr><tr><td>1808</td><td>Terminado</td><td>Nada</td></tr></tbody></table>
+<ul><li><strong>Hyper-V:</strong> el evento 1795 con «The media is write protected» era <a href="https://support.microsoft.com/en-us/servicing/os/secure-boot/2026/03/known-issues-and-resolutions-for-secure-boot-certificates-updates" target="_blank" rel="noopener">un fallo conocido</a>. Se corrige con los parches de marzo de 2026, o de abril en Windows Server 2025, instalados <strong>en el anfitrión y en la máquina virtual</strong>.</li><li><strong>VMware:</strong> sigue <a href="https://knowledge.broadcom.com/external/article?articleNumber=423893" target="_blank" rel="noopener">el artículo 423893 de Broadcom</a>. No hemos podido leerlo entero ni probarlo.</li><li><strong>Restablecer el firmware:</strong> si vuelve a unos valores de fábrica sin el certificado de 2023, <a href="https://support.microsoft.com/en-us/servicing/os/secure-boot/2025/09/frequently-asked-questions-about-the-secure-boot-update-process" target="_blank" rel="noopener">el servidor puede no arrancar</a> y hace falta un USB de recuperación. Apúntalo en <a href="/es/analisis/plan-recuperacion-despues-de-migrar/">el plan de recuperación</a>.</li></ul>
+<h2 id="sources">7. Fuentes y límites</h2>
+<ol class="reference-list"><li><a href="https://support.microsoft.com/en-us/servicing/os/secure-boot/2025/06/windows-secure-boot-certificate-expiration-and-ca-updates" target="_blank" rel="noopener">Microsoft — Caducidad de los certificados de Secure Boot</a>: fechas y sustitutos.</li><li><a href="https://support.microsoft.com/en-us/servicing/os/secure-boot/2026/03/secure-boot-troubleshooting-guide" target="_blank" rel="noopener">Microsoft — Guía de solución de problemas</a>: orden de los pasos y valores de <code>AvailableUpdates</code>.</li><li><a href="https://support.microsoft.com/en-us/topic/secure-boot-db-and-dbx-variable-update-events-37e47cf8-608b-4a87-8175-bdead630eb69" target="_blank" rel="noopener">Microsoft — Eventos de actualización de DB y DBX</a>: significado de cada evento.</li><li><a href="https://www.microsoft.com/en-us/windows-server/blog/2026/02/23/prepare-your-servers-for-secure-boot-certificate-updates/" target="_blank" rel="noopener">Microsoft — Prepara tus servidores</a>: por qué Windows Server es distinto.</li><li><a href="https://github.com/raycbn/consola-abierta/tree/main/labs/secure-boot" target="_blank" rel="noopener">Código y pruebas en GitHub</a>: el laboratorio se puede repetir.</li></ol>
+<p class="page-end">Revisión: 29 de diciembre de 2026. No hemos probado el cambio completo en un servidor con Secure Boot encendido, ni el script en Windows Server 2012, 2016 o 2019 ni en hardware físico.</p><section class="article-continuity" aria-label="Continúa tu recorrido"><div class="article-continuity-head"><span class="article-continuity-kicker">SIGUIENTE PASO</span><h2>Continúa tu recorrido</h2></div><div class="article-continuity-grid"><div class="article-continuity-card"><p class="article-continuity-label">Otros certificados</p><h3><a href="/es/analisis/certificados-windows-update-2027/">Certificados de Windows Update en 2027</a></h3><p>Qué parche mínimo necesita cada versión.</p></div><div class="article-continuity-card"><p class="article-continuity-label">Lo siguiente</p><h3><a href="/es/analisis/fechas-limite-microsoft-2027/">Fechas límite de Microsoft en 2027</a></h3><p>Calendario para servidores, con archivo para tu agenda.</p></div><div class="article-continuity-card"><p class="article-continuity-label">Mirando más lejos</p><h3><a href="/es/analisis/windows-server-2028-funciones-eliminadas/">Qué desaparece en Windows Server 2028</a></h3><p>También exige arrancar con UEFI.</p></div></div></section></article>
+    <aside class="article-aside"><div class="toc-title">Ficha técnica</div><p><strong>Producto</strong><br>Windows Server 2012 (ESU) a 2025</p><p><strong>Fecha</strong><br>Los tres certificados de 2011 caducaron entre junio y octubre de 2026</p><p><strong>Audiencia</strong><br>Administración de sistemas</p><p><strong>Riesgo principal</strong><br>Dejar de recibir protecciones de arranque sin enterarse</p><p><strong>Validación</strong><br>Script probado en laboratorio público</p></aside>
+  </div>
+</main>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a><p>Una publicación independiente fundada y editada por Ray Vega.</p></div><div class="footer-links"><a href="/es/articulos/">Artículos</a><a data-catalog-footer href="/es/laboratorios/">Laboratorios</a><a data-path-footer href="/es/rutas/">Rutas</a><a href="/es/recursos/">Recursos</a><a href="/es/sobre/">Sobre</a><a href="/es/contacto/">Contacto editorial</a><a href="/es/aviso-legal/">Aviso legal</a><a href="/es/privacidad/">Privacidad</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Configurar cookies y privacidad</a><a href="/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© <span data-year>2026</span> Consola Abierta · Contenido técnico con fuentes y contexto.</div></footer>
+<script src="/assets/site.js" defer></script>
+
+</body></html>

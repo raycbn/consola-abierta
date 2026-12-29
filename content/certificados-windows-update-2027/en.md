@@ -27,6 +27,8 @@ Windows uses certificates to check that it is talking to a genuine Microsoft ser
 | Unsupported versions | Move to a supported version | They lose Windows Update |
 Updates are cumulative: any later one also counts.
 
+Do not confuse them with [the Secure Boot certificates](/en/analysis/secure-boot-certificates-windows-server/), which live in the firmware and are updated separately.
+
 ## If you use WSUS or another tool {#wsus | If you use WSUS}
 - **WSUS:** Microsoft says the change does not apply to devices that get their updates from it. Watch the exceptions: a server that does not apply the policy and goes straight to Windows Update is affected.
 - **Third-party tools:** ask whether they use Windows Update underneath to detect or download. If they do, it counts as a direct connection.

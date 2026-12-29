@@ -1,8 +1,6 @@
 name: Secure Boot certificates lab
 on:
   workflow_dispatch:
-  push:
-    branches: ['lab/secure-boot']
 permissions:
   contents: read
 jobs:

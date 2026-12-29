@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Secure Boot certificates on Windows Server | Consola Abierta</title>
+<meta name="description" content="The 2011 Secure Boot certificates have expired. A read-only script shows which servers have the 2023 ones, plus the steps to update the rest.">
+<link rel="canonical" href="https://consolaabierta.com/en/analysis/secure-boot-certificates-windows-server/">
+<link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/analisis/certificados-secure-boot-windows-server/">
+<link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/analysis/secure-boot-certificates-windows-server/">
+<link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/analisis/certificados-secure-boot-windows-server/">
+<link rel="icon" href="/assets/brand.svg"><script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="article"><meta property="og:title" content="Secure Boot certificates on Windows Server: how to tell whether your servers already have the 2023 ones"><meta property="og:site_name" content="Consola Abierta">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Secure Boot certificates on Windows Server: how to tell whether your servers already have the 2023 ones",
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "@id": "https://consolaabierta.com/#ray-vega",
+    "name": "Ray Vega",
+    "url": "https://consolaabierta.com/en/about/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://consolaabierta.com/#organization",
+    "name": "Consola Abierta",
+    "url": "https://consolaabierta.com/"
+  },
+  "@id": "https://consolaabierta.com/en/analysis/secure-boot-certificates-windows-server/#article",
+  "description": "The 2011 Secure Boot certificates have expired. A read-only script shows which servers have the 2023 ones, plus the steps to update the rest.",
+  "image": ["https://consolaabierta.com/assets/og/articles/en-secure-boot-certificates-windows-server.png"],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://consolaabierta.com/en/analysis/secure-boot-certificates-windows-server/"
+  },
+  "articleSection": "Systems Engineering"
+}
+</script>
+<link rel="alternate" type="application/rss+xml" title="Consola Abierta — RSS" href="/feed.xml">
+<meta name="twitter:card" content="summary_large_image"><meta property="og:description" content="The 2011 Secure Boot certificates have expired. A read-only script shows which servers have the 2023 ones, plus the steps to update the rest."><meta property="og:url" content="https://consolaabierta.com/en/analysis/secure-boot-certificates-windows-server/"><meta property="og:image" content="https://consolaabierta.com/assets/og/articles/en-secure-boot-certificates-windows-server.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5250134414402941"
+     crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/assets/article-continuity.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://consolaabierta.com/en/analysis/secure-boot-certificates-windows-server/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://consolaabierta.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Systems Engineering",
+      "item": "https://consolaabierta.com/en/#topics"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Secure Boot certificates"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead"><div class="site-shell"><div class="masthead-top"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering & technology</span></span></a><div class="header-meta"><span>Independent publication</span><a href="/es/analisis/certificados-secure-boot-windows-server/" lang="es">ES</a></div></div><nav class="primary-nav" aria-label="Primary navigation"><div class="nav-links"><a href="/en/">Home</a><a href="/en/articles/">Articles</a><a data-catalog-nav href="/en/labs/">Labs</a><a data-path-nav href="/en/paths/">Learning paths</a><a href="/en/resources/">Resources</a><a href="/en/#topics">Specialties</a><a href="/en/about/#editorial">Editorial standard</a></div><div class="nav-tools"><span class="edition">TECHNICAL ANALYSIS</span><a class="text-link" href="/en/">Back to edition ↗</a></div></nav></div></header>
+<main id="content" class="site-shell">
+<header class="article-header"><div class="breadcrumbs"><a href="/en/">Home</a> / <a href="/en/#topics">Systems Engineering</a> / Secure Boot certificates</div><div class="kicker">Systems &amp; Infrastructure · IT Operations</div><h1>Secure Boot certificates on Windows Server: how to tell whether your servers already have the 2023 ones</h1><p class="article-deck">The registry value everyone checks can say “Updated” on a server with Secure Boot switched off. We saw it in the lab. Here is a more reliable check.</p><div class="article-meta"><span>By Ray Vega</span><span>29 December 2026</span><span>6 min read</span></div><div class="status-line">Script tested on Windows Server 2022 and 2025 with Secure Boot off · other cases tested with simulated firmware</div></header>
+<div class="article-layout">
+<nav class="toc" aria-label="Article contents"><div class="toc-title">In this analysis</div><ol><li><a href="#expired">What expired</a></li><li><a href="#automatic">Is it automatic?</a></li><li><a href="#registry">The registry misleads</a></li><li><a href="#check">Checking</a></li><li><a href="#update">Updating</a></li><li><a href="#events">If it gets stuck</a></li><li><a href="#sources">Sources</a></li></ol></nav>
+<article class="article-body"><div class="callout"><strong>In short</strong><p>A server with the 2011 certificates still starts and still gets patches, but it stops receiving new protections for the boot process. Do not rely on <code>UEFICA2023Status</code> alone: also check that Secure Boot is on and which certificates the firmware holds. The script on this page does all three.</p></div>
+<h2 id="expired">1. What expired and what happens now</h2>
+<p>Secure Boot only lets a machine start software signed by someone it trusts. That trust is a set of certificates stored in the firmware of each machine, physical or virtual. <a href="https://support.microsoft.com/en-us/servicing/os/secure-boot/2025/06/windows-secure-boot-certificate-expiration-and-ca-updates" target="_blank" rel="noopener">The 2011 ones have now expired</a>:</p>
+<table tabindex="0" class="data-table"><thead><tr><th>2011 certificate</th><th>Expired</th><th>2023 replacement</th></tr></thead><tbody><tr><td>Microsoft Corporation KEK CA 2011</td><td>24 June 2026</td><td>Microsoft Corporation KEK 2K CA 2023</td></tr><tr><td>Microsoft UEFI CA 2011 (third parties)</td><td>27 June 2026</td><td>Microsoft UEFI CA 2023 and Microsoft Option ROM UEFI CA 2023</td></tr><tr><td>Microsoft Windows Production PCA 2011</td><td>19 October 2026</td><td>Windows UEFI CA 2023</td></tr></tbody></table>
+<p>Nothing breaks straight away. <a href="https://support.microsoft.com/en-US/servicing/os/secure-boot/2026/02/when-secure-boot-certificates-expire-on-windows-devices" target="_blank" rel="noopener">Microsoft says</a> the machine starts and updates as usual, but no longer gets new protections for the boot manager or the lists of revoked signatures.</p>
+<h2 id="automatic">2. Do servers update themselves?</h2>
+<p>Do not count on it. There are two automatic routes, and they are easy to confuse:</p>
+<ul><li><strong>Microsoft's gradual rollout (CFR).</strong> <a href="https://www.microsoft.com/en-us/windows-server/blog/2026/02/23/prepare-your-servers-for-secure-boot-certificate-updates/" target="_blank" rel="noopener">Windows Server is not part of it</a>. That is why Microsoft asks administrators to start the change by hand on servers that did not ship with the new certificates.</li><li><strong>Monthly patches.</strong> Those for Windows Server 2025, <a href="https://support.microsoft.com/en-us/servicing/os/windows-server/2026/10/kb5126646-windows-server-2025-security-update" target="_blank" rel="noopener">such as October's</a>, do extend automatic delivery, but only to machines Microsoft rates as “high confidence”.</li></ul>
+<p>So some servers will already be done and others will not. You have to measure it.</p>
+<h2 id="registry">3. Why the registry is not enough</h2>
+<p>The usual check is to read <code>UEFICA2023Status</code> and look for <code>Updated</code>. We tried it on two public GitHub machines, both with Secure Boot <strong>off</strong> and with the same four certificates in KEK and DB:</p>
+<table tabindex="0" class="data-table"><thead><tr><th></th><th>Windows Server 2022</th><th>Windows Server 2025</th></tr></thead><tbody><tr><td>Secure Boot</td><td>Off</td><td>Off</td></tr><tr><td>2023 certificates in KEK and DB</td><td>Yes</td><td>Yes</td></tr><tr><td><code>UEFICA2023Status</code></td><td><code>Updated</code></td><td><code>InProgress</code></td></tr><tr><td><code>UEFICA2023Error</code></td><td>None</td><td><code>0x80071149</code></td></tr></tbody></table>
+<p>The first server looks finished, yet Secure Boot is not protecting it. The second looks broken, yet that code only means “Secure Boot is not enabled on this machine”. We do not know why they ended up in different states.</p>
+<h2 id="check">4. Check your servers</h2>
+<p>The script only reads. It checks whether Secure Boot is on, extracts the certificates from the firmware, translates the error and shows the latest event. <a href="/assets/resources/Get-SecureBootCertStatus.ps1">Download Get-SecureBootCertStatus.ps1</a></p>
+<pre><code># Windows PowerShell 5.1, as administrator
+.\Get-SecureBootCertStatus.ps1
+
+# Several servers at once, with the result in a file
+Invoke-Command -ComputerName (Get-Content .\servers.txt) -FilePath .\Get-SecureBootCertStatus.ps1 |
+  Export-Csv .\secure-boot.csv -NoTypeInformation -Encoding UTF8</code></pre>
+<p>Real output on Windows Server 2025, without the computer name and empty fields:</p>
+<pre><code>System           : Windows Server 2025 Datacenter
+Verdict          : Not applicable: Secure Boot is off
+SecureBoot       : Off
+Status           : InProgress
+BootManager2023  : False
+Error            : 0x80071149 Secure Boot is not enabled on this machine
+AvailableUpdates : 0x8402
+Task             : Disabled</code></pre>
+<table tabindex="0" class="data-table"><thead><tr><th><code>Verdict</code></th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td><code>Done</code></td><td>Certificates in place and Windows confirms it</td><td>Nothing</td></tr><tr><td><code>Pending</code></td><td>Certificates missing; see <code>Missing</code></td><td>Start the change</td></tr><tr><td><code>In progress</code></td><td>Started, no errors</td><td>Wait for the task or restart</td></tr><tr><td><code>Almost</code></td><td>The new boot manager is missing</td><td>Restart and check again</td></tr><tr><td><code>Blocked</code></td><td>There is an error</td><td>See the event table</td></tr><tr><td><code>Check</code></td><td>Certificates present, but Windows reports nothing</td><td>Confirm with the manufacturer</td></tr><tr><td><code>Not applicable</code></td><td>BIOS boot, or Secure Boot is off</td><td>Decide whether it should stay that way</td></tr></tbody></table>
+<h2 id="update">5. Start the change</h2>
+<div class="callout"><strong>This does change the firmware</strong><p>Start with test servers. Install Windows patches and the manufacturer's firmware first, and keep the BitLocker recovery key at hand. The Microsoft pages we read give no procedure to undo it.</p></div>
+<p>This is <a href="https://support.microsoft.com/en-us/servicing/os/secure-boot/2025/09/registry-key-updates-for-secure-boot-windows-devices-with-it-managed-updates" target="_blank" rel="noopener">Microsoft's procedure</a>, and it needs Secure Boot switched on:</p>
+<pre><code>reg add HKLM\SYSTEM\CurrentControlSet\Control\SecureBoot /v AvailableUpdates /t REG_DWORD /d 0x5944 /f
+Start-ScheduledTask -TaskName "\Microsoft\Windows\PI\Secure-Boot-Update"</code></pre>
+<ol><li>Wait for <code>AvailableUpdates</code> to drop to <code>0x4100</code>: the certificates are in and the boot manager is left.</li><li>Restart the server and run the task again.</li><li>The final value is <code>0x4000</code>. Run the script: it should say <code>Done</code>, and the System log should have event 1808.</li></ol>
+<p>If you do not start the task by hand, it runs at startup and every 12 hours. For many servers there is <a href="https://support.microsoft.com/en-us/servicing/os/secure-boot/2025/09/group-policy-objects-gpo-method-of-secure-boot-for-windows-devices-with-it-managed-updates" target="_blank" rel="noopener">a Group Policy setting</a>. Use only one method per server.</p>
+<h2 id="events">6. If it gets stuck</h2>
+<p>The events are in the System log, most of them with source TPM-WMI:</p>
+<table tabindex="0" class="data-table"><thead><tr><th>Event</th><th>Meaning</th><th>What to do</th></tr></thead><tbody><tr><td>1032</td><td>Conflicts with the BitLocker configuration</td><td>Suspend it for two restarts, then turn it back on</td></tr><tr><td>1795</td><td>The firmware rejected the change</td><td>Update the firmware. On Hyper-V, see below</td></tr><tr><td>1796</td><td>Unexpected error; the message says which</td><td>Read the code. Windows retries on restart</td></tr><tr><td>1800</td><td>A restart is needed</td><td>Restart</td></tr><tr><td>1802</td><td>Known firmware fault</td><td>Ask the manufacturer</td></tr><tr><td>1803</td><td>No KEK signed by the manufacturer</td><td>Ask the manufacturer. On Hyper-V, patch the virtual machine</td></tr><tr><td>1808</td><td>Finished</td><td>Nothing</td></tr></tbody></table>
+<ul><li><strong>Hyper-V:</strong> event 1795 with “The media is write protected” was <a href="https://support.microsoft.com/en-us/servicing/os/secure-boot/2026/03/known-issues-and-resolutions-for-secure-boot-certificates-updates" target="_blank" rel="noopener">a known issue</a>. The March 2026 patches fix it, or April's on Windows Server 2025, installed <strong>on both the host and the virtual machine</strong>.</li><li><strong>VMware:</strong> follow <a href="https://knowledge.broadcom.com/external/article?articleNumber=423893" target="_blank" rel="noopener">Broadcom article 423893</a>. We could not read it in full or test it.</li><li><strong>Resetting the firmware:</strong> if it goes back to factory values without the 2023 certificate, <a href="https://support.microsoft.com/en-us/servicing/os/secure-boot/2025/09/frequently-asked-questions-about-the-secure-boot-update-process" target="_blank" rel="noopener">the server may not start</a> and you need a recovery USB drive. Write it down in <a href="/en/analysis/recovery-plan-after-migration/">the recovery plan</a>.</li></ul>
+<h2 id="sources">7. Sources and limits</h2>
+<ol class="reference-list"><li><a href="https://support.microsoft.com/en-us/servicing/os/secure-boot/2025/06/windows-secure-boot-certificate-expiration-and-ca-updates" target="_blank" rel="noopener">Microsoft — Secure Boot certificate expiration</a>: dates and replacements.</li><li><a href="https://support.microsoft.com/en-us/servicing/os/secure-boot/2026/03/secure-boot-troubleshooting-guide" target="_blank" rel="noopener">Microsoft — Troubleshooting guide</a>: order of the steps and <code>AvailableUpdates</code> values.</li><li><a href="https://support.microsoft.com/en-us/topic/secure-boot-db-and-dbx-variable-update-events-37e47cf8-608b-4a87-8175-bdead630eb69" target="_blank" rel="noopener">Microsoft — DB and DBX update events</a>: what each event means.</li><li><a href="https://www.microsoft.com/en-us/windows-server/blog/2026/02/23/prepare-your-servers-for-secure-boot-certificate-updates/" target="_blank" rel="noopener">Microsoft — Prepare your servers</a>: why Windows Server is different.</li><li><a href="https://github.com/raycbn/consola-abierta/tree/main/labs/secure-boot" target="_blank" rel="noopener">Code and tests on GitHub</a>: the lab can be repeated.</li></ol>
+<p class="page-end">Review: 29 December 2026. We have not tested the full change on a server with Secure Boot on, nor the script on Windows Server 2012, 2016 or 2019 or on physical hardware.</p><section class="article-continuity" aria-label="Keep learning"><div class="article-continuity-head"><span class="article-continuity-kicker">NEXT STEP</span><h2>Keep learning</h2></div><div class="article-continuity-grid"><div class="article-continuity-card"><p class="article-continuity-label">Other certificates</p><h3><a href="/en/analysis/windows-update-certificates-2027/">Windows Update certificates in 2027</a></h3><p>The minimum patch each version needs.</p></div><div class="article-continuity-card"><p class="article-continuity-label">What comes next</p><h3><a href="/en/analysis/microsoft-deadlines-2027/">Microsoft deadlines in 2027</a></h3><p>A calendar for servers, with a file for your diary.</p></div><div class="article-continuity-card"><p class="article-continuity-label">Looking further ahead</p><h3><a href="/en/analysis/windows-server-2028-removed-features/">What Windows Server 2028 removes</a></h3><p>It also requires UEFI boot.</p></div></div></section></article>
+<aside class="article-aside"><div class="toc-title">Technical brief</div><p><strong>Product</strong><br>Windows Server 2012 (ESU) to 2025</p><p><strong>Date</strong><br>The three 2011 certificates expired between June and October 2026</p><p><strong>Audience</strong><br>System administration</p><p><strong>Main risk</strong><br>Losing new boot protections without noticing</p><p><strong>Validation</strong><br>Script tested in a public lab</p></aside>
+</div></main>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering & technology</span></span></a><p>An independent publication founded and edited by Ray Vega.</p></div><div class="footer-links"><a href="/en/articles/">Articles</a><a data-catalog-footer href="/en/labs/">Labs</a><a data-path-footer href="/en/paths/">Learning paths</a><a href="/en/resources/">Resources</a><a href="/en/about/">About</a><a href="/en/contact/">Editorial contact</a><a href="/en/legal-notice/">Legal notice</a><a href="/en/privacy/">Privacy</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Cookie &amp; privacy settings</a><a href="/en/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© 2026 Consola Abierta.</div></footer>
+<script src="/assets/site.js" defer></script>
+
+</body></html>
