@@ -1,0 +1,29 @@
+name: Probe
+on: { push: { branches: [probe-more] } }
+permissions: { contents: read }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir out
+          curl -fsSL "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information" -o out/win11.html
+          curl -fsSL "https://learn.microsoft.com/en-us/exchange/new-features/build-numbers-and-release-dates" -o out/exchange.html
+          python - <<'P'
+          import json,re,subprocess
+          G="https://api.msrc.microsoft.com/cvrf/v3.0/"
+          def get(u): return json.loads(subprocess.run(["curl","-fsSL","-H","Accept: application/json",u],capture_output=True).stdout)
+          docs=[d for d in get(G+"updates")["value"] if d["InitialReleaseDate"]>="2025-10"]
+          res=[]
+          for d in docs:
+              x=get(G+"cvrf/"+d["ID"]); n={p["ProductID"]:p["Value"] for p in x["ProductTree"]["FullProductName"]}
+              for v in x.get("Vulnerability",[]):
+                  for r in v.get("Remediations",[]):
+                      for p in r.get("ProductID",[]):
+                          name=n.get(p,"")
+                          if re.search("SQL Server|Exchange Server|Windows 11",name): res.append([d["ID"],v["CVE"],name,r.get("Type"),r.get("SubType"),r.get("FixedBuild"),(r.get("Description")or{}).get("Value"),(r.get("Date"))])
+          json.dump({"docs":[[d["ID"],d["InitialReleaseDate"],d["CurrentReleaseDate"]] for d in docs],"rows":res},open("out/rows.json","w"))
+          P
+      - uses: actions/upload-artifact@v4
+        with: { name: out, path: out, retention-days: 1 }
