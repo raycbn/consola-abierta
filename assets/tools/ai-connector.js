@@ -52,7 +52,7 @@ export function parts(text, size = 14000) {
 
 export function build({ get = fetch, count = () => {}, today } = {}) {
   const server = new McpServer(
-    { name: "consola-abierta", title: "Consola Abierta", version: "1.1.1", websiteUrl: SITE },
+    { name: "consola-abierta", title: "Consola Abierta", version: "1.1.2", websiteUrl: SITE },
     { capabilities: { tools: { listChanged: false }, prompts: { listChanged: false } }, instructions: "Checked support dates, 2027 deadlines and tested guides for Windows Server, Windows 10 and 11, SQL Server, Exchange, SharePoint, System Center, Office LTSC, PowerShell, .NET and Entra Connect. Dates and minimum patches change, so look them up here when the user asks about these products. If the user has no list of versions, get_inventory_script gives a read-only script to make one. Before you send an inventory, remove server names, IP addresses and user names: only product names and version numbers are needed. For how-to questions, search_guides and then read_guide. Give the source link with each date." },
   );
   server.registerTool("check_versions", {
@@ -104,15 +104,15 @@ export function build({ get = fetch, count = () => {}, today } = {}) {
   });
   server.registerTool("get_inventory_script", {
     title: "Get inventory script", annotations: readOnly,
-    description: "Returns a read-only PowerShell script that lists the Microsoft versions on one or many servers, without server names, in the format that check_versions reads. Show it to the user to run. Do not run it on their machines unless they ask.",
+    description: "Returns a read-only PowerShell script that lists the Microsoft versions on one or many servers, without server names, in the format that check_versions reads. Give the user the download link and the commands in howTo, and say in a sentence what it reads. The full text is there for you to check it: print it only if the user wants to see it. Do not run it on their machines unless they ask.",
     inputSchema: z.object({ language }),
   }, async ({ language }) => {
     count("get_inventory_script", language);
     const es = language === "es";
     return reply({
       url: SITE + "/assets/tools/inventory.ps1",
-      howTo: es ? ["Guarda el script como inventory.ps1 y léelo antes de ejecutarlo.", "En un servidor: .\\inventory.ps1", "En varios, con PowerShell remoto y permisos de administrador: .\\inventory.ps1 -ComputerName (Get-Content .\\servers.txt)", "Pasa el resultado a check_versions. No uses -WithNames si vas a compartirlo."]
-        : ["Save the script as inventory.ps1 and read it before running it.", "On one server: .\\inventory.ps1", "On several, with PowerShell remoting and administrator rights: .\\inventory.ps1 -ComputerName (Get-Content .\\servers.txt)", "Pass the output to check_versions. Do not use -WithNames if you are going to share it."],
+      howTo: es ? ["Descárgalo: Invoke-WebRequest https://consolaabierta.com/assets/tools/inventory.ps1 -OutFile inventory.ps1", "Léelo antes de ejecutarlo: notepad inventory.ps1", "En un servidor: .\\inventory.ps1", "En varios, con PowerShell remoto y permisos de administrador: .\\inventory.ps1 -ComputerName (Get-Content .\\servers.txt)", "Pasa el resultado a check_versions. No uses -WithNames si vas a compartirlo.", "Si tu empresa no permite enviar versiones fuera, pega la lista en https://consolaabierta.com/es/comprobador-versiones/: se comprueba en el navegador y no se envía."]
+        : ["Download it: Invoke-WebRequest https://consolaabierta.com/assets/tools/inventory.ps1 -OutFile inventory.ps1", "Read it before running it: notepad inventory.ps1", "On one server: .\\inventory.ps1", "On several, with PowerShell remoting and administrator rights: .\\inventory.ps1 -ComputerName (Get-Content .\\servers.txt)", "Pass the output to check_versions. Do not use -WithNames if you are going to share it.", "If your company does not allow versions to be sent out, paste the list into https://consolaabierta.com/en/version-checker/: it is checked in the browser and is not sent."],
       script: await load("/assets/tools/inventory.ps1", get, "text"),
     });
   });
