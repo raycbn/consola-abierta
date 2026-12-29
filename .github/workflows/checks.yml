@@ -41,6 +41,8 @@ jobs:
         run: node validate-privacy-implementation.cjs
       - name: Validate page quality
         run: node validate-page-quality.cjs
+      - name: Test the version checker
+        run: node --test connector/check-versions.test.mjs
       - name: Check LLM lab ZIPs
         run: python build-llm-labs.py --check
       - name: Check full-text search data
@@ -50,5 +52,5 @@ jobs:
           mkdir _site
           tar -c --anchored --exclude='./_site' --exclude='./.git' --exclude='./.github' --exclude='./.gitignore' \
             --exclude='./README.md' --exclude='./DEPLOY_GITHUB_PAGES.md' --exclude='./EDITORIAL_STANDARD.md' \
-            --exclude='./validate-*.cjs' --exclude='./build-*.py' --exclude='./watch-*.py' --exclude='./ping-*.py' --exclude='./content' --exclude='./*/__pycache__' . | tar -x -C _site
+            --exclude='./validate-*.cjs' --exclude='./build-*.py' --exclude='./watch-*.py' --exclude='./ping-*.py' --exclude='./content' --exclude='./connector' --exclude='./*/__pycache__' . | tar -x -C _site
           test -f _site/index.html && test -f _site/CNAME

@@ -52,6 +52,8 @@ La primera línea tiene que devolver `True`. En dos máquinas públicas de GitHu
 ## Lo que no está aquí {#scope | Qué no está}
 Esta lista cubre servidores Windows y lo que se conecta a ellos. No incluye cambios de Teams, SharePoint, Azure ni licencias. Tampoco fechas que Microsoft no ha confirmado: la retirada de WSUS, por ejemplo, llega con Windows Server 2028 y no tiene día.
 
+> **Comprueba tu lista ahora** Pega tus versiones en el [comprobador gratuito](/es/comprobador-versiones/) y verás cuáles te afectan.
+
 > **¿Tienes muchos servidores?** La [Revisión 2027](/es/revision-2027/) (49 €) los mira todos, ordena lo que caduca y comprueba el plan que escriba tu IA.
 
 ## Fuentes y límites {#sources | Fuentes}

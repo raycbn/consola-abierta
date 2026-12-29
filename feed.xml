@@ -7,8 +7,16 @@
     <description>Ingeniería y tecnología explicadas desde dentro.</description>
     <language>es</language>
     <generator>Consola Abierta</generator>
-    <lastBuildDate>Tue, 29 Dec 2026 10:29:43 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 11:32:52 +0000</lastBuildDate>
     <atom:link href="https://consolaabierta.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Fechas límite de Microsoft en 2027 para quien administra servidores</title>
+      <link>https://consolaabierta.com/es/analisis/fechas-limite-microsoft-2027/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/es/analisis/fechas-limite-microsoft-2027/</guid>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Calendario con lo que deja de funcionar, a quién afecta y qué comprobar primero, con archivo para el calendario.</description>
+      <category>Fechas límite 2027</category>
+    </item>
     <item>
       <title>Qué desaparece en Windows Server 2028 y cómo saber si lo usas hoy</title>
       <link>https://consolaabierta.com/es/analisis/windows-server-2028-funciones-eliminadas/</link>
@@ -32,14 +40,6 @@
       <pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
       <description>Qué cambia en mayo de 2027, un script probado que lista los clientes sin firma y cómo activar la exigencia sin sustos.</description>
       <category>Firma NTLM</category>
-    </item>
-    <item>
-      <title>Fechas límite de Microsoft en 2027 para quien administra servidores</title>
-      <link>https://consolaabierta.com/es/analisis/fechas-limite-microsoft-2027/</link>
-      <guid isPermaLink="true">https://consolaabierta.com/es/analisis/fechas-limite-microsoft-2027/</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
-      <description>Calendario con lo que deja de funcionar, a quién afecta y qué comprobar primero, con archivo para el calendario.</description>
-      <category>Fechas límite 2027</category>
     </item>
     <item>
       <title>Los certificados de Windows Update caducan en mayo y junio de 2027: qué servidores se quedan sin parches</title>

@@ -52,6 +52,8 @@ The first line has to return `True`. On two public GitHub machines with Secure B
 ## What is not here {#scope | Not included}
 This list covers Windows servers and what connects to them. It does not include Teams, SharePoint, Azure or licensing changes. Nor does it include dates Microsoft has not confirmed: WSUS, for example, goes away with Windows Server 2028, which has no date.
 
+> **Check your list now** Paste your versions into the [free checker](/en/version-checker/) and see which ones affect you.
+
 > **Many servers?** The [2027 review](/en/2027-review/) (€49) looks at all of them, sorts what expires and checks the plan your AI writes.
 
 ## Sources and limits {#sources | Sources}
