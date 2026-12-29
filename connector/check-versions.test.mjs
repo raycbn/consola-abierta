@@ -23,6 +23,31 @@ const cases = [
   [".NET 8.0.11", ".NET 8", "expired", "2026-11-10"],
   ["Azure AD Connect 2.4.18.0", "Entra Connect Sync", "soon", "2027-04-07"],
   ["Entra Connect Sync version 2.6.92.0", "Entra Connect Sync", "ok", "2027-04-07"],
+  ["PC01, Windows 11 24H2 Enterprise", "Windows 11 24H2", "soon", "2027-10-12"],
+  ["Microsoft Windows 11 Pro 24H2 10.0.26100.7000", "Windows 11 24H2", "expired", "2026-10-13"],
+  ["Windows 11 25H2", "Windows 11 25H2", "soon", "2027-10-12"],
+  ["10.0.22631.4602", "Windows 11 23H2", "expired", "2025-11-11"],
+  ["Windows 11 Enterprise LTSC 2024", "Windows 11 Enterprise LTSC 2024", "ok", "2029-10-09"],
+  ["Windows 10 Enterprise 22H2 19045.6456", "Windows 10 22H2", "expired", "2025-10-14"],
+  ["Windows 10", "Windows 10 22H2", "expired", "2025-10-14"],
+  ["Windows 10 21H2", "Windows 10", "expired", null],
+  ["Windows 10 1809", "Windows 10", "expired", null],
+  ["Windows 10 Enterprise LTSC 2021", "Windows 10 Enterprise LTSC 2021", "soon", "2027-01-12"],
+  ["Windows 10 IoT Enterprise LTSC 2021", "Windows 10 Enterprise LTSC 2021", "ok", "2032-01-13"],
+  ["Windows 10 Enterprise LTSC 10.0.17763.9625", "Windows 10 Enterprise LTSC 2019", "ok", "2029-01-09"],
+  ["SRV-MAIL, Exchange Server 2019 CU15", "Exchange Server 2019", "expired", "2025-10-14"],
+  ["Microsoft Exchange Server Subscription Edition RTM", "Exchange Server SE", "ok", null],
+  ["SharePoint Server 2019", "SharePoint Server 2019", "expired", "2026-07-14"],
+  ["SCVMM 2016", "System Center 2016", "soon", "2027-01-11"],
+  ["System Center 2022 Operations Manager", "System Center 2022", "ok", "2032-04-13"],
+  ["System Center Operations Manager 2019", "System Center 2019", "ok", "2029-04-09"],
+  ["Microsoft Office LTSC Professional Plus 2021", "Office LTSC 2021", "expired", "2026-10-13"],
+  ["Office 2021", "Office 2021", "expired", "2026-10-13"],
+  [".NET Framework 4.6.2", ".NET Framework 4.6.2", "soon", "2027-01-12"],
+  ["Visual Studio Professional 2017", "Visual Studio 2017", "soon", "2027-04-13"],
+  ["Team Foundation Server 2017", "Team Foundation Server 2017", "soon", "2027-01-11"],
+  ["Hyper-V Server 2016", "Windows Server 2016", "soon", "2027-01-12"],
+  ["Microsoft Windows Storage Server 2016", "Windows Server 2016", "soon", "2027-01-12"],
 ];
 for (const [text, product, status, date] of cases) test(text, () => { const r = one(text); assert.deepEqual([r.product, r.status, r.date], [product, status, date]); });
 test("one line can hold several products", () => assert.deepEqual(run("SRV-DB, Windows Server 2016, 10.0.14393.9784, SQL Server 2017, PowerShell 7.5.2").results.map((r) => r.product).sort(), ["PowerShell 7.5", "SQL Server 2017", "Windows Server 2016"]));
@@ -32,6 +57,12 @@ test("server names and addresses are not versions", () => {
   assert.equal(r.notRecognised.length, 7);
 });
 test("SQL Server 2019 is not Windows Server 2019", () => assert.equal(one("SQL Server 2019").product, "SQL Server 2019"));
+test("an unknown edition shows both Windows 11 dates", () => assert.match(one("Windows 11 25H2").notes.join(), /2027-10-12.*2028-10-10/));
+test("another product's year is not Windows Server", () => assert.deepEqual(run("Exchange Server 2019 on Windows Server 2022").results.map((r) => r.product).sort(), ["Exchange Server 2019", "Windows Server 2022"]));
+test("what the inventory script prints is understood", () => {
+  const r = run("3 x Microsoft Windows Server 2019 Standard 10.0.17763.9625\n1 x SQL Server 14.0.3465.1 Standard Edition\n2 x PowerShell 7.6.1\n1 x .NET 8.0.11\n1 x Microsoft Windows 11 Enterprise 24H2 10.0.26100.7000");
+  assert.deepEqual([r.results.length, r.notRecognised.length], [5, 0], JSON.stringify(r));
+});
 test("a build without a revision asks for it", () => assert.ok(one("Windows Server 2022").notes.some((n) => /full build/.test(n))));
 test("a bare build warns that it may be desktop Windows", () => assert.ok(one("10.0.26100.34034").notes.some((n) => /Desktop/.test(n))));
 test("a date that has passed is expired", () => assert.equal(one("Windows Server 2016 10.0.14393.9784", "2027-01-13").status, "expired"));
@@ -43,8 +74,11 @@ test("an old PowerShell gets no invented date", () => { const r = one("PowerShel
 test("both languages have a guide for every result", () => { for (const l of ["es", "en"]) for (const r of run(cases.map((c) => c[0]).join("\n"), undefined, l).results) assert.match(r.guide, new RegExp(`^https://consolaabierta.com/${l}/`)); });
 test("the dates match the public version tables", () => {
   const page = readFileSync(new URL("../es/versiones/index.html", import.meta.url), "utf8");
-  for (const p of [...data.windowsServer, ...data.sqlServer, ...data.powershell, ...data.dotnet]) {
+  let rows = 0;
+  for (const p of [...data.windowsServer, ...data.sqlServer, ...data.powershell, ...data.dotnet, ...data.windowsClient, ...data.products]) {
     const row = page.match(new RegExp(`<tr data-support-end="([^"]*)"><td><a[^>]*>${p.name.replace(/ LTS$/, "").replace(/[.]/g, "\\.")}(?: \\(\\w+\\))?</a>`));
-    if (row) assert.equal(row[1], p.end || "", p.name);
+    if (row) rows += 1;
+    if (row) assert.equal(row[1], p.endPro || p.end || "", p.name);
   }
+  assert.ok(rows >= 30, `only ${rows} rows found`);
 });

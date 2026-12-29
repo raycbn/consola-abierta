@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "consola-abierta": {
+      "type": "http",
+      "url": "https://qulqexysemiutguedwny.supabase.co/functions/v1/mcp"
+    }
+  }
+}

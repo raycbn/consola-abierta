@@ -316,6 +316,16 @@
    }
   },
   {
+   "date": "2027-01-11",
+   "es": "Fin de soporte de System Center 2016, BizTalk Server 2016 y Team Foundation Server 2017.",
+   "en": "End of support for System Center 2016, BizTalk Server 2016 and Team Foundation Server 2017.",
+   "guide": {
+    "es": "https://consolaabierta.com/es/analisis/fechas-limite-microsoft-2027/",
+    "en": "https://consolaabierta.com/en/analysis/microsoft-deadlines-2027/"
+   },
+   "source": "https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2027"
+  },
+  {
    "date": "2027-01-12",
    "es": "Fin de soporte de Windows Server 2016.",
    "en": "End of support for Windows Server 2016.",
@@ -323,6 +333,16 @@
     "es": "https://consolaabierta.com/es/analisis/fin-soporte-windows-server-2016/",
     "en": "https://consolaabierta.com/en/analysis/windows-server-2016-end-of-support/"
    }
+  },
+  {
+   "date": "2027-01-12",
+   "es": "Fin de soporte de Windows 10 Enterprise LTSC 2021 y .NET Framework 4.6.2. La edición IoT de LTSC 2021 sigue.",
+   "en": "End of support for Windows 10 Enterprise LTSC 2021 and .NET Framework 4.6.2. The IoT edition of LTSC 2021 continues.",
+   "guide": {
+    "es": "https://consolaabierta.com/es/analisis/fechas-limite-microsoft-2027/",
+    "en": "https://consolaabierta.com/en/analysis/microsoft-deadlines-2027/"
+   },
+   "source": "https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2027"
   },
   {
    "date": "2027-04-01",
@@ -341,6 +361,16 @@
     "es": "https://consolaabierta.com/es/analisis/entra-connect-sync-abril-2027/",
     "en": "https://consolaabierta.com/en/analysis/entra-connect-sync-april-2027/"
    }
+  },
+  {
+   "date": "2027-04-13",
+   "es": "Fin de soporte de Visual Studio 2017.",
+   "en": "End of support for Visual Studio 2017.",
+   "guide": {
+    "es": "https://consolaabierta.com/es/analisis/fechas-limite-microsoft-2027/",
+    "en": "https://consolaabierta.com/en/analysis/microsoft-deadlines-2027/"
+   },
+   "source": "https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2027"
   },
   {
    "date": "2027-05",
@@ -370,6 +400,16 @@
    }
   },
   {
+   "date": "2027-07-12",
+   "es": "Terminan los parches de pago (ESU) de SQL Server 2014.",
+   "en": "Paid patches (ESU) for SQL Server 2014 end.",
+   "guide": {
+    "es": "https://consolaabierta.com/es/analisis/fechas-limite-microsoft-2027/",
+    "en": "https://consolaabierta.com/en/analysis/microsoft-deadlines-2027/"
+   },
+   "source": "https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2027"
+  },
+  {
    "date": "2027-10-12",
    "es": "Fin de soporte de SQL Server 2017.",
    "en": "End of support for SQL Server 2017.",
@@ -377,6 +417,388 @@
     "es": "https://consolaabierta.com/es/analisis/fechas-limite-microsoft-2027/",
     "en": "https://consolaabierta.com/en/analysis/microsoft-deadlines-2027/"
    }
+  },
+  {
+   "date": "2027-10-12",
+   "es": "Fin de soporte de Windows 11 24H2 Enterprise y Education, y de Windows 11 25H2 Home y Pro.",
+   "en": "End of support for Windows 11 24H2 Enterprise and Education, and Windows 11 25H2 Home and Pro.",
+   "guide": {
+    "es": "https://consolaabierta.com/es/analisis/fechas-limite-microsoft-2027/",
+    "en": "https://consolaabierta.com/en/analysis/microsoft-deadlines-2027/"
+   },
+   "source": "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information"
   }
- ]
+ ],
+ "windowsClient": [
+  {
+   "id": "w11-26h2",
+   "name": "Windows 11 26H2",
+   "os": 11,
+   "release": "26H2",
+   "build": 26300,
+   "endPro": "2028-10-10",
+   "end": "2029-10-09",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-11-enterprise-and-education",
+   "sourcePro": "https://learn.microsoft.com/en-us/lifecycle/products/windows-11-home-and-pro",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   }
+  },
+  {
+   "id": "w11-26h1",
+   "name": "Windows 11 26H1",
+   "os": 11,
+   "release": "26H1",
+   "build": 28000,
+   "endPro": "2028-03-14",
+   "end": "2029-03-13",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-11-enterprise-and-education",
+   "sourcePro": "https://learn.microsoft.com/en-us/lifecycle/products/windows-11-home-and-pro",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   }
+  },
+  {
+   "id": "w11-25h2",
+   "name": "Windows 11 25H2",
+   "os": 11,
+   "release": "25H2",
+   "build": 26200,
+   "endPro": "2027-10-12",
+   "end": "2028-10-10",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-11-enterprise-and-education",
+   "sourcePro": "https://learn.microsoft.com/en-us/lifecycle/products/windows-11-home-and-pro",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   }
+  },
+  {
+   "id": "w11-24h2",
+   "name": "Windows 11 24H2",
+   "os": 11,
+   "release": "24H2",
+   "build": 26100,
+   "endPro": "2026-10-13",
+   "end": "2027-10-12",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-11-enterprise-and-education",
+   "sourcePro": "https://learn.microsoft.com/en-us/lifecycle/products/windows-11-home-and-pro",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   }
+  },
+  {
+   "id": "w11-23h2",
+   "name": "Windows 11 23H2",
+   "os": 11,
+   "release": "23H2",
+   "build": 22631,
+   "endPro": "2025-11-11",
+   "end": "2026-11-10",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-11-enterprise-and-education",
+   "sourcePro": "https://learn.microsoft.com/en-us/lifecycle/products/windows-11-home-and-pro",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   }
+  },
+  {
+   "id": "w11-22h2",
+   "name": "Windows 11 22H2",
+   "os": 11,
+   "release": "22H2",
+   "build": 22621,
+   "endPro": "2024-10-08",
+   "end": "2025-10-14",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-11-enterprise-and-education",
+   "sourcePro": "https://learn.microsoft.com/en-us/lifecycle/products/windows-11-home-and-pro",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   }
+  },
+  {
+   "id": "w11-21h2",
+   "name": "Windows 11 21H2",
+   "os": 11,
+   "release": "21H2",
+   "build": 22000,
+   "endPro": "2023-10-10",
+   "end": "2024-10-08",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-11-enterprise-and-education",
+   "sourcePro": "https://learn.microsoft.com/en-us/lifecycle/products/windows-11-home-and-pro",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   }
+  },
+  {
+   "id": "w11-ltsc2024",
+   "name": "Windows 11 Enterprise LTSC 2024",
+   "os": 11,
+   "ltsc": "2024",
+   "build": 26100,
+   "end": "2029-10-09",
+   "endIot": "2034-10-10",
+   "source": "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   }
+  },
+  {
+   "id": "w10-22h2",
+   "name": "Windows 10 22H2",
+   "os": 10,
+   "release": "22H2",
+   "build": 19045,
+   "end": "2025-10-14",
+   "esuEnd": "2028-10-10",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-10-enterprise-and-education",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   }
+  },
+  {
+   "id": "w10-ltsc2021",
+   "name": "Windows 10 Enterprise LTSC 2021",
+   "os": 10,
+   "ltsc": "2021",
+   "build": 19044,
+   "end": "2027-01-12",
+   "esuEnd": "2030-01-08",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-10-enterprise-ltsc-2021",
+   "guide": {
+    "es": "https://consolaabierta.com/es/analisis/fechas-limite-microsoft-2027/",
+    "en": "https://consolaabierta.com/en/analysis/microsoft-deadlines-2027/"
+   },
+   "endIot": "2032-01-13"
+  },
+  {
+   "id": "w10-ltsc2019",
+   "name": "Windows 10 Enterprise LTSC 2019",
+   "os": 10,
+   "ltsc": "2019",
+   "build": 17763,
+   "end": "2029-01-09",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-10-enterprise-ltsc-2019",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   }
+  },
+  {
+   "id": "w10-ltsb2016",
+   "name": "Windows 10 Enterprise LTSB 2016",
+   "os": 10,
+   "ltsc": "2016",
+   "build": 14393,
+   "end": "2026-10-13",
+   "esuEnd": "2029-10-09",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-10-2016-ltsb",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   }
+  }
+ ],
+ "products": [
+  {
+   "id": "exse",
+   "name": "Exchange Server SE",
+   "match": "exchange[\\s-]*(?:server[\\s-]*)?(?:se\\b|subscription)",
+   "end": null,
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/exchange-server-subscription-edition",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   }
+  },
+  {
+   "id": "ex2019",
+   "name": "Exchange Server 2019",
+   "match": "exchange[\\s-]*(?:server[\\s-]*)?2019\\b",
+   "end": "2025-10-14",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/exchange-server-2019",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   },
+   "esuEnd": "2026-10-31"
+  },
+  {
+   "id": "ex2016",
+   "name": "Exchange Server 2016",
+   "match": "exchange[\\s-]*(?:server[\\s-]*)?2016\\b",
+   "end": "2025-10-14",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/exchange-server-2016",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   },
+   "esuEnd": "2026-10-31"
+  },
+  {
+   "id": "spse",
+   "name": "SharePoint Server SE",
+   "match": "share[\\s-]*point[\\s-]*(?:server[\\s-]*)?(?:se\\b|subscription)",
+   "end": null,
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/sharepoint-server-subscription-edition",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   }
+  },
+  {
+   "id": "sp2019",
+   "name": "SharePoint Server 2019",
+   "match": "share[\\s-]*point[\\s-]*(?:server[\\s-]*)?2019\\b",
+   "end": "2026-07-14",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/sharepoint-server-2019",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   }
+  },
+  {
+   "id": "sp2016",
+   "name": "SharePoint Server 2016",
+   "match": "share[\\s-]*point[\\s-]*(?:server[\\s-]*)?2016\\b",
+   "end": "2026-07-14",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/sharepoint-server-2016",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   }
+  },
+  {
+   "id": "sc2025",
+   "name": "System Center 2025",
+   "match": "(?:system[\\s-]*center|sc(?:om|vmm|dpm|orch|sm))[\\s-]*(?:[a-z ]{0,30})?2025\\b",
+   "end": "2035-01-09",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/system-center-2025-operations-manager",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   }
+  },
+  {
+   "id": "sc2022",
+   "name": "System Center 2022",
+   "match": "(?:system[\\s-]*center|sc(?:om|vmm|dpm|orch|sm))[\\s-]*(?:[a-z ]{0,30})?2022\\b",
+   "end": "2032-04-13",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/system-center-2022-operations-manager",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   }
+  },
+  {
+   "id": "sc2019",
+   "name": "System Center 2019",
+   "match": "(?:system[\\s-]*center|sc(?:om|vmm|dpm|orch|sm))[\\s-]*(?:[a-z ]{0,30})?2019\\b",
+   "end": "2029-04-09",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/system-center-2019-operations-manager",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   }
+  },
+  {
+   "id": "sc2016",
+   "name": "System Center 2016",
+   "match": "(?:system[\\s-]*center|sc(?:om|vmm|dpm|orch|sm))[\\s-]*(?:[a-z ]{0,30})?2016\\b",
+   "end": "2027-01-11",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/system-center-2016-operations-manager",
+   "guide": {
+    "es": "https://consolaabierta.com/es/analisis/fechas-limite-microsoft-2027/",
+    "en": "https://consolaabierta.com/en/analysis/microsoft-deadlines-2027/"
+   }
+  },
+  {
+   "id": "off2024",
+   "name": "Office LTSC 2024",
+   "match": "office[\\s-]*ltsc[\\s-]*2024\\b",
+   "end": "2029-10-09",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/office-ltsc-2024",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   }
+  },
+  {
+   "id": "offl2021",
+   "name": "Office LTSC 2021",
+   "match": "office[\\s-]*ltsc[\\s-]*(?:[a-z ]{0,30})?2021\\b",
+   "end": "2026-10-13",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/office-ltsc-2021",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   }
+  },
+  {
+   "id": "off2021",
+   "name": "Office 2021",
+   "match": "office(?![\\s-]*ltsc)[\\s-]*(?:[a-z&]{1,20}[\\s-]+){0,4}2021\\b",
+   "end": "2026-10-13",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/office-2021",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   }
+  },
+  {
+   "id": "biztalk2016",
+   "name": "BizTalk Server 2016",
+   "match": "biztalk[\\s-]*(?:server[\\s-]*)?2016\\b",
+   "end": "2027-01-11",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2027",
+   "guide": {
+    "es": "https://consolaabierta.com/es/analisis/fechas-limite-microsoft-2027/",
+    "en": "https://consolaabierta.com/en/analysis/microsoft-deadlines-2027/"
+   }
+  },
+  {
+   "id": "tfs2017",
+   "name": "Team Foundation Server 2017",
+   "match": "(?:team[\\s-]*foundation[\\s-]*server|tfs)[\\s-]*2017\\b",
+   "end": "2027-01-11",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2027",
+   "guide": {
+    "es": "https://consolaabierta.com/es/analisis/fechas-limite-microsoft-2027/",
+    "en": "https://consolaabierta.com/en/analysis/microsoft-deadlines-2027/"
+   }
+  },
+  {
+   "id": "vs2017",
+   "name": "Visual Studio 2017",
+   "match": "visual[\\s-]*studio[\\s-]*(?:[a-z]{0,20}[\\s-]*)?2017\\b",
+   "end": "2027-04-13",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2027",
+   "guide": {
+    "es": "https://consolaabierta.com/es/analisis/fechas-limite-microsoft-2027/",
+    "en": "https://consolaabierta.com/en/analysis/microsoft-deadlines-2027/"
+   }
+  },
+  {
+   "id": "netfx462",
+   "name": ".NET Framework 4.6.2",
+   "match": "\\.net[\\s-]*framework[\\s:v-]*4\\.6\\.2\\b",
+   "end": "2027-01-12",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2027",
+   "guide": {
+    "es": "https://consolaabierta.com/es/analisis/fechas-limite-microsoft-2027/",
+    "en": "https://consolaabierta.com/en/analysis/microsoft-deadlines-2027/"
+   }
+  }
+ ],
+ "calendar": {
+  "es": "https://consolaabierta.com/assets/resources/fechas-limite-microsoft-2027.ics",
+  "en": "https://consolaabierta.com/assets/resources/microsoft-deadlines-2027.ics"
+ }
 }

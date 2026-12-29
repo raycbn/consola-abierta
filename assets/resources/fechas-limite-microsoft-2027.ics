@@ -118,4 +118,90 @@ TRIGGER:-P30D
 DESCRIPTION:Fin de soporte: SQL Server 2017
 END:VALARM
 END:VEVENT
+BEGIN:VEVENT
+UID:microsoft-deadlines-2027-0111-b@consolaabierta.com
+DTSTAMP:20261229T120000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:Fin de soporte de System Center 2016\, BizTalk Server 2016 y Team
+  Foundation Server 2017
+URL:https://consolaabierta.com/es/analisis/fechas-limite-microsoft-2027/
+DESCRIPTION:https://learn.microsoft.com/en-us/lifecycle/end-of-support/en
+ d-of-support-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P30D
+DESCRIPTION:Fin de soporte de System Center 2016\, BizTalk Server 2016 y 
+ Team Foundation Server 2017
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:microsoft-deadlines-2027-0112-b@consolaabierta.com
+DTSTAMP:20261229T120000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:Fin de soporte de Windows 10 Enterprise LTSC 2021 y .NET Framewor
+ k 4.6.2. La edición IoT de LTSC 2021 sigue
+URL:https://consolaabierta.com/es/analisis/fechas-limite-microsoft-2027/
+DESCRIPTION:https://learn.microsoft.com/en-us/lifecycle/end-of-support/en
+ d-of-support-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P30D
+DESCRIPTION:Fin de soporte de Windows 10 Enterprise LTSC 2021 y .NET Fram
+ ework 4.6.2. La edición IoT de LTSC 2021 sigue
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:microsoft-deadlines-2027-0413-b@consolaabierta.com
+DTSTAMP:20261229T120000Z
+DTSTART;VALUE=DATE:20270413
+DTEND;VALUE=DATE:20270414
+SUMMARY:Fin de soporte de Visual Studio 2017
+URL:https://consolaabierta.com/es/analisis/fechas-limite-microsoft-2027/
+DESCRIPTION:https://learn.microsoft.com/en-us/lifecycle/end-of-support/en
+ d-of-support-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P30D
+DESCRIPTION:Fin de soporte de Visual Studio 2017
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:microsoft-deadlines-2027-0712-b@consolaabierta.com
+DTSTAMP:20261229T120000Z
+DTSTART;VALUE=DATE:20270712
+DTEND;VALUE=DATE:20270713
+SUMMARY:Terminan los parches de pago (ESU) de SQL Server 2014
+URL:https://consolaabierta.com/es/analisis/fechas-limite-microsoft-2027/
+DESCRIPTION:https://learn.microsoft.com/en-us/lifecycle/end-of-support/en
+ d-of-support-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P30D
+DESCRIPTION:Terminan los parches de pago (ESU) de SQL Server 2014
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:microsoft-deadlines-2027-1012-b@consolaabierta.com
+DTSTAMP:20261229T120000Z
+DTSTART;VALUE=DATE:20271012
+DTEND;VALUE=DATE:20271013
+SUMMARY:Fin de soporte de Windows 11 24H2 Enterprise y Education\, y de W
+ indows 11 25H2 Home y Pro
+URL:https://consolaabierta.com/es/analisis/fechas-limite-microsoft-2027/
+DESCRIPTION:https://learn.microsoft.com/en-us/windows/release-health/wind
+ ows11-release-information
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P30D
+DESCRIPTION:Fin de soporte de Windows 11 24H2 Enterprise y Education\, y 
+ de Windows 11 25H2 Home y Pro
+END:VALARM
+END:VEVENT
 END:VCALENDAR

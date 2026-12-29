@@ -60,7 +60,7 @@ jobs:
           mkdir _site
           tar -c --anchored --exclude='./_site' --exclude='./.git' --exclude='./.github' --exclude='./.gitignore' \
             --exclude='./README.md' --exclude='./DEPLOY_GITHUB_PAGES.md' --exclude='./EDITORIAL_STANDARD.md' \
-            --exclude='./validate-*.cjs' --exclude='./build-*.py' --exclude='./watch-*.py' --exclude='./ping-*.py' --exclude='./content' --exclude='./connector' --exclude='./*/__pycache__' . | tar -x -C _site
+            --exclude='./validate-*.cjs' --exclude='./build-*.py' --exclude='./watch-*.py' --exclude='./ping-*.py' --exclude='./content' --exclude='./connector' --exclude='./plugins' --exclude='./.claude-plugin' --exclude='./*/__pycache__' . | tar -x -C _site
           test -f _site/index.html && test -f _site/CNAME
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

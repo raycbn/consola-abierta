@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.consolaabierta/support-dates",
-  "title": "Consola Abierta: support dates",
-  "description": "Checked support and 2027 deadline dates for Windows Server, SQL Server and PowerShell.",
-  "version": "1.0.0",
+  "title": "Consola Abierta",
+  "description": "Support dates, 2027 deadlines and tested guides for Windows Server, SQL Server and Exchange.",
+  "version": "1.1.0",
   "websiteUrl": "https://consolaabierta.com/en/ai-connector/",
   "repository": { "url": "https://github.com/raycbn/consola-abierta", "source": "github" },
   "icons": [{ "src": "https://consolaabierta.com/assets/logo.png", "mimeType": "image/png", "sizes": ["512x512"] }],

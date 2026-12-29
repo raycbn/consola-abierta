@@ -27,6 +27,17 @@ next: Start here | Windows Server 2016 out of support | /en/analysis/windows-ser
 | 12 October | SQL Server 2017 support ends | You have SQL Server 2017 instances | [See the official page](https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2017) |
 [Download the dates for your calendar (.ics)](/assets/resources/microsoft-deadlines-2027.ics). It works with Outlook, Google Calendar and Apple. Each date reminds you 30 days ahead.
 
+## Other products that end in 2027 {#others | Other products}
+Nothing stops that day: they no longer get patches.
+| Date | End of support |
+|---|---|
+| 11 January | System Center 2016, BizTalk Server 2016 and Team Foundation Server 2017 |
+| 12 January | Windows 10 Enterprise LTSC 2021 and .NET Framework 4.6.2 |
+| 13 April | Visual Studio 2017 |
+| 12 July | Paid patches (ESU) for SQL Server 2014 |
+| 12 October | Windows 11 24H2 Enterprise and Education, and Windows 11 25H2 Home and Pro |
+The IoT Enterprise edition of LTSC 2021 stays supported until 2032. All the dates are in [Microsoft's 2027 list](https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2027) and in the [Windows 11 release information](https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information).
+
 ## What already expired in 2026 {#past | Already expired}
 If any of these is still pending, it comes before the whole calendar:
 - **PowerShell 7.4 and 7.5** went out of support on 10 November. The target is [7.6 LTS](/en/analysis/powershell-7-6-enterprise-migration/).
