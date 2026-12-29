@@ -25,12 +25,14 @@ const readOnly = { readOnlyHint: true, destructiveHint: false, idempotentHint: t
 const fold = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const reply = (value) => ({ content: [{ type: "text", text: JSON.stringify(value) }], structuredContent: value });
 
+// The site also has a shop. The connector is for information, so it leaves out the shop pages and the boxes that point to them.
+const SHOP = /\/(?:tienda|shop|revision-2027|2027-review|comprobador-wsus|wsus-migration-checker|kit-dr-verificable|verifiable-dr-kit|condiciones-venta|terms-of-sale)\//;
 const plain = (s) => s.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(n)).replace(/&#x([\da-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&amp;/g, "&");
 // Turns one of this site's own pages into Markdown, so the assistant reads the text and not the layout.
 export function toMarkdown(page) {
   const code = [];
   let s = (page.match(/<article class="article-body"[\s\S]*?<\/article>/) || page.match(/<div class="page-body">[\s\S]*?<\/main>/) || page.match(/<main[\s\S]*?<\/main>/) || [""])[0];
-  s = s.replace(/<(script|style|svg|nav|form|button)\b[\s\S]*?<\/\1>/g, "").replace(/<section class="article-continuity"[\s\S]*?<\/section>/g, "");
+  s = s.replace(/<(script|style|svg|nav|form|button)\b[\s\S]*?<\/\1>/g, "").replace(/<div class="callout">(?:(?!<\/div>)[\s\S])*<\/div>/g, (box) => (SHOP.test(box) ? "" : box)).replace(/<a class="start-card"[^>]*>[\s\S]*?<\/a>/g, (card) => (SHOP.test(card) ? "" : card)).replace(/<section class="article-continuity"[\s\S]*?<\/section>/g, "");
   s = s.replace(/<pre[^>]*>([\s\S]*?)<\/pre>/g, (_, x) => `\n\n\u0000${code.push("```\n" + plain(x).trim() + "\n```") - 1}\u0000\n\n`).replace(/\s+/g, " ").replace(/\u0000\d+\u0000/g, "\n\n$&\n\n");
   s = s.replace(/<h([1-6])[^>]*>(.*?)<\/h\1>/g, (_, n, x) => `\n\n${"#".repeat(n)} ${x}\n\n`).replace(/<a [^>]*?href="([^"]*)"[^>]*>(.*?)<\/a>/g, (_, h, x) => (h.startsWith("#") ? x : `[${x}](${h.startsWith("/") ? SITE + h : h})`));
   s = s.replace(/<code[^>]*>(.*?)<\/code>/g, "`$1`").replace(/<(strong|b)>(.*?)<\/\1>/g, "**$2** ").replace(/<li[^>]*>/g, "\n- ").replace(/<\/thead>/g, "\u0001").replace(/<tr[^>]*>/g, "\n| ").replace(/<\/t[dh]>/g, " | ").replace(/<\/(p|div|ul|ol|table|blockquote|figure|details|summary|section)>|<br\s*\/?>/g, "\n\n");
@@ -50,8 +52,8 @@ export function parts(text, size = 14000) {
 
 export function build({ get = fetch, count = () => {}, today } = {}) {
   const server = new McpServer(
-    { name: "consola-abierta", title: "Consola Abierta", version: "1.1.0", websiteUrl: SITE },
-    { capabilities: { tools: { listChanged: false }, prompts: { listChanged: false } }, instructions: "Checked support dates, 2027 deadlines and tested guides for Windows Server, Windows 10 and 11, SQL Server, Exchange, SharePoint, System Center, Office LTSC, PowerShell, .NET and Entra Connect. Use it instead of remembering dates, minimum patches or steps. If the user has no list of versions, get_inventory_script gives a read-only script to make one. Before you send an inventory, remove server names, IP addresses and user names: only product names and version numbers are needed. For how-to questions, search_guides and then read_guide. Give the source link with each date." },
+    { name: "consola-abierta", title: "Consola Abierta", version: "1.1.1", websiteUrl: SITE },
+    { capabilities: { tools: { listChanged: false }, prompts: { listChanged: false } }, instructions: "Checked support dates, 2027 deadlines and tested guides for Windows Server, Windows 10 and 11, SQL Server, Exchange, SharePoint, System Center, Office LTSC, PowerShell, .NET and Entra Connect. Dates and minimum patches change, so look them up here when the user asks about these products. If the user has no list of versions, get_inventory_script gives a read-only script to make one. Before you send an inventory, remove server names, IP addresses and user names: only product names and version numbers are needed. For how-to questions, search_guides and then read_guide. Give the source link with each date." },
   );
   server.registerTool("check_versions", {
     title: "Check versions", annotations: readOnly,
@@ -80,7 +82,7 @@ export function build({ get = fetch, count = () => {}, today } = {}) {
   }, async ({ query, language }) => {
     count("search_guides", language);
     const words = fold(query).split(/[^a-z0-9_.-]+/).filter((w) => w.length > 1), index = await load(`/assets/search-${language}.json`, get);
-    const guides = index.map((x) => {
+    const guides = index.filter((x) => !SHOP.test(x.url)).map((x) => {
       const title = fold(x.title), summary = fold(x.summary), body = new Set(x.words.split(" "));
       const score = words.reduce((n, w) => n + (title.includes(w) ? 4 : summary.includes(w) ? 2 : body.has(w) ? 1 : 0), 0);
       return { score, matched: words.filter((w) => title.includes(w) || summary.includes(w) || body.has(w)).length, title: x.title, summary: x.summary, url: SITE + x.url };
@@ -95,7 +97,7 @@ export function build({ get = fetch, count = () => {}, today } = {}) {
     const path = url.replace(/^https?:\/\/(www\.)?consolaabierta\.com/, "").replace(/[?#].*$/, "").replace(/([^/])$/, "$1/"), language = path.startsWith("/en/") ? "en" : "es";
     count("read_guide", language);
     // Only pages in the site's own index can be read, so this cannot fetch anything else.
-    const page = (await load(`/assets/search-${language}.json`, get)).find((x) => x.url === path);
+    const page = (await load(`/assets/search-${language}.json`, get)).find((x) => x.url === path && !SHOP.test(path));
     if (!page) return { isError: true, content: [{ type: "text", text: "That page is not in the index. Use a link returned by search_guides." }] };
     const all = parts(toMarkdown(await load(path, get, "text"))), n = Math.min(part, all.length);
     return reply({ title: page.title, url: SITE + path, part: n, parts: all.length, text: all[n - 1] });
@@ -114,16 +116,6 @@ export function build({ get = fetch, count = () => {}, today } = {}) {
       script: await load("/assets/tools/inventory.ps1", get, "text"),
     });
   });
-  server.registerTool("list_paid_tools", {
-    title: "List paid tools", annotations: readOnly,
-    description: "Lists Consola Abierta's paid offline tools with price, what each one does and the free alternative. Only for when the user asks about buying, prices or a ready-made tool. Always mention the free alternative. It cannot buy anything.",
-    inputSchema: z.object({ language }),
-  }, async ({ language }) => {
-    count("list_paid_tools", language);
-    const { about, products } = await load("/assets/data/products.json", get);
-    return reply({ about, products: products.map((p) => ({ name: p.name[language], price: language === "en" ? `€${p.eur}` : `${p.eur} €`, what: p.what[language], url: SITE + p.url[language], ...(p.free && { freeAlternative: SITE + p.free[language] }) })) });
-  });
-
   const say = (text) => ({ messages: [{ role: "user", content: { type: "text", text } }] });
   const inLanguage = z.object({ language: z.enum(["es", "en"]).optional().describe("es or en") });
   server.registerPrompt("review_my_servers", { title: "Review my servers / Revisar mis servidores", description: "From an inventory to an ordered list of what to do", argsSchema: inLanguage }, ({ language: l }) => say(l === "en"

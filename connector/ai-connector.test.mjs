@@ -17,7 +17,7 @@ before(async () => {
 });
 after(() => server?.close());
 const flow = async (c) => {
-  const { tools } = await c.listTools(); assert.deepEqual(tools.map((t) => t.name).sort(), ["check_versions", "get_inventory_script", "list_deadlines", "list_paid_tools", "read_guide", "search_guides"]); assert.ok(tools.every((t) => t.annotations.readOnlyHint));
+  const { tools } = await c.listTools(); assert.deepEqual(tools.map((t) => t.name).sort(), ["check_versions", "get_inventory_script", "list_deadlines", "read_guide", "search_guides"]); assert.ok(tools.every((t) => t.annotations.readOnlyHint));
   const r = await c.callTool({ name: "check_versions", arguments: { versions: "Windows Server 2019 10.0.17763.8000\nSQL Server 2016", language: "es" } });
   assert.deepEqual(r.structuredContent.results.map((x) => x.product), ["SQL Server 2016", "Windows Server 2019"]); assert.match(r.structuredContent.results[1].notes.join(), /17763\.9020/);
   const d = await c.callTool({ name: "list_deadlines", arguments: {} }); assert.ok(d.structuredContent.deadlines.some((x) => x.date === "2027-05")); assert.match(d.structuredContent.calendarFile, /\.ics$/);
@@ -25,7 +25,8 @@ const flow = async (c) => {
   const r1 = (await c.callTool({ name: "read_guide", arguments: { url: g.structuredContent.guides[0].url } })).structuredContent; assert.equal(r1.part, 1); assert.match(r1.text, /^## /m); assert.doesNotMatch(r1.text, /<\/(p|div|td|li|pre|code)>/);
   for (const url of ["https://example.com/", "/../etc/passwd", "http://169.254.169.254/latest/", "https://consolaabierta.com.evil.test/es/versiones/", "//evil.test/es/versiones/"]) assert.ok((await c.callTool({ name: "read_guide", arguments: { url } })).isError, url);
   assert.match((await c.callTool({ name: "get_inventory_script", arguments: { language: "en" } })).structuredContent.script, /param\(\[string\[\]\]\$ComputerName/);
-  const paid = (await c.callTool({ name: "list_paid_tools", arguments: { language: "en" } })).structuredContent.products; assert.equal(paid.length, 5); assert.ok(paid.every((x) => /^€\d+$/.test(x.price)));
+  for (const [query, language] of [["tienda revisión 2027 servidores", "es"], ["shop wsus migration checker", "en"]]) assert.ok((await c.callTool({ name: "search_guides", arguments: { query, language } })).structuredContent.guides.every((x) => !/tienda|shop|revision-2027|comprobador-wsus|migration-checker/.test(x.url)));
+  assert.ok((await c.callTool({ name: "read_guide", arguments: { url: "https://consolaabierta.com/es/tienda/" } })).isError);
   const { prompts } = await c.listPrompts(); assert.deepEqual(prompts.map((x) => x.name).sort(), ["plan_2027", "review_my_servers"]);
   assert.match((await c.getPrompt({ name: "plan_2027", arguments: { language: "en" } })).messages[0].content.text, /month-by-month/);
   const bad = await c.callTool({ name: "check_versions", arguments: { versions: "" } }).catch((e) => ({ isError: true, e })); assert.ok(bad.isError);
@@ -41,11 +42,8 @@ if (!URLX) test("only the tool and language are counted", () => assert.ok(counte
 if (!URLX) test("every page of the site turns into clean Markdown", () => {
   for (const l of ["es", "en"]) for (const { url } of JSON.parse(readFileSync(`${W}/assets/search-${l}.json`))) {
     const page = readFileSync(`${W}${url}index.html`, "utf8"), md = toMarkdown(page), all = parts(md);
-    assert.ok(md.length > 400, url + " is too short"); assert.doesNotMatch(md, /<\/(p|div|td|li|pre|code|h2|span|strong)>|\u0000|\u0001/, url); assert.ok(all.every((x) => x.length < 22000), url); assert.equal((md.match(/^```$/gm) || []).length % 2, 0, url);
+    if (/\/(tienda|shop|revision-2027|2027-review|comprobador-wsus|wsus-migration-checker|kit-dr-verificable|verifiable-dr-kit|condiciones-venta|terms-of-sale)\//.test(url)) continue;
+    assert.ok(md.length > 400, url + " is too short"); assert.doesNotMatch(md, /\(?(?:39|49|99|199) €\)?|€(?:39|49|99|199)\b/, url + " shows a shop price"); assert.doesNotMatch(md, /<\/(p|div|td|li|pre|code|h2|span|strong)>|\u0000|\u0001/, url); assert.ok(all.every((x) => x.length < 22000), url); assert.equal((md.match(/^```$/gm) || []).length % 2, 0, url);
     assert.equal(all.join("\n\n"), md, url);
   }
-});
-if (!URLX) test("prices and links match the shop", () => {
-  const { products } = JSON.parse(readFileSync(W + "/assets/data/products.json"));
-  for (const [l, shop] of [["es", "es/tienda"], ["en", "en/shop"]]) { const page = readFileSync(`${W}/${shop}/index.html`, "utf8").replace(/&nbsp;|\u00a0/g, " "); for (const p of products) { assert.ok(page.includes(l === "en" ? `€${p.eur}` : `${p.eur} €`), `${p.id} ${l}`); for (const u of [p.url[l], p.free?.[l]].filter(Boolean)) readFileSync(`${W}${u}index.html`); } }
 });
