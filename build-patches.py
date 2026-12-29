@@ -179,6 +179,8 @@ def wrap(lang, dst, meta, content, modified):
     for l in SRC:
         head = head.replace(f"/{SRC[l]}/", f"/{dst[l]}/")
     head = re.sub(r'"dateModified": "[^"]*"', f'"dateModified": "{modified}"', head)
+    own = f"assets/og/tools/{dst[lang].replace('/', '-')}.png"  # drawn by build-og.py
+    head = re.sub(r"https://consolaabierta\.com/assets/og/[\w./-]+\.png", f"https://consolaabierta.com/{own if (ROOT / own).exists() else 'assets/og/og-default.png'}", head)
     return head + f'<div class="page-body">\n{content}\n</div>\n' + tail
 
 
