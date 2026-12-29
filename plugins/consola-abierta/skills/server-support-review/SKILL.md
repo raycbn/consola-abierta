@@ -1,0 +1,19 @@
+---
+name: server-support-review
+description: Review which Microsoft servers and products are out of support or have a 2027 deadline, and turn the result into an ordered plan. Use for questions about end of support, minimum patches, Windows Update certificates, NTLM signing, or an inventory of Windows Server, SQL Server, Exchange, PowerShell or Entra Connect versions.
+---
+
+# Server support review
+
+Answer in the user's language. Take every date and minimum patch from the `consola-abierta` tools, not from memory.
+
+1. **Get the versions.** If the user has a list, use it. If not, call `get_inventory_script`, show the script and explain how to run it. Run it yourself only if the user asks and you are on their machine.
+2. **Clean the list.** Send only product names and version numbers. Leave out server names, IP addresses and user names. Keep any mapping from line to server in the conversation.
+3. **Check it** with `check_versions`. Tell the user about every line in `notRecognised`: it was not checked, which does not mean it is fine.
+4. **Add the deadlines** that touch these products with `list_deadlines`. Leave out the ones that do not apply.
+5. **Read before you advise.** For each problem, open its guide with `read_guide`. Use the commands from the guide, not similar ones.
+6. **Write the plan**, ordered by date: what stops working, on which line of the list, the first step, the check that proves it is done, and the source link.
+
+Say what the review cannot see: paid patches (ESU) the user may have bought, whether a server updates through WSUS, and what runs on each server. A date without a day (for example, May 2027) stays without a day.
+
+Do not change anything on a server during the review.

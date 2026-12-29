@@ -1,0 +1,27 @@
+name: Inventory script lab
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: [assets/tools/inventory.ps1, labs/inventory/**]
+permissions:
+  contents: read
+jobs:
+  lab:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test the inventory script in Windows PowerShell 5.1
+        shell: powershell
+        run: ./labs/inventory/lab.ps1
+      - name: Read its output with the version checker
+        shell: bash
+        run: |
+          node --input-type=module -e '
+          import { readFileSync } from "node:fs"; import { checkVersions } from "./assets/tools/check-versions.js";
+          const r = checkVersions(readFileSync("labs/inventory/out.txt", "utf8").replace(/^\uFEFF/, ""), JSON.parse(readFileSync("assets/data/support-dates.json", "utf8")), { language: "en" });
+          console.log(JSON.stringify(r, null, 1)); if (r.results[0] === undefined || !r.results.some((x) => /Windows Server/.test(x.product))) process.exit(1);'

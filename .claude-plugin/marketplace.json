@@ -1,0 +1,14 @@
+{
+  "name": "consola-abierta",
+  "description": "Tools from consolaabierta.com for people who run Microsoft servers",
+  "owner": {
+    "name": "Consola Abierta"
+  },
+  "plugins": [
+    {
+      "name": "consola-abierta",
+      "source": "./plugins/consola-abierta",
+      "description": "Checked support dates, 2027 deadlines and tested guides for Windows Server, SQL Server and Exchange"
+    }
+  ]
+}
