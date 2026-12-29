@@ -3,7 +3,8 @@
 set -euo pipefail
 systemctl stop smbd nmbd winbind samba-ad-dc 2>/dev/null || true
 rm -f /etc/samba/smb.conf
-samba-tool domain provision --realm=LAB.TEST --domain=LAB --adminpass="$(openssl rand -base64 18)aA1!" --server-role=dc --dns-backend=NONE >/dev/null 2>&1
+PASS="$(openssl rand -hex 16)aA1"
+samba-tool domain provision --realm=LAB.TEST --domain=LAB --adminpass="$PASS" --server-role=dc --dns-backend=NONE >/dev/null 2>&1
 DB=/var/lib/samba/private/sam.ldb
 stamp() { python3 -c "import time; print(int((time.time() - $1*86400 + 11644473600) * 10**7))"; }
 add() { # name, os, days since last logon, disabled
@@ -21,7 +22,12 @@ add CLU1 "Windows Server 2022 Datacenter" 1
 printf 'dn: CN=CLU1,CN=Computers,DC=lab,DC=test\nchangetype: modify\nadd: servicePrincipalName\nservicePrincipalName: MSClusterVirtualServer/clu1.lab.test\n' | ldbmodify -H "$DB" --relax >/dev/null
 FILTER=$(grep -oP 'DirectorySearcher\(\$root, "\K[^"]+' "$(dirname "$0")/../../assets/tools/inventory.ps1" | sed "s/\\\$since/$(stamp 60)/")
 echo "$FILTER"
-FOUND=$(ldbsearch -H "$DB" "$FILTER" dNSHostName | grep -oP '^dNSHostName: \K.*' | sort | tr '\n' ' ')
+samba -D
+for _ in $(seq 20); do ldbsearch -H ldap://127.0.0.1 -U "administrator%$PASS" -s base -b "" >/dev/null 2>&1 && break; sleep 2; done
+ldbsearch -H "$DB" '(cn=SRV1)' operatingSystem objectCategory lastLogonTimestamp userAccountControl
+# Through LDAP, as Windows does.
+ldbsearch -H ldap://127.0.0.1 -U "administrator%$PASS" -b DC=lab,DC=test "$FILTER" dNSHostName > /tmp/found || { cat /tmp/found; exit 1; }
+FOUND=$(cat /tmp/found | { grep -oP '^dNSHostName: \K.*' || true; } | sort | tr '\n' ' ')
 echo "Found: $FOUND"
 [ "$FOUND" = "srv1.lab.test srv2.lab.test " ]
 echo "PASS only the two active servers"
