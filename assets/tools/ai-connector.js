@@ -26,7 +26,7 @@ const fold = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g,
 const reply = (value) => ({ content: [{ type: "text", text: JSON.stringify(value) }], structuredContent: value });
 
 // The site also has a shop. The connector is for information, so it leaves out the shop pages and the boxes that point to them.
-const SHOP = /\/(?:tienda|shop|revision-2027|2027-review|comprobador-wsus|wsus-migration-checker|kit-dr-verificable|verifiable-dr-kit|condiciones-venta|terms-of-sale)\//;
+const SHOP = /\/(?:tienda|shop|informe-exposicion|exposure-report|revision-2027|2027-review|comprobador-wsus|wsus-migration-checker|kit-dr-verificable|verifiable-dr-kit|condiciones-venta|terms-of-sale)\//;
 const plain = (s) => s.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(n)).replace(/&#x([\da-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&amp;/g, "&");
 // Turns one of this site's own pages into Markdown, so the assistant reads the text and not the layout.
 export function toMarkdown(page) {
