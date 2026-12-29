@@ -44,13 +44,12 @@ foreach ($role in $roles) {
     else { New-Finding $role[0] $role[1] 'Not installed' "Feature $name is $($features[$name])" }
 }
 
-# Windows Server 2028 needs UEFI. 1 = BIOS, 2 = UEFI.
-$firmware = (Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control' -Name PEFirmwareType -ErrorAction SilentlyContinue).PEFirmwareType
-switch ($firmware) {
-    1 { New-Finding 'Legacy BIOS boot' 'Removed' 'In use' 'This server boots in BIOS mode' }
-    2 { New-Finding 'Legacy BIOS boot' 'Removed' 'Not in use' 'This server boots with UEFI' }
-    default { New-Finding 'Legacy BIOS boot' 'Removed' 'Unknown' 'Firmware type could not be read' }
-}
+# Windows Server 2028 needs UEFI to start.
+$firmware = "$env:firmware_type"
+if (-not $firmware) { $firmware = "$((Get-ComputerInfo -Property BiosFirmwareType -ErrorAction SilentlyContinue).BiosFirmwareType)" }
+if ($firmware -match 'uefi') { New-Finding 'Legacy BIOS boot' 'Removed' 'Not in use' 'This server boots with UEFI' }
+elseif ($firmware -match 'legacy|bios') { New-Finding 'Legacy BIOS boot' 'Removed' 'In use' 'This server boots in BIOS mode' }
+else { New-Finding 'Legacy BIOS boot' 'Removed' 'Unknown' 'Firmware type could not be read' }
 
 # Scheduled tasks that call something on its way out.
 $patterns = [ordered]@{

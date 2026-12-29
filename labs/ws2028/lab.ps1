@@ -21,6 +21,8 @@ $r = & $s -ScriptPath $d
 $r | Format-Table -AutoSize -Wrap | Out-String -Width 200
 function Check($name, $ok) { if ($ok) { "PASS $name" } else { "FAIL $name"; $script:bad = 1 } }
 $bad = 0
+"firmware_type=$env:firmware_type  ComputerInfo=$((Get-ComputerInfo -Property BiosFirmwareType).BiosFirmwareType)"
+Check 'Firmware read' (@($r | Where-Object { $_.Item -eq 'Legacy BIOS boot' -and $_.Status -ne 'Unknown' }).Count -eq 1)
 Check 'WINS in use' (@($r | Where-Object { $_.Item -eq 'WINS' -and $_.Status -eq 'In use' }).Count -eq 1)
 Check 'VBScript task' (@($r | Where-Object { $_.Item -eq 'VBScript (scheduled task)' -and $_.Detail -eq '\LabVbs' }).Count -eq 1)
 Check 'PowerShell task' (@($r | Where-Object { $_.Item -like 'Windows PowerShell 5.1*' -and $_.Detail -eq '\LabPs' }).Count -eq 1)
@@ -36,13 +38,15 @@ $k = 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0'
 Get-ItemProperty $k | Select-Object ServerRequireNtlmSign, ClientAllowUnsignedNtlm | Format-List
 Get-WinEvent -ListLog 'Microsoft-Windows-NTLM/Operational' | Format-List LogName, IsEnabled, RecordCount
 Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System' | Format-List *Ntlm*
-$pw = 'L@b' + [guid]::NewGuid().ToString('N').Substring(0, 12)
+$pw = 'Aa1!' + [guid]::NewGuid().ToString('N').Substring(0, 8)
+$ErrorActionPreference = 'Continue'
+$start = Get-Date
 net user labuser $pw /add | Out-Null
 net localgroup Administrators labuser /add | Out-Null
 net use \\127.0.0.1\IPC$ /user:labuser $pw 2>&1
 Start-Sleep 3
 Get-WinEvent -LogName 'Microsoft-Windows-NTLM/Operational' -ErrorAction SilentlyContinue | Group-Object Id | Format-Table Count, Name
-Get-WinEvent -LogName 'Microsoft-Windows-NTLM/Operational' -ErrorAction SilentlyContinue | Where-Object Id -in 4022, 4023 | Select-Object -First 3 | ForEach-Object { "ID $($_.Id)"; $_.Message; $_.ToXml() }
+Get-WinEvent -FilterHashtable @{ LogName = 'Microsoft-Windows-NTLM/Operational'; Id = 4022, 4023; StartTime = $start } -ErrorAction SilentlyContinue | Select-Object -First 3 | ForEach-Object { "ID $($_.Id)"; $_.Message; $_.ToXml() }
 net use \\127.0.0.1\IPC$ /delete 2>&1
 net user labuser /delete | Out-Null
 
