@@ -62,6 +62,8 @@ Look above all where nobody looks: virtual machine templates, servers that are s
 It is not final. Download the cumulative update from the Microsoft Update Catalog, install it by hand or with your management tool, and the connection comes back.
 Windows Server 2016 is different: [it loses support on 12 January](/en/analysis/windows-server-2016-end-of-support/), four months earlier. It will only keep getting patches with ESU.
 
+> **Many servers?** The [2027 review](/en/2027-review/) (€49) looks at all of them, sorts what expires and checks the plan your AI writes.
+
 ## Sources and limits {#sources | Sources}
 - [Microsoft — Windows Update certificate rotation in 2027](https://techcommunity.microsoft.com/blog/windows-itpro-blog/prepare-for-windows-update-certificate-rotation-in-2027/4562463): announcement of 8 October 2026.
 - [Notice MC1491763](https://mc.merill.net/message/MC1491763): public copy of the Microsoft 365 message, with the table and the WSUS exception.

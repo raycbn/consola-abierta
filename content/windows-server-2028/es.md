@@ -71,6 +71,8 @@ Un «no encontrado» significa que no aparece donde mira, no que puedas borrar n
 4. **WSUS**, con calma. [Mantiene el soporte](/es/analisis/sustituir-wsus/) en Windows Server 2025 durante todo su ciclo.
 Si vas a sustituir Windows Server 2016, este es el momento de quitar dependencias, no de copiarlas al servidor nuevo. Aquí tienes [cómo decidir servidor a servidor](/es/analisis/fin-soporte-windows-server-2016/).
 
+> **¿Tienes muchos servidores?** La [Revisión 2027](/es/revision-2027/) (49 €) los mira todos, ordena lo que caduca y comprueba el plan que escriba tu IA.
+
 ## Fuentes y límites {#sources | Fuentes}
 - [Microsoft Learn — Funciones retiradas u obsoletas en Windows Server](https://learn.microsoft.com/en-us/windows-server/get-started/removed-deprecated-features-windows-server): lista completa y sustitutos.
 - [Código y pruebas en GitHub](https://github.com/raycbn/consola-abierta/tree/main/labs/ws2028): el laboratorio se puede repetir.

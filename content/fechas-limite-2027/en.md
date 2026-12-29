@@ -52,6 +52,8 @@ The first line has to return `True`. On two public GitHub machines with Secure B
 ## What is not here {#scope | Not included}
 This list covers Windows servers and what connects to them. It does not include Teams, SharePoint, Azure or licensing changes. Nor does it include dates Microsoft has not confirmed: WSUS, for example, goes away with Windows Server 2028, which has no date.
 
+> **Many servers?** The [2027 review](/en/2027-review/) (€49) looks at all of them, sorts what expires and checks the plan your AI writes.
+
 ## Sources and limits {#sources | Sources}
 - [Microsoft — Windows Server 2016 lifecycle](https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016): 12 January 2027.
 - [Microsoft — EWS retirement in Exchange Online](https://techcommunity.microsoft.com/blog/exchange/exchange-online-ews-your-time-is-almost-up/4492361): 1 April 2027. Exchange on your own servers does not change.

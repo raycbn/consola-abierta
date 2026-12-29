@@ -98,6 +98,8 @@ Los eventos están en el registro del sistema, casi todos con origen TPM-WMI:
 - **VMware:** sigue [el artículo 423893 de Broadcom](https://knowledge.broadcom.com/external/article?articleNumber=423893). No hemos podido leerlo entero ni probarlo.
 - **Restablecer el firmware:** si vuelve a unos valores de fábrica sin el certificado de 2023, [el servidor puede no arrancar](https://support.microsoft.com/en-us/servicing/os/secure-boot/2025/09/frequently-asked-questions-about-the-secure-boot-update-process) y hace falta un USB de recuperación. Apúntalo en [el plan de recuperación](/es/analisis/plan-recuperacion-despues-de-migrar/).
 
+> **¿Tienes muchos servidores?** La [Revisión 2027](/es/revision-2027/) (49 €) los mira todos, ordena lo que caduca y comprueba el plan que escriba tu IA.
+
 ## Fuentes y límites {#sources | Fuentes}
 - [Microsoft — Caducidad de los certificados de Secure Boot](https://support.microsoft.com/en-us/servicing/os/secure-boot/2025/06/windows-secure-boot-certificate-expiration-and-ca-updates): fechas y sustitutos.
 - [Microsoft — Guía de solución de problemas](https://support.microsoft.com/en-us/servicing/os/secure-boot/2026/03/secure-boot-troubleshooting-guide): orden de los pasos y valores de `AvailableUpdates`.

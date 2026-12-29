@@ -62,6 +62,8 @@ Mira sobre todo donde nadie mira: plantillas de máquinas virtuales, servidores 
 No es definitivo. Descarga la actualización acumulativa del Catálogo de Microsoft Update, instálala a mano o con tu herramienta de gestión, y la conexión vuelve.
 Windows Server 2016 es distinto: [pierde el soporte el 12 de enero](/es/analisis/fin-soporte-windows-server-2016/), cuatro meses antes. Solo seguirá recibiendo parches con ESU.
 
+> **¿Tienes muchos servidores?** La [Revisión 2027](/es/revision-2027/) (49 €) los mira todos, ordena lo que caduca y comprueba el plan que escriba tu IA.
+
 ## Fuentes y límites {#sources | Fuentes}
 - [Microsoft — Rotación de certificados de Windows Update en 2027](https://techcommunity.microsoft.com/blog/windows-itpro-blog/prepare-for-windows-update-certificate-rotation-in-2027/4562463): anuncio del 8 de octubre de 2026.
 - [Aviso MC1491763](https://mc.merill.net/message/MC1491763): copia pública del mensaje de Microsoft 365, con la tabla y la excepción de WSUS.

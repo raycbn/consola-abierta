@@ -71,6 +71,8 @@ Legacy BIOS boot                        Removed    Not in use  This server boots
 4. **WSUS**, without rushing. [It stays supported](/en/analysis/replace-wsus/) on Windows Server 2025 for its whole lifecycle.
 If you are about to replace Windows Server 2016, this is the time to remove dependencies, not to copy them to the new server. Here is [how to decide server by server](/en/analysis/windows-server-2016-end-of-support/).
 
+> **Many servers?** The [2027 review](/en/2027-review/) (€49) looks at all of them, sorts what expires and checks the plan your AI writes.
+
 ## Sources and limits {#sources | Sources}
 - [Microsoft Learn — Features removed or no longer developed in Windows Server](https://learn.microsoft.com/en-us/windows-server/get-started/removed-deprecated-features-windows-server): full list and replacements.
 - [Code and tests on GitHub](https://github.com/raycbn/consola-abierta/tree/main/labs/ws2028): the lab can be repeated.
