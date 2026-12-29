@@ -20,7 +20,7 @@ Install-WindowsFeature WINS | Out-Null
 $r = & $s -ScriptPath $d
 $r | Format-Table -AutoSize -Wrap | Out-String -Width 200
 function Check($name, $ok) { if ($ok) { "PASS $name" } else { "FAIL $name"; $script:bad = 1 } }
-$bad = 0
+$script:bad = 0
 "firmware_type=$env:firmware_type  ComputerInfo=$((Get-ComputerInfo -Property BiosFirmwareType).BiosFirmwareType)"
 Check 'Firmware read' (@($r | Where-Object { $_.Item -eq 'Legacy BIOS boot' -and $_.Status -ne 'Unknown' }).Count -eq 1)
 Check 'WINS in use' (@($r | Where-Object { $_.Item -eq 'WINS' -and $_.Status -eq 'In use' }).Count -eq 1)
@@ -45,9 +45,27 @@ net user labuser $pw /add | Out-Null
 net localgroup Administrators labuser /add | Out-Null
 net use \\127.0.0.1\IPC$ /user:labuser $pw 2>&1
 Start-Sleep 3
-Get-WinEvent -LogName 'Microsoft-Windows-NTLM/Operational' -ErrorAction SilentlyContinue | Group-Object Id | Format-Table Count, Name
-Get-WinEvent -FilterHashtable @{ LogName = 'Microsoft-Windows-NTLM/Operational'; Id = 4022, 4023; StartTime = $start } -ErrorAction SilentlyContinue | Select-Object -First 3 | ForEach-Object { "ID $($_.Id)"; $_.Message; $_.ToXml() }
+$log = 'Microsoft-Windows-NTLM/Operational'
+foreach ($id in 4022, 4023) {
+    $e = Get-WinEvent -FilterHashtable @{ LogName = $log; Id = $id } -MaxEvents 1 -ErrorAction SilentlyContinue
+    if ($e) { "ID $id fields"; ([xml]$e.ToXml()).Event.EventData.Data | ForEach-Object { "  $($_.Name) = $($_.'#text')" } }
+}
+$n = "$PSScriptRoot\..\..\assets\resources\Get-UnsignedNtlmClient.ps1"
+'unsigned:'; & $n -Days 30 3>&1 | Format-Table -AutoSize | Out-String -Width 220
+$all = @(& $n -Days 30 -All 3>$null)
+'all:'; $all | Select-Object -First 12 | Format-Table -AutoSize | Out-String -Width 220
+Check 'signed client seen as signed' (@($all | Where-Object { $_.User -eq 'labuser' -and $_.Signed }).Count -ge 1)
+$raw = @(Get-WinEvent -FilterHashtable @{ LogName = $log; Id = 4022, 4023 } -ErrorAction SilentlyContinue)
+Check 'every event counted' ((($all | Measure-Object Count -Sum).Sum) -ge ($raw.Count - 5))
+$noSign = @($raw | Where-Object { $_.Message -match 'Negotiated Flags: 0x([0-9A-Fa-f]+)' -and -not (([Convert]::ToInt64($Matches[1], 16) -band 0x10) -and ([Convert]::ToInt64($Matches[1], 16) -band 0x40000000)) }).Count
+"events $($raw.Count), without signing by text $noSign, by script $((($all | Where-Object { -not $_.Signed }) | Measure-Object Count -Sum).Sum)"
+'--- 3b. require signing on the server'
 net use \\127.0.0.1\IPC$ /delete 2>&1
+Set-ItemProperty $k -Name ServerRequireNtlmSign -Value 1 -Type DWord
+net use \\127.0.0.1\IPC$ /user:labuser $pw 2>&1
+Check 'signed client accepted with enforcement on' ($LASTEXITCODE -eq 0)
+net use \\127.0.0.1\IPC$ /delete 2>&1
+Remove-ItemProperty $k -Name ServerRequireNtlmSign -ErrorAction SilentlyContinue
 net user labuser /delete | Out-Null
 
 '--- 4. Windows Update certificates and Secure Boot'
