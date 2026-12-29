@@ -87,7 +87,7 @@ def file_row(v, kind, sha, lang):
 
 
 def prose(change):
-    return re.sub(r"`([^`]+)`", r"<code>\1</code>", html.escape(change, quote=False))
+    return re.sub(r"`([^`]+)`", r'<code style="overflow-wrap:anywhere">\1</code>', html.escape(change, quote=False))
 
 
 def page(data, lang):
