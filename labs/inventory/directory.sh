@@ -10,7 +10,7 @@ stamp() { python3 -c "import time; print(int((time.time() - $1*86400 + 116444736
 add() { # name, os, days since last logon, disabled
   samba-tool computer create "$1" >/dev/null
   printf 'dn: CN=%s,CN=Computers,DC=lab,DC=test\nchangetype: modify\nreplace: operatingSystem\noperatingSystem: %s\n-\nreplace: lastLogonTimestamp\nlastLogonTimestamp: %s\n-\nreplace: dNSHostName\ndNSHostName: %s.lab.test\n' "$1" "$2" "$(stamp "$3")" "${1,,}" | ldbmodify -H "$DB" --relax >/dev/null
-  [ "${4:-}" = disabled ] && printf 'dn: CN=%s,CN=Computers,DC=lab,DC=test\nchangetype: modify\nreplace: userAccountControl\nuserAccountControl: 4098\n' "$1" | ldbmodify -H "$DB" --relax >/dev/null
+  printf 'dn: CN=%s,CN=Computers,DC=lab,DC=test\nchangetype: modify\nreplace: userAccountControl\nuserAccountControl: %s\n' "$1" "$([ "${4:-}" = disabled ] && echo 4098 || echo 4096)" | ldbmodify -H "$DB" --relax >/dev/null
   return 0
 }
 add SRV1 "Windows Server 2022 Standard" 3
