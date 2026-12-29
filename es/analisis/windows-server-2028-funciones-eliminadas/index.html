@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Windows Server 2028: qué desaparece | Consola Abierta</title>
+<meta name="description" content="WSUS, WINS, SMBv1, VBScript, WMIC y el arranque BIOS desaparecen en Windows Server 2028. Lista completa, sustitutos y script de solo lectura probado.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://consolaabierta.com/es/analisis/windows-server-2028-funciones-eliminadas/">
+<link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/analisis/windows-server-2028-funciones-eliminadas/">
+<link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/analysis/windows-server-2028-removed-features/">
+<link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/analisis/windows-server-2028-funciones-eliminadas/">
+<link rel="icon" type="image/svg+xml" href="/assets/brand.svg">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Qué desaparece en Windows Server 2028 y cómo saber si lo usas hoy">
+<meta property="og:description" content="WSUS, WINS, SMBv1, VBScript, WMIC y el arranque BIOS desaparecen en Windows Server 2028. Lista completa, sustitutos y script de solo lectura probado.">
+<meta property="og:url" content="https://consolaabierta.com/es/analisis/windows-server-2028-funciones-eliminadas/">
+<meta property="og:site_name" content="Consola Abierta"><link rel="alternate" type="application/rss+xml" title="Consola Abierta — RSS" href="/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Qué desaparece en Windows Server 2028 y cómo saber si lo usas hoy",
+  "description": "WSUS, WINS, SMBv1, VBScript, WMIC y el arranque BIOS desaparecen en Windows Server 2028. Lista completa, sustitutos y script de solo lectura probado.",
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "inLanguage": "es",
+  "author": {
+    "@type": "Person",
+    "@id": "https://consolaabierta.com/#ray-vega",
+    "name": "Ray Vega",
+    "url": "https://consolaabierta.com/es/sobre/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://consolaabierta.com/#organization",
+    "name": "Consola Abierta",
+    "url": "https://consolaabierta.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://consolaabierta.com/es/analisis/windows-server-2028-funciones-eliminadas/"
+  },
+  "@id": "https://consolaabierta.com/es/analisis/windows-server-2028-funciones-eliminadas/#article",
+  "image": ["https://consolaabierta.com/assets/og/articles/es-windows-server-2028-funciones-eliminadas.png"],
+  "articleSection": "Systems Engineering"
+}
+</script>
+<meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://consolaabierta.com/assets/og/articles/es-windows-server-2028-funciones-eliminadas.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5250134414402941"
+     crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/assets/article-continuity.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://consolaabierta.com/es/analisis/windows-server-2028-funciones-eliminadas/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://consolaabierta.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Systems Engineering",
+      "item": "https://consolaabierta.com/#especialidades"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Windows Server 2028"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="masthead"><div class="site-shell">
+  <div class="masthead-top">
+    <a class="brand" href="/" aria-label="Consola Abierta, inicio"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a>
+    <div class="header-meta"><span>Publicación independiente</span><a href="/en/analysis/windows-server-2028-removed-features/" lang="en">EN</a></div>
+  </div>
+  <nav class="primary-nav" aria-label="Navegación principal">
+    <div class="nav-links"><a href="/">Inicio</a><a href="/es/articulos/">Artículos</a><a data-catalog-nav href="/es/laboratorios/">Laboratorios</a><a data-path-nav href="/es/rutas/">Rutas</a><a href="/es/recursos/">Recursos</a><a href="/#especialidades">Especialidades</a><a href="/#criterio">Criterio editorial</a></div>
+    <div class="nav-tools"><span class="edition">ANÁLISIS TÉCNICO</span><a class="text-link" href="/">Volver a portada ↗</a></div>
+  </nav>
+</div></header>
+
+<main id="contenido" class="site-shell">
+  <header class="article-header">
+    <div class="breadcrumbs"><a href="/">Inicio</a> / <a href="/#especialidades">Systems Engineering</a> / Windows Server 2028</div><div class="kicker">Systems &amp; Infrastructure · IT Operations</div><h1>Qué desaparece en Windows Server 2028 y cómo saber si lo usas hoy</h1><p class="article-deck">La versión final aún no ha salido, pero la lista de retiradas ya es pública. Comprobar un servidor lleva un minuto; quitar una dependencia puede llevar un año.</p><div class="article-meta"><span>Por Ray Vega</span><span>29 diciembre 2026</span><span>5 min de lectura</span></div><div class="status-line">Script probado en Windows Server 2022 y 2025 · lista contrastada con Microsoft Learn</div>
+  </header>
+
+  <div class="article-layout">
+    <nav class="toc" aria-label="Contenido del artículo"><div class="toc-title">En este análisis</div><ol><li><a href="#removed">Lo que se retira</a></li><li><a href="#deprecated">Obsoleto</a></li><li><a href="#check">Comprobarlo</a></li><li><a href="#blind">Lo que no ve</a></li><li><a href="#plan">Por dónde empezar</a></li><li><a href="#sources">Fuentes</a></li></ol></nav>
+
+    <article class="article-body"><div class="callout"><strong>En resumen</strong><p>Windows Server 2028 retira WSUS, WINS, SMBv1, VBScript, WMIC, el arranque en modo BIOS y varias opciones de acceso remoto. También marca como obsoleto Windows PowerShell 5.1. Tus servidores actuales no cambian. Pasa el script de esta página ahora y convierte lo que encuentre en tareas con responsable.</p></div>
+<h2 id="removed">1. Lo que se retira</h2>
+<p>Esta es <a href="https://learn.microsoft.com/en-us/windows-server/get-started/removed-deprecated-features-windows-server" target="_blank" rel="noopener">la lista de Microsoft</a> consultada el 29 de diciembre de 2026. Windows Server 2028 sigue en versión preliminar, y la propia página avisa de que los planes pueden cambiar.</p>
+<table tabindex="0" class="data-table"><thead><tr><th>Función</th><th>Qué pasa</th><th>Sustituto</th></tr></thead><tbody><tr><td>WSUS</td><td>No se podrá instalar el rol</td><td>Microsoft no nombra uno. Mira <a href="/es/analisis/sustituir-wsus/">las alternativas</a></td></tr><tr><td>WINS</td><td>Desaparece el rol</td><td>Resolución de nombres por DNS</td></tr><tr><td>SMBv1</td><td>Ya no viene incluido</td><td>SMBv2 o SMBv3 en clientes y equipos</td></tr><tr><td>VBScript</td><td>Los scripts que dependan de él dejan de funcionar</td><td>PowerShell</td></tr><tr><td>WMIC</td><td>Desaparece la orden <code>wmic</code>; WMI sigue</td><td>PowerShell</td></tr><tr><td>Arranque en BIOS</td><td>Hace falta UEFI. Las máquinas virtuales deben ser de generación 2</td><td>Máquina nueva con UEFI</td></tr><tr><td>DirectAccess</td><td>Se retira</td><td>Always On VPN</td></tr><tr><td>PPTP y L2TP</td><td>Se retiran</td><td>IKEv2 o SSTP</td></tr><tr><td>Máquinas virtuales blindadas</td><td>Se retiran</td><td>Trusted VMs, si cumplen tus requisitos</td></tr><tr><td><code>at.exe</code></td><td>Se retira</td><td><code>schtasks</code></td></tr><tr><td>.NET Framework 3.5</td><td>Deja de venir incluido</td><td>Instalador independiente</td></tr></tbody></table>
+<h2 id="deprecated">2. Lo que queda obsoleto</h2>
+<p>Obsoleto significa que sigue ahí, pero que Microsoft piensa quitarlo más adelante.</p>
+<ul><li><strong>Windows PowerShell 5.1.</strong> Es el cambio con más alcance, porque casi todas las tareas programadas lo usan. Microsoft recomienda probar los scripts con PowerShell 7. Hoy la versión adecuada para servidores es <a href="/es/analisis/powershell-7-6-migracion-empresarial/">la 7.6 LTS</a>.</li><li><strong>WDS y su arranque por red.</strong> Si despliegas equipos por PXE, haz inventario de qué depende de él.</li><li><strong>BranchCache.</strong></li></ul>
+<h2 id="check">3. Comprueba un servidor en un minuto</h2>
+<p>El script solo lee. Mira los roles instalados, el modo de arranque y las tareas programadas. <a href="/assets/resources/Get-WindowsServer2028Readiness.ps1">Descargar Get-WindowsServer2028Readiness.ps1</a></p>
+<pre><code># Windows PowerShell 5.1, como administrador
+.\Get-WindowsServer2028Readiness.ps1 | Format-Table -AutoSize -Wrap
+
+# Busca también en tus carpetas de scripts y guarda el resultado
+.\Get-WindowsServer2028Readiness.ps1 -ScriptPath D:\Scripts |
+  Export-Csv .\ws2028.csv -NoTypeInformation -Encoding UTF8</code></pre>
+<p>Fíjate en las filas con el estado <code>In use</code>. Este es un fragmento real de la prueba en Windows Server 2025, con dependencias puestas a propósito:</p>
+<pre><code>Item                                    Change     Status  Detail
+WINS                                    Removed    In use  Feature WINS is installed
+VBScript (scheduled task)               Removed    In use  \LabVbs
+Windows PowerShell 5.1 (scheduled task) Deprecated In use  \LabPs
+WMIC (called from)                      Removed    In use  C:\lab-scripts\inv.cmd
+Legacy BIOS boot                        Removed    Not in use  This server boots with UEFI</code></pre>
+<h2 id="blind">4. Lo que el script no ve</h2>
+<ul><li><strong>Programas compilados</strong> que llaman a <code>wmic</code> o a VBScript por dentro. Pregunta al fabricante.</li><li><strong>Clientes que dependen del servidor</strong>: un equipo antiguo que solo habla SMBv1 o que busca nombres por WINS.</li><li><strong>Scripts de inicio de sesión y de directiva de grupo.</strong> Pasa a <code>-ScriptPath</code> la carpeta SYSVOL del dominio.</li><li><strong>Scripts que montan el nombre de la orden por partes.</strong> La búsqueda es de texto.</li></ul>
+<p>Un «no encontrado» significa que no aparece donde mira, no que puedas borrar nada.</p>
+<h2 id="plan">5. Qué hacer primero</h2>
+<ol><li><strong>SMBv1</strong>, porque es un riesgo hoy, no en 2028.</li><li><strong>VBScript y WMIC</strong>, porque fallan sin avisar: la tarea se lanza y no hace su trabajo.</li><li><strong>Máquinas virtuales de generación 1.</strong> No las conviertas ahora: créalas de generación 2 cuando toque renovarlas.</li><li><strong>WSUS</strong>, con calma. <a href="/es/analisis/sustituir-wsus/">Mantiene el soporte</a> en Windows Server 2025 durante todo su ciclo.</li></ol>
+<p>Si vas a sustituir Windows Server 2016, este es el momento de quitar dependencias, no de copiarlas al servidor nuevo. Aquí tienes <a href="/es/analisis/fin-soporte-windows-server-2016/">cómo decidir servidor a servidor</a>.</p>
+<h2 id="sources">6. Fuentes y límites</h2>
+<ol class="reference-list"><li><a href="https://learn.microsoft.com/en-us/windows-server/get-started/removed-deprecated-features-windows-server" target="_blank" rel="noopener">Microsoft Learn — Funciones retiradas u obsoletas en Windows Server</a>: lista completa y sustitutos.</li><li><a href="https://github.com/raycbn/consola-abierta/tree/main/labs/ws2028" target="_blank" rel="noopener">Código y pruebas en GitHub</a>: el laboratorio se puede repetir.</li></ol>
+<p class="page-end">Revisión: 29 de diciembre de 2026. Script probado en Windows Server 2022 y 2025, no en 2016, 2019 ni en la versión preliminar de 2028.</p><section class="article-continuity" aria-label="Continúa tu recorrido"><div class="article-continuity-head"><span class="article-continuity-kicker">SIGUIENTE PASO</span><h2>Continúa tu recorrido</h2></div><div class="article-continuity-grid"><div class="article-continuity-card"><p class="article-continuity-label">La retirada más comentada</p><h3><a href="/es/analisis/sustituir-wsus/">Sustituir WSUS</a></h3><p>Plazos reales, alternativas y plan por fases.</p></div><div class="article-continuity-card"><p class="article-continuity-label">Windows PowerShell 5.1</p><h3><a href="/es/analisis/powershell-7-6-migracion-empresarial/">Preparar PowerShell 7.6</a></h3><p>Qué versión instalar y cómo inventariar.</p></div><div class="article-continuity-card"><p class="article-continuity-label">También en 2027</p><h3><a href="/es/analisis/fechas-limite-microsoft-2027/">Fechas límite de Microsoft</a></h3><p>Calendario para servidores, con archivo para tu agenda.</p></div></div></section></article>
+    <aside class="article-aside"><div class="toc-title">Ficha técnica</div><p><strong>Producto</strong><br>Windows Server 2028 (versión preliminar)</p><p><strong>Fecha</strong><br>Sin fecha de lanzamiento en la documentación</p><p><strong>Audiencia</strong><br>Administración de sistemas</p><p><strong>Riesgo principal</strong><br>Scripts antiguos que dejan de funcionar</p><p><strong>Validación</strong><br>Script probado en laboratorio público</p></aside>
+  </div>
+</main>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a><p>Una publicación independiente fundada y editada por Ray Vega.</p></div><div class="footer-links"><a href="/es/articulos/">Artículos</a><a data-catalog-footer href="/es/laboratorios/">Laboratorios</a><a data-path-footer href="/es/rutas/">Rutas</a><a href="/es/recursos/">Recursos</a><a href="/es/sobre/">Sobre</a><a href="/es/contacto/">Contacto editorial</a><a href="/es/aviso-legal/">Aviso legal</a><a href="/es/privacidad/">Privacidad</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Configurar cookies y privacidad</a><a href="/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© <span data-year>2026</span> Consola Abierta · Contenido técnico con fuentes y contexto.</div></footer>
+<script src="/assets/site.js" defer></script>
+
+</body></html>

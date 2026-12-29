@@ -1,6 +1,112 @@
 {
-  "generated": "2026-11-20",
+  "generated": "2026-12-29",
   "articles": [
+    {
+      "labels": "Systems & Infrastructure · IT Operations",
+      "lang": "en",
+      "title": "Microsoft deadlines in 2027 for people who run servers",
+      "url": "/en/analysis/microsoft-deadlines-2027/",
+      "summary": "A calendar of what stops working, who is affected and what to check first, with a calendar file.",
+      "topics": [
+        "systems-infrastructure",
+        "it-operations"
+      ],
+      "date": "2026-12-29",
+      "read": "4 min"
+    },
+    {
+      "labels": "Systems & Infrastructure · IT Operations",
+      "lang": "es",
+      "title": "Fechas límite de Microsoft en 2027 para quien administra servidores",
+      "url": "/es/analisis/fechas-limite-microsoft-2027/",
+      "summary": "Calendario con lo que deja de funcionar, a quién afecta y qué comprobar primero, con archivo para el calendario.",
+      "topics": [
+        "systems-infrastructure",
+        "it-operations"
+      ],
+      "date": "2026-12-29",
+      "read": "4 min"
+    },
+    {
+      "labels": "Systems & Infrastructure · Security",
+      "lang": "en",
+      "title": "Windows Server will require NTLM signing in May 2027: how to find what will stop working",
+      "url": "/en/analysis/ntlm-signing-required-may-2027/",
+      "summary": "What changes in May 2027, a tested script that lists clients without signing and how to turn enforcement on calmly.",
+      "topics": [
+        "systems-infrastructure",
+        "it-operations",
+        "automation-engineering"
+      ],
+      "date": "2026-12-29",
+      "read": "6 min"
+    },
+    {
+      "labels": "Systems & Infrastructure · Security",
+      "lang": "es",
+      "title": "Windows Server exigirá firma NTLM en mayo de 2027: cómo saber qué dejará de entrar",
+      "url": "/es/analisis/firma-ntlm-obligatoria-mayo-2027/",
+      "summary": "Qué cambia en mayo de 2027, un script probado que lista los clientes sin firma y cómo activar la exigencia sin sustos.",
+      "topics": [
+        "systems-infrastructure",
+        "it-operations",
+        "automation-engineering"
+      ],
+      "date": "2026-12-29",
+      "read": "6 min"
+    },
+    {
+      "labels": "Systems & Infrastructure · IT Operations",
+      "lang": "en",
+      "title": "What Windows Server 2028 removes and how to tell whether you use it today",
+      "url": "/en/analysis/windows-server-2028-removed-features/",
+      "summary": "The list of removed and deprecated features, their replacements and a tested script that tells you which ones each server uses.",
+      "topics": [
+        "systems-infrastructure",
+        "it-operations"
+      ],
+      "date": "2026-12-29",
+      "read": "5 min"
+    },
+    {
+      "labels": "Systems & Infrastructure · IT Operations",
+      "lang": "es",
+      "title": "Qué desaparece en Windows Server 2028 y cómo saber si lo usas hoy",
+      "url": "/es/analisis/windows-server-2028-funciones-eliminadas/",
+      "summary": "La lista de funciones retiradas y obsoletas, su sustituto y un script probado que te dice cuáles usas en cada servidor.",
+      "topics": [
+        "systems-infrastructure",
+        "it-operations"
+      ],
+      "date": "2026-12-29",
+      "read": "5 min"
+    },
+    {
+      "labels": "Systems & Infrastructure · IT Operations",
+      "lang": "en",
+      "title": "Windows Update certificates expire in May and June 2027: which servers will stop getting patches",
+      "url": "/en/analysis/windows-update-certificates-2027/",
+      "summary": "A table by version, the WSUS exception, how to find servers that are behind and what to do if you are late.",
+      "topics": [
+        "systems-infrastructure",
+        "it-operations"
+      ],
+      "date": "2026-12-29",
+      "read": "4 min"
+    },
+    {
+      "labels": "Systems & Infrastructure · IT Operations",
+      "lang": "es",
+      "title": "Los certificados de Windows Update caducan en mayo y junio de 2027: qué servidores se quedan sin parches",
+      "url": "/es/analisis/certificados-windows-update-2027/",
+      "summary": "Tabla por versión, la excepción de WSUS, cómo encontrar servidores atrasados y qué hacer si llegas tarde.",
+      "topics": [
+        "systems-infrastructure",
+        "it-operations"
+      ],
+      "date": "2026-12-29",
+      "read": "4 min"
+    },
     {
       "labels": "Systems & Infrastructure · IT Operations",
       "lang": "es",

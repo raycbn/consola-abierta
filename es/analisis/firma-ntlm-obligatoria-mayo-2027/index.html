@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Firma NTLM obligatoria en mayo de 2027 | Consola Abierta</title>
+<meta name="description" content="En mayo de 2027 Windows Server rechazará clientes NTLM sin firma. Script de solo lectura, probado en 2022 y 2025, para encontrarlos y plan de cambio.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://consolaabierta.com/es/analisis/firma-ntlm-obligatoria-mayo-2027/">
+<link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/analisis/firma-ntlm-obligatoria-mayo-2027/">
+<link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/analysis/ntlm-signing-required-may-2027/">
+<link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/analisis/firma-ntlm-obligatoria-mayo-2027/">
+<link rel="icon" type="image/svg+xml" href="/assets/brand.svg">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Windows Server exigirá firma NTLM en mayo de 2027: cómo saber qué dejará de entrar">
+<meta property="og:description" content="En mayo de 2027 Windows Server rechazará clientes NTLM sin firma. Script de solo lectura, probado en 2022 y 2025, para encontrarlos y plan de cambio.">
+<meta property="og:url" content="https://consolaabierta.com/es/analisis/firma-ntlm-obligatoria-mayo-2027/">
+<meta property="og:site_name" content="Consola Abierta"><link rel="alternate" type="application/rss+xml" title="Consola Abierta — RSS" href="/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Windows Server exigirá firma NTLM en mayo de 2027: cómo saber qué dejará de entrar",
+  "description": "En mayo de 2027 Windows Server rechazará clientes NTLM sin firma. Script de solo lectura, probado en 2022 y 2025, para encontrarlos y plan de cambio.",
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "inLanguage": "es",
+  "author": {
+    "@type": "Person",
+    "@id": "https://consolaabierta.com/#ray-vega",
+    "name": "Ray Vega",
+    "url": "https://consolaabierta.com/es/sobre/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://consolaabierta.com/#organization",
+    "name": "Consola Abierta",
+    "url": "https://consolaabierta.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://consolaabierta.com/es/analisis/firma-ntlm-obligatoria-mayo-2027/"
+  },
+  "@id": "https://consolaabierta.com/es/analisis/firma-ntlm-obligatoria-mayo-2027/#article",
+  "image": ["https://consolaabierta.com/assets/og/articles/es-firma-ntlm-obligatoria-mayo-2027.png"],
+  "articleSection": "Systems Engineering"
+}
+</script>
+<meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://consolaabierta.com/assets/og/articles/es-firma-ntlm-obligatoria-mayo-2027.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5250134414402941"
+     crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/assets/article-continuity.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://consolaabierta.com/es/analisis/firma-ntlm-obligatoria-mayo-2027/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://consolaabierta.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Systems Engineering",
+      "item": "https://consolaabierta.com/#especialidades"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Firma NTLM"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="masthead"><div class="site-shell">
+  <div class="masthead-top">
+    <a class="brand" href="/" aria-label="Consola Abierta, inicio"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a>
+    <div class="header-meta"><span>Publicación independiente</span><a href="/en/analysis/ntlm-signing-required-may-2027/" lang="en">EN</a></div>
+  </div>
+  <nav class="primary-nav" aria-label="Navegación principal">
+    <div class="nav-links"><a href="/">Inicio</a><a href="/es/articulos/">Artículos</a><a data-catalog-nav href="/es/laboratorios/">Laboratorios</a><a data-path-nav href="/es/rutas/">Rutas</a><a href="/es/recursos/">Recursos</a><a href="/#especialidades">Especialidades</a><a href="/#criterio">Criterio editorial</a></div>
+    <div class="nav-tools"><span class="edition">ANÁLISIS TÉCNICO</span><a class="text-link" href="/">Volver a portada ↗</a></div>
+  </nav>
+</div></header>
+
+<main id="contenido" class="site-shell">
+  <header class="article-header">
+    <div class="breadcrumbs"><a href="/">Inicio</a> / <a href="/#especialidades">Systems Engineering</a> / Firma NTLM</div><div class="kicker">Systems &amp; Infrastructure · Security</div><h1>Windows Server exigirá firma NTLM en mayo de 2027: cómo saber qué dejará de entrar</h1><p class="article-deck">Tus servidores ya anotan cada conexión que fallará. El problema es que el registro la muestra igual que las correctas y guarda muy poco historial.</p><div class="article-meta"><span>Por Ray Vega</span><span>29 diciembre 2026</span><span>6 min de lectura</span></div><div class="status-line">Script probado en Windows Server 2022 y 2025 · resto contrastado con documentación oficial</div>
+  </header>
+
+  <div class="article-layout">
+    <nav class="toc" aria-label="Contenido del artículo"><div class="toc-title">En este análisis</div><ol><li><a href="#change">Qué cambia</a></li><li><a href="#find">Encontrarlos</a></li><li><a href="#lab">Lo que vimos</a></li><li><a href="#limits">Límites</a></li><li><a href="#fix">Qué hacer</a></li><li><a href="#enforce">Activarla</a></li><li><a href="#sources">Fuentes</a></li></ol></nav>
+
+    <article class="article-body"><div class="callout"><strong>En resumen</strong><p>Desde el 10 de noviembre de 2026 los clientes Windows actualizados ofrecen firma NTLM. En mayo de 2027 serán los servidores los que la exijan, y rechazarán a quien no la ofrezca. Busca hoy esos clientes con el script de esta página, arréglalos y activa la exigencia servidor a servidor antes de que lo haga Microsoft.</p></div>
+<h2 id="change">1. Qué cambia y cuándo</h2>
+<p>Microsoft responde así a la vulnerabilidad CVE-2026-118737, y lo hace <a href="https://support.microsoft.com/help/5135557" target="_blank" rel="noopener">en dos fases</a>:</p>
+<table tabindex="0" class="data-table"><thead><tr><th>Fase</th><th>Fecha</th><th>Clientes</th><th>Servidores</th></tr></thead><tbody><tr><td>1</td><td>10 de noviembre de 2026</td><td>Los Windows actualizados ofrecen firma en todas las conexiones no anónimas</td><td>Aceptan clientes con y sin firma</td></tr><tr><td>2</td><td>Mayo de 2027</td><td>Igual</td><td>Exigen firma. El cliente que no la ofrece queda fuera</td></tr></tbody></table>
+<p>Microsoft no da el día exacto de mayo. Afecta a Windows Server 2016, 2019, 2022 y 2025. Las conexiones anónimas y de invitado quedan exentas, y Kerberos no cambia.</p>
+<p>Un Windows al día no debería darte problemas. Los darán las otras cosas que se autentican con NTLM: escáneres que guardan en una carpeta, cabinas de disco, proxies, aplicaciones antiguas y herramientas de automatización.</p>
+<h2 id="find">2. Encuentra los clientes que no firman</h2>
+<p>Windows Server 2019 y posteriores anotan cada autenticación en el registro <code>Microsoft-Windows-NTLM/Operational</code>, con los eventos 4022 y 4023. Hay una trampa: las conexiones buenas y las malas pueden aparecer con el mismo nivel. Hay que mirar los bits de la conexión, no el icono de aviso.</p>
+<p>Este script lo hace por ti. Solo lee, no envía nada y agrupa por cliente. <a href="/assets/resources/Get-UnsignedNtlmClient.ps1">Descargar Get-UnsignedNtlmClient.ps1</a></p>
+<pre><code># En cada servidor, como administrador
+.\Get-UnsignedNtlmClient.ps1 -Days 30 | Format-Table -AutoSize
+
+# Con los clientes que ya firman, a un archivo
+.\Get-UnsignedNtlmClient.ps1 -Days 30 -All | Export-Csv .\ntlm.csv -NoTypeInformation -Encoding UTF8</code></pre>
+<p>Lee los campos del evento y no su texto, así que no depende del idioma del servidor. El archivo contiene usuarios y direcciones IP: guárdalo como información sensible.</p>
+<h2 id="lab">3. Lo que vimos al probarlo</h2>
+<p>Lo ejecutamos el 29 de diciembre de 2026 en Windows Server 2022 (20348.6019) y 2025 (26100.34034), en máquinas públicas de GitHub. Esas máquinas ya traían en el registro las conexiones de quien las preparó, y el resultado enseña más que un ejemplo inventado:</p>
+<table tabindex="0" class="data-table"><thead><tr><th>Quién se conectó</th><th>Proceso</th><th>Indicadores</th><th>Firma</th></tr></thead><tbody><tr><td>La herramienta que construyó la imagen, por WinRM</td><td><code>svchost (WinRM)</code></td><td><code>0xa08a8205</code></td><td>No</td></tr><tr><td>PowerShell remoto de Windows, por WinRM</td><td><code>svchost (WinRM)</code></td><td><code>0xe2888235</code></td><td>Sí</td></tr><tr><td>Un <code>net use</code> local</td><td><code>SYSTEM</code></td><td><code>0xe2888215</code></td><td>Sí</td></tr></tbody></table>
+<p>Mismo servidor y mismo servicio, con resultados opuestos según el cliente. En Windows Server 2022, 268 de los eventos eran de clientes sin firma. <strong>Si administras servidores por WinRM con una herramienta que no es de Windows y usa NTLM, revísala la primera.</strong></p>
+<p>Activamos después la exigencia de firma en el servidor y el cliente que firmaba siguió entrando. No probamos qué ve un cliente rechazado, ni Windows Server 2016 y 2019, ni un dominio real.</p>
+<h2 id="limits">4. Dos límites del registro</h2>
+<ul><li><strong>Guarda muy poco.</strong> En las dos máquinas el registro ocupaba 1 MB como máximo, menos de 300 eventos. En un servidor de archivos con uso normal pueden ser minutos. El script avisa si el historial es más corto que lo que has pedido.</li><li><strong>Windows Server 2016 no tiene estos eventos.</strong> Sabe firmar, pero no te dirá quién no lo hace. Ese sistema además <a href="/es/analisis/fin-soporte-windows-server-2016/">pierde el soporte el 12 de enero</a>.</li></ul>
+<p>Para ampliar el registro a 64 MB, ejecuta esto en cada servidor. Es un cambio, así que pásalo por tu proceso habitual:</p>
+<pre><code>wevtutil sl Microsoft-Windows-NTLM/Operational /ms:67108864</code></pre>
+<p>Déjalo recoger datos al menos un mes completo, para incluir los trabajos de cierre y las copias mensuales.</p>
+<h2 id="fix">5. Qué hacer con cada cliente</h2>
+<ol><li><strong>Mira si puede usar Kerberos.</strong> Es la salida buena. Muchas veces basta con conectar por el nombre del servidor y no por su dirección IP.</li><li><strong>Actualiza el programa o el equipo.</strong> Pregunta al fabricante por la compatibilidad con la firma NTLM.</li><li><strong>Cambia el método.</strong> Una automatización por WinRM puede usar Kerberos o certificado.</li><li><strong>Si no hay arreglo, sepáralo.</strong> Llévalo a un servidor con un responsable y una fecha de retirada.</li></ol>
+<p>Microsoft reconoce además <a href="https://support.microsoft.com/help/5135557" target="_blank" rel="noopener">un fallo conocido</a>: tras la actualización de noviembre, algunos proxies de autenticación y sistemas de inicio de sesión único fallan porque no implementan bien NTLM. Para eso existe <code>ClientAllowUnsignedNtlm</code>, en el cliente. Es un parche temporal, no una solución.</p>
+<h2 id="enforce">6. Activa la exigencia antes que Microsoft</h2>
+<p>Cuando un servidor lleve un mes sin clientes sin firma, actívala tú. Así eliges el día y el orden:</p>
+<pre><code># Exigir firma. No hace falta reiniciar.
+$ruta = 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0'
+Set-ItemProperty $ruta -Name ServerRequireNtlmSign -Value 1 -Type DWord
+
+# Volver atrás
+Set-ItemProperty $ruta -Name ServerRequireNtlmSign -Value 0 -Type DWord</code></pre>
+<p>Empieza por un servidor poco crítico. Un cliente rechazado recibe el error <code>0x80090302</code>, y el servidor lo anota en el evento 4023. No cuentes con volver atrás para siempre: Microsoft avisa de que podría retirar estos valores.</p>
+<div class="callout"><strong>No olvides el entorno de recuperación</strong><p>Los servidores de la réplica y las cuentas de los trabajos de copia también se autentican. Comprueba que funcionan con la firma exigida antes de necesitarlos.</p></div>
+<h2 id="sources">7. Fuentes y límites</h2>
+<ol class="reference-list"><li><a href="https://support.microsoft.com/help/5135557" target="_blank" rel="noopener">Microsoft — Mejoras de seguridad en la firma NTLM</a>: fases, eventos, valores del registro y fallo conocido.</li><li><a href="https://github.com/raycbn/consola-abierta/tree/main/labs/ws2028" target="_blank" rel="noopener">Código y pruebas en GitHub</a>: el laboratorio se puede repetir.</li></ol>
+<p class="page-end">Revisión: 29 de diciembre de 2026. Script probado en Windows Server 2022 y 2025. El cambio del tamaño del registro no se ejecutó en el laboratorio.</p><section class="article-continuity" aria-label="Continúa tu recorrido"><div class="article-continuity-head"><span class="article-continuity-kicker">SIGUIENTE PASO</span><h2>Continúa tu recorrido</h2></div><div class="article-continuity-grid"><div class="article-continuity-card"><p class="article-continuity-label">También en 2027</p><h3><a href="/es/analisis/fechas-limite-microsoft-2027/">Todas las fechas límite de Microsoft</a></h3><p>Calendario para servidores, con archivo para tu agenda.</p></div><div class="article-continuity-card"><p class="article-continuity-label">Siguiente versión</p><h3><a href="/es/analisis/windows-server-2028-funciones-eliminadas/">Qué desaparece en Windows Server 2028</a></h3><p>Un script te dice qué usas hoy de esa lista.</p></div><div class="article-continuity-card"><p class="article-continuity-label">Antes de cambiar</p><h3><a href="/es/recursos/lista-comprobacion-dr/">Lista de comprobación de DR</a></h3><p>Para que un cambio de seguridad no rompa la recuperación.</p></div></div></section></article>
+    <aside class="article-aside"><div class="toc-title">Ficha técnica</div><p><strong>Producto</strong><br>Windows Server 2016 a 2025</p><p><strong>Fecha límite</strong><br>Mayo de 2027, sin día concreto</p><p><strong>Audiencia</strong><br>Administración de sistemas · Seguridad</p><p><strong>Riesgo principal</strong><br>Automatizaciones y equipos antiguos que no firman</p><p><strong>Validación</strong><br>Script probado en laboratorio público</p></aside>
+  </div>
+</main>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a><p>Una publicación independiente fundada y editada por Ray Vega.</p></div><div class="footer-links"><a href="/es/articulos/">Artículos</a><a data-catalog-footer href="/es/laboratorios/">Laboratorios</a><a data-path-footer href="/es/rutas/">Rutas</a><a href="/es/recursos/">Recursos</a><a href="/es/sobre/">Sobre</a><a href="/es/contacto/">Contacto editorial</a><a href="/es/aviso-legal/">Aviso legal</a><a href="/es/privacidad/">Privacidad</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Configurar cookies y privacidad</a><a href="/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© <span data-year>2026</span> Consola Abierta · Contenido técnico con fuentes y contexto.</div></footer>
+<script src="/assets/site.js" defer></script>
+
+</body></html>

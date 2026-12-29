@@ -7,8 +7,40 @@
     <description>Ingeniería y tecnología explicadas desde dentro.</description>
     <language>es</language>
     <generator>Consola Abierta</generator>
-    <lastBuildDate>Mon, 28 Dec 2026 21:30:00 +0100</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 09:50:31 +0000</lastBuildDate>
     <atom:link href="https://consolaabierta.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Fechas límite de Microsoft en 2027 para quien administra servidores</title>
+      <link>https://consolaabierta.com/es/analisis/fechas-limite-microsoft-2027/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/es/analisis/fechas-limite-microsoft-2027/</guid>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Calendario con lo que deja de funcionar, a quién afecta y qué comprobar primero, con archivo para el calendario.</description>
+      <category>Fechas límite 2027</category>
+    </item>
+    <item>
+      <title>Windows Server exigirá firma NTLM en mayo de 2027: cómo saber qué dejará de entrar</title>
+      <link>https://consolaabierta.com/es/analisis/firma-ntlm-obligatoria-mayo-2027/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/es/analisis/firma-ntlm-obligatoria-mayo-2027/</guid>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Qué cambia en mayo de 2027, un script probado que lista los clientes sin firma y cómo activar la exigencia sin sustos.</description>
+      <category>Firma NTLM</category>
+    </item>
+    <item>
+      <title>Qué desaparece en Windows Server 2028 y cómo saber si lo usas hoy</title>
+      <link>https://consolaabierta.com/es/analisis/windows-server-2028-funciones-eliminadas/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/es/analisis/windows-server-2028-funciones-eliminadas/</guid>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
+      <description>La lista de funciones retiradas y obsoletas, su sustituto y un script probado que te dice cuáles usas en cada servidor.</description>
+      <category>Windows Server 2028</category>
+    </item>
+    <item>
+      <title>Los certificados de Windows Update caducan en mayo y junio de 2027: qué servidores se quedan sin parches</title>
+      <link>https://consolaabierta.com/es/analisis/certificados-windows-update-2027/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/es/analisis/certificados-windows-update-2027/</guid>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Tabla por versión, la excepción de WSUS, cómo encontrar servidores atrasados y qué hacer si llegas tarde.</description>
+      <category>Certificados de Windows Update</category>
+    </item>
     <item>
       <title>Entra Connect Sync se detiene el 7 de abril de 2027 si no cumples dos condiciones</title>
       <link>https://consolaabierta.com/es/analisis/entra-connect-sync-abril-2027/</link>

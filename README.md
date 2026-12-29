@@ -58,3 +58,11 @@ DNS was not changed during the November 2026 structural work. Keep DNS, nameserv
 - `.github/workflows/checks.yml` ejecuta todas las comprobaciones en cada pull request, sin publicar.
 - `.github/workflows/watch.yml` revisa cada lunes los enlaces externos y las versiones de PowerShell. Si falla, abre la ejecución para ver qué ha cambiado.
 - `assets/og/articles/` contiene una imagen social por artículo.
+
+## Publishing an article
+
+1. Write `content/<name>/es.md` and `en.md` (copy an existing pair for the header fields).
+2. Run `python3 build-article.py content/<name>`. It writes both pages and their social images, and updates the article lists, RSS, sitemap, home page, topic pages and search data. It needs Chrome and Pillow for the images.
+3. Run every `validate-*.cjs`, open a pull request and merge it once the checks pass.
+
+Merging to `main` deploys the site and then tells IndexNow search engines (Bing, Yandex and others) which pages changed. Google finds them through the sitemap.

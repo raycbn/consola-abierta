@@ -1,8 +1,6 @@
 name: Windows Server 2028 readiness lab
 on:
   workflow_dispatch:
-  push:
-    branches: ["lab/ws2028"]
 permissions:
   contents: read
 jobs:
