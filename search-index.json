@@ -1,6 +1,114 @@
 {
-  "generated": "2026-12-29",
+  "generated": "2026-12-30",
   "articles": [
+    {
+      "labels": "Systems & Infrastructure · Security",
+      "lang": "en",
+      "title": "LAPS installed does not mean LAPS working: find the passwords that do not rotate",
+      "url": "/en/analysis/laps-overdue-passwords/",
+      "summary": "A script that reads only the dates, how to read each status, the events that explain a failure and the move from legacy LAPS.",
+      "topics": [
+        "systems-infrastructure",
+        "it-operations",
+        "automation-engineering"
+      ],
+      "date": "2026-12-30",
+      "read": "5 min"
+    },
+    {
+      "labels": "Systems & Infrastructure · Security",
+      "lang": "es",
+      "title": "LAPS instalado no significa LAPS funcionando: encuentra las contraseñas que no rotan",
+      "url": "/es/analisis/laps-contrasenas-sin-rotar/",
+      "summary": "Un script que lee solo las fechas, cómo interpretar cada estado, los eventos que explican el fallo y el paso desde el LAPS antiguo.",
+      "topics": [
+        "systems-infrastructure",
+        "it-operations",
+        "automation-engineering"
+      ],
+      "date": "2026-12-30",
+      "read": "5 min"
+    },
+    {
+      "labels": "Systems & Infrastructure · Security",
+      "lang": "en",
+      "title": "Who still uses SMBv1 on your network: find out before Windows Server 2028",
+      "url": "/en/analysis/audit-smb1-windows-server/",
+      "summary": "How to turn on auditing, a tested report with the address of each client and the order to remove SMBv1 without cutting anyone off.",
+      "topics": [
+        "systems-infrastructure",
+        "it-operations"
+      ],
+      "date": "2026-12-30",
+      "read": "5 min"
+    },
+    {
+      "labels": "Systems & Infrastructure · Security",
+      "lang": "es",
+      "title": "Quién sigue usando SMBv1 en tu red: cómo saberlo antes de Windows Server 2028",
+      "url": "/es/analisis/auditar-smb1-windows-server/",
+      "summary": "Cómo encender la auditoría, un informe probado con la dirección de cada cliente y el orden para retirar SMBv1 sin cortar a nadie.",
+      "topics": [
+        "systems-infrastructure",
+        "it-operations"
+      ],
+      "date": "2026-12-30",
+      "read": "5 min"
+    },
+    {
+      "labels": "Systems & Infrastructure · IT Operations",
+      "lang": "en",
+      "title": "SQL Server 2017 support ends on 12 October 2027: what to do with each instance",
+      "url": "/en/analysis/sql-server-2017-end-of-support/",
+      "summary": "A read-only inventory query, a table of targets and a reproduced move from 2017 to 2025, including what you cannot undo.",
+      "topics": [
+        "systems-infrastructure",
+        "it-operations"
+      ],
+      "date": "2026-12-30",
+      "read": "6 min"
+    },
+    {
+      "labels": "Systems & Infrastructure · IT Operations",
+      "lang": "es",
+      "title": "SQL Server 2017 se queda sin soporte el 12 de octubre de 2027: qué hacer con cada instancia",
+      "url": "/es/analisis/fin-soporte-sql-server-2017/",
+      "summary": "Consulta de solo lectura para inventariar, tabla de destinos y una migración de 2017 a 2025 reproducida, con lo que no tiene vuelta atrás.",
+      "topics": [
+        "systems-infrastructure",
+        "it-operations"
+      ],
+      "date": "2026-12-30",
+      "read": "6 min"
+    },
+    {
+      "labels": "Systems & Infrastructure · IT Operations",
+      "lang": "en",
+      "title": "EWS switches off in Exchange Online on 1 April 2027: find the apps that will stop",
+      "url": "/en/analysis/ews-exchange-online-april-2027/",
+      "summary": "What stops and when, the report that names the apps, the allow list and a tested script that looks for EWS on your servers.",
+      "topics": [
+        "systems-infrastructure",
+        "it-operations",
+        "automation-engineering"
+      ],
+      "date": "2026-12-30",
+      "read": "6 min"
+    },
+    {
+      "labels": "Systems & Infrastructure · IT Operations",
+      "lang": "es",
+      "title": "EWS se apaga en Exchange Online el 1 de abril de 2027: encuentra qué aplicaciones se pararán",
+      "url": "/es/analisis/ews-exchange-online-abril-2027/",
+      "summary": "Qué se corta y cuándo, el informe que nombra las aplicaciones, la lista de permitidas y un script probado para buscar EWS en tus servidores.",
+      "topics": [
+        "systems-infrastructure",
+        "it-operations",
+        "automation-engineering"
+      ],
+      "date": "2026-12-30",
+      "read": "6 min"
+    },
     {
       "labels": "Systems & Infrastructure · IT Operations",
       "lang": "en",

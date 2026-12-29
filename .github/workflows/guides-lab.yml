@@ -1,0 +1,33 @@
+name: Guides lab
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: [labs/guides-2027/**]
+permissions:
+  contents: read
+jobs:
+  windows:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: SMBv1 auditing, EWS search and LAPS commands
+        shell: powershell
+        run: ./labs/guides-2027/windows.ps1
+  sql:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash labs/guides-2027/sql.sh
+  laps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo DEBIAN_FRONTEND=noninteractive apt-get install -yq samba samba-ad-dc samba-ad-provision samba-dsdb-modules samba-vfs-modules winbind krb5-user ldb-tools
+      - run: sudo bash labs/guides-2027/laps.sh

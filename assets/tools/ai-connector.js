@@ -178,12 +178,19 @@ export function build({ get = fetch, count = () => {}, today } = {}) {
 }
 
 const cors = { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type, accept, mcp-protocol-version, mcp-method, mcp-name, mcp-session-id, authorization", "access-control-allow-methods": "POST, OPTIONS", "access-control-max-age": "86400" };
+const MAX_BODY = 65536;
 export function serve(options = {}) {
-  const handler = createMcpHandler(() => build(options), { responseMode: "json", maxRequestBodySize: 65536, maxSubscriptions: 0, logger: { debug() {}, info() {}, warn() {}, error() {}, log() {} } });
+  const handler = createMcpHandler(() => build(options), { responseMode: "json", maxRequestBodySize: MAX_BODY, maxSubscriptions: 0, logger: { debug() {}, info() {}, warn() {}, error() {}, log() {} } });
   return async (request) => {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     // A person who opens the address in a browser gets the page that explains it.
     if (request.method === "GET" && (request.headers.get("accept") || "").includes("text/html")) return new Response(null, { status: 302, headers: { location: SITE + "/en/ai-connector/" } });
+    // The host hangs when a large body is refused unread, so it is read here and dropped.
+    if (Number(request.headers.get("content-length")) > MAX_BODY) {
+      let read = 0;
+      for await (const part of request.body || []) if ((read += part.length) > 2e6) break;
+      return Response.json({ jsonrpc: "2.0", error: { code: -32000, message: `Too large: the limit is ${MAX_BODY} bytes. Send the inventory in parts, or group equal servers in one line.` }, id: null }, { status: 413, headers: cors });
+    }
     const response = await handler.fetch(request), headers = new Headers(response.headers);
     for (const [k, v] of Object.entries(cors)) headers.set(k, v);
     return new Response(response.body, { status: response.status, headers });

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>LAPS: passwords that do not rotate | Consola Abierta</title>
+<meta name="description" content="A read-only script that lists computers with no LAPS password or an overdue rotation, without reading any password. Causes and fixes.">
+<link rel="canonical" href="https://consolaabierta.com/en/analysis/laps-overdue-passwords/">
+<link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/analisis/laps-contrasenas-sin-rotar/">
+<link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/analysis/laps-overdue-passwords/">
+<link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/analisis/laps-contrasenas-sin-rotar/">
+<link rel="icon" href="/assets/brand.svg"><script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="article"><meta property="og:title" content="LAPS installed does not mean LAPS working: find the passwords that do not rotate"><meta property="og:site_name" content="Consola Abierta">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "LAPS installed does not mean LAPS working: find the passwords that do not rotate",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "@id": "https://consolaabierta.com/#ray-vega",
+    "name": "Ray Vega",
+    "url": "https://consolaabierta.com/en/about/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://consolaabierta.com/#organization",
+    "name": "Consola Abierta",
+    "url": "https://consolaabierta.com/"
+  },
+  "@id": "https://consolaabierta.com/en/analysis/laps-overdue-passwords/#article",
+  "description": "A read-only script that lists computers with no LAPS password or an overdue rotation, without reading any password. Causes and fixes.",
+  "image": ["https://consolaabierta.com/assets/og/articles/en-laps-overdue-passwords.png"],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://consolaabierta.com/en/analysis/laps-overdue-passwords/"
+  },
+  "articleSection": "Systems Engineering"
+}
+</script>
+<link rel="alternate" type="application/rss+xml" title="Consola Abierta — RSS" href="/feed.xml">
+<meta name="twitter:card" content="summary_large_image"><meta property="og:description" content="A read-only script that lists computers with no LAPS password or an overdue rotation, without reading any password. Causes and fixes."><meta property="og:url" content="https://consolaabierta.com/en/analysis/laps-overdue-passwords/"><meta property="og:image" content="https://consolaabierta.com/assets/og/articles/en-laps-overdue-passwords.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5250134414402941"
+     crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/assets/article-continuity.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://consolaabierta.com/en/analysis/laps-overdue-passwords/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://consolaabierta.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Systems Engineering",
+      "item": "https://consolaabierta.com/en/#topics"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Overdue LAPS"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead"><div class="site-shell"><div class="masthead-top"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering & technology</span></span></a><div class="header-meta"><span>Independent publication</span><a href="/es/analisis/laps-contrasenas-sin-rotar/" lang="es">ES</a></div></div><nav class="primary-nav" aria-label="Primary navigation"><div class="nav-links"><a href="/en/">Home</a><a href="/en/articles/">Articles</a><a data-catalog-nav href="/en/labs/">Labs</a><a data-path-nav href="/en/paths/">Learning paths</a><a href="/en/resources/">Resources</a><a href="/en/shop/">Shop</a><a href="/en/#topics">Specialties</a><a href="/en/about/#editorial">Editorial standard</a></div><div class="nav-tools"><span class="edition">TECHNICAL ANALYSIS</span><a class="text-link" href="/en/">Back to edition ↗</a></div></nav></div></header>
+<main id="content" class="site-shell">
+<header class="article-header"><div class="breadcrumbs"><a href="/en/">Home</a> / <a href="/en/#topics">Systems Engineering</a> / Overdue LAPS</div><div class="kicker">Systems &amp; Infrastructure · Security</div><h1>LAPS installed does not mean LAPS working: find the passwords that do not rotate</h1><p class="article-deck">An applied policy is reassuring. The proof that LAPS works is that each computer's expiry date is still in the future.</p><div class="article-meta"><span>By Ray Vega</span><span>30 December 2026</span><span>5 min read</span></div><div class="status-line">The script&#x27;s search and rules were tested against a Samba domain · LAPS commands and log seen on Windows Server 2022 and 2025 · not tested in a Microsoft domain</div></header>
+<div class="article-layout">
+<nav class="toc" aria-label="Article contents"><div class="toc-title">In this analysis</div><ol><li><a href="#idea">The idea</a></li><li><a href="#script">Script</a></li><li><a href="#read">Result</a></li><li><a href="#why">Causes</a></li><li><a href="#legacy">Legacy LAPS</a></li><li><a href="#tested">What is tested</a></li><li><a href="#sources">Sources</a></li></ol></nav>
+<article class="article-body"><div class="callout"><strong>In short</strong><p>Each computer with LAPS stores in Active Directory the date when its password must change. If that date has passed, rotation is broken. The script on this page checks them all in a moment and reads no passwords.</p></div>
+<h2 id="idea">1. What the script checks</h2>
+<p>LAPS gives the local administrator of each computer a different, temporary password. The computer checks every hour whether it is time to change it. When it does, it stores the new one and <a href="https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-concepts-overview" target="_blank" rel="noopener">writes the next expiry date</a>.</p>
+<p>That is why a past date on a running computer is a clear sign. It does not depend on what the policy says.</p>
+<h2 id="script">2. The script</h2>
+<p>Run it with PowerShell on a computer in the domain. It does not need the Active Directory module.</p>
+<pre><code># Read-only. It never reads a password.
+param([int]$ActiveDays = 30, [int]$GraceDays = 2)
+$since = (Get-Date).AddDays(-$ActiveDays).ToFileTimeUtc()
+$search = New-Object System.DirectoryServices.DirectorySearcher("(&amp;(objectCategory=computer)(operatingSystem=Windows*)(!(userAccountControl:1.2.840.113556.1.4.803:=2))(!(userAccountControl:1.2.840.113556.1.4.803:=8192))(!(servicePrincipalName=MSClusterVirtualServer/*))(lastLogonTimestamp&gt;=$since))")
+$search.PageSize = 500
+$null = $search.PropertiesToLoad.AddRange([string[]]('name', 'operatingSystem', 'msLAPS-PasswordExpirationTime', 'ms-Mcs-AdmPwdExpirationTime'))
+$search.FindAll() | ForEach-Object {
+  $p = $_.Properties
+  $new = $p['mslaps-passwordexpirationtime']; $old = $p['ms-mcs-admpwdexpirationtime']
+  $stamp = if ($new.Count) { $new[0] } elseif ($old.Count) { $old[0] }
+  $expires = if ($stamp) { [datetime]::FromFileTimeUtc([long]$stamp) }
+  [pscustomobject]@{
+    Computer = [string]$p['name'][0]
+    System   = [string]$p['operatingsystem'][0]
+    Store    = if ($new.Count) { 'Windows LAPS' } elseif ($old.Count) { 'Legacy LAPS' } else { 'None' }
+    Expires  = $expires
+    Status   = if (-not $stamp) { 'NoPassword' } elseif ($expires -lt (Get-Date).ToUniversalTime().AddDays(-$GraceDays)) { 'Overdue' } else { 'OK' }
+  }
+} | Sort-Object Status, Computer</code></pre>
+<p>It looks at enabled Windows computers that have signed in to the domain in the last 30 days. It leaves out domain controllers. To see only the problems:</p>
+<pre><code>.\laps-overdue.ps1 | Where-Object Status -ne 'OK' | Export-Csv .\laps.csv -NoTypeInformation</code></pre>
+<div class="callout"><strong>Keep that file safe</strong><p>It has no passwords, but it is a list of your least protected computers.</p></div>
+<h2 id="read">3. How to read the result</h2>
+<table tabindex="0" class="data-table"><thead><tr><th>Status</th><th>Meaning</th><th>First step</th></tr></thead><tbody><tr><td>OK</td><td>The next rotation is in the future</td><td>Nothing</td></tr><tr><td>Overdue</td><td>It was due more than two days ago</td><td>Read the log on that computer</td></tr><tr><td>NoPassword</td><td>It has never stored one, or your account cannot see the date</td><td>Check permissions and policy</td></tr><tr><td>Store = Legacy LAPS</td><td>It still uses the old LAPS</td><td>Plan the change</td></tr></tbody></table>
+<p>If <strong>every</strong> computer shows NoPassword, suspect permissions or a schema that was never extended before you suspect the computers.</p>
+<h2 id="why">4. Find out why it fails</h2>
+<p>On the affected computer, as administrator:</p>
+<pre><code>Invoke-LapsPolicyProcessing
+Get-WinEvent -LogName 'Microsoft-Windows-LAPS/Operational' -MaxEvents 20 |
+  Format-Table TimeCreated, Id, Message -Wrap</code></pre>
+<p>The first command forces the process, and it can change the password if it is due. Look for these events in <a href="https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-management-event-log" target="_blank" rel="noopener">the log</a>:</p>
+<table tabindex="0" class="data-table"><thead><tr><th>Event</th><th>What it says</th></tr></thead><tbody><tr><td>10004</td><td>The process ended well</td></tr><tr><td>10005</td><td>The process failed, with an error code</td></tr><tr><td>10018</td><td>It stored the new password in Active Directory</td></tr><tr><td>10020</td><td>It changed the password of the local account</td></tr></tbody></table>
+<p>The usual causes are that the computer has no permission to write its own password in that organisational unit, that the policy does not reach it, that it cannot reach a domain controller, or that nobody extended the schema.</p>
+<h2 id="legacy">5. If you still have legacy LAPS</h2>
+<p><a href="https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview" target="_blank" rel="noopener">Microsoft has deprecated it</a>, and newer Windows versions block its installer. Its replacement has been part of Windows Server 2019, 2022 and 2025 since the April 2023 update. Windows Server 2016 is not on its list of supported systems, which is one more reason to <a href="/en/analysis/windows-server-2016-end-of-support/">retire those servers</a>.</p>
+<h2 id="tested">6. What we tested and what we did not</h2>
+<ul><li><strong>Tested:</strong> the search and the date rules, against a Samba domain with computers that were correct, overdue, without a password, inactive and disabled.</li><li><strong>Tested:</strong> that the LAPS commands and log exist on Windows Server 2022 and 2025.</li><li><strong>Not tested:</strong> the whole script against Microsoft domain controllers, and a real rotation. Try it first on a small organisational unit.</li></ul>
+<h2 id="sources">7. Sources</h2>
+<p>Read on 30 December 2026.</p>
+<ol class="reference-list"><li><a href="https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview" target="_blank" rel="noopener">Microsoft — Windows LAPS</a>: supported systems and status of legacy LAPS.</li><li><a href="https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-concepts-overview" target="_blank" rel="noopener">Microsoft — LAPS concepts</a>: how often it runs and how it rotates.</li><li><a href="https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-technical-reference" target="_blank" rel="noopener">Microsoft — LAPS technical reference</a>: Active Directory attributes.</li><li><a href="https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-management-event-log" target="_blank" rel="noopener">Microsoft — LAPS event log</a>: events.</li><li><a href="https://github.com/raycbn/consola-abierta/tree/main/labs/guides-2027" target="_blank" rel="noopener">Consola Abierta — public lab</a>: the scripts and tests behind this page.</li></ol><section class="article-continuity" aria-label="Keep learning"><div class="article-continuity-head"><span class="article-continuity-kicker">NEXT STEP</span><h2>Keep learning</h2></div><div class="article-continuity-grid"><div class="article-continuity-card"><p class="article-continuity-label">Domain security</p><h3><a href="/en/analysis/ntlm-signing-required-may-2027/">NTLM signing in May 2027</a></h3><p>Find the clients that will be refused.</p></div><div class="article-continuity-card"><p class="article-continuity-label">Check your servers</p><h3><a href="/en/version-checker/">Version checker</a></h3><p>Paste your list and see what each one lacks.</p></div><div class="article-continuity-card"><p class="article-continuity-label">Another audit to do</p><h3><a href="/en/analysis/audit-smb1-windows-server/">Who uses SMBv1</a></h3><p>A log that gives the address of each device.</p></div></div></section></article>
+<aside class="article-aside"><div class="toc-title">Technical brief</div><p><strong>Product</strong><br>Windows LAPS and legacy LAPS</p><p><strong>Scope</strong><br>Active Directory</p><p><strong>Audience</strong><br>System administration · Security</p><p><strong>Main risk</strong><br>The same local password for years</p><p><strong>Validation</strong><br>Partial, explained in the text</p></aside>
+</div></main>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering & technology</span></span></a><p>An independent publication founded and edited by Ray Vega.</p></div><div class="footer-links"><a href="/en/articles/">Articles</a><a data-catalog-footer href="/en/labs/">Labs</a><a data-path-footer href="/en/paths/">Learning paths</a><a href="/en/resources/">Resources</a><a href="/en/shop/">Shop</a><a href="/en/about/">About</a><a href="/en/contact/">Editorial contact</a><a href="/en/legal-notice/">Legal notice</a><a href="/en/privacy/">Privacy</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Cookie &amp; privacy settings</a><a href="/en/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© 2026 Consola Abierta.</div></footer>
+<script src="/assets/site.js" defer></script>
+
+</body></html>

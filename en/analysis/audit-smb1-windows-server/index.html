@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Audit SMBv1 on Windows Server | Consola Abierta</title>
+<meta name="description" content="Find printers, scanners and computers that still use SMBv1. Auditing tested on Windows Server 2022 and 2025, even with SMBv1 already uninstalled.">
+<link rel="canonical" href="https://consolaabierta.com/en/analysis/audit-smb1-windows-server/">
+<link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/analisis/auditar-smb1-windows-server/">
+<link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/analysis/audit-smb1-windows-server/">
+<link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/analisis/auditar-smb1-windows-server/">
+<link rel="icon" href="/assets/brand.svg"><script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="article"><meta property="og:title" content="Who still uses SMBv1 on your network: find out before Windows Server 2028"><meta property="og:site_name" content="Consola Abierta">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Who still uses SMBv1 on your network: find out before Windows Server 2028",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "@id": "https://consolaabierta.com/#ray-vega",
+    "name": "Ray Vega",
+    "url": "https://consolaabierta.com/en/about/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://consolaabierta.com/#organization",
+    "name": "Consola Abierta",
+    "url": "https://consolaabierta.com/"
+  },
+  "@id": "https://consolaabierta.com/en/analysis/audit-smb1-windows-server/#article",
+  "description": "Find printers, scanners and computers that still use SMBv1. Auditing tested on Windows Server 2022 and 2025, even with SMBv1 already uninstalled.",
+  "image": ["https://consolaabierta.com/assets/og/articles/en-audit-smb1-windows-server.png"],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://consolaabierta.com/en/analysis/audit-smb1-windows-server/"
+  },
+  "articleSection": "Systems Engineering"
+}
+</script>
+<link rel="alternate" type="application/rss+xml" title="Consola Abierta — RSS" href="/feed.xml">
+<meta name="twitter:card" content="summary_large_image"><meta property="og:description" content="Find printers, scanners and computers that still use SMBv1. Auditing tested on Windows Server 2022 and 2025, even with SMBv1 already uninstalled."><meta property="og:url" content="https://consolaabierta.com/en/analysis/audit-smb1-windows-server/"><meta property="og:image" content="https://consolaabierta.com/assets/og/articles/en-audit-smb1-windows-server.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5250134414402941"
+     crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/assets/article-continuity.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://consolaabierta.com/en/analysis/audit-smb1-windows-server/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://consolaabierta.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Systems Engineering",
+      "item": "https://consolaabierta.com/en/#topics"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Audit SMBv1"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead"><div class="site-shell"><div class="masthead-top"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering & technology</span></span></a><div class="header-meta"><span>Independent publication</span><a href="/es/analisis/auditar-smb1-windows-server/" lang="es">ES</a></div></div><nav class="primary-nav" aria-label="Primary navigation"><div class="nav-links"><a href="/en/">Home</a><a href="/en/articles/">Articles</a><a data-catalog-nav href="/en/labs/">Labs</a><a data-path-nav href="/en/paths/">Learning paths</a><a href="/en/resources/">Resources</a><a href="/en/shop/">Shop</a><a href="/en/#topics">Specialties</a><a href="/en/about/#editorial">Editorial standard</a></div><div class="nav-tools"><span class="edition">TECHNICAL ANALYSIS</span><a class="text-link" href="/en/">Back to edition ↗</a></div></nav></div></header>
+<main id="content" class="site-shell">
+<header class="article-header"><div class="breadcrumbs"><a href="/en/">Home</a> / <a href="/en/#topics">Systems Engineering</a> / Audit SMBv1</div><div class="kicker">Systems &amp; Infrastructure · Security</div><h1>Who still uses SMBv1 on your network: find out before Windows Server 2028</h1><p class="article-deck">Windows Server 2028 no longer includes SMBv1 or lets you turn it on. A log that few people enable gives you the address of every device that tries.</p><div class="article-meta"><span>By Ray Vega</span><span>30 December 2026</span><span>5 min read</span></div><div class="status-line">Auditing and report tested on Windows Server 2022 and 2025</div></header>
+<div class="article-layout">
+<nav class="toc" aria-label="Article contents"><div class="toc-title">In this analysis</div><ol><li><a href="#why">Why now</a></li><li><a href="#status">State</a></li><li><a href="#audit">Auditing</a></li><li><a href="#script">Report</a></li><li><a href="#fix">Fixes</a></li><li><a href="#remove">Remove it</a></li><li><a href="#sources">Sources</a></li></ol></nav>
+<article class="article-body"><div class="callout"><strong>In short</strong><p>Turn on SMBv1 auditing on your file servers, leave it for a month and run the report on this page. It works even if SMBv1 is already uninstalled: we checked. Then fix each client and remove SMBv1 where it is still present.</p></div>
+<h2 id="why">1. Why now</h2>
+<p>SMBv1 is the old protocol for sharing files, and Microsoft advises against it because of its security flaws. It has not been installed by default since Windows Server 2019. In <a href="https://learn.microsoft.com/en-us/windows-server/storage/file-server/troubleshoot/detect-enable-and-disable-smbv1-v2-v3" target="_blank" rel="noopener">the Windows Server 2028 preview</a> it is gone and you cannot turn it on, and <a href="/en/analysis/windows-server-2028-removed-features/">other features go with it</a>.</p>
+<p>The devices that still use it are rarely PCs. They are scanners that save to a folder, multifunction printers, workshop machines and old network drives.</p>
+<h2 id="status">2. Step 1: see the state of each server</h2>
+<pre><code># Read-only.
+Get-SmbServerConfiguration | Select-Object EnableSMB1Protocol, AuditSmb1Access
+Get-WindowsFeature FS-SMB1* | Format-Table Name, InstallState</code></pre>
+<h2 id="audit">3. Step 2: turn on auditing</h2>
+<pre><code># Changes a server setting. It does not restart anything or cut connections.
+Set-SmbServerConfiguration -AuditSmb1Access $true</code></pre>
+<p>From then on, each SMBv1 attempt writes event 3000 in the <code>Microsoft-Windows-SMBServer/Audit</code> log, with the client's address.</p>
+<div class="callout"><strong>It also helps if you already removed it</strong><p>In our test SMBv1 was not installed. A client that only spoke SMBv1 was refused, and event 3000 still recorded its address. Without auditing, all you get is event 1001 in the operational log, which reports the attempt but not who made it.</p></div>
+<h2 id="script">4. Step 3: run the report</h2>
+<pre><code># Read-only. Who used SMBv1.
+Get-WinEvent -FilterHashtable @{ LogName = 'Microsoft-Windows-SMBServer/Audit'; Id = 3000 } -ErrorAction SilentlyContinue |
+  Group-Object { [string]$_.Properties[0].Value } |
+  Select-Object @{ n = 'Client'; e = { $_.Name } }, Count,
+    @{ n = 'Last'; e = { ($_.Group | Measure-Object TimeCreated -Maximum).Maximum } } |
+  Sort-Object Last -Descending</code></pre>
+<p>It returns one row per client, with the number of attempts and the last one. To read several servers at once:</p>
+<pre><code>Invoke-Command -ComputerName files1, files2 -FilePath .\smb1-report.ps1 |
+  Select-Object PSComputerName, Client, Count, Last</code></pre>
+<p>This second command needs PowerShell remoting, and we have not tested it between two servers. Leave auditing on for at least a month: a scanner used at month-end will not show up in one week. The log has a maximum size and drops the oldest events, so save the report every week.</p>
+<h2 id="fix">5. Step 4: fix each client</h2>
+<table tabindex="0" class="data-table"><thead><tr><th>What it is</th><th>What to do</th></tr></thead><tbody><tr><td>Printer or scanner</td><td>Look for newer firmware and turn on SMBv2 or SMBv3 in its network menu</td></tr><tr><td>Network drive</td><td>Raise the minimum SMB version in its settings</td></tr><tr><td>Windows XP or Server 2003</td><td>They have no SMBv2. Isolate or replace them</td></tr><tr><td>A machine that cannot be updated</td><td>Change the method: email, SFTP or an isolated computer in between</td></tr><tr><td>An address nobody recognises</td><td>Look it up in DHCP and on the switch before you block it</td></tr></tbody></table>
+<h2 id="remove">6. Step 5: remove it</h2>
+<p>Disable it first, because you can undo that in a second:</p>
+<pre><code>Set-SmbServerConfiguration -EnableSMB1Protocol $false</code></pre>
+<p>If nobody complains for a few weeks, remove the feature. This needs a restart:</p>
+<pre><code>Uninstall-WindowsFeature FS-SMB1</code></pre>
+<p>Take more care with domain controllers: an old computer may need SMBv1 to read its policies. Leave auditing on afterwards, because it will keep telling you who tries. We did not test the removal, because the lab servers already came without SMBv1.</p>
+<h2 id="sources">7. Sources</h2>
+<p>Read on 30 December 2026.</p>
+<ol class="reference-list"><li><a href="https://learn.microsoft.com/en-us/windows-server/storage/file-server/troubleshoot/detect-enable-and-disable-smbv1-v2-v3" target="_blank" rel="noopener">Microsoft — SMBv1, SMBv2 and SMBv3</a>: auditing, disabling and versions.</li><li><a href="https://github.com/raycbn/consola-abierta/tree/main/labs/guides-2027" target="_blank" rel="noopener">Consola Abierta — public lab</a>: the scripts and tests behind this page.</li></ol><section class="article-continuity" aria-label="Keep learning"><div class="article-continuity-head"><span class="article-continuity-kicker">NEXT STEP</span><h2>Keep learning</h2></div><div class="article-continuity-grid"><div class="article-continuity-card"><p class="article-continuity-label">The next version</p><h3><a href="/en/analysis/windows-server-2028-removed-features/">What Windows Server 2028 removes</a></h3><p>The full list and a script that tells you what you use.</p></div><div class="article-continuity-card"><p class="article-continuity-label">Same problem, other protocol</p><h3><a href="/en/analysis/ntlm-signing-required-may-2027/">NTLM signing in May 2027</a></h3><p>Find the clients that will be refused.</p></div><div class="article-continuity-card"><p class="article-continuity-label">Check your servers</p><h3><a href="/en/version-checker/">Version checker</a></h3><p>Paste your list and see what each one lacks.</p></div></div></section></article>
+<aside class="article-aside"><div class="toc-title">Technical brief</div><p><strong>Product</strong><br>Windows Server 2016 to 2025</p><p><strong>Deadline</strong><br>The next version of Windows Server</p><p><strong>Audience</strong><br>System administration · Security</p><p><strong>Main risk</strong><br>Scanners and old devices that save to shared folders</p><p><strong>Validation</strong><br>Tested in a public lab</p></aside>
+</div></main>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering & technology</span></span></a><p>An independent publication founded and edited by Ray Vega.</p></div><div class="footer-links"><a href="/en/articles/">Articles</a><a data-catalog-footer href="/en/labs/">Labs</a><a data-path-footer href="/en/paths/">Learning paths</a><a href="/en/resources/">Resources</a><a href="/en/shop/">Shop</a><a href="/en/about/">About</a><a href="/en/contact/">Editorial contact</a><a href="/en/legal-notice/">Legal notice</a><a href="/en/privacy/">Privacy</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Cookie &amp; privacy settings</a><a href="/en/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© 2026 Consola Abierta.</div></footer>
+<script src="/assets/site.js" defer></script>
+
+</body></html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>SQL Server 2017 end of support | Consola Abierta</title>
+<meta name="description" content="SQL Server 2017 gets no patches after 12 October 2027. An inventory query, the possible targets and a move to 2025 reproduced in a lab.">
+<link rel="canonical" href="https://consolaabierta.com/en/analysis/sql-server-2017-end-of-support/">
+<link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/analisis/fin-soporte-sql-server-2017/">
+<link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/analysis/sql-server-2017-end-of-support/">
+<link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/analisis/fin-soporte-sql-server-2017/">
+<link rel="icon" href="/assets/brand.svg"><script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="article"><meta property="og:title" content="SQL Server 2017 support ends on 12 October 2027: what to do with each instance"><meta property="og:site_name" content="Consola Abierta">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "SQL Server 2017 support ends on 12 October 2027: what to do with each instance",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "@id": "https://consolaabierta.com/#ray-vega",
+    "name": "Ray Vega",
+    "url": "https://consolaabierta.com/en/about/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://consolaabierta.com/#organization",
+    "name": "Consola Abierta",
+    "url": "https://consolaabierta.com/"
+  },
+  "@id": "https://consolaabierta.com/en/analysis/sql-server-2017-end-of-support/#article",
+  "description": "SQL Server 2017 gets no patches after 12 October 2027. An inventory query, the possible targets and a move to 2025 reproduced in a lab.",
+  "image": ["https://consolaabierta.com/assets/og/articles/en-sql-server-2017-end-of-support.png"],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://consolaabierta.com/en/analysis/sql-server-2017-end-of-support/"
+  },
+  "articleSection": "Systems Engineering"
+}
+</script>
+<link rel="alternate" type="application/rss+xml" title="Consola Abierta — RSS" href="/feed.xml">
+<meta name="twitter:card" content="summary_large_image"><meta property="og:description" content="SQL Server 2017 gets no patches after 12 October 2027. An inventory query, the possible targets and a move to 2025 reproduced in a lab."><meta property="og:url" content="https://consolaabierta.com/en/analysis/sql-server-2017-end-of-support/"><meta property="og:image" content="https://consolaabierta.com/assets/og/articles/en-sql-server-2017-end-of-support.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5250134414402941"
+     crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/assets/article-continuity.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://consolaabierta.com/en/analysis/sql-server-2017-end-of-support/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://consolaabierta.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Systems Engineering",
+      "item": "https://consolaabierta.com/en/#topics"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "End of SQL Server 2017"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead"><div class="site-shell"><div class="masthead-top"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering & technology</span></span></a><div class="header-meta"><span>Independent publication</span><a href="/es/analisis/fin-soporte-sql-server-2017/" lang="es">ES</a></div></div><nav class="primary-nav" aria-label="Primary navigation"><div class="nav-links"><a href="/en/">Home</a><a href="/en/articles/">Articles</a><a data-catalog-nav href="/en/labs/">Labs</a><a data-path-nav href="/en/paths/">Learning paths</a><a href="/en/resources/">Resources</a><a href="/en/shop/">Shop</a><a href="/en/#topics">Specialties</a><a href="/en/about/#editorial">Editorial standard</a></div><div class="nav-tools"><span class="edition">TECHNICAL ANALYSIS</span><a class="text-link" href="/en/">Back to edition ↗</a></div></nav></div></header>
+<main id="content" class="site-shell">
+<header class="article-header"><div class="breadcrumbs"><a href="/en/">Home</a> / <a href="/en/#topics">Systems Engineering</a> / End of SQL Server 2017</div><div class="kicker">Systems &amp; Infrastructure · IT Operations</div><h1>SQL Server 2017 support ends on 12 October 2027: what to do with each instance</h1><p class="article-deck">Moving the data is the easy part. These projects are delayed by the operating system underneath and the applications on top.</p><div class="article-meta"><span>By Ray Vega</span><span>30 December 2026</span><span>6 min read</span></div><div class="status-line">Query and move tested with SQL Server 2017 and 2025 in Linux containers</div></header>
+<div class="article-layout">
+<nav class="toc" aria-label="Article contents"><div class="toc-title">In this analysis</div><ol><li><a href="#date">What happens</a></li><li><a href="#inventory">Inventory</a></li><li><a href="#target">Targets</a></li><li><a href="#lab">The move</a></li><li><a href="#plan">Plan</a></li><li><a href="#sources">Sources</a></li></ol></nav>
+<article class="article-body"><div class="callout"><strong>In short</strong><p>Support ends on <a href="https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2017" target="_blank" rel="noopener">12 October 2027</a>, and Microsoft has not announced paid patches for this version. The sensible target is SQL Server 2022 or 2025. If the instance runs on <a href="/en/analysis/windows-server-2016-end-of-support/">Windows Server 2016</a>, you will also have to change the server to reach 2025.</p></div>
+<h2 id="date">1. What happens that day</h2>
+<p>The database keeps working. What ends is security patches and support. Microsoft sells extended patches for SQL Server 2014 and 2016, but <a href="https://learn.microsoft.com/en-us/sql/sql-server/end-of-support/sql-server-extended-security-updates" target="_blank" rel="noopener">its page about them</a> does not include 2017 as of 30 December 2026. Plan as if they will not exist.</p>
+<h2 id="inventory">2. Take inventory</h2>
+<p>Run this query on each instance. It only reads. The columns that decide most are the edition, the size and the date of the last full backup.</p>
+<pre><code>-- Read-only. Run it in every instance.
+SELECT SERVERPROPERTY('ServerName') AS instance, SERVERPROPERTY('ProductVersion') AS build,
+       SERVERPROPERTY('Edition') AS edition, SERVERPROPERTY('IsClustered') AS is_clustered, SERVERPROPERTY('IsHadrEnabled') AS always_on;
+SELECT d.name, d.compatibility_level, d.recovery_model_desc, d.is_query_store_on, d.is_encrypted,
+       (SELECT SUM(CAST(f.size AS bigint)) * 8 / 1024 FROM sys.master_files f WHERE f.database_id = d.database_id) AS size_mb,
+       (SELECT MAX(b.backup_finish_date) FROM msdb.dbo.backupset b WHERE b.database_name = d.name AND b.type = 'D') AS last_full_backup
+FROM sys.databases d WHERE d.database_id &gt; 4 ORDER BY size_mb DESC;
+SELECT s.name AS linked_server, s.product, s.provider FROM sys.servers s WHERE s.is_linked = 1;
+SELECT j.name AS job, s.step_name, s.subsystem FROM msdb.dbo.sysjobs j JOIN msdb.dbo.sysjobsteps s ON s.job_id = j.job_id
+WHERE s.subsystem IN ('SSIS', 'PowerShell', 'CmdExec', 'ActiveScripting');</code></pre>
+<p>What to look for in the result:</p>
+<ul><li><strong>No recent full backup.</strong> Fix this before you touch anything else.</li><li><strong>Linked servers.</strong> Each one is another machine to test.</li><li><strong>Jobs that use SSIS, PowerShell or CmdExec.</strong> They do not travel inside the database.</li><li><strong>Encrypted databases.</strong> You must move the certificate too, or you will not be able to restore them.</li><li><strong>Web edition.</strong> <a href="https://learn.microsoft.com/en-us/sql/database-engine/install-windows/supported-version-and-edition-upgrades-2025" target="_blank" rel="noopener">It does not exist in SQL Server 2025</a>. You will have to change edition or stay on 2022.</li></ul>
+<h2 id="target">3. Choose a target</h2>
+<table tabindex="0" class="data-table"><thead><tr><th>Target</th><th>When it fits</th><th>Watch out for</th></tr></thead><tbody><tr><td>SQL Server 2025</td><td>A new server and an application that supports it</td><td>It needs <a href="https://learn.microsoft.com/en-us/sql/sql-server/install/hardware-and-software-requirements-for-installing-sql-server-2025" target="_blank" rel="noopener">Windows Server 2019 or later</a></td></tr><tr><td>SQL Server 2022</td><td>The vendor does not certify 2025 yet</td><td>Fewer years of support ahead</td></tr><tr><td>Azure SQL</td><td>Applications that are already moving to the cloud</td><td>Monthly cost, and features that do not exist there</td></tr><tr><td>Switch it off</td><td>Nobody knows who uses it</td><td>Keep a backup, and test a restore first</td></tr></tbody></table>
+<p>SQL Server 2025 supports an in-place upgrade from 2017. Even so, a new server leaves the old one untouched while you check, and that is the difference that matters if something fails.</p>
+<h2 id="lab">4. The move, tested</h2>
+<p>We created a database in SQL Server 2017, backed it up and restored it in SQL Server 2025, both in Linux containers. This is what happened:</p>
+<ul><li>The restore converted the database by itself, from internal version 869 to 998.</li><li><strong>The compatibility level stayed at 140</strong>, the one for 2017. It does not go up by itself.</li><li>After raising it to 170, <code>DBCC CHECKDB</code> found no errors. We could also go back to 140.</li><li><strong>SQL Server 2017 refused the backup made in 2025.</strong> Once users write to the new one, a restore will not take you back.</li></ul>
+<p>The essential commands:</p>
+<pre><code>-- On the 2017 instance
+BACKUP DATABASE Orders TO DISK = 'D:\Backups\orders.bak' WITH CHECKSUM, COMPRESSION;
+
+-- On the 2025 instance
+RESTORE VERIFYONLY FROM DISK = 'D:\Backups\orders.bak' WITH CHECKSUM;
+RESTORE DATABASE Orders FROM DISK = 'D:\Backups\orders.bak'
+  WITH MOVE 'Orders' TO 'E:\Data\Orders.mdf', MOVE 'Orders_log' TO 'F:\Log\Orders_log.ldf';
+DBCC CHECKDB (Orders) WITH NO_INFOMSGS;
+
+-- Later, once you have measured your queries
+ALTER DATABASE Orders SET QUERY_STORE = ON;
+ALTER DATABASE Orders SET COMPATIBILITY_LEVEL = 170;</code></pre>
+<p>The test used a small database with no load. It says nothing about the performance of yours, or about an in-place upgrade on Windows.</p>
+<h2 id="plan">5. An order that works</h2>
+<ul><li><strong>First quarter:</strong> inventory, an owner for each database and a written answer from each vendor.</li><li><strong>Second quarter:</strong> a new server and a rehearsal with a real backup. Measure how long the restore takes: that is your downtime.</li><li><strong>Third quarter:</strong> change in groups, starting with the least important.</li><li><strong>Before October:</strong> whatever is left, cut off from the general network, with a date and an owner.</li></ul>
+<p>Leave the compatibility level at 140 during the change. This separates two risks: first the version and, weeks later, the queries.</p>
+<h2 id="sources">6. Sources</h2>
+<p>Read on 30 December 2026.</p>
+<ol class="reference-list"><li><a href="https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2017" target="_blank" rel="noopener">Microsoft — SQL Server 2017</a>: end of support.</li><li><a href="https://learn.microsoft.com/en-us/sql/sql-server/end-of-support/sql-server-extended-security-updates" target="_blank" rel="noopener">Microsoft — Extended Security Updates</a>: versions with paid patches.</li><li><a href="https://learn.microsoft.com/en-us/sql/database-engine/install-windows/supported-version-and-edition-upgrades-2025" target="_blank" rel="noopener">Microsoft — SQL Server 2025 upgrades</a>: supported versions and editions.</li><li><a href="https://learn.microsoft.com/en-us/sql/sql-server/install/hardware-and-software-requirements-for-installing-sql-server-2025" target="_blank" rel="noopener">Microsoft — SQL Server 2025 requirements</a>: operating systems.</li><li><a href="https://github.com/raycbn/consola-abierta/tree/main/labs/guides-2027" target="_blank" rel="noopener">Consola Abierta — public lab</a>: the scripts and tests behind this page.</li></ol><section class="article-continuity" aria-label="Keep learning"><div class="article-continuity-head"><span class="article-continuity-kicker">NEXT STEP</span><h2>Keep learning</h2></div><div class="article-continuity-grid"><div class="article-continuity-card"><p class="article-continuity-label">The server underneath</p><h3><a href="/en/analysis/windows-server-2016-end-of-support/">Windows Server 2016 out of support</a></h3><p>Four ways out and a cost calculator.</p></div><div class="article-continuity-card"><p class="article-continuity-label">This month</p><h3><a href="/en/sql-server-patches/">SQL Server patches</a></h3><p>Which build each version needs.</p></div><div class="article-continuity-card"><p class="article-continuity-label">Also in 2027</p><h3><a href="/en/analysis/microsoft-deadlines-2027/">Every Microsoft deadline</a></h3><p>A calendar with a file for your diary.</p></div></div></section></article>
+<aside class="article-aside"><div class="toc-title">Technical brief</div><p><strong>Product</strong><br>SQL Server 2017</p><p><strong>Deadline</strong><br>12 October 2027</p><p><strong>Audience</strong><br>System and database administration</p><p><strong>Main risk</strong><br>Finding out late that the server is too old as well</p><p><strong>Validation</strong><br>Move reproduced in a public lab</p></aside>
+</div></main>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering & technology</span></span></a><p>An independent publication founded and edited by Ray Vega.</p></div><div class="footer-links"><a href="/en/articles/">Articles</a><a data-catalog-footer href="/en/labs/">Labs</a><a data-path-footer href="/en/paths/">Learning paths</a><a href="/en/resources/">Resources</a><a href="/en/shop/">Shop</a><a href="/en/about/">About</a><a href="/en/contact/">Editorial contact</a><a href="/en/legal-notice/">Legal notice</a><a href="/en/privacy/">Privacy</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Cookie &amp; privacy settings</a><a href="/en/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© 2026 Consola Abierta.</div></footer>
+<script src="/assets/site.js" defer></script>
+
+</body></html>
