@@ -25,3 +25,11 @@ jobs:
           import { readFileSync } from "node:fs"; import { checkVersions } from "./assets/tools/check-versions.js";
           const r = checkVersions(readFileSync("labs/inventory/out.txt", "utf8").replace(/^\uFEFF/, ""), JSON.parse(readFileSync("assets/data/support-dates.json", "utf8")), { language: "en" });
           console.log(JSON.stringify(r, null, 1)); if (r.results[0] === undefined || !r.results.some((x) => /Windows Server/.test(x.product))) process.exit(1);'
+  directory:
+    # The LDAP search of -FromActiveDirectory, against a Samba domain controller with known computers.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo DEBIAN_FRONTEND=noninteractive apt-get install -yq samba samba-ad-dc samba-ad-provision samba-dsdb-modules samba-vfs-modules winbind krb5-user ldb-tools
+      - run: sudo bash labs/inventory/directory.sh
