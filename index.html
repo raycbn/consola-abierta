@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="es"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Consola Abierta — Ingeniería, sistemas y tecnología</title>
-<meta name="description" content="Publicación técnica independiente sobre ingeniería IT, sistemas, infraestructura, operaciones, resiliencia, automatización e inteligencia artificial.">
+<title>Consola Abierta: guías y scripts para administrar servidores</title>
+<meta name="description" content="Consola Abierta es una publicación técnica en español e inglés: guías, scripts probados en laboratorio y herramientas para administrar Windows Server y sistemas.">
 <meta name="robots" content="index,follow"><link rel="canonical" href="https://consolaabierta.com/">
 <link rel="alternate" hreflang="es" href="https://consolaabierta.com/"><link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/"><link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/">
 <link rel="icon" type="image/svg+xml" href="/assets/brand.svg"><script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
-<meta property="og:type" content="website"><meta property="og:title" content="Consola Abierta — Ingeniería, sistemas y tecnología"><meta property="og:description" content="Conocimiento técnico para profesionales que diseñan, mantienen y mejoran sistemas."><meta property="og:url" content="https://consolaabierta.com/"><meta property="og:site_name" content="Consola Abierta"><meta name="theme-color" content="#f4f4f0"><link rel="alternate" type="application/rss+xml" title="Consola Abierta — RSS" href="/feed.xml">
+<meta property="og:type" content="website"><meta property="og:title" content="Consola Abierta: guías y scripts para administrar servidores"><meta property="og:description" content="Conocimiento técnico para profesionales que diseñan, mantienen y mejoran sistemas."><meta property="og:url" content="https://consolaabierta.com/"><meta property="og:site_name" content="Consola Abierta"><meta name="theme-color" content="#f4f4f0"><link rel="alternate" type="application/rss+xml" title="Consola Abierta — RSS" href="/feed.xml">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -14,7 +14,10 @@
     {
       "@type": "WebSite",
       "name": "Consola Abierta",
-      "alternateName": "Consola Abierta — Ingeniería y Tecnología",
+      "alternateName": [
+        "Consola Abierta — Ingeniería y tecnología",
+        "consolaabierta.com"
+      ],
       "url": "https://consolaabierta.com/",
       "inLanguage": [
         "es",
@@ -33,7 +36,21 @@
       "@id": "https://consolaabierta.com/#organization",
       "name": "Consola Abierta",
       "url": "https://consolaabierta.com/",
-      "description": "Publicación técnica independiente sobre ingeniería IT, sistemas, infraestructura, operaciones, resiliencia, automatización e inteligencia artificial."
+      "description": "Publicación técnica independiente: guías, scripts probados y herramientas para administrar servidores.",
+      "alternateName": "consolaabierta.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://consolaabierta.com/assets/logo.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://github.com/raycbn/consola-abierta"
+      ],
+      "founder": {
+        "@id": "https://consolaabierta.com/#ray-vega"
+      },
+      "email": "contacto@consolaabierta.com"
     },
     {
       "@type": "Person",
@@ -58,7 +75,7 @@
 <nav class="primary-nav" aria-label="Navegación principal"><div class="nav-links"><a href="/" aria-current="page">Inicio</a><a href="/es/articulos/">Artículos</a><a data-catalog-nav href="/es/laboratorios/">Laboratorios</a><a data-path-nav href="/es/rutas/">Rutas</a><a href="/es/recursos/">Recursos</a><a href="/es/series/llm-engineering/">LLM Engineering</a><a href="/es/sobre/#editorial">Criterio editorial</a><a href="/es/sobre/">Sobre</a></div>
 <div class="nav-tools"><span class="edition">ESPAÑOL · ENGLISH</span><form class="search-form" data-search-form><input data-search-input type="search" placeholder="Buscar en la publicación" aria-label="Buscar en la publicación"><button>Buscar ↗</button></form></div></nav></div></header>
 <main id="contenido" class="site-shell">
-<section class="hero"><div><div class="kicker">Ingeniería aplicada · criterio técnico · conocimiento compartido</div><h1>La tecnología no se queda en la superficie.</h1><p class="hero-lede">Consola Abierta es una publicación técnica independiente sobre los sistemas que sostienen los servicios digitales: cómo se diseñan, cómo fallan y cómo se mejoran.</p><div class="hero-rule"></div><div class="hero-actions"><a class="text-link" href="/es/articulos/">Explorar publicaciones ↗</a><a class="text-link" href="#especialidades">Ver áreas técnicas ↗</a></div><div class="hero-start"><h2>¿Qué necesitas resolver?</h2><div class="start-grid"><a class="start-card" href="/es/recursos/lista-comprobacion-dr/"><strong>Preparar una prueba de recuperación</strong><span>Lista de comprobación, runbook y laboratorios de DR.</span></a><a class="start-card" href="/es/analisis/diagnostico-rendimiento-windows-server/"><strong>Un Windows Server va lento</strong><span>Método para encontrar el cuello de botella con datos.</span></a><a class="start-card" href="/es/analisis/fechas-limite-microsoft-2027/"><strong>Saber qué deja de funcionar en 2027</strong><span>Siete fechas de Microsoft para servidores, con calendario.</span></a><a class="start-card" href="/es/versiones/"><strong>Saber si una versión tiene soporte</strong><span>Fechas de Windows Server, SQL Server, PowerShell y .NET.</span></a><a class="start-card" href="/es/series/llm-engineering/"><strong>Entender y servir un LLM</strong><span>Ocho capítulos, del Transformer al benchmarking.</span></a></div></div></div>
+<section class="hero"><div><div class="kicker">Ingeniería aplicada · criterio técnico · conocimiento compartido</div><h1>Consola Abierta: guías y scripts para administrar servidores</h1><p class="hero-lede">Una publicación técnica independiente sobre los sistemas que sostienen los servicios digitales: cómo se diseñan, cómo fallan y cómo se mejoran. Decimos qué hemos probado y qué no.</p><div class="hero-rule"></div><div class="hero-actions"><a class="text-link" href="/es/articulos/">Explorar publicaciones ↗</a><a class="text-link" href="#especialidades">Ver áreas técnicas ↗</a></div><div class="hero-start"><h2>¿Qué necesitas resolver?</h2><div class="start-grid"><a class="start-card" href="/es/recursos/lista-comprobacion-dr/"><strong>Preparar una prueba de recuperación</strong><span>Lista de comprobación, runbook y laboratorios de DR.</span></a><a class="start-card" href="/es/analisis/diagnostico-rendimiento-windows-server/"><strong>Un Windows Server va lento</strong><span>Método para encontrar el cuello de botella con datos.</span></a><a class="start-card" href="/es/analisis/fechas-limite-microsoft-2027/"><strong>Saber qué deja de funcionar en 2027</strong><span>Siete fechas de Microsoft para servidores, con calendario.</span></a><a class="start-card" href="/es/versiones/"><strong>Saber si una versión tiene soporte</strong><span>Fechas de Windows Server, SQL Server, PowerShell y .NET.</span></a><a class="start-card" href="/es/series/llm-engineering/"><strong>Entender y servir un LLM</strong><span>Ocho capítulos, del Transformer al benchmarking.</span></a></div></div></div>
 <aside class="hero-aside"><div class="aside-label">En el radar</div><div class="aside-note"><div class="date">29 DIC 2026 · SYSTEMS &amp; INFRASTRUCTURE · IT OPERATIONS</div><h2><a href="/es/analisis/certificados-secure-boot-windows-server/">Certificados de Secure Boot en Windows Server: cómo saber si tus servidores ya tienen los de 2023</a></h2></div><div class="aside-note"><div class="date">29 DIC 2026 · SYSTEMS &amp; INFRASTRUCTURE · IT OPERATIONS</div><h2><a href="/es/analisis/fechas-limite-microsoft-2027/">Fechas límite de Microsoft en 2027 para quien administra servidores</a></h2></div><div class="aside-note"><div class="date">29 DIC 2026 · SYSTEMS &amp; INFRASTRUCTURE · SECURITY</div><h2><a href="/es/analisis/firma-ntlm-obligatoria-mayo-2027/">Windows Server exigirá firma NTLM en mayo de 2027: cómo saber qué dejará de entrar</a></h2></div><div class="aside-note"><div class="date">29 DIC 2026 · SYSTEMS &amp; INFRASTRUCTURE · IT OPERATIONS</div><h2><a href="/es/analisis/windows-server-2028-funciones-eliminadas/">Qué desaparece en Windows Server 2028 y cómo saber si lo usas hoy</a></h2></div></aside></section>
 <div id="search-results" class="search-results" data-search-results aria-live="polite"></div>
 <section id="articulos"><div class="section-head"><h2>Lecturas seleccionadas</h2><a href="/es/analisis/diagnostico-rendimiento-windows-server/">Leer análisis técnico ↗</a></div>

@@ -25,7 +25,13 @@ Windows uses certificates to check that it is talking to a genuine Microsoft ser
 | Other supported versions of Windows 11 and Windows 10 | July 2026 security update | 19 June 2027 |
 | Windows 11 25H2 and later | None | — |
 | Unsupported versions | Move to a supported version | They lose Windows Update |
-Updates are cumulative: any later one also counts.
+Updates are cumulative: any later one also counts. Put as the number Windows shows, your server complies if it has this version or a higher one:
+| Windows Server | Minimum version | Update |
+|---|---|---|
+| 2016 | `14393.9339` | KB5099535 |
+| 2019 | `17763.9020` | KB5099538 |
+| 2022 | `20348.5386` | KB5099540 |
+| 2025 | `26100.6584` | KB5065426 |
 
 Do not confuse them with [the Secure Boot certificates](/en/analysis/secure-boot-certificates-windows-server/), which live in the firmware and are updated separately.
 
@@ -48,7 +54,7 @@ $v = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
 $p = Get-HotFix | Sort-Object InstalledOn -Descending | Select-Object -First 1
 [pscustomobject]@{ Server = $env:COMPUTERNAME; Version = "$($v.CurrentBuild).$($v.UBR)"; Patch = $p.HotFixID; Date = $p.InstalledOn }
 ```
-If the date is earlier than August 2026, put it on the to-do list. The date is only a hint, because an old patch can be installed late. To be sure, compare the version with [the Windows Server history](https://learn.microsoft.com/windows/release-health/windows-server-release-info).
+Compare `Version` with the table above. The numbers come from the [Windows Server history](https://learn.microsoft.com/windows/release-health/windows-server-release-info). The date of the last patch also tells you how long the server has gone without attention.
 Look above all where nobody looks: virtual machine templates, servers that are switched off, backups restored for a test and the recovery site.
 > **The case that hurts** In July 2027 you restore a one-year-old backup. The server starts, but it cannot reach Windows Update and is twelve months behind. Keep the latest cumulative update for each version at hand.
 

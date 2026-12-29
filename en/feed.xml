@@ -7,16 +7,8 @@
     <description>Systems engineering, infrastructure and technical operations explained from the inside.</description>
     <language>en</language>
     <generator>Consola Abierta</generator>
-    <lastBuildDate>Tue, 29 Dec 2026 10:22:28 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 10:23:22 +0000</lastBuildDate>
     <atom:link href="https://consolaabierta.com/en/feed.xml" rel="self" type="application/rss+xml"/>
-    <item>
-      <title>Secure Boot certificates on Windows Server: how to tell whether your servers already have the 2023 ones</title>
-      <link>https://consolaabierta.com/en/analysis/secure-boot-certificates-windows-server/</link>
-      <guid isPermaLink="true">https://consolaabierta.com/en/analysis/secure-boot-certificates-windows-server/</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
-      <description>A read-only script that looks at the certificates in the firmware, what each result means and what to do when the update gets stuck.</description>
-      <category>Secure Boot certificates</category>
-    </item>
     <item>
       <title>Microsoft deadlines in 2027 for people who run servers</title>
       <link>https://consolaabierta.com/en/analysis/microsoft-deadlines-2027/</link>
@@ -32,6 +24,14 @@
       <pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
       <description>A table by version, the WSUS exception, how to find servers that are behind and what to do if you are late.</description>
       <category>Windows Update certificates</category>
+    </item>
+    <item>
+      <title>Secure Boot certificates on Windows Server: how to tell whether your servers already have the 2023 ones</title>
+      <link>https://consolaabierta.com/en/analysis/secure-boot-certificates-windows-server/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/en/analysis/secure-boot-certificates-windows-server/</guid>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
+      <description>A read-only script that looks at the certificates in the firmware, what each result means and what to do when the update gets stuck.</description>
+      <category>Secure Boot certificates</category>
     </item>
     <item>
       <title>Windows Server will require NTLM signing in May 2027: how to find what will stop working</title>

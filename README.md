@@ -1,5 +1,7 @@
 # Consola Abierta
 
+**[consolaabierta.com](https://consolaabierta.com/)**: guides, tested scripts and tools for people who run servers, in [Spanish](https://consolaabierta.com/) and [English](https://consolaabierta.com/en/).
+
 Independent technical publication about systems engineering, infrastructure, IT operations, resilience, automation, platform engineering and applied AI.
 
 ## Production architecture
