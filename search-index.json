@@ -4,6 +4,32 @@
     {
       "labels": "Systems & Infrastructure · IT Operations",
       "lang": "es",
+      "title": "Entra Connect Sync se detiene el 7 de abril de 2027 si no cumples dos condiciones",
+      "url": "/es/analisis/entra-connect-sync-abril-2027/",
+      "summary": "Dos condiciones, cómo comprobarlas en cinco minutos, qué versión instalar y cómo activar la autenticación nueva.",
+      "topics": [
+        "systems-infrastructure",
+        "it-operations"
+      ],
+      "date": "2026-12-29",
+      "read": "6 min"
+    },
+    {
+      "labels": "Systems & Infrastructure · IT Operations",
+      "lang": "en",
+      "title": "Entra Connect Sync stops on 7 April 2027 unless you meet two conditions",
+      "url": "/en/analysis/entra-connect-sync-april-2027/",
+      "summary": "Two conditions, how to check them in five minutes, which version to install and how to turn on the new authentication.",
+      "topics": [
+        "systems-infrastructure",
+        "it-operations"
+      ],
+      "date": "2026-12-29",
+      "read": "6 min"
+    },
+    {
+      "labels": "Systems & Infrastructure · IT Operations",
+      "lang": "es",
       "title": "Sustituir WSUS: cuánto tiempo tienes de verdad y cómo decidir",
       "url": "/es/analisis/sustituir-wsus/",
       "summary": "Qué cambia con Windows Server 2028, cuánto tiempo tienes, qué opción sirve para servidores y para equipos, y un plan por fases.",

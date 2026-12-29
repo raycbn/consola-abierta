@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Entra Connect Sync: what to do before 7 April | Consola Abierta</title>
+<meta name="description" content="Microsoft requires Entra Connect Sync 2.6.84.0 or later and application-based authentication by 7 April 2027. How to check, upgrade and switch.">
+<link rel="canonical" href="https://consolaabierta.com/en/analysis/entra-connect-sync-april-2027/">
+<link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/analisis/entra-connect-sync-abril-2027/">
+<link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/analysis/entra-connect-sync-april-2027/">
+<link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/analisis/entra-connect-sync-abril-2027/">
+<link rel="icon" href="/assets/brand.svg"><script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="article"><meta property="og:title" content="Entra Connect Sync stops on 7 April 2027 unless you meet two conditions"><meta property="og:site_name" content="Consola Abierta">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Entra Connect Sync stops on 7 April 2027 unless you meet two conditions",
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "@id": "https://consolaabierta.com/#ray-vega",
+    "name": "Ray Vega",
+    "url": "https://consolaabierta.com/en/about/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://consolaabierta.com/#organization",
+    "name": "Consola Abierta",
+    "url": "https://consolaabierta.com/"
+  },
+  "@id": "https://consolaabierta.com/en/analysis/entra-connect-sync-april-2027/#article",
+  "description": "Microsoft requires Entra Connect Sync 2.6.84.0 or later and application-based authentication by 7 April 2027. How to check, upgrade and switch.",
+  "image": ["https://consolaabierta.com/assets/og/articles/en-entra-connect-sync-april-2027.png"],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://consolaabierta.com/en/analysis/entra-connect-sync-april-2027/"
+  },
+  "articleSection": "Systems Engineering"
+}
+</script>
+<link rel="alternate" type="application/rss+xml" title="Consola Abierta — RSS" href="/feed.xml">
+<meta name="twitter:card" content="summary_large_image"><meta property="og:description" content="Microsoft requires Entra Connect Sync 2.6.84.0 or later and application-based authentication by 7 April 2027. How to check, upgrade and switch."><meta property="og:url" content="https://consolaabierta.com/en/analysis/entra-connect-sync-april-2027/"><meta property="og:image" content="https://consolaabierta.com/assets/og/articles/en-entra-connect-sync-april-2027.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5250134414402941"
+     crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/assets/article-continuity.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://consolaabierta.com/en/analysis/entra-connect-sync-april-2027/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://consolaabierta.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Systems Engineering",
+      "item": "https://consolaabierta.com/en/#topics"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Entra Connect Sync"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead"><div class="site-shell"><div class="masthead-top"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering & technology</span></span></a><div class="header-meta"><span>Independent publication</span><a href="/es/analisis/entra-connect-sync-abril-2027/" lang="es">ES</a></div></div><nav class="primary-nav" aria-label="Primary navigation"><div class="nav-links"><a href="/en/">Home</a><a href="/en/articles/">Articles</a><a data-catalog-nav href="/en/labs/">Labs</a><a data-path-nav href="/en/paths/">Learning paths</a><a href="/en/resources/">Resources</a><a href="/en/#topics">Specialties</a><a href="/en/about/#editorial">Editorial standard</a></div><div class="nav-tools"><span class="edition">TECHNICAL ANALYSIS</span><a class="text-link" href="/en/">Back to edition ↗</a></div></nav></div></header>
+<main id="content" class="site-shell">
+<header class="article-header"><div class="breadcrumbs"><a href="/en/">Home</a> / <a href="/en/#topics">Systems Engineering</a> / Entra Connect Sync</div><div class="kicker">Systems Engineering · Lifecycle Management</div><h1>Entra Connect Sync stops on 7 April 2027 unless you meet two conditions</h1><p class="article-deck">Upgrading the version is not enough. Since July the product no longer switches the authentication method by itself, and that is where many will think they are done.</p><div class="article-meta"><span>By Ray Vega</span><span>29 December 2026</span><span>6 min read</span></div><div class="status-line">Official documentation reviewed · procedures not run in a lab</div></header>
+<div class="article-layout">
+<nav class="toc" aria-label="Article contents"><div class="toc-title">In this analysis</div><ol><li><a href="#what">The two conditions</a></li><li><a href="#check">Checking</a></li><li><a href="#version">Which version</a></li><li><a href="#route">How to upgrade</a></li><li><a href="#auth">Authentication</a></li><li><a href="#after">Afterwards</a></li><li><a href="#sources">Sources</a></li></ol></nav>
+<article class="article-body"><div class="callout"><strong>In short</strong><p>By 7 April 2027 every server needs two things: version 2.6.84.0 or later and, as well, application-based authentication configured. If either is missing, synchronisation stops. Install 2.6.92.0, which fixes faults in earlier releases, and switch the authentication by hand.</p></div>
+<h2 id="what">1. The two conditions</h2>
+<p>Microsoft is <a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-upgrade-previous-version" target="_blank" rel="noopener">retiring the legacy authentication</a> of Entra Connect Sync, the one that uses an account with a password. After the date, servers that do not comply stop synchronising.</p>
+<table tabindex="0" class="data-table"><thead><tr><th>Your server</th><th>On 7 April</th></tr></thead><tbody><tr><td>Version earlier than 2.6.84.0</td><td>Stops</td></tr><tr><td>2.6.84.0 or later, with the legacy account</td><td>Stops</td></tr><tr><td>2.6.84.0 or later, with application-based authentication</td><td>Keeps working</td></tr></tbody></table>
+<p>The second row is the trap. <a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/reference-connect-version-history" target="_blank" rel="noopener">Since version 2.6.84.0</a>, an existing server no longer moves to the new authentication by itself. You have to do it from the wizard.</p>
+<p>A stopped synchronisation deletes nothing, but it freezes changes: new users, leavers and groups in Active Directory no longer reach the cloud. A leaver that does not get through is a security problem.</p>
+<h2 id="check">2. Check where you stand</h2>
+<pre><code># Read-only. Run it on every Entra Connect Sync server, including standby ones.
+Import-Module ADSync
+(Get-Item &quot;$env:ProgramFiles\Microsoft Azure AD Sync\Bin\miiserver.exe&quot;).VersionInfo.ProductVersion
+Get-ADSyncScheduler | Select-Object SyncCycleEnabled, StagingModeEnabled, NextSyncCycleStartTimeInUTC
+Get-ADSyncEntraConnectorCredential | Select-Object ConnectorIdentityType</code></pre>
+<p>What you want to see: version 2.6.84.0 or higher and a <code>ConnectorIdentityType</code> other than <code>ServiceAccount</code>, which is the legacy account. If the last command does not exist, your version is too old.</p>
+<p>You can also check without commands: open the wizard and choose <strong>View or export current configuration</strong>. If it shows an application ID, <a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/authenticate-application-id" target="_blank" rel="noopener">you already use the new method</a>. If it shows an account name, you do not.</p>
+<div class="callout"><strong>Do not forget the standby server</strong><p>A server in staging mode does not export, so nobody looks at it. The day you need it, it must meet the same two conditions.</p></div>
+<h2 id="version">3. Which version to install</h2>
+<table tabindex="0" class="data-table"><thead><tr><th>Version</th><th>Date</th><th>What you should know</th></tr></thead><tbody><tr><td>2.6.92.0</td><td>23 September 2026</td><td><strong>The one to choose.</strong> Fixes the previous release’s fault with pass-through authentication</td></tr><tr><td>2.6.91.0</td><td>16 September 2026</td><td>Enabling pass-through authentication may fail</td></tr><tr><td>2.6.84.0</td><td>7 July 2026</td><td>Meets the minimum, but may fail to install with an existing database (<code>0xE0474352</code>). Support ends on 16 September 2027</td></tr><tr><td>2.6.79.0</td><td>Recalled</td><td>Uninstall it and install 2.6.92.0</td></tr></tbody></table>
+<p>These come from the <a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/reference-connect-version-history" target="_blank" rel="noopener">version history</a> as read on 29 December 2026. Check whether there is a newer one before you start. It can only be downloaded from the Microsoft Entra admin centre.</p>
+<h2 id="route">4. Upgrade in place or with a second server</h2>
+<table tabindex="0" class="data-table"><thead><tr><th></th><th>On the same server</th><th>With a second server</th></tr></thead><tbody><tr><td>Who it suits</td><td>One server and fewer than about 100,000 objects</td><td>Large changes, many months without upgrading or an old operating system</td></tr><tr><td>During the change</td><td>Synchronisation is paused; password sync continues</td><td>Not interrupted</td></tr><tr><td>If it goes wrong</td><td><strong>You cannot go back to the earlier version</strong></td><td>The old one is still there until you switch</td></tr><tr><td>Cost</td><td>None</td><td>Another machine for a few days</td></tr></tbody></table>
+<p>Microsoft recommends the second server to anyone who <a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-upgrade-previous-version" target="_blank" rel="noopener">has not upgraded in 12 to 18 months</a>, and for changing the operating system. If your Entra Connect lives on Windows Server 2016, take the chance: that system <a href="/en/analysis/windows-server-2016-end-of-support/">loses support on 12 January</a>.</p>
+<p>Before you upgrade:</p>
+<ul><li><strong>Export the configuration</strong> from the wizard and keep it off the server.</li><li><strong>Review the synchronisation rules.</strong> The built-in ones are reset during the upgrade: if someone changed them, that change is lost.</li><li><strong>Check the requirements:</strong> .NET Framework 4.7.2 and TLS 1.2.</li><li><strong>Allow time.</strong> If the rules change, a full synchronisation runs and can take hours.</li></ul>
+<h2 id="auth">5. Turn on application-based authentication</h2>
+<ol><li>Sign in to the server with an account that has at least the <strong>Hybrid Identity Administrator</strong> role.</li><li>Open the wizard and choose <strong>Additional tasks</strong>.</li><li>Select <strong>Configure application-based authentication to Microsoft Entra ID</strong> and finish the wizard.</li><li>Repeat the check in section 2.</li><li>Wait for one synchronisation cycle and confirm that it ends well.</li></ol>
+<p>By default the product itself <a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/authenticate-application-id" target="_blank" rel="noopener">creates and renews the certificate</a>, which lasts 90 days. Renewal depends on the scheduler: <strong>if you leave it suspended, the certificate can expire</strong>. Watch the Application log for events 1011 (warning, from 70% of its life) and 1012 (expired).</p>
+<p>Microsoft recommends a TPM 2.0 chip to protect the key. It is not required: without one you will see event 1014.</p>
+<h2 id="after">6. After the switch</h2>
+<ul><li>Create a test user in Active Directory and check that it reaches the cloud.</li><li>Disable it and check that this gets through too.</li><li>Once everything works, remove the legacy service account, as Microsoft recommends.</li><li>If you built another server, uninstall the old one completely. A forgotten one can overwrite data on every cycle.</li><li>Review who holds the Application Administrator role: it can add credentials to the synchronisation application and impersonate it.</li></ul>
+<p>If you are late, it can be fixed: upgrade to the latest version and configure the authentication, and <a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/harden-update-ad-fs-pingfederate" target="_blank" rel="noopener">the service recovers</a>. The difference is doing it calmly or with synchronisation stopped.</p><h2 id="sources">7. Sources and limits</h2><ol class="reference-list"><li><a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-upgrade-previous-version" target="_blank" rel="noopener">Microsoft — Upgrade Entra Connect Sync</a>: the 7 April requirement, methods and precautions.</li><li><a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/authenticate-application-id" target="_blank" rel="noopener">Microsoft — Application-based authentication</a>: checks, activation, certificates and roles.</li><li><a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/reference-connect-version-history" target="_blank" rel="noopener">Microsoft — Version history</a>: dates, changes and known issues.</li><li><a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/harden-update-ad-fs-pingfederate" target="_blank" rel="noopener">Microsoft — Security hardening update</a>: impact and how to restore the service.</li></ol><p class="page-end">Documentation review: 29 December 2026. The commands and procedures have not been run in a real environment for this article: try them on a staging server first.</p><section class="article-continuity" aria-label="Keep learning"><div class="article-continuity-head"><span class="article-continuity-kicker">NEXT STEP</span><h2>Keep learning</h2></div><div class="article-continuity-grid"><div class="article-continuity-card"><p class="article-continuity-label">Also expiring</p><h3><a href="/en/analysis/windows-server-2016-end-of-support/">Windows Server 2016 out of support</a></h3><p>Four exits and an ESU cost calculator.</p></div><div class="article-continuity-card"><p class="article-continuity-label">Before you change</p><h3><a href="/en/analysis/windows-server-2016-in-place-upgrade/">Upgrade a server in place</a></h3><p>What to check and when to go back.</p></div><div class="article-continuity-card"><p class="article-continuity-label">Reference</p><h3><a href="/en/lifecycle/">Versions and end of support</a></h3><p>Windows Server, SQL Server, PowerShell and .NET dates.</p></div></div></section></article>
+<aside class="article-aside"><div class="toc-title">Technical brief</div><p><strong>Product</strong><br>Microsoft Entra Connect Sync</p><p><strong>Deadline</strong><br>7 April 2027</p><p><strong>Audience</strong><br>System administration · Identity</p><p><strong>Main risk</strong><br>Upgrading the version and forgetting the authentication</p><p><strong>Validation</strong><br>Official documentation reviewed</p></aside>
+</div></main>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering & technology</span></span></a><p>An independent publication founded and edited by Ray Vega.</p></div><div class="footer-links"><a href="/en/articles/">Articles</a><a data-catalog-footer href="/en/labs/">Labs</a><a data-path-footer href="/en/paths/">Learning paths</a><a href="/en/resources/">Resources</a><a href="/en/about/">About</a><a href="/en/contact/">Editorial contact</a><a href="/en/legal-notice/">Legal notice</a><a href="/en/privacy/">Privacy</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Cookie &amp; privacy settings</a><a href="/en/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© 2026 Consola Abierta.</div></footer>
+<script src="/assets/site.js" defer></script>
+
+</body></html>
