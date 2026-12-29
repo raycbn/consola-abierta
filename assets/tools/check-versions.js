@@ -1,4 +1,5 @@
 // Finds product versions in free text and says what is out of support or about to be.
+// "item" is the product and version alone, without anything else that the line had (server names, for example).
 // Pure function: the page and the AI connector use this same file.
 export const MAX_LINES = 500;
 const T = {
@@ -70,7 +71,7 @@ export function checkVersions(text, data, { language = "es", today = new Date().
   const lines = String(text || "").split(/\r?\n/).map((l) => l.trim().slice(0, 400)).filter(Boolean);
   for (const line of lines.slice(0, MAX_LINES)) {
     const before = found.length;
-    const add = (product, state, notes, date, guide, source, version) => found.push({ line, product, version: version || null, status: state, date: date || null, notes, guide: guide[language] || guide.es, source });
+    const add = (product, state, notes, date, guide, source, version, item) => found.push({ line, product, item: item || [product.replace(/ LTS$/, ""), version].filter(Boolean).join(" "), version: version || null, status: state, date: date || null, notes, guide: guide[language] || guide.es, source });
 
     const pc = desktop(line, data.windowsClient);
     if (pc && pc.p) {
@@ -80,7 +81,7 @@ export function checkVersions(text, data, { language = "es", today = new Date().
       if (p.endPro && !pro && !corp) s.notes = [t.editions(p.endPro, p.end)];
       if (p.endIot && !iot) s.notes.push(t.iot(p.endIot));
       if (pc.any) s.notes.push(t.w10Any);
-      add(p.name, s.state, s.notes, s.date, p.guide, pro ? p.sourcePro : p.source, pc.build);
+      add(p.name, s.state, s.notes, s.date, p.guide, pro ? p.sourcePro : p.source, pc.build, pc.any ? "Windows 10" : p.name + (iot ? " IoT" : p.endPro ? (pro ? " Pro" : corp ? " Enterprise" : "") : ""));
     } else if (pc && pc.old) {
       const p = data.windowsClient.find((x) => x.id === "w10-22h2");
       add("Windows 10", "expired", [t.w10Old], null, p.guide, p.source, String(pc.old));
@@ -117,9 +118,9 @@ export function checkVersions(text, data, { language = "es", today = new Date().
       if (p) {
         const s = support(p);
         if (p.latest && ps[2] && older(version, p.latest)) s.notes.push(t.patch(p.latest));
-        add(p.name, s.state, s.notes, s.date, p.guide, p.source, version);
-      } else if (ps[1] === "5.1") add("Windows PowerShell 5.1", "ok", [t.ps5], null, data.powershell[0].guide, data.powershell[0].source, version);
-      else if (Number(ps[1].split(".")[0]) >= 6 && older(ps[1], "7.4")) add(`PowerShell ${ps[1]}`, "expired", [t.psOld(data.powershell.at(-1).branch)], null, data.powershell[0].guide, data.powershell[0].source, version);
+        add(p.name, s.state, s.notes, s.date, p.guide, p.source, version, `PowerShell ${version}`);
+      } else if (ps[1] === "5.1") add("Windows PowerShell 5.1", "ok", [t.ps5], null, data.powershell[0].guide, data.powershell[0].source, version, `PowerShell ${version}`);
+      else if (Number(ps[1].split(".")[0]) >= 6 && older(ps[1], "7.4")) add(`PowerShell ${ps[1]}`, "expired", [t.psOld(data.powershell.at(-1).branch)], null, data.powershell[0].guide, data.powershell[0].source, version, `PowerShell ${version}`);
     }
 
     const net = line.match(/(?:^|\s|,|;)(?:\.net|dotnet)(?:\s+(?:core|runtime|sdk))*[\s:v-]*(\d+)(?:\.\d+)*/i);

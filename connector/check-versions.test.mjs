@@ -53,6 +53,9 @@ const cases = [
   ["Microsoft Windows Storage Server 2016", "Windows Server 2016", "soon", "2027-01-12"],
 ];
 for (const [text, product, status, date] of cases) test(text, () => { const r = one(text); assert.deepEqual([r.product, r.status, r.date], [product, status, date]); });
+test("the item alone gives the same answer and carries nothing else from the line", () => {
+  for (const [text] of cases) for (const r of run("PC-SECRET01; " + text).results) { assert.doesNotMatch(r.item, /SECRET/); const again = one(r.item); assert.deepEqual([again.product, again.status, again.date, again.item, again.notes], [r.product, r.status, r.date, r.item, r.notes], `${text} -> ${r.item}`); }
+});
 test("one line can hold several products", () => assert.deepEqual(run("SRV-DB, Windows Server 2016, 10.0.14393.9784, SQL Server 2017, PowerShell 7.5.2").results.map((r) => r.product).sort(), ["PowerShell 7.5", "SQL Server 2017", "Windows Server 2016"]));
 test("server names and addresses are not versions", () => {
   const r = run("SRV2016-APP\nsql-prod-01\n192.168.10.0\n10.0.17.1\nfile2019\nWindows 11 Pro\n.NET Framework 4.8");
