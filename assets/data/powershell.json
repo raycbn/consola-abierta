@@ -1,0 +1,210 @@
+{
+ "source": "https://github.com/PowerShell/PowerShell/releases",
+ "versions": [
+  {
+   "v": "7.7.1",
+   "date": "2026-12-08",
+   "sdk": "11.0.101",
+   "changes": [],
+   "sha256": {
+    "zip": "8f4c3878c8da9a5a599c23294fd585ab3c4269a4ec140cf18b7904cdca132a48",
+    "msix": "5e53f222e28bd08af2bd8c9f604cbe626f2452c275a53a6925ea069d5cf2c637"
+   }
+  },
+  {
+   "v": "7.7.0",
+   "date": "2026-11-10",
+   "sdk": null,
+   "changes": [
+    "Add warning for SHA-1 File Catalog"
+   ],
+   "sha256": {
+    "zip": "7c74e03b20a75b59715847439d046a6214b1863ee79b187872980f139bb4a05f",
+    "msix": "e00c349858c2d273f29485541ece91617b435accdd5e3f156d68d5cb97740022"
+   }
+  },
+  {
+   "v": "7.6.11",
+   "date": "2026-12-08",
+   "sdk": "10.0.405",
+   "changes": [],
+   "sha256": {
+    "x64": "630c66f5d33cc658b30a3d1df597da9a02324a8704f4a912d20a99a09ab9db87",
+    "arm64": "acb5b9c62d4ee060a62421e6fb1e862707a34ae1e850f989691f0fc3477aa72b",
+    "x86": "adcc6560d7367c7c09880d1e41856859785edffcf3f9f5cd39985bfda74401d6",
+    "zip": "6be9b24d7675e053209e4c7a388f01524d95c8eb083523b45ee40523d91a463a",
+    "msix": "bd112dbe76f17fd543e6dc04e27f3549b547d3a681fbaf27adc5d12c7c965e40"
+   }
+  },
+  {
+   "v": "7.6.10",
+   "date": "2026-11-10",
+   "sdk": "10.0.404",
+   "changes": [
+    "Use `GetCurrentPackageFamilyNameNative` API instead of path matching to detect MSIX installation",
+    "Add warning for SHA-1 File Catalog",
+    "Ensure all errors are returned for `Test-Json` with List output format"
+   ],
+   "sha256": {
+    "x64": "7d8daea48b450d4d62fcd1ac4d6faa7ac2db5e11aba5061ee81b7496adca8c07",
+    "arm64": "732af00c51162ecb6826ba630f19bf6536c3ce7c3b740160660ddcfb51606780",
+    "x86": "11effd627102455791c22bc06528633c775803f91fea295f96fa6386e7e881a6",
+    "zip": "7d871531806eb1646264e4bbabd9f0c30c23355591bc756bb9909448c29ae166",
+    "msix": "911e652739e19de80c325fd0cbcc99b00c865536299ed5813844a4083a6d0268"
+   }
+  },
+  {
+   "v": "7.6.9",
+   "date": "2026-10-25",
+   "sdk": "10.0.403",
+   "changes": [],
+   "sha256": {
+    "x64": "50d33c7494aaf82b987cfd4de3f232d04f91fdd4c0deeca8a669cced3e7cf8f9",
+    "arm64": "f29d127a798da0d3fec9224171ae4d85453ecb466ce53a957237bca4008c1d2b",
+    "x86": "067659d573a953ff93d1bdd87d7cdd3c34bf1b9c8b9226c5c2164215f3c37608",
+    "zip": "ce7484804c0f0ad4dda10c958e71acdaf7eebfb22505c1b480f89e0e9f1da94d",
+    "msix": "da75c8aa23edda52e888fb586a46b923ab37a7c243719c2e8914b00130c5917a"
+   }
+  },
+  {
+   "v": "7.6.8",
+   "date": "2026-10-22",
+   "sdk": "10.0.402",
+   "changes": [
+    "Remove the Update Notification feature from PowerShell"
+   ],
+   "sha256": {
+    "x64": "079e7cecedd1e87fa7b4676e5c33ddfbe66859a44a97fbcd1db797245cbb93d2",
+    "arm64": "f94876e890fa39ce57cee413d994952b7512e7645dbb77687ff31cb25a54c69c",
+    "x86": "b07c708f79ceff374f29f25010f4c51c0c6225c1c9f02175784e11574b6dff8a",
+    "zip": "b9f074f923c499b51ec99d313da8e9ae90d17a9f3adf00c73d6189f34d908528",
+    "msix": "a77ef80d069c342739211904b7917769c190dd0c9ccbe492f21d637f318b5e96"
+   }
+  },
+  {
+   "v": "7.6.7",
+   "date": "2026-10-13",
+   "sdk": "10.0.402",
+   "changes": [
+    "Tolerate IO/JSON errors reading the per-user `powershell.config.json`",
+    "Prevent localization of WPF key gesture strings",
+    "Allow user to force the default implicit formatting to use `AutoSize`",
+    "Handle MSIX installation specially when prepending to PATH",
+    "Add `GetImportModuleCommand` method and session restriction check in `Show-Command`"
+   ],
+   "sha256": {
+    "x64": "ec575cef9ec56fcd905de0d5eeac9cb7f81a0a65abb87bb5cd0e87fdfe2b8cc0",
+    "arm64": "ddb2f3613a0ad27817b90601a0827f7347e81dfa5bce18d4be8009b8cb0e0a31",
+    "x86": "e0a5296fe368b2dc1b4fef1217979a32cfed8a26f3586fb09fcee9a72873691b",
+    "zip": "d2f952ebdbf24386cb8923553aa58e41a846db35a6155ea04c58142a4b16dbb7",
+    "msix": "4dda8f77324028d2fc043a120cddb9ea32465a96a31d48f6062df2445fe12829"
+   }
+  },
+  {
+   "v": "7.6.6",
+   "date": "2026-09-08",
+   "sdk": "10.0.401",
+   "changes": [
+    "Fix `FileOnlyEntry` crashing on older versions of Windows",
+    "Add support for new WLDP setting `EnableFileOnlyEntry`",
+    "Remove the `<assembly>` element from `CmdletizationCoreResources.resx`"
+   ],
+   "sha256": {
+    "x64": "958838ff55091e1c8705d89efed0cc7e8245a3a6ef6c0ccfae20015227108ad8",
+    "arm64": "387d0af8e92ba97f73616c91fa8f29a284e8f82ee6c40fe12dade971bb05bac4",
+    "x86": "34cfd071b83d5bba4f7e913d3545a35e8cce97b5e7b46a3b44d167d48c361dd6",
+    "zip": "02fe458be20493fbdf43f61ea20610b811ee6c738ab1676c61b9cfcd1a33c860",
+    "msix": "ad992bc654ad8e6fa7070baedfbc0edbf8cab5b6bcb4f9f7a891fd2438fafe4b"
+   }
+  },
+  {
+   "v": "7.6.5",
+   "date": "2026-08-14",
+   "sdk": "10.0.302",
+   "changes": [
+    "Fix the dot-sourcing behavior of `pwsh -file` for advanced-function scripts"
+   ],
+   "sha256": {
+    "x64": "3a87c24e044ec792047d734c841917ee4323a535e25f645ae6c33141a35fca8d",
+    "arm64": "a1633b48b8e45c7767902efc972bff235b3594c192ad575af4a4e8eb2ea3bd5a",
+    "x86": "7a75e9d9801e96dc937fdbe4eec473866a1657b2e133095dc3482bb45d00d4b4",
+    "zip": "32eb8f6cdce08f86e987d625a2733e54ac3e289ae7e1621b14c0b5bcec2434ea",
+    "msix": "e46f37a33834e3fa84227bbf5239b65e06e00eee56be7fe8e4d109adb470e93d"
+   }
+  },
+  {
+   "v": "7.6.4",
+   "date": "2026-07-20",
+   "sdk": "10.0.302",
+   "changes": [
+    "Validate CAB path before expansion"
+   ],
+   "sha256": {
+    "x64": "d11942df52fd12470169797abfa4781d9480efdc81000ba4fa55a5b921ed8dd0",
+    "arm64": "9b441d52176befd22b3aadf34f2f43f3a6f692c8d0181815169a397236b33d1f",
+    "x86": "05ebf727ff55adf919200fb9239a29a24b051487f0138818628bb1cfffac4bb2",
+    "zip": "80832551c52809301e6071c8bac977beb5a2f1ec953eb4db9f94deb953333793",
+    "msix": "2107c634e35f133fda9faf68ffbf5591d688e67195627717c79bc21368d311e4"
+   }
+  },
+  {
+   "v": "7.6.3",
+   "date": "2026-06-16",
+   "sdk": "10.0.301",
+   "changes": [],
+   "sha256": {
+    "x64": "4f574fddb567f4d0756094424a1e4e2b2bbdde21de9f0965c0f988d24dc658e4",
+    "arm64": "b7c98d5cf6f4b02d305a83a367b91783e50a4afc99dab32aa839369a71533330",
+    "x86": "d93cf5d1edbef1384af9cd3082269c2fcc1aa51fd5118ef38ca52d2967c4065d",
+    "zip": "07ddb0d00b660459560ef82a9841da7705b27cd5dcca5a0d7b025a98eca29eca",
+    "msix": "5f60ccc7db8ddd7344b70f5a69af6b85956ac9b5ef424177d1488170f7301415"
+   }
+  },
+  {
+   "v": "7.6.2",
+   "date": "2026-05-21",
+   "sdk": "10.0.300",
+   "changes": [
+    "Enable usage in AppContainers",
+    "Fix checks for local user config file paths",
+    "Update PowerShell telemetry to respect the diagnostics and feedback setting on Windows"
+   ],
+   "sha256": {
+    "x64": "096a6dbb5bb330c5e14559ff1a7081bd274c07c07e2545755b93a93417e32629",
+    "arm64": "9cdda4d469471e6cb29c74b1b085a569b5ebc6581b87f130d1d275cffbe0515f",
+    "x86": "f31d6e4b18dd370d325c497809a83d2e1530688c5bf7b850bb8afa7885b5fee8",
+    "zip": "32e0dd26752483ba3f0e40e9ae44150643cbff469c13210c93295d158bfd7b26",
+    "msix": "bec8adc3b3fd015ebda37b28706ffbaf285436db5311c41c127b46f0a9cbe7c9"
+   }
+  },
+  {
+   "v": "7.6.1",
+   "date": "2026-04-21",
+   "sdk": "10.0.202",
+   "changes": [
+    "Delay update notification for one week to ensure all packages become available"
+   ],
+   "sha256": {
+    "x64": "6b2118eb35379db159aa190ee2eb6721fe6b0e881b611429041ed13e8d8bea7b",
+    "arm64": "027890171c7cba1957111c9ce67ab5b5c274386e707cd40113f73b353c8115ae",
+    "x86": "7db70d349a081d8d29eb63a05a708f01c3ae21ddb9e348d9f9f6824462a89351",
+    "zip": "b5c9e8457ca7df4998abe3cc2c58e6dd4005ad1b4c5320bbac86244a747db91d",
+    "msix": "fa8af93288d9e3ee94aebc01cbea18a4174bcc9ff810c6d621ac0b18112a66a8"
+   }
+  },
+  {
+   "v": "7.6.0",
+   "date": "2026-03-18",
+   "sdk": "10.0.201",
+   "changes": [
+    "Update PowerShell Profile DSC resource manifests to allow `null` for content"
+   ],
+   "sha256": {
+    "x64": "ce60d76319739b52b281c744144cd8e942aed9cda02483ce9bd732e140f75982",
+    "arm64": "565afdef6e4e20b26117d0d467c2647d96ea49f1f7d3fc542d29d18b742f1a9b",
+    "zip": "9e725837af682b87bb212cd1efe3657c06c540404203810857ec2516ae2ca322",
+    "msix": "f14326a4d9f61b61e78ffdee253e8d139e979e27849a12a7482778cf89136a48"
+   }
+  }
+ ]
+}
