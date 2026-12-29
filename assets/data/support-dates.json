@@ -252,6 +252,17 @@
  ],
  "dotnet": [
   {
+   "id": "net11",
+   "name": ".NET 11",
+   "end": null,
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/microsoft-net-and-net-core",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   },
+   "branch": "11"
+  },
+  {
    "id": "net10",
    "name": ".NET 10 LTS",
    "end": "2028-11-14",
