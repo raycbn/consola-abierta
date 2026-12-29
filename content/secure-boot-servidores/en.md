@@ -98,6 +98,8 @@ The events are in the System log, most of them with source TPM-WMI:
 - **VMware:** follow [Broadcom article 423893](https://knowledge.broadcom.com/external/article?articleNumber=423893). We could not read it in full or test it.
 - **Resetting the firmware:** if it goes back to factory values without the 2023 certificate, [the server may not start](https://support.microsoft.com/en-us/servicing/os/secure-boot/2025/09/frequently-asked-questions-about-the-secure-boot-update-process) and you need a recovery USB drive. Write it down in [the recovery plan](/en/analysis/recovery-plan-after-migration/).
 
+> **Many servers?** The [2027 review](/en/2027-review/) (€49) looks at all of them, sorts what expires and checks the plan your AI writes.
+
 ## Sources and limits {#sources | Sources}
 - [Microsoft — Secure Boot certificate expiration](https://support.microsoft.com/en-us/servicing/os/secure-boot/2025/06/windows-secure-boot-certificate-expiration-and-ca-updates): dates and replacements.
 - [Microsoft — Troubleshooting guide](https://support.microsoft.com/en-us/servicing/os/secure-boot/2026/03/secure-boot-troubleshooting-guide): order of the steps and `AvailableUpdates` values.

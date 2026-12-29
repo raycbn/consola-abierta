@@ -52,6 +52,8 @@ La primera línea tiene que devolver `True`. En dos máquinas públicas de GitHu
 ## Lo que no está aquí {#scope | Qué no está}
 Esta lista cubre servidores Windows y lo que se conecta a ellos. No incluye cambios de Teams, SharePoint, Azure ni licencias. Tampoco fechas que Microsoft no ha confirmado: la retirada de WSUS, por ejemplo, llega con Windows Server 2028 y no tiene día.
 
+> **¿Tienes muchos servidores?** La [Revisión 2027](/es/revision-2027/) (49 €) los mira todos, ordena lo que caduca y comprueba el plan que escriba tu IA.
+
 ## Fuentes y límites {#sources | Fuentes}
 - [Microsoft — Ciclo de vida de Windows Server 2016](https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016): 12 de enero de 2027.
 - [Microsoft — Retirada de EWS en Exchange Online](https://techcommunity.microsoft.com/blog/exchange/exchange-online-ews-your-time-is-almost-up/4492361): 1 de abril de 2027. Exchange en servidores propios no cambia.

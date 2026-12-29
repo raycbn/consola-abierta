@@ -75,6 +75,8 @@ Set-ItemProperty $ruta -Name ServerRequireNtlmSign -Value 0 -Type DWord
 Empieza por un servidor poco crítico. Un cliente rechazado recibe el error `0x80090302`, y el servidor lo anota en el evento 4023. No cuentes con volver atrás para siempre: Microsoft avisa de que podría retirar estos valores.
 > **No olvides el entorno de recuperación** Los servidores de la réplica y las cuentas de los trabajos de copia también se autentican. Comprueba que funcionan con la firma exigida antes de necesitarlos.
 
+> **¿Tienes muchos servidores?** La [Revisión 2027](/es/revision-2027/) (49 €) los mira todos, ordena lo que caduca y comprueba el plan que escriba tu IA.
+
 ## Fuentes y límites {#sources | Fuentes}
 - [Microsoft — Mejoras de seguridad en la firma NTLM](https://support.microsoft.com/help/5135557): fases, eventos, valores del registro y fallo conocido.
 - [Código y pruebas en GitHub](https://github.com/raycbn/consola-abierta/tree/main/labs/ws2028): el laboratorio se puede repetir.

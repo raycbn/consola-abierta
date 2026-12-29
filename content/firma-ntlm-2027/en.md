@@ -75,6 +75,8 @@ Set-ItemProperty $path -Name ServerRequireNtlmSign -Value 0 -Type DWord
 Start with a server that is not critical. A rejected client gets error `0x80090302`, and the server records it in event 4023. Do not count on going back forever: Microsoft warns that it may remove these values.
 > **Do not forget the recovery site** Replica servers and backup job accounts authenticate too. Check that they work with signing required before you need them.
 
+> **Many servers?** The [2027 review](/en/2027-review/) (€49) looks at all of them, sorts what expires and checks the plan your AI writes.
+
 ## Sources and limits {#sources | Sources}
 - [Microsoft — NTLM signing security improvements](https://support.microsoft.com/help/5135557): phases, events, registry values and known issue.
 - [Code and tests on GitHub](https://github.com/raycbn/consola-abierta/tree/main/labs/ws2028): the lab can be repeated.
