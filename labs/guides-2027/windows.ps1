@@ -23,7 +23,8 @@ $t = Join-Path $env:TEMP ('ews' + [guid]::NewGuid()); New-Item -ItemType Directo
 'x' | Set-Content "$t\app\Microsoft.Exchange.WebServices.dll"
 'https://graph.microsoft.com' | Set-Content "$t\clean\new.config"
 $f = @(& "$here\ews-search.ps1" -Path $t); $f | Format-Table | Out-String
-Check 'EWS search finds the three files and not the clean one' (@($f | Where-Object { $_.FullName -match '\ews[0-9a-f-]{36}\app\' }).Count -eq 3 -and -not ($f.FullName -match '\clean\'))
+$mine = @($f | Where-Object { $_.FullName -match 'ews[0-9a-f-]{36}' } | ForEach-Object { Split-Path $_.FullName -Leaf } | Sort-Object)
+Check 'EWS search finds the three files and not the clean one' (($mine -join ' ') -eq 'app.config Microsoft.Exchange.WebServices.dll room.ps1')
 $time = Measure-Command { & "$here\ews-search.ps1" | Out-Null }; "Default folders took $([int]$time.TotalSeconds) s"
 # LAPS: what a server that is not in a domain can prove
 Get-Command -Module LAPS | Format-Table Name | Out-String

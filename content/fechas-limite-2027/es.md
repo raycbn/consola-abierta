@@ -19,12 +19,12 @@ next: Empieza por aquí | Windows Server 2016 sin soporte | /es/analisis/fin-sop
 | Fecha | Qué ocurre | Te afecta si | Qué hacer |
 |---|---|---|---|
 | 12 de enero | Fin del soporte de Windows Server 2016 | Tienes servidores con 2016 | [Decidir servidor a servidor](/es/analisis/fin-soporte-windows-server-2016/) |
-| 1 de abril | EWS se apaga en Exchange Online | Alguna aplicación lee buzones o calendarios por EWS | [Pasar a Microsoft Graph](https://techcommunity.microsoft.com/blog/exchange/exchange-online-ews-your-time-is-almost-up/4492361) |
+| 1 de abril | EWS se apaga en Exchange Online | Alguna aplicación lee buzones o calendarios por EWS | [Buscar qué aplicaciones lo usan](/es/analisis/ews-exchange-online-abril-2027/) |
 | 7 de abril | Entra Connect Sync deja de sincronizar si no cumple | Sincronizas Active Directory con la nube | [Dos condiciones que revisar](/es/analisis/entra-connect-sync-abril-2027/) |
 | Mayo, sin día | Windows Server exige firma NTLM | Algo que no es Windows se autentica con NTLM | [Buscar clientes sin firma](/es/analisis/firma-ntlm-obligatoria-mayo-2027/) |
 | 17 de mayo | Caducan certificados de Windows Update en 2016 y 2019 | Se actualizan sin WSUS y van atrasados | [Comprobar el parche mínimo](/es/analisis/certificados-windows-update-2027/) |
 | 19 de junio | Lo mismo en 2022 y 2025 | Igual | [Comprobar el parche mínimo](/es/analisis/certificados-windows-update-2027/) |
-| 12 de octubre | Fin del soporte de SQL Server 2017 | Tienes instancias de SQL Server 2017 | [Ver la ficha oficial](https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2017) |
+| 12 de octubre | Fin del soporte de SQL Server 2017 | Tienes instancias de SQL Server 2017 | [Inventario, destinos y migración probada](/es/analisis/fin-soporte-sql-server-2017/) |
 [Descargar las fechas para tu calendario (.ics)](/assets/resources/fechas-limite-microsoft-2027.ics). Funciona en Outlook, Google Calendar y Apple. Cada fecha avisa 30 días antes.
 
 ## Otros productos que terminan en 2027 {#others | Otros productos}

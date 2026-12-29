@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>EWS switches off on 1 April 2027 | Consola Abierta</title>
+<meta name="description" content="Exchange Online ends EWS on 1 April 2027 with no extension. How to see which apps use it, keep them working until then and find it on your servers.">
+<link rel="canonical" href="https://consolaabierta.com/en/analysis/ews-exchange-online-april-2027/">
+<link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/analisis/ews-exchange-online-abril-2027/">
+<link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/analysis/ews-exchange-online-april-2027/">
+<link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/analisis/ews-exchange-online-abril-2027/">
+<link rel="icon" href="/assets/brand.svg"><script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="article"><meta property="og:title" content="EWS switches off in Exchange Online on 1 April 2027: find the apps that will stop"><meta property="og:site_name" content="Consola Abierta">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "EWS switches off in Exchange Online on 1 April 2027: find the apps that will stop",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "@id": "https://consolaabierta.com/#ray-vega",
+    "name": "Ray Vega",
+    "url": "https://consolaabierta.com/en/about/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://consolaabierta.com/#organization",
+    "name": "Consola Abierta",
+    "url": "https://consolaabierta.com/"
+  },
+  "@id": "https://consolaabierta.com/en/analysis/ews-exchange-online-april-2027/#article",
+  "description": "Exchange Online ends EWS on 1 April 2027 with no extension. How to see which apps use it, keep them working until then and find it on your servers.",
+  "image": ["https://consolaabierta.com/assets/og/articles/en-ews-exchange-online-april-2027.png"],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://consolaabierta.com/en/analysis/ews-exchange-online-april-2027/"
+  },
+  "articleSection": "Systems Engineering"
+}
+</script>
+<link rel="alternate" type="application/rss+xml" title="Consola Abierta — RSS" href="/feed.xml">
+<meta name="twitter:card" content="summary_large_image"><meta property="og:description" content="Exchange Online ends EWS on 1 April 2027 with no extension. How to see which apps use it, keep them working until then and find it on your servers."><meta property="og:url" content="https://consolaabierta.com/en/analysis/ews-exchange-online-april-2027/"><meta property="og:image" content="https://consolaabierta.com/assets/og/articles/en-ews-exchange-online-april-2027.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5250134414402941"
+     crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/assets/article-continuity.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://consolaabierta.com/en/analysis/ews-exchange-online-april-2027/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://consolaabierta.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Systems Engineering",
+      "item": "https://consolaabierta.com/en/#topics"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "End of EWS"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead"><div class="site-shell"><div class="masthead-top"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering & technology</span></span></a><div class="header-meta"><span>Independent publication</span><a href="/es/analisis/ews-exchange-online-abril-2027/" lang="es">ES</a></div></div><nav class="primary-nav" aria-label="Primary navigation"><div class="nav-links"><a href="/en/">Home</a><a href="/en/articles/">Articles</a><a data-catalog-nav href="/en/labs/">Labs</a><a data-path-nav href="/en/paths/">Learning paths</a><a href="/en/resources/">Resources</a><a href="/en/shop/">Shop</a><a href="/en/#topics">Specialties</a><a href="/en/about/#editorial">Editorial standard</a></div><div class="nav-tools"><span class="edition">TECHNICAL ANALYSIS</span><a class="text-link" href="/en/">Back to edition ↗</a></div></nav></div></header>
+<main id="content" class="site-shell">
+<header class="article-header"><div class="breadcrumbs"><a href="/en/">Home</a> / <a href="/en/#topics">Systems Engineering</a> / End of EWS</div><div class="kicker">Systems &amp; Infrastructure · IT Operations</div><h1>EWS switches off in Exchange Online on 1 April 2027: find the apps that will stop</h1><p class="article-deck">Mailbox backups, meeting room panels, email signatures and old scripts often use EWS, and nobody remembers.</p><div class="article-meta"><span>By Ray Vega</span><span>30 December 2026</span><span>6 min read</span></div><div class="status-line">Search script tested on Windows Server 2022 and 2025 · the Exchange Online part was checked against Microsoft&#x27;s pages and not tested</div></header>
+<div class="article-layout">
+<nav class="toc" aria-label="Article contents"><div class="toc-title">In this analysis</div><ol><li><a href="#dates">Dates</a></li><li><a href="#report">Usage report</a></li><li><a href="#servers">On the servers</a></li><li><a href="#allow">Allow list</a></li><li><a href="#replace">Replace it</a></li><li><a href="#checklist">Final list</a></li><li><a href="#sources">Sources</a></li></ol></nav>
+<article class="article-body"><div class="callout"><strong>In short</strong><p>On 1 April 2027 Exchange Online stops answering EWS for everyone, and nobody will be able to turn it back on. Until then it only works for apps on a list. Read the usage report, write down who owns each app and ask each vendor for its Microsoft Graph version.</p></div>
+<h2 id="dates">1. What happens and when</h2>
+<table tabindex="0" class="data-table"><thead><tr><th>Date</th><th>What changes</th></tr></thead><tbody><tr><td>October 2026</td><td>Microsoft starts to turn EWS off in organisations that did not ask to keep it</td></tr><tr><td>10 October 2026</td><td>Turning it on is no longer enough: you also need <a href="https://mc.merill.net/message/MC1485116" target="_blank" rel="noopener">the list of allowed apps</a></td></tr><tr><td>1 April 2027</td><td><a href="https://techcommunity.microsoft.com/blog/exchange/exchange-online-ews-your-time-is-almost-up/4492361" target="_blank" rel="noopener">Final shutdown</a>. Administrators lose the option to turn it on</td></tr></tbody></table>
+<p>It is one of <a href="/en/analysis/microsoft-deadlines-2027/">seven Microsoft dates in 2027</a> that stop something. This affects Exchange Online. An Exchange Server on your own servers keeps EWS. If you run a hybrid setup, check it anyway: some features between both sides can send EWS traffic to the cloud.</p>
+<h2 id="report">2. Step 1: see who uses it</h2>
+<p>In the Microsoft 365 admin center, open <strong>Reports &gt; Usage &gt; Exchange &gt; EWS usage</strong> and choose 90 days. You will see an ID for each app. To learn which app it is, look it up in Entra, under <strong>Enterprise applications</strong>.</p>
+<p>Ninety days do not cover everything. A job that runs once a year, such as a year-end close or an archive, may be missing. That is why you should also look on the servers.</p>
+<h2 id="servers">3. Step 2: look for it on your servers</h2>
+<p>This script looks for Microsoft's EWS library and for settings files or scripts that name EWS. It only reads and sends nothing. Add the folders where you install your own programs.</p>
+<pre><code># Read-only. Finds programs and settings that use EWS.
+# Add the folders of your own programs: -Path D:\Apps, E:\Scripts
+param([string[]]$Path = @("$env:SystemDrive\inetpub", "$env:SystemDrive\Scripts"))
+$all = @($Path) + $env:ProgramFiles + ${env:ProgramFiles(x86)} | Where-Object { $_ -and (Test-Path $_) } | Select-Object -Unique
+# 1. Microsoft's EWS library
+$all | ForEach-Object { Get-ChildItem $_ -Recurse -File -Filter 'Microsoft.Exchange.WebServices*.dll' -ErrorAction SilentlyContinue } | Select-Object FullName, LastWriteTime
+# 2. Settings and scripts that name EWS
+$Path | Where-Object { Test-Path $_ } | ForEach-Object {
+  Get-ChildItem $_ -Recurse -File -Include *.config, *.ps1, *.psm1, *.json, *.xml, *.ini, *.vbs -ErrorAction SilentlyContinue
+} | Where-Object {
+  $_.Length -lt 5MB -and (Select-String -LiteralPath $_.FullName -Pattern 'EWS/Exchange\.asmx|Microsoft\.Exchange\.WebServices|full_access_as_app' -Quiet -ErrorAction SilentlyContinue)
+} | Select-Object FullName, LastWriteTime</code></pre>
+<p>How to read the result:</p>
+<ul><li><strong>A settings file or a script</strong> is a strong hint: open it and see which server it connects to.</li><li><strong>The library alone</strong> does not prove use. In our tests it appeared inside Visual Studio, which ships with it.</li><li><strong>No results</strong> do not rule it out: a program can keep the address in its code or in a database.</li></ul>
+<h2 id="allow">4. Step 3: keep it running until April</h2>
+<p>If an app needs EWS until April, it must meet two conditions: EWS turned on, and the app's ID on the list. First see where you stand:</p>
+<pre><code>Connect-ExchangeOnline
+Get-OrganizationConfig | Format-List EwsEnabled
+Get-OrganizationConfig -RetrieveEwsOperationAccessPolicy | Format-List EwsAllowedAppIDs</code></pre>
+<p>To set the list:</p>
+<pre><code># This replaces the whole list: include the IDs that were already there.
+Set-OrganizationConfig -EwsAllowedAppIDs "app-id-1,app-id-2"</code></pre>
+<p>Three details that cause trouble:</p>
+<ul><li><a href="https://techcommunity.microsoft.com/blog/exchange/introducing-ewsallowedappids-preparing-final-phase-ews-retirement/4529471" target="_blank" rel="noopener">Writing the list erases the previous one</a>. There is no option to add a single app.</li><li>The change can take up to 24 hours to apply.</li><li>Microsoft filled in the list for some organisations in October, from 60 days of activity. Review it: apps that are rarely used may be missing.</li></ul>
+<p>We have not tested this part, because it needs a Microsoft 365 organisation. The commands come from the Microsoft pages linked above.</p>
+<h2 id="replace">5. Step 4: replace it</h2>
+<table tabindex="0" class="data-table"><thead><tr><th>What you have</th><th>What to do</th></tr></thead><tbody><tr><td>A product you bought</td><td>Ask the vendor for the Microsoft Graph version and a date in writing</td></tr><tr><td>Your own application</td><td>Change the calls to Microsoft Graph. You will probably change permissions and sign-in too</td></tr><tr><td>A small script</td><td>See whether the Microsoft Graph PowerShell commands are enough</td></tr><tr><td>Something nobody recognises</td><td>Take it off the list on an announced date, before April, and see who calls</td></tr></tbody></table>
+<p>The last row is the most useful test. Doing it in February, when you can still go back, is much better than finding out on 1 April. Allow for the delay of up to 24 hours when you go back.</p>
+<h2 id="checklist">6. List to close the subject</h2>
+<ul><li>A 90-day usage report saved, and repeated in January, February and March.</li><li>A name, an owner and a change date for each ID.</li><li>The search run on servers with scheduled tasks and in-house applications.</li><li>A shutdown test done before March.</li><li>EWS turned off by you as soon as the list is empty.</li></ul>
+<h2 id="sources">7. Sources</h2>
+<p>Read on 30 December 2026.</p>
+<ol class="reference-list"><li><a href="https://techcommunity.microsoft.com/blog/exchange/exchange-online-ews-your-time-is-almost-up/4492361" target="_blank" rel="noopener">Microsoft — Exchange Online EWS</a>: dates and final shutdown.</li><li><a href="https://techcommunity.microsoft.com/blog/exchange/introducing-ewsallowedappids-preparing-final-phase-ews-retirement/4529471" target="_blank" rel="noopener">Microsoft — EWSAllowedAppIDs</a>: commands and list format.</li><li><a href="https://mc.merill.net/message/MC1485116" target="_blank" rel="noopener">Message MC1485116</a>: October 2026 changes, in a public copy of the message center.</li><li><a href="https://github.com/raycbn/consola-abierta/tree/main/labs/guides-2027" target="_blank" rel="noopener">Consola Abierta — public lab</a>: the scripts and tests behind this page.</li></ol><section class="article-continuity" aria-label="Keep learning"><div class="article-continuity-head"><span class="article-continuity-kicker">NEXT STEP</span><h2>Keep learning</h2></div><div class="article-continuity-grid"><div class="article-continuity-card"><p class="article-continuity-label">Also in 2027</p><h3><a href="/en/analysis/microsoft-deadlines-2027/">Every Microsoft deadline</a></h3><p>A calendar for servers, with a file for your diary.</p></div><div class="article-continuity-card"><p class="article-continuity-label">One week later</p><h3><a href="/en/analysis/entra-connect-sync-april-2027/">Entra Connect Sync</a></h3><p>Two conditions that keep synchronisation running on 7 April.</p></div><div class="article-continuity-card"><p class="article-continuity-label">Tool</p><h3><a href="/en/2027-review/">Windows Server 2027 review</a></h3><p>Looks for EWS and fifteen other things on each server and writes a report.</p></div></div></section></article>
+<aside class="article-aside"><div class="toc-title">Technical brief</div><p><strong>Service</strong><br>Exchange Online</p><p><strong>Deadline</strong><br>1 April 2027</p><p><strong>Audience</strong><br>Microsoft 365 and server administration</p><p><strong>Main risk</strong><br>A forgotten integration that stops reading mailboxes</p><p><strong>Validation</strong><br>Search tested in a public lab</p></aside>
+</div></main>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering & technology</span></span></a><p>An independent publication founded and edited by Ray Vega.</p></div><div class="footer-links"><a href="/en/articles/">Articles</a><a data-catalog-footer href="/en/labs/">Labs</a><a data-path-footer href="/en/paths/">Learning paths</a><a href="/en/resources/">Resources</a><a href="/en/shop/">Shop</a><a href="/en/about/">About</a><a href="/en/contact/">Editorial contact</a><a href="/en/legal-notice/">Legal notice</a><a href="/en/privacy/">Privacy</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Cookie &amp; privacy settings</a><a href="/en/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© 2026 Consola Abierta.</div></footer>
+<script src="/assets/site.js" defer></script>
+
+</body></html>

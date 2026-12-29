@@ -19,12 +19,12 @@ next: Start here | Windows Server 2016 out of support | /en/analysis/windows-ser
 | Date | What happens | It affects you if | What to do |
 |---|---|---|---|
 | 12 January | Windows Server 2016 support ends | You have servers on 2016 | [Decide server by server](/en/analysis/windows-server-2016-end-of-support/) |
-| 1 April | EWS is switched off in Exchange Online | An application reads mailboxes or calendars over EWS | [Move to Microsoft Graph](https://techcommunity.microsoft.com/blog/exchange/exchange-online-ews-your-time-is-almost-up/4492361) |
+| 1 April | EWS is switched off in Exchange Online | An application reads mailboxes or calendars over EWS | [Find the apps that use it](/en/analysis/ews-exchange-online-april-2027/) |
 | 7 April | Entra Connect Sync stops unless it complies | You synchronise Active Directory with the cloud | [Two conditions to check](/en/analysis/entra-connect-sync-april-2027/) |
 | May, no day given | Windows Server requires NTLM signing | Something that is not Windows authenticates with NTLM | [Find clients without signing](/en/analysis/ntlm-signing-required-may-2027/) |
 | 17 May | Windows Update certificates expire on 2016 and 2019 | They update without WSUS and are behind | [Check the minimum patch](/en/analysis/windows-update-certificates-2027/) |
 | 19 June | The same on 2022 and 2025 | The same | [Check the minimum patch](/en/analysis/windows-update-certificates-2027/) |
-| 12 October | SQL Server 2017 support ends | You have SQL Server 2017 instances | [See the official page](https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2017) |
+| 12 October | SQL Server 2017 support ends | You have SQL Server 2017 instances | [Inventory, targets and a tested move](/en/analysis/sql-server-2017-end-of-support/) |
 [Download the dates for your calendar (.ics)](/assets/resources/microsoft-deadlines-2027.ics). It works with Outlook, Google Calendar and Apple. Each date reminds you 30 days ahead.
 
 ## Other products that end in 2027 {#others | Other products}

@@ -22,6 +22,10 @@ Support dates change. Read them from the data file or the connector instead of r
 
 ## Guides in English
 
+- [LAPS installed does not mean LAPS working: find the passwords that do not rotate](https://consolaabierta.com/en/analysis/laps-overdue-passwords/): A script that reads only the dates, how to read each status, the events that explain a failure and the move from legacy LAPS.
+- [Who still uses SMBv1 on your network: find out before Windows Server 2028](https://consolaabierta.com/en/analysis/audit-smb1-windows-server/): How to turn on auditing, a tested report with the address of each client and the order to remove SMBv1 without cutting anyone off.
+- [SQL Server 2017 support ends on 12 October 2027: what to do with each instance](https://consolaabierta.com/en/analysis/sql-server-2017-end-of-support/): A read-only inventory query, a table of targets and a reproduced move from 2017 to 2025, including what you cannot undo.
+- [EWS switches off in Exchange Online on 1 April 2027: find the apps that will stop](https://consolaabierta.com/en/analysis/ews-exchange-online-april-2027/): What stops and when, the report that names the apps, the allow list and a tested script that looks for EWS on your servers.
 - [Secure Boot certificates on Windows Server: how to tell whether your servers already have the 2023 ones](https://consolaabierta.com/en/analysis/secure-boot-certificates-windows-server/): A read-only script that looks at the certificates in the firmware, what each result means and what to do when the update gets stuck.
 - [Microsoft deadlines in 2027 for people who run servers](https://consolaabierta.com/en/analysis/microsoft-deadlines-2027/): A calendar of what stops working, who is affected and what to check first, with a calendar file.
 - [Windows Server will require NTLM signing in May 2027: how to find what will stop working](https://consolaabierta.com/en/analysis/ntlm-signing-required-may-2027/): What changes in May 2027, a tested script that lists clients without signing and how to turn enforcement on calmly.
@@ -51,6 +55,10 @@ Support dates change. Read them from the data file or the connector instead of r
 
 ## Guías en español
 
+- [LAPS instalado no significa LAPS funcionando: encuentra las contraseñas que no rotan](https://consolaabierta.com/es/analisis/laps-contrasenas-sin-rotar/): Un script que lee solo las fechas, cómo interpretar cada estado, los eventos que explican el fallo y el paso desde el LAPS antiguo.
+- [Quién sigue usando SMBv1 en tu red: cómo saberlo antes de Windows Server 2028](https://consolaabierta.com/es/analisis/auditar-smb1-windows-server/): Cómo encender la auditoría, un informe probado con la dirección de cada cliente y el orden para retirar SMBv1 sin cortar a nadie.
+- [SQL Server 2017 se queda sin soporte el 12 de octubre de 2027: qué hacer con cada instancia](https://consolaabierta.com/es/analisis/fin-soporte-sql-server-2017/): Consulta de solo lectura para inventariar, tabla de destinos y una migración de 2017 a 2025 reproducida, con lo que no tiene vuelta atrás.
+- [EWS se apaga en Exchange Online el 1 de abril de 2027: encuentra qué aplicaciones se pararán](https://consolaabierta.com/es/analisis/ews-exchange-online-abril-2027/): Qué se corta y cuándo, el informe que nombra las aplicaciones, la lista de permitidas y un script probado para buscar EWS en tus servidores.
 - [Certificados de Secure Boot en Windows Server: cómo saber si tus servidores ya tienen los de 2023](https://consolaabierta.com/es/analisis/certificados-secure-boot-windows-server/): Un script de solo lectura que mira los certificados del firmware, qué significa cada resultado y qué hacer si la actualización se atasca.
 - [Fechas límite de Microsoft en 2027 para quien administra servidores](https://consolaabierta.com/es/analisis/fechas-limite-microsoft-2027/): Calendario con lo que deja de funcionar, a quién afecta y qué comprobar primero, con archivo para el calendario.
 - [Windows Server exigirá firma NTLM en mayo de 2027: cómo saber qué dejará de entrar](https://consolaabierta.com/es/analisis/firma-ntlm-obligatoria-mayo-2027/): Qué cambia en mayo de 2027, un script probado que lista los clientes sin firma y cómo activar la exigencia sin sustos.

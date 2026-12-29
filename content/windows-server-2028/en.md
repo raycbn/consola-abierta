@@ -65,7 +65,7 @@ Legacy BIOS boot                        Removed    Not in use  This server boots
 “Not found” means it does not appear where the script looks, not that you can delete anything.
 
 ## Where to start {#plan | Where to start}
-1. **SMBv1**, because it is a risk today, not in 2028.
+1. **[SMBv1](/en/analysis/audit-smb1-windows-server/)**, because it is a risk today, not in 2028.
 2. **VBScript and WMIC**, because they fail quietly: the task starts and does not do its job.
 3. **Generation 1 virtual machines.** Do not convert them now: build them as generation 2 when they are due for renewal.
 4. **WSUS**, without rushing. [It stays supported](/en/analysis/replace-wsus/) on Windows Server 2025 for its whole lifecycle.

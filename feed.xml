@@ -7,15 +7,39 @@
     <description>Ingeniería y tecnología explicadas desde dentro.</description>
     <language>es</language>
     <generator>Consola Abierta</generator>
-    <lastBuildDate>Tue, 29 Dec 2026 12:05:10 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 23:12:11 +0000</lastBuildDate>
     <atom:link href="https://consolaabierta.com/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>Fechas límite de Microsoft en 2027 para quien administra servidores</title>
-      <link>https://consolaabierta.com/es/analisis/fechas-limite-microsoft-2027/</link>
-      <guid isPermaLink="true">https://consolaabierta.com/es/analisis/fechas-limite-microsoft-2027/</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
-      <description>Calendario con lo que deja de funcionar, a quién afecta y qué comprobar primero, con archivo para el calendario.</description>
-      <category>Fechas límite 2027</category>
+      <title>LAPS instalado no significa LAPS funcionando: encuentra las contraseñas que no rotan</title>
+      <link>https://consolaabierta.com/es/analisis/laps-contrasenas-sin-rotar/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/es/analisis/laps-contrasenas-sin-rotar/</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Un script que lee solo las fechas, cómo interpretar cada estado, los eventos que explican el fallo y el paso desde el LAPS antiguo.</description>
+      <category>LAPS sin rotar</category>
+    </item>
+    <item>
+      <title>Quién sigue usando SMBv1 en tu red: cómo saberlo antes de Windows Server 2028</title>
+      <link>https://consolaabierta.com/es/analisis/auditar-smb1-windows-server/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/es/analisis/auditar-smb1-windows-server/</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Cómo encender la auditoría, un informe probado con la dirección de cada cliente y el orden para retirar SMBv1 sin cortar a nadie.</description>
+      <category>Auditar SMBv1</category>
+    </item>
+    <item>
+      <title>SQL Server 2017 se queda sin soporte el 12 de octubre de 2027: qué hacer con cada instancia</title>
+      <link>https://consolaabierta.com/es/analisis/fin-soporte-sql-server-2017/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/es/analisis/fin-soporte-sql-server-2017/</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Consulta de solo lectura para inventariar, tabla de destinos y una migración de 2017 a 2025 reproducida, con lo que no tiene vuelta atrás.</description>
+      <category>Fin de SQL Server 2017</category>
+    </item>
+    <item>
+      <title>EWS se apaga en Exchange Online el 1 de abril de 2027: encuentra qué aplicaciones se pararán</title>
+      <link>https://consolaabierta.com/es/analisis/ews-exchange-online-abril-2027/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/es/analisis/ews-exchange-online-abril-2027/</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Qué se corta y cuándo, el informe que nombra las aplicaciones, la lista de permitidas y un script probado para buscar EWS en tus servidores.</description>
+      <category>Fin de EWS</category>
     </item>
     <item>
       <title>Qué desaparece en Windows Server 2028 y cómo saber si lo usas hoy</title>
@@ -24,6 +48,14 @@
       <pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
       <description>La lista de funciones retiradas y obsoletas, su sustituto y un script probado que te dice cuáles usas en cada servidor.</description>
       <category>Windows Server 2028</category>
+    </item>
+    <item>
+      <title>Fechas límite de Microsoft en 2027 para quien administra servidores</title>
+      <link>https://consolaabierta.com/es/analisis/fechas-limite-microsoft-2027/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/es/analisis/fechas-limite-microsoft-2027/</guid>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Calendario con lo que deja de funcionar, a quién afecta y qué comprobar primero, con archivo para el calendario.</description>
+      <category>Fechas límite 2027</category>
     </item>
     <item>
       <title>Certificados de Secure Boot en Windows Server: cómo saber si tus servidores ya tienen los de 2023</title>

@@ -65,7 +65,7 @@ Legacy BIOS boot                        Removed    Not in use  This server boots
 Un «no encontrado» significa que no aparece donde mira, no que puedas borrar nada.
 
 ## Qué hacer primero {#plan | Por dónde empezar}
-1. **SMBv1**, porque es un riesgo hoy, no en 2028.
+1. **[SMBv1](/es/analisis/auditar-smb1-windows-server/)**, porque es un riesgo hoy, no en 2028.
 2. **VBScript y WMIC**, porque fallan sin avisar: la tarea se lanza y no hace su trabajo.
 3. **Máquinas virtuales de generación 1.** No las conviertas ahora: créalas de generación 2 cuando toque renovarlas.
 4. **WSUS**, con calma. [Mantiene el soporte](/es/analisis/sustituir-wsus/) en Windows Server 2025 durante todo su ciclo.

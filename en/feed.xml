@@ -7,15 +7,39 @@
     <description>Systems engineering, infrastructure and technical operations explained from the inside.</description>
     <language>en</language>
     <generator>Consola Abierta</generator>
-    <lastBuildDate>Tue, 29 Dec 2026 12:05:10 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 23:12:11 +0000</lastBuildDate>
     <atom:link href="https://consolaabierta.com/en/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>Microsoft deadlines in 2027 for people who run servers</title>
-      <link>https://consolaabierta.com/en/analysis/microsoft-deadlines-2027/</link>
-      <guid isPermaLink="true">https://consolaabierta.com/en/analysis/microsoft-deadlines-2027/</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
-      <description>A calendar of what stops working, who is affected and what to check first, with a calendar file.</description>
-      <category>2027 deadlines</category>
+      <title>LAPS installed does not mean LAPS working: find the passwords that do not rotate</title>
+      <link>https://consolaabierta.com/en/analysis/laps-overdue-passwords/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/en/analysis/laps-overdue-passwords/</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0000</pubDate>
+      <description>A script that reads only the dates, how to read each status, the events that explain a failure and the move from legacy LAPS.</description>
+      <category>Overdue LAPS</category>
+    </item>
+    <item>
+      <title>Who still uses SMBv1 on your network: find out before Windows Server 2028</title>
+      <link>https://consolaabierta.com/en/analysis/audit-smb1-windows-server/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/en/analysis/audit-smb1-windows-server/</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0000</pubDate>
+      <description>How to turn on auditing, a tested report with the address of each client and the order to remove SMBv1 without cutting anyone off.</description>
+      <category>Audit SMBv1</category>
+    </item>
+    <item>
+      <title>SQL Server 2017 support ends on 12 October 2027: what to do with each instance</title>
+      <link>https://consolaabierta.com/en/analysis/sql-server-2017-end-of-support/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/en/analysis/sql-server-2017-end-of-support/</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0000</pubDate>
+      <description>A read-only inventory query, a table of targets and a reproduced move from 2017 to 2025, including what you cannot undo.</description>
+      <category>End of SQL Server 2017</category>
+    </item>
+    <item>
+      <title>EWS switches off in Exchange Online on 1 April 2027: find the apps that will stop</title>
+      <link>https://consolaabierta.com/en/analysis/ews-exchange-online-april-2027/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/en/analysis/ews-exchange-online-april-2027/</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0000</pubDate>
+      <description>What stops and when, the report that names the apps, the allow list and a tested script that looks for EWS on your servers.</description>
+      <category>End of EWS</category>
     </item>
     <item>
       <title>What Windows Server 2028 removes and how to tell whether you use it today</title>
@@ -24,6 +48,14 @@
       <pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
       <description>The list of removed and deprecated features, their replacements and a tested script that tells you which ones each server uses.</description>
       <category>Windows Server 2028</category>
+    </item>
+    <item>
+      <title>Microsoft deadlines in 2027 for people who run servers</title>
+      <link>https://consolaabierta.com/en/analysis/microsoft-deadlines-2027/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/en/analysis/microsoft-deadlines-2027/</guid>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
+      <description>A calendar of what stops working, who is affected and what to check first, with a calendar file.</description>
+      <category>2027 deadlines</category>
     </item>
     <item>
       <title>Secure Boot certificates on Windows Server: how to tell whether your servers already have the 2023 ones</title>
