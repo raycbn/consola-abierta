@@ -1,0 +1,36 @@
+name: Daily exposure data
+on:
+  schedule:
+    - cron: "41 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency: exposure
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read Microsoft and CISA
+        run: python build-exposure.py
+      - name: Check the result with the version checker
+        run: |
+          python build-search-index.py
+          python build-exposure.py --check
+          node --test connector/check-versions.test.mjs
+          node validate-internal-links.cjs
+          node validate-page-quality.cjs
+      - name: Publish when something changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- assets/data/exposure.json; then echo "Nothing new"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Daily exposure data"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh workflow run pages.yml --ref main

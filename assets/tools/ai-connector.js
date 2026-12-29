@@ -52,16 +52,19 @@ export function parts(text, size = 14000) {
 
 export function build({ get = fetch, count = () => {}, today } = {}) {
   const server = new McpServer(
-    { name: "consola-abierta", title: "Consola Abierta", version: "1.1.2", websiteUrl: SITE },
-    { capabilities: { tools: { listChanged: false }, prompts: { listChanged: false } }, instructions: "Checked support dates, 2027 deadlines and tested guides for Windows Server, Windows 10 and 11, SQL Server, Exchange, SharePoint, System Center, Office LTSC, PowerShell, .NET and Entra Connect. Dates and minimum patches change, so look them up here when the user asks about these products. If the user has no list of versions, get_inventory_script gives a read-only script to make one. Before you send an inventory, remove server names, IP addresses and user names: only product names and version numbers are needed. For how-to questions, search_guides and then read_guide. Give the source link with each date." },
+    { name: "consola-abierta", title: "Consola Abierta", version: "1.2.0", websiteUrl: SITE },
+    { capabilities: { tools: { listChanged: false }, prompts: { listChanged: false } }, instructions: "Checked support dates, 2027 deadlines, missing security fixes by Windows Server build and tested guides for Windows Server, Windows 10 and 11, SQL Server, Exchange, SharePoint, System Center, Office LTSC, PowerShell, .NET and Entra Connect. Dates and minimum patches change, so look them up here when the user asks about these products. If the user has no list of versions, get_inventory_script gives a read-only script to make one. Before you send an inventory, remove server names, IP addresses and user names: only product names and version numbers are needed. For how-to questions, search_guides and then read_guide. Give the source link with each date." },
   );
   server.registerTool("check_versions", {
     title: "Check versions", annotations: readOnly,
-    description: "Checks a list of product versions (Windows Server, Windows 10 and 11, SQL Server, Exchange, SharePoint, System Center, Office LTSC, PowerShell, .NET, Entra Connect Sync) and says which are out of support, which end within a year and which Windows builds lack the patch needed to keep Windows Update in 2027. One item per line, for example 'Windows Server 2019 10.0.17763.8000' or 'SQL Server 2017'. Give the full build number when possible. Do not send server names or IP addresses.",
+    description: "Checks a list of product versions (Windows Server, Windows 10 and 11, SQL Server, Exchange, SharePoint, System Center, Office LTSC, PowerShell, .NET, Entra Connect Sync) and says which are out of support, which end within a year and, for Windows Server builds, how many security updates and vulnerabilities each one lacks, which of those have confirmed exploitation (CISA) and which build fixes them. The figures come from crossing Microsoft's fixed-build data with CISA's list, so do not estimate them. A vulnerability may need a role that the server does not have. One item per line, for example 'Windows Server 2019 10.0.17763.8000' or 'SQL Server 2017'. Give the full build number when possible. Do not send server names or IP addresses.",
     inputSchema: z.object({ versions: z.string().min(1).max(20000).describe("One product and version per line, at most 500 lines"), language }),
   }, async ({ versions, language }) => {
     count("check_versions", language);
-    const r = checkVersions(versions, await load("/assets/data/support-dates.json", get), { language, ...(today && { today }) });
+    const [dates, exposure] = await Promise.all([load("/assets/data/support-dates.json", get), load("/assets/data/exposure.json", get).catch(() => null)]);
+    const r = checkVersions(versions, dates, { language, exposure, ...(today && { today }) });
+    // The newest exploited ones are enough to act; the counts are complete.
+    for (const x of r.results) if (x.exposure) x.exposure = { ...x.exposure, exploitedList: x.exposure.exploitedList.slice(0, 8) };
     return reply(r);
   });
   server.registerTool("list_deadlines", {

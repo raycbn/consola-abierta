@@ -2,6 +2,8 @@
 
 Reviews which of your Microsoft servers and products are out of support or have a 2027 deadline, using dates that were checked against Microsoft's pages.
 
+It crosses, every day, the build in which Microsoft fixes each vulnerability with CISA's list of exploited ones. That is thousands of records per server version, which an assistant cannot work out in a conversation.
+
 Assistants often give a wrong end-of-support date or minimum patch with confidence. This plugin gives Claude a place to look them up, and a method to turn an inventory into an ordered plan.
 
 ## What it contains
@@ -11,7 +13,7 @@ Assistants often give a wrong end-of-support date or minimum patch with confiden
 
 | Tool | What it does |
 |---|---|
-| `check_versions` | Checks a list of product versions |
+| `check_versions` | Checks a list of product versions. For Windows Server builds it also says how many security fixes are missing and which of those flaws have confirmed exploitation |
 | `list_deadlines` | Lists the 2026-2027 deadlines and their guides |
 | `get_inventory_script` | Returns a read-only PowerShell script that lists the installed versions |
 | `search_guides` | Searches the guides on consolaabierta.com |
@@ -21,6 +23,7 @@ It covers Windows Server, Windows 10 and 11, SQL Server, Exchange, SharePoint, S
 
 ## Try it
 
+- "Which of these servers lack fixes for flaws that are being exploited? Order them by urgency."
 - "I have Windows Server 2016, SQL Server 2017 and Exchange 2019. What loses support first?"
 - "Will a Windows Server 2019 on build 17763.8000 keep getting Windows Update in 2027?"
 - "Give me a script to list the versions on my servers, then review the output."
