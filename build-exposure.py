@@ -6,6 +6,8 @@ Sources, all public and official:
 - Windows Server release information: date and KB of each build, and hotpatch builds.
 - CISA Known Exploited Vulnerabilities: which CVEs have confirmed exploitation.
 
+It also builds assets/data/patches.json (Windows 11, SQL Server and Exchange security updates) and assets/data/fixes.json (lookup by CVE).
+
 connector/exposure-fixes.json keeps what was read from Microsoft, so a daily run only reads what changed.
 Use --check in CI: it validates the committed file without the network.
 """
@@ -19,10 +21,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 OUT, FIXES = ROOT / "assets/data/exposure.json", ROOT / "connector/exposure-fixes.json"
+MORE, LOOKUP, MORE_FIXES = ROOT / "assets/data/patches.json", ROOT / "assets/data/fixes.json", ROOT / "connector/more-fixes.json"
 API = "https://api.msrc.microsoft.com/cvrf/v3.0/"
+RELEASES_11 = "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information"
+EXCHANGE = "https://learn.microsoft.com/en-us/exchange/new-features/build-numbers-and-release-dates"
 RELEASES = "https://learn.microsoft.com/en-us/windows/release-health/windows-server-release-info"
 KEV = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
 SERVERS = {"14393": "ws2016", "17763": "ws2019", "20348": "ws2022", "26100": "ws2025"}
+CLIENTS = {"26300": "26H2", "28000": "26H1", "26200": "25H2", "26100": "24H2"}
+SQL = {"17": "2025", "16": "2022", "15": "2019", "14": "2017"}
+SINCE_MORE = "2025-10"  # Enough for the last twelve months.
 SINCE = "2021-06-08"  # From this date Microsoft gives the fixed build of practically every CVE.
 
 
@@ -33,8 +41,97 @@ def fetch(url):
     return run.stdout.decode("utf-8")
 
 
-def read_document(ident, fixes):
-    doc = json.loads(fetch(API + "cvrf/" + ident))
+def read_more(doc, ident, store):
+    names = {p["ProductID"]: p["Value"] for p in doc["ProductTree"]["FullProductName"]}
+    for v in doc.get("Vulnerability", []):
+        for r in v.get("Remediations", []):
+            if r.get("Type") != 2 or r.get("SubType") != "Security Update":
+                continue
+            fixed, kb = r.get("FixedBuild") or "", (r.get("Description") or {}).get("Value") or ""
+            for product in r.get("ProductID", []):
+                name = names.get(product, "")
+                client = re.fullmatch(r"10\.0\.(\d+)\.(\d+)", fixed)
+                sql = re.fullmatch(r"(1[4-7])\.0\.\d{4}\.\d+", fixed)
+                exchange = re.fullmatch(r"15\.0?[12]\.\d+\.\d+", fixed)
+                if client and client[1] in CLIENTS and re.fullmatch(r"Windows 11 version \w+ for x64-based Systems", name, re.I):
+                    seen = store["client"].setdefault(client[1], {})
+                    seen[v["CVE"]] = min(int(client[2]), seen.get(v["CVE"], 10**9))
+                elif sql and name.startswith("Microsoft SQL Server") and kb.isdigit():
+                    track = "GDR" if "GDR" in name else "CU"
+                    cu = re.search(r"CU ?(\d+)", name)
+                    entry = store["sql"].setdefault(SQL[sql[1]], {}).setdefault(track, {}).setdefault(fixed, {"kb": kb, "cu": int(cu[1]) if cu else None, "cves": {}})
+                    entry["cves"].setdefault(v["CVE"], ident)
+                elif exchange and name.startswith("Microsoft Exchange Server") and kb.isdigit():
+                    build = ".".join(str(int(x)) for x in fixed.split("."))
+                    entry = store["exchange"].setdefault(build, {"kb": kb, "cves": {}})
+                    entry["cves"].setdefault(v["CVE"], ident)
+
+
+def read_releases_11():
+    page, out = fetch(RELEASES_11), {b: [] for b in CLIENTS}
+    for text in re.findall(r"<table[\s\S]*?</table>", page):
+        rows = [[html.unescape(re.sub(r"<[^>]+>", "", c)).strip() for c in re.findall(r"<t[dh][^>]*>([\s\S]*?)</t[dh]>", r)] for r in re.findall(r"<tr[\s\S]*?</tr>", text)]
+        if rows[0][:4] == ["Servicing option", "Update type", "Availability date", "Build"]:
+            for _, kind, date, build, kb in rows[1:]:
+                base, rev = build.split(".")
+                if base in out:
+                    out[base].append([int(rev), date, kb, kind[-1:] if not kind.endswith("OOB") else "OOB"])
+    return {b: sorted(r) for b, r in out.items()}
+
+
+def read_exchange():
+    page, out = fetch(EXCHANGE), []
+    months = "January February March April May June July August September October November December".split()
+    for text in re.findall(r"<table[\s\S]*?</table>", page):
+        for row in re.findall(r"<tr[\s\S]*?</tr>", text):
+            c = [html.unescape(re.sub(r"<[^>]+>", "", x)).strip() for x in re.findall(r"<td[^>]*>([\s\S]*?)</td>", row)]
+            date = re.fullmatch(r"(\w+) (\d+), (\d{4})", c[1]) if len(c) >= 4 else None
+            if date and re.match(r"Exchange Server (SE|2019|2016)\b", c[0]) and date[1] in months:
+                out.append([c[0], f"{date[3]}-{months.index(date[1]) + 1:02d}-{int(date[2]):02d}", ".".join(str(int(x)) for x in c[3].split("."))])
+    return sorted(set(map(tuple, out)), key=lambda x: (x[1], x[0]), reverse=True)
+
+
+def build_more(store, releases, exchange, kev, version):
+    exploited = {v["cveID"]: v for v in kev["vulnerabilities"]}
+    out, used = {"version": version, "client": {}, "sql": {}, "exchange": []}, set()
+    for base, name in CLIENTS.items():
+        by = {}
+        for cve, rev in store["client"].get(base, {}).items():
+            by.setdefault(rev, []).append(cve)
+        hits = [[cve, rev] for rev, cves in sorted(by.items()) for cve in cves if cve in exploited]
+        used.update(c for c, _ in hits)
+        out["client"][name] = {"build": int(base), "releases": [[rev, date, kb, len(by.get(rev, [])), kind] for rev, date, kb, kind in releases[base] if date >= "2025-10"], "exploited": hits}
+    for version_name, tracks in store["sql"].items():
+        for track, builds in tracks.items():
+            rows = []
+            for build, e in builds.items():
+                months = list(e["cves"].values())
+                top = max(set(months), key=lambda m: (months.count(m), m))
+                stamp = f"{top[:4]}-{['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].index(top[5:8]) + 1:02d}"
+                hits = sorted(c for c in e["cves"] if c in exploited)
+                used.update(hits)
+                rows.append([build, stamp, "KB" + e["kb"], len(e["cves"]), e["cu"], hits])
+            out["sql"].setdefault(version_name, {})[track] = sorted(rows, key=lambda r: [int(x) for x in r[0].split(".")], reverse=True)[:12]
+    for name, date, build in exchange:
+        e = store["exchange"].get(build)
+        hits = sorted(c for c in e["cves"] if c in exploited) if e else []
+        used.update(hits)
+        if date >= "2025-10":
+            out["exchange"].append([name, date, build, "KB" + e["kb"] if e else None, len(e["cves"]) if e else 0, hits])
+    out["cves"] = {c: [re.sub(r"^Microsoft (Windows )?|(?: Vulnerability)$", "", exploited[c]["vulnerabilityName"]), exploited[c]["dateAdded"], exploited[c]["knownRansomwareCampaignUse"] == "Known"] for c in sorted(used)}
+    return out
+
+
+def validate_more(more, lookup):
+    assert all(len(more["client"][v]["releases"]) > 5 for v in CLIENTS.values()), "Windows 11"
+    assert all(sum(r[3] for r in more["client"][v]["releases"]) > 300 for v in ("25H2", "24H2")), "Windows 11 fixes"
+    assert all(more["sql"][v]["GDR"] and more["sql"][v]["CU"] for v in SQL.values()), "SQL Server"
+    assert len(more["exchange"]) > 10 and any(r[4] for r in more["exchange"]), "Exchange"
+    assert len(lookup["cves"]) > 5000, "lookup"
+
+
+def read_document(ident, fixes, doc=None):
+    doc = doc or json.loads(fetch(API + "cvrf/" + ident))
     names = {p["ProductID"]: p["Value"] for p in doc["ProductTree"]["FullProductName"]}
     for v in doc.get("Vulnerability", []):
         for r in v.get("Remediations", []):
@@ -156,19 +253,34 @@ def write_pages(data):
 
 if "--check" in sys.argv[1:]:
     validate(json.loads(OUT.read_text("utf-8")))
+    validate_more(json.loads(MORE.read_text("utf-8")), json.loads(LOOKUP.read_text("utf-8")))
     sys.exit(print("EXPOSURE DATA IS VALID"))
 store = json.loads(FIXES.read_text("utf-8")) if FIXES.exists() else {"documents": {}, "fixes": {b: {} for b in SERVERS}}
 if "--pages" in sys.argv[1:]:
     write_pages(json.loads(OUT.read_text("utf-8")))
     sys.exit()
+extra = json.loads(MORE_FIXES.read_text("utf-8")) if MORE_FIXES.exists() else {"documents": {}, "client": {}, "sql": {}, "exchange": {}}
 for doc in json.loads(fetch(API + "updates"))["value"]:
+    text = None
+    if doc["InitialReleaseDate"] >= SINCE_MORE and extra["documents"].get(doc["ID"]) != doc["CurrentReleaseDate"]:
+        text = json.loads(fetch(API + "cvrf/" + doc["ID"]))
+        read_more(text, doc["ID"], extra)
+        extra["documents"][doc["ID"]] = doc["CurrentReleaseDate"]
+        MORE_FIXES.write_text(json.dumps(extra, separators=(",", ":"), sort_keys=True) + "\n", "utf-8")
     if doc["InitialReleaseDate"] >= "2021-01" and store["documents"].get(doc["ID"]) != doc["CurrentReleaseDate"]:
-        read_document(doc["ID"], store["fixes"])
+        read_document(doc["ID"], store["fixes"], text)
         store["documents"][doc["ID"]] = doc["CurrentReleaseDate"]
         print("Read", doc["ID"], flush=True)
         FIXES.write_text(json.dumps(store, separators=(",", ":"), sort_keys=True) + "\n", "utf-8")
-data = build(store["fixes"], *read_releases(), json.loads(fetch(KEV)))
+kev = json.loads(fetch(KEV))
+data = build(store["fixes"], *read_releases(), kev)
+more = build_more(extra, read_releases_11(), read_exchange(), kev, data["version"])
+bases = list(SERVERS)
+lookup = {"version": data["version"], "servers": [SERVERS[b] for b in bases], "cves": {c: [store["fixes"][b].get(c, 0) for b in bases] for c in sorted(set().union(*(store["fixes"][b] for b in bases)))}}
 validate(data)
+validate_more(more, lookup)
+MORE.write_text(json.dumps(more, ensure_ascii=False, separators=(",", ":")) + "\n", "utf-8")
+LOOKUP.write_text(json.dumps(lookup, separators=(",", ":")) + "\n", "utf-8")
 OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", "utf-8")
 write_pages(data)
 print(f"Built exposure.json ({OUT.stat().st_size // 1024} KB), {len(data['cves'])} exploited CVEs")
