@@ -7,8 +7,16 @@
     <description>Systems engineering, infrastructure and technical operations explained from the inside.</description>
     <language>en</language>
     <generator>Consola Abierta</generator>
-    <lastBuildDate>Tue, 29 Dec 2026 09:50:31 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 10:08:56 +0000</lastBuildDate>
     <atom:link href="https://consolaabierta.com/en/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Windows Update certificates expire in May and June 2027: which servers will stop getting patches</title>
+      <link>https://consolaabierta.com/en/analysis/windows-update-certificates-2027/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/en/analysis/windows-update-certificates-2027/</guid>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
+      <description>A table by version, the WSUS exception, how to find servers that are behind and what to do if you are late.</description>
+      <category>Windows Update certificates</category>
+    </item>
     <item>
       <title>Microsoft deadlines in 2027 for people who run servers</title>
       <link>https://consolaabierta.com/en/analysis/microsoft-deadlines-2027/</link>
@@ -32,14 +40,6 @@
       <pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
       <description>The list of removed and deprecated features, their replacements and a tested script that tells you which ones each server uses.</description>
       <category>Windows Server 2028</category>
-    </item>
-    <item>
-      <title>Windows Update certificates expire in May and June 2027: which servers will stop getting patches</title>
-      <link>https://consolaabierta.com/en/analysis/windows-update-certificates-2027/</link>
-      <guid isPermaLink="true">https://consolaabierta.com/en/analysis/windows-update-certificates-2027/</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
-      <description>A table by version, the WSUS exception, how to find servers that are behind and what to do if you are late.</description>
-      <category>Windows Update certificates</category>
     </item>
     <item>
       <title>Entra Connect Sync stops on 7 April 2027 unless you meet two conditions</title>
