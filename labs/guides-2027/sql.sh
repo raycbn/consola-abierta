@@ -10,7 +10,7 @@ q 2017 -d Orders -Q "CREATE TABLE dbo.t(id int identity primary key, v varchar(2
 q 2017 -Q "BACKUP DATABASE Orders TO DISK='/bk/orders.bak' WITH CHECKSUM, COMPRESSION"
 echo "== inventory script on 2017"; q 2017 < sql-2017.sql
 sudo chmod 666 /tmp/bk/orders.bak
-q 2025 -Q "RESTORE VERIFYONLY FROM DISK='/bk/orders.bak' WITH CHECKSUM; RESTORE DATABASE Orders FROM DISK='/bk/orders.bak' WITH MOVE 'Orders' TO '/var/opt/mssql/data/Orders.mdf', MOVE 'Orders_log' TO '/var/opt/mssql/data/Orders_log.ldf'"
+q 2025 -Q "RESTORE VERIFYONLY FROM DISK='/bk/orders.bak' WITH CHECKSUM; RESTORE DATABASE Orders FROM DISK='/bk/orders.bak' WITH MOVE 'Orders' TO '/var/opt/mssql/data/Orders.mdf', MOVE 'Orders_log' TO '/var/opt/mssql/data/Orders_log.ldf'" | grep -v 'running the upgrade step'
 echo "== inventory script on 2025"; q 2025 < sql-2017.sql
 one() { q 2025 -h -1 -Q "SET NOCOUNT ON; $1" | tr -d ' \r'; }
 [ "$(one "SELECT compatibility_level FROM sys.databases WHERE name='Orders'")" = 140 ] && echo "PASS the level stays at 140 after the restore"
