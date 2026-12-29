@@ -1,6 +1,6 @@
 {
   "name": "consola-abierta",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Checked support dates, 2027 deadlines and tested guides for Windows Server, SQL Server and Exchange. Read-only.",
   "author": {
     "name": "Consola Abierta",
@@ -9,5 +9,6 @@
   "homepage": "https://consolaabierta.com/en/ai-connector/",
   "repository": "https://github.com/raycbn/consola-abierta",
   "license": "CC-BY-4.0",
-  "privacyPolicyUrl": "https://consolaabierta.com/en/privacy/"
+  "privacyPolicyUrl": "https://consolaabierta.com/en/privacy/",
+  "displayName": "Consola Abierta"
 }

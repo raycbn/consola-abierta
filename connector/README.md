@@ -4,7 +4,7 @@
 - `assets/tools/check-versions.js`: finds versions in text and compares them. Runs in the browser and in the connector.
 - `assets/tools/ai-connector.js`: MCP server (Streamable HTTP, read-only, stores nothing that it receives).
 - `assets/tools/inventory.ps1`: read-only script that lists versions; its lab is `labs/inventory/lab.ps1`.
-- `assets/data/products.json`: what `list_paid_tools` answers. A test compares it with the shop.
+- The connector leaves out the shop on purpose: Anthropic's directory does not list software that carries promotions.
 - `plugins/consola-abierta`: Claude Code plugin with the connector and the review instructions. Install: `/plugin install consola-abierta --marketplace raycbn/consola-abierta`.
 - `connector/server.json`: entry for the official MCP Registry.
 
