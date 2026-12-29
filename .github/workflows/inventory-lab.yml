@@ -31,5 +31,5 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -q && sudo DEBIAN_FRONTEND=noninteractive apt-get install -yq samba samba-ad-provision samba-dsdb-modules samba-vfs-modules winbind krb5-user ldb-tools
+      - run: sudo apt-get update -q && sudo DEBIAN_FRONTEND=noninteractive apt-get install -yq samba samba-ad-dc samba-ad-provision samba-dsdb-modules samba-vfs-modules winbind krb5-user ldb-tools
       - run: sudo bash labs/inventory/directory.sh
