@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Inventario de WSUS con PowerShell, solo lectura | Consola Abierta</title>
+<meta name="description" content="Script gratuito de solo lectura: exporta equipos, grupos, aprobaciones, servidores inferiores y último contacto de WSUS a CSV. Probado en 2022 y 2025."><meta name="robots" content="index,follow"><link rel="canonical" href="https://consolaabierta.com/es/recursos/inventario-wsus-powershell/">
+<link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/recursos/inventario-wsus-powershell/"><link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/resources/wsus-inventory-powershell/"><link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/recursos/inventario-wsus-powershell/">
+<link rel="icon" type="image/svg+xml" href="/assets/brand.svg"><script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Consola Abierta"><meta property="og:title" content="Inventario de WSUS con PowerShell, solo lectura"><meta property="og:description" content="Script gratuito de solo lectura: exporta equipos, grupos, aprobaciones, servidores inferiores y último contacto de WSUS a CSV. Probado en 2022 y 2025."><meta property="og:url" content="https://consolaabierta.com/es/recursos/inventario-wsus-powershell/"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://consolaabierta.com/assets/og/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://consolaabierta.com/es/recursos/inventario-wsus-powershell/#webpage",
+  "url": "https://consolaabierta.com/es/recursos/inventario-wsus-powershell/",
+  "name": "Inventario de WSUS con PowerShell",
+  "description": "Script gratuito de solo lectura: exporta equipos, grupos, aprobaciones, servidores inferiores y último contacto de WSUS a CSV. Probado en 2022 y 2025.",
+  "inLanguage": "es",
+  "dateModified": "2026-12-28",
+  "isPartOf": {
+    "@id": "https://consolaabierta.com/#website"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://consolaabierta.com/#organization",
+    "name": "Consola Abierta",
+    "url": "https://consolaabierta.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://consolaabierta.com/es/recursos/inventario-wsus-powershell/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://consolaabierta.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Recursos",
+      "item": "https://consolaabierta.com/es/recursos/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Inventario de WSUS con PowerShell"
+    }
+  ]
+}
+</script>
+</head><body>
+<a class="skip-link" href="#content">Saltar al contenido</a>
+<header class="masthead"><div class="site-shell"><div class="masthead-top"><a class="brand" href="/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a><div class="header-meta"><span>Publicación independiente</span><a href="/en/resources/wsus-inventory-powershell/" lang="en">EN</a></div></div>
+<nav class="primary-nav" aria-label="Navegación principal"><div class="nav-links"><a href="/">Inicio</a><a href="/es/articulos/">Artículos</a><a href="/es/laboratorios/">Laboratorios</a><a href="/es/rutas/">Rutas</a><a href="/es/recursos/">Recursos</a><a href="/es/sobre/">Sobre</a><a href="/es/contacto/">Contacto</a></div></nav></div></header>
+<main id="content" class="site-shell"><header class="article-header"><nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="/">Inicio</a> / <a href="/es/recursos/">Recursos</a> / <span aria-current="page">Inventario de WSUS con PowerShell</span></nav><div class="kicker">Script gratuito</div><h1>Inventario de WSUS con PowerShell</h1><p class="article-deck">Lo primero para migrar, actualizar o limpiar: saber qué hay.</p></header>
+<div class="page-body"><p>El script consulta WSUS y guarda lo que encuentra en una carpeta de tu equipo. No aprueba, rechaza, limpia ni sincroniza nada, y no envía datos a ningún sitio.</p>
+<p><a class="action-button" href="/assets/resources/Get-WsusInventory.ps1" download data-count="descarga">Descargar el script</a></p><p class="page-end">SHA-256: <code class="hash">fdd28a0cf8fdc7b0c31e093396c3e5d2fac0c4d5863078ed5c3bd865a852f7a4</code></p>
+<h2>Cómo se usa</h2><div class="article-body"><pre><code># En el servidor WSUS, con Windows PowerShell 5.1
+Unblock-File .\Get-WsusInventory.ps1
+.\Get-WsusInventory.ps1 -OutputPath C:\Temp\wsus
+
+# Con códigos en lugar de nombres e IP
+.\Get-WsusInventory.ps1 -OutputPath C:\Temp\wsus-codigos -Pseudonymize</code></pre></div>
+<ul><li>Necesitas la consola de WSUS y una cuenta con permiso para consultarlo. Nuestra prueba se hizo con un administrador.</li><li>Si tu política impide ejecutar scripts, pide que lo revisen y lo firmen. No desactives la política para todo el servidor.</li><li>En una jerarquía, ejecútalo en cada servidor WSUS: cada uno conoce a sus propios clientes.</li><li>Con muchas actualizaciones aprobadas puede tardar. Evita lanzarlo durante una sincronización o una limpieza.</li></ul>
+<h2>Qué recoge</h2><table tabindex="0" class="data-table"><thead><tr><th>Archivo</th><th>Contenido</th></tr></thead><tbody><tr><td>server.csv</td><td>Versión, tipo de servidor, origen, base de datos y última sincronización</td></tr><tr><td>downstream.csv</td><td>Servidores inferiores y su última sincronización</td></tr><tr><td>groups.csv</td><td>Grupos y número de equipos</td></tr><tr><td>computers.csv</td><td>Equipo, sistema, grupos, último contacto y estado de lo aprobado</td></tr><tr><td>approvals.csv</td><td>Qué se aprobó, para qué grupo y con qué fecha límite. Sin el nombre de quien aprobó</td></tr><tr><td>warnings.csv</td><td>Equipos sin contacto en 30 días, nombres duplicados y grupos vacíos</td></tr><tr><td>summary.json</td><td>Totales, listos para otra herramienta</td></tr></tbody></table>
+<h2>Antes de enseñárselo a una IA</h2><p>El inventario describe tu red. Con <code>-Pseudonymize</code>, los nombres de equipos, servidores y grupos y las IP se cambian por códigos. La equivalencia queda en <code>private-map.csv</code>: ese archivo no lo compartas. Los títulos de las actualizaciones y las versiones de Windows siguen a la vista.</p>
+<h2>Qué se ha probado</h2><p>El script se ha ejecutado contra WSUS recién instalado en máquinas desechables de GitHub, el 29 de diciembre de 2026:</p><table tabindex="0" class="data-table"><thead><tr><th>Sistema</th><th>WSUS</th><th>PowerShell</th><th>Actualizaciones en catálogo</th><th>Clientes</th><th>Aprobaciones</th></tr></thead><tbody><tr><td>Windows Server 2022</td><td>10.0.20348.6016</td><td>5.1.20348.6016</td><td>29</td><td>1</td><td>3</td></tr><tr><td>Windows Server 2025</td><td>10.0.26100.34029</td><td>5.1.26100.34029</td><td>29</td><td>1</td><td>3</td></tr></tbody></table>
+<p>En cada una se comparó la configuración, los grupos, los clientes y las aprobaciones antes y después: no cambió nada. También se comprobó que la versión con códigos no contiene el nombre de la máquina. <a href="https://github.com/raycbn/consola-abierta/blob/main/labs/wsus/lab.ps1" target="_blank" rel="noopener">Código de la prueba</a>.</p>
+<p><strong>No se ha probado</strong> con Windows Server 2016 o 2019, jerarquías reales, SQL Server como base de datos, HTTPS ni miles de equipos.</p>
+<h2>Qué hacer con el resultado</h2><div class="start-grid"><a class="start-card" href="/es/analisis/sustituir-wsus/"><strong>Decidir si sustituir WSUS</strong><span>Plazos, alternativas y plan por fases.</span></a><a class="start-card" href="/es/analisis/wsus-windows-server-2016/"><strong>WSUS sobre Windows Server 2016</strong><span>Tres salidas y el orden correcto en jerarquías.</span></a><a class="start-card" href="/es/comprobador-wsus/"><strong>Comprobador de migración · en estudio</strong><span>Compararía este inventario con el destino.</span></a></div></div>
+</main>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a><p>Publicación técnica independiente.</p></div><div class="footer-links"><a href="/es/articulos/">Artículos</a><a data-catalog-footer href="/es/laboratorios/">Laboratorios</a><a data-path-footer href="/es/rutas/">Rutas</a><a href="/es/recursos/">Recursos</a><a href="/es/sobre/">Sobre</a><a href="/es/contacto/">Contacto editorial</a><a href="/es/aviso-legal/">Aviso legal</a><a href="/es/privacidad/">Privacidad</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Configurar cookies y privacidad</a><a href="/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© <span data-year>2026</span> Consola Abierta.</div></footer>
+<script src="/assets/site.js" defer></script>
+</body></html>

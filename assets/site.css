@@ -136,3 +136,4 @@ main img, article img, figure img, picture img {
 @media(max-width:560px){.esu-calc{grid-template-columns:1fr}}
 a.action-button{display:inline-block;border-bottom:1px solid var(--blue)!important;color:var(--paper)!important}
 .buy{margin:22px 0 10px}.buy .action-button{font-size:17px;padding:13px 24px}.buy p{margin:10px 0 0;font-size:14px}
+.notice-form{display:grid;gap:12px;max-width:460px;margin:24px 0;padding:20px;border:1px solid var(--line);background:var(--surface)}.notice-form label{display:grid;gap:6px;color:var(--text-2);font:600 14px/1.4 var(--sans)}.notice-form input{min-width:0;width:100%;box-sizing:border-box;border:1px solid var(--muted);background:var(--paper);color:var(--ink);font:16px var(--sans);padding:9px 10px}.notice-form p{margin:0;font-size:14px}.notice-form .action-button{justify-self:start}.notice-extra{position:absolute!important;left:-9999px}.esu-calc output p{margin:0 0 8px;font:400 16px/1.5 var(--sans)}code.hash{overflow-wrap:anywhere}

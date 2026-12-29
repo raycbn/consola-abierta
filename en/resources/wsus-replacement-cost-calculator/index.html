@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Calculator: cost of replacing WSUS | Consola Abierta</title>
+<meta name="description" content="Compare the cost of keeping WSUS, using Azure Update Manager and moving PCs to Intune with Autopatch. Public rate, visible formulas."><meta name="robots" content="index,follow"><link rel="canonical" href="https://consolaabierta.com/en/resources/wsus-replacement-cost-calculator/">
+<link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/recursos/calculadora-coste-wsus/"><link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/resources/wsus-replacement-cost-calculator/"><link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/recursos/calculadora-coste-wsus/">
+<link rel="icon" type="image/svg+xml" href="/assets/brand.svg"><script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Consola Abierta"><meta property="og:title" content="Calculator: cost of replacing WSUS"><meta property="og:description" content="Compare the cost of keeping WSUS, using Azure Update Manager and moving PCs to Intune with Autopatch. Public rate, visible formulas."><meta property="og:url" content="https://consolaabierta.com/en/resources/wsus-replacement-cost-calculator/"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://consolaabierta.com/assets/og/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://consolaabierta.com/en/resources/wsus-replacement-cost-calculator/#webpage",
+  "url": "https://consolaabierta.com/en/resources/wsus-replacement-cost-calculator/",
+  "name": "What replacing WSUS costs",
+  "description": "Compare the cost of keeping WSUS, using Azure Update Manager and moving PCs to Intune with Autopatch. Public rate, visible formulas.",
+  "inLanguage": "en",
+  "dateModified": "2026-12-28",
+  "isPartOf": {
+    "@id": "https://consolaabierta.com/#website"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://consolaabierta.com/#organization",
+    "name": "Consola Abierta",
+    "url": "https://consolaabierta.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://consolaabierta.com/en/resources/wsus-replacement-cost-calculator/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://consolaabierta.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Resources",
+      "item": "https://consolaabierta.com/en/resources/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "What replacing WSUS costs"
+    }
+  ]
+}
+</script>
+</head><body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead"><div class="site-shell"><div class="masthead-top"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering &amp; technology</span></span></a><div class="header-meta"><span>Independent publication</span><a href="/es/recursos/calculadora-coste-wsus/" lang="es">ES</a></div></div>
+<nav class="primary-nav" aria-label="Primary navigation"><div class="nav-links"><a href="/en/">Home</a><a href="/en/articles/">Articles</a><a href="/en/labs/">Labs</a><a href="/en/paths/">Learning paths</a><a href="/en/resources/">Resources</a><a href="/en/about/">About</a><a href="/en/contact/">Contact</a></div></nav></div></header>
+<main id="content" class="site-shell"><header class="article-header"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/en/">Home</a> / <a href="/en/resources/">Resources</a> / <span aria-current="page">What replacing WSUS costs</span></nav><div class="kicker">Calculator</div><h1>What replacing WSUS costs</h1><p class="article-deck">Many companies find that part of it is already paid for.</p></header>
+<div class="page-body"><p>Compare three routes with your numbers. It does not add different currencies or choose for you. The data stays in your browser.</p><form class="esu-calc" id="wsus-calc"><label>WSUS is installed on<select name="w"><option value="2016">Windows Server 2016</option><option value="2019">Windows Server 2019</option><option value="2022" selected>Windows Server 2022</option><option value="2025">Windows Server 2025</option></select></label><label>Months to compare<input name="m" type="number" min="0" max="120" step="1" value="12" inputmode="decimal"></label><label>Servers in Azure<input name="z" type="number" min="0" max="100000" step="1" value="5" inputmode="decimal"></label><label>Servers outside Azure<input name="s" type="number" min="0" max="100000" step="1" value="40" inputmode="decimal"></label><label>Of those outside, exempt from charge<input name="x" type="number" min="0" max="100000" step="1" value="15" inputmode="decimal"></label><label>Windows 10 or 11 PCs<input name="e" type="number" min="0" max="100000" step="1" value="200" inputmode="decimal"></label><label>Of those, licensed for Autopatch<input name="v" type="number" min="0" max="100000" step="1" value="150" inputmode="decimal"></label><label>Price of the missing licence, per user per month<input name="p" type="number" min="0" max="1000" step="0.01" value="0" inputmode="decimal"></label><label>Hours a month you spend on WSUS<input name="h" type="number" min="0" max="1000" step="0.5" value="6" inputmode="decimal"></label><label>Cost of your hour, in your currency<input name="c" type="number" min="0" max="10000" step="0.01" value="30" inputmode="decimal"></label><output name="o" aria-live="polite">Enable JavaScript to calculate.</output></form><script>(()=>{const f=document.getElementById("wsus-calc"),e=f.elements,ES=false,END={2016:"12 January 2027",2019:"9 January 2029",2022:"14 October 2031",2025:"14 November 2034"},RATE=5;
+const n=(x,d=0)=>new Intl.NumberFormat(ES ? "es-ES":"en-GB",{maximumFractionDigits:d,minimumFractionDigits:d,useGrouping:"always"}).format(x);
+const line=(t,d)=>{const p=document.createElement("p"),b=document.createElement("strong");b.textContent=t+": ";p.append(b,d);return p;};
+const run=()=>{const g=k=>e[k].value===""?NaN:+e[k].value,[m,z,s,x,q,v,p,h,c]=["m","z","s","x","e","v","p","h","c"].map(g);
+if([m,z,s,x,q,v,p,h,c].some(k=>!(k>=0))||m<1){e.o.textContent=ES ? "Revisa los valores: no puede haber huecos ni números negativos, y hace falta al menos un mes.":"Check the values: no blanks or negative numbers, and at least one month.";return;}
+if(x>s||v>q){e.o.textContent=ES ? "Los exentos o con licencia no pueden ser más que el total.":"Exempt or licensed machines cannot exceed the total.";return;}
+const pay=s-x,srv=pay*RATE*m,miss=q-v,pc=miss*p*m,keep=h*c*m;
+e.o.replaceChildren(
+line(ES ? "Seguir con WSUS":"Keep WSUS",ES ? n(keep)+" en tu moneda por tu tiempo. Ese servidor tiene soporte hasta el "+END[e.w.value]+".":n(keep)+" in your currency for your time. That server is supported until "+END[e.w.value]+"."),
+line("Azure Update Manager",ES ? n(srv)+" USD para servidores. Pagan "+n(pay)+" de "+n(z+s)+".":"USD "+n(srv)+" for servers. "+n(pay)+" of "+n(z+s)+" are charged."),
+line("Intune + Autopatch",miss===0?(ES ? "0 de más: todos los equipos tienen licencia.":"0 extra: every PC is licensed."):p===0?(ES ? "faltan licencias para "+n(miss)+" equipos. Escribe su precio para sumarlas.":n(miss)+" PCs lack a licence. Enter its price to add them."):(ES ? n(pc)+" en tu moneda por "+n(miss)+" licencias que faltan.":n(pc)+" in your currency for "+n(miss)+" missing licences."))
+);};
+f.addEventListener("input",run);f.addEventListener("submit",x=>x.preventDefault());f.addEventListener("change",()=>window.caCount&&window.caCount("uso"),{once:true});run();})();</script>
+<h2>Who does not pay for servers</h2><p>Count as exempt each server outside Azure that meets at least one of these conditions. Count it only once.</p><ul><li>Its Windows Server licence has active Software Assurance or is a subscription.</li><li>It uses Windows Server pay-as-you-go through Azure Arc.</li><li>It has Extended Security Updates (ESU) enabled through Azure Arc.</li><li>It is in a subscription with Defender for Servers Plan 2.</li></ul><p>Servers in Azure are not charged. Source: <a href="https://learn.microsoft.com/en-us/azure/update-manager/update-manager-faq" target="_blank" rel="noopener">Azure Update Manager FAQ</a>.</p>
+<h2>Which licences include Autopatch</h2><p>Microsoft 365 Business Premium, F3, E3 and E5; Windows Enterprise E3 and E5, including VDA; and the A3 and A5 education licences. Source: <a href="https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/prepare/windows-autopatch-prerequisites" target="_blank" rel="noopener">Windows Autopatch prerequisites</a>.</p>
+<h2>How it is calculated</h2><table tabindex="0" class="data-table"><thead><tr><th>Route</th><th>Formula</th></tr></thead><tbody><tr><td>Keep WSUS</td><td>Hours × cost per hour × months</td></tr><tr><td>Azure Update Manager</td><td>(Servers outside Azure − exempt) × USD 5 × months</td></tr><tr><td>Intune + Autopatch</td><td>(PCs − licensed) × price × months</td></tr></tbody></table>
+<p class="page-end">Public Azure rate checked on 28 December 2026: USD 5 per server per month. It assumes full months and one user per PC; Microsoft prorates by day. It excludes taxes, discounts, migration work and other Azure services. It is an estimate, not a quote.</p>
+<h2>Next step</h2><div class="start-grid"><a class="start-card" href="/en/analysis/replace-wsus/"><strong>How to decide whether to replace WSUS</strong><span>Deadlines, options and a phased plan.</span></a><a class="start-card" href="/en/resources/wsus-inventory-powershell/"><strong>Get the figures from your WSUS</strong><span>A read-only script to count machines and groups.</span></a><a class="start-card" href="/en/wsus-migration-checker/"><strong>Migration checker · under consideration</strong><span>It would flag the machines left behind.</span></a></div></div>
+</main>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering &amp; technology</span></span></a><p>An independent technical publication.</p></div><div class="footer-links"><a href="/en/articles/">Articles</a><a data-catalog-footer href="/en/labs/">Labs</a><a data-path-footer href="/en/paths/">Learning paths</a><a href="/en/resources/">Resources</a><a href="/en/about/">About</a><a href="/en/contact/">Editorial contact</a><a href="/en/legal-notice/">Legal notice</a><a href="/en/privacy/">Privacy</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Cookie &amp; privacy settings</a><a href="/en/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© <span data-year>2026</span> Consola Abierta.</div></footer>
+<script src="/assets/site.js" defer></script>
+</body></html>

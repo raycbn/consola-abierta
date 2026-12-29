@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>Notices | Consola Abierta</title>
+<meta name="description" content="Confirm or delete a Consola Abierta notice."><meta name="robots" content="noindex, nofollow"><link rel="canonical" href="https://consolaabierta.com/en/notices/">
+<link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/avisos/"><link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/notices/"><link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/avisos/">
+<link rel="icon" type="image/svg+xml" href="/assets/brand.svg"><script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Consola Abierta"><meta property="og:title" content="Notices"><meta property="og:description" content="Confirm or delete a Consola Abierta notice."><meta property="og:url" content="https://consolaabierta.com/en/notices/"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://consolaabierta.com/assets/og/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://consolaabierta.com/en/notices/#webpage",
+  "url": "https://consolaabierta.com/en/notices/",
+  "name": "Your notice",
+  "description": "Confirm or delete a Consola Abierta notice.",
+  "inLanguage": "en",
+  "dateModified": "2026-12-28",
+  "isPartOf": {
+    "@id": "https://consolaabierta.com/#website"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://consolaabierta.com/#organization",
+    "name": "Consola Abierta",
+    "url": "https://consolaabierta.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://consolaabierta.com/en/notices/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://consolaabierta.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Your notice"
+    }
+  ]
+}
+</script>
+</head><body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead"><div class="site-shell"><div class="masthead-top"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering &amp; technology</span></span></a><div class="header-meta"><span>Independent publication</span><a href="/es/avisos/" lang="es">ES</a></div></div>
+<nav class="primary-nav" aria-label="Primary navigation"><div class="nav-links"><a href="/en/">Home</a><a href="/en/articles/">Articles</a><a href="/en/labs/">Labs</a><a href="/en/paths/">Learning paths</a><a href="/en/resources/">Resources</a><a href="/en/about/">About</a><a href="/en/contact/">Contact</a></div></nav></div></header>
+<main id="content" class="site-shell"><header class="article-header"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/en/">Home</a> / <span aria-current="page">Your notice</span></nav><div class="kicker">Notices</div><h1>Your notice</h1><p class="article-deck">One email when it is out, and nothing else.</p></header>
+<div class="page-body"><div id="notice" aria-live="polite"><p>Use this page to confirm or delete a notice from the link in your email. It needs JavaScript.</p></div><p><a class="text-link" href="/en/wsus-migration-checker/">Back to the WSUS checker</a></p></div>
+<script>(()=>{const M={"revisa": ["Check your email", "If the address is right and was not already on the list, you will get a message to confirm it. It expires in 7 days. Look in your spam folder too."], "correo": ["That address does not look valid", "Go back and check it."], "luego": ["We cannot send you the message right now", "Try again tomorrow. We have not kept your request."], "confirmado": ["Notice confirmed", "We will write to you once, when the checker is available."], "caducado": ["That link no longer works", "It has expired or the request was deleted. You can ask again."], "baja": ["Deleted", "Your address is no longer on the list."]},box=document.getElementById("notice"),put=(h,p)=>{const a=document.createElement("h2"),b=document.createElement("p");a.textContent=h;b.textContent=p;box.replaceChildren(a,b);};
+const state=new URLSearchParams(location.search).get("estado"),m=/^#(confirmar|baja)=([0-9a-f-]{36})$/.exec(location.hash);
+if(m){const yes=m[1]==="confirmar",f=document.createElement("form"),b=document.createElement("button");put(yes?"Confirm your notice":"Delete your address",yes?"Press the button and we will tell you when the checker is out.":"Press the button and we will remove it from the list.");
+f.method="post";f.action="https://qulqexysemiutguedwny.supabase.co/functions/v1/avisos/"+m[1];for(const [k,v] of [["token",m[2]],["lang","en"]]){const i=document.createElement("input");i.type="hidden";i.name=k;i.value=v;f.append(i);}b.className="action-button";b.textContent=yes?"Confirm":"Delete";f.append(b);box.append(f);history.replaceState(null,"",location.pathname);}
+else if(Object.hasOwn(M,state||""))put(...M[state]);})();</script>
+</main>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering &amp; technology</span></span></a><p>An independent technical publication.</p></div><div class="footer-links"><a href="/en/articles/">Articles</a><a data-catalog-footer href="/en/labs/">Labs</a><a data-path-footer href="/en/paths/">Learning paths</a><a href="/en/resources/">Resources</a><a href="/en/about/">About</a><a href="/en/contact/">Editorial contact</a><a href="/en/legal-notice/">Legal notice</a><a href="/en/privacy/">Privacy</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Cookie &amp; privacy settings</a><a href="/en/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© <span data-year>2026</span> Consola Abierta.</div></footer>
+<script src="/assets/site.js" defer></script>
+</body></html>
