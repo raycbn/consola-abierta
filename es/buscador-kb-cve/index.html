@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Buscador de KB y CVE de Windows Server | Consola Abierta</title>
+<meta name="description" content="Escribe un KB y mira si hay una actualización más nueva. Escribe un CVE y mira desde qué compilación está corregido y si se está explotando."><meta name="robots" content="index,follow"><link rel="canonical" href="https://consolaabierta.com/es/buscador-kb-cve/">
+<link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/buscador-kb-cve/"><link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/kb-cve-lookup/"><link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/buscador-kb-cve/">
+<link rel="icon" type="image/svg+xml" href="/assets/brand.svg"><script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Consola Abierta"><meta property="og:title" content="Buscador de KB y CVE de Windows Server"><meta property="og:description" content="Escribe un KB y mira si hay una actualización más nueva. Escribe un CVE y mira desde qué compilación está corregido y si se está explotando."><meta property="og:url" content="https://consolaabierta.com/es/buscador-kb-cve/"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://consolaabierta.com/assets/og/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://consolaabierta.com/es/buscador-kb-cve/#webpage",
+  "url": "https://consolaabierta.com/es/buscador-kb-cve/",
+  "name": "¿Qué corrige este KB? ¿Dónde se arregla este CVE?",
+  "description": "Escribe un KB y mira si hay una actualización más nueva. Escribe un CVE y mira desde qué compilación está corregido y si se está explotando.",
+  "inLanguage": "es",
+  "dateModified": "2026-12-29",
+  "isPartOf": {
+    "@id": "https://consolaabierta.com/#website"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://consolaabierta.com/#organization",
+    "name": "Consola Abierta",
+    "url": "https://consolaabierta.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://consolaabierta.com/es/buscador-kb-cve/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://consolaabierta.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Recursos",
+      "item": "https://consolaabierta.com/es/recursos/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Buscador de KB y CVE"
+    }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5250134414402941" crossorigin="anonymous"></script>
+</head><body>
+<a class="skip-link" href="#content">Saltar al contenido</a>
+<header class="masthead"><div class="site-shell"><div class="masthead-top"><a class="brand" href="/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a><div class="header-meta"><span>Publicación independiente</span><a href="/en/kb-cve-lookup/" lang="en">EN</a></div></div>
+<nav class="primary-nav" aria-label="Navegación principal"><div class="nav-links"><a href="/">Inicio</a><a href="/es/articulos/">Artículos</a><a href="/es/laboratorios/">Laboratorios</a><a href="/es/rutas/">Rutas</a><a href="/es/recursos/">Recursos</a><a href="/es/tienda/">Tienda</a><a href="/es/sobre/">Sobre</a><a href="/es/contacto/">Contacto</a></div></nav></div></header>
+<main id="content" class="site-shell"><header class="article-header"><nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="/">Inicio</a> / <a href="/es/recursos/">Recursos</a> / <span aria-current="page">Buscador de KB y CVE</span></nav><div class="kicker">Se actualiza sola · Datos diarios</div><h1>¿Qué corrige este KB? ¿Dónde se arregla este CVE?</h1><p class="article-deck">Windows Server, Windows 11, SQL Server y Exchange, con datos oficiales del día.</p></header>
+<div class="page-body">
+<form id="find" class="version-check"><label for="q">KB o CVE</label><input id="q" class="build-input" autocomplete="off" required placeholder="KB5143584"><div class="version-actions"><button class="action-button" type="submit">Buscar</button></div></form>
+<p>Prueba con <a href="#KB5143584">KB5143584</a> o <a href="#CVE-2026-145705">CVE-2026-145705</a>. Se busca en tu navegador: no se envía lo que escribes.</p><div id="answer" tabindex="-1" aria-live="polite"></div>
+<h2>Qué contesta</h2><ul><li><strong>De un KB:</strong> a qué versión pertenece, su fecha, cuántos fallos corrige y si ya hay una actualización más nueva.</li><li><strong>De un CVE:</strong> desde qué compilación está corregido en cada Windows Server, y si se está explotando.</li></ul>
+<h2>De dónde sale y qué no cubre</h2><ul><li>Los fallos y sus correcciones salen de la <a href="https://msrc.microsoft.com/update-guide" target="_blank" rel="noopener">guía de actualizaciones de seguridad de Microsoft</a>. Los explotados, del <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">catálogo de CISA</a>.</li><li>Un programa lo cruza cada día y crea esta página. Nadie revisa las cifras una a una.</li><li>No hemos instalado estas actualizaciones: pruébalas antes en un equipo poco importante.</li></ul><h2>Otras páginas de parches</h2><div class="start-grid"><a class="start-card" href="/es/parches-windows-server/"><strong>Windows Server</strong><span>Qué instalar este mes en cada versión.</span></a><a class="start-card" href="/es/parches-sql-server/"><strong>SQL Server</strong><span>Última actualización de seguridad por versión y rama.</span></a><a class="start-card" href="/es/parches-exchange-server/"><strong>Exchange Server</strong><span>Última actualización de seguridad de cada CU.</span></a><a class="start-card" href="/es/parches-windows-11/"><strong>Windows 11</strong><span>Compilaciones y fallos explotados por versión.</span></a></div>
+<script type="module">
+const L = {"bad": "Escribe un KB, como KB5143584, o un CVE, como CVE-2026-105519.", "fail": "No se han podido cargar los datos. Recarga la página.", "none": "No está en nuestros datos", "noneText": "Cubrimos Windows Server 2016 a 2025 desde junio de 2021, y Windows 11, SQL Server y Exchange desde octubre de 2025. Que no salga no significa que no exista.", "is": "Actualización del {d} para:", "fix": "corrige {n} fallos", "fix1": "corrige 1 fallo", "nofix": "sin correcciones de seguridad", "newer": "Hay una más nueva: {k} ({b}). Instala esa: incluye esta.", "newest": "Es la última de seguridad para esta versión.", "in": "Corregido en", "or": "o posterior", "not": "no consta", "kev": "Se está explotando: está en la lista de CISA desde el {d}.", "ran": " Se ha usado en ransomware.", "nokev": "No está en la lista de explotados de CISA para estos productos. Puede entrar más adelante.", "ms": "Ficha de Microsoft"}, $ = (id) => document.getElementById(id), out = $("answer"), load = (f) => fetch("/assets/data/" + f + ".json").then((r) => { if (!r.ok) throw 0; return r.json(); });
+const el = (tag, text) => { const n = document.createElement(tag); if (text) n.textContent = text; return n; }, put = (t, o) => t.replace(/\{(\w)\}/g, (_, x) => o[x]), NAME = { ws2016: "Windows Server 2016", ws2019: "Windows Server 2019", ws2022: "Windows Server 2022", ws2025: "Windows Server 2025" };
+let data, fixes;
+const link = (text, href) => { const a = el("a", text); a.href = href; return a; };
+function kbRows(kb) {
+  const rows = [], add = (product, build, date, n, next) => rows.push({ product, build, date, n, next });
+  for (const [id, s] of Object.entries(data.e.servers)) for (const r of s.releases) if (r[2] === kb) { const last = s.releases.filter((x) => x[3]).at(-1); add(NAME[id], `${s.build}.${r[0]}`, r[1], r[3], last[0] > r[0] && [last[2], `${s.build}.${last[0]}`]); }
+  for (const [v, s] of Object.entries(data.p.client)) for (const r of s.releases) if (r[2] === kb) { const last = s.releases.filter((x) => x[3]).at(-1); add("Windows 11 " + v, `${s.build}.${r[0]}`, r[1], r[3], last[0] > r[0] && [last[2], `${s.build}.${last[0]}`]); }
+  for (const [v, t] of Object.entries(data.p.sql)) for (const [track, list] of Object.entries(t)) for (const [i, r] of list.entries()) if (r[2] === kb) add(`SQL Server ${v} (${track})`, r[0], r[1], r[3], i > 0 && [list[0][2], list[0][0]]);
+  for (const r of data.p.exchange) if (r[3] === kb) { const line = r[0].split(" ").slice(0, 4).join(" "), last = data.p.exchange.find((x) => x[3] && x[0].startsWith(line)); add(r[0], r[2], r[1], r[4], last[3] !== kb && [last[3], last[2]]); }
+  return rows;
+}
+async function run(q) {
+  const kb = /^(?:kb)?\s*(\d{7})$/i.exec(q), cve = /^cve-?(\d{4})-?(\d{4,7})$/i.exec(q.replace(/\s/g, ""));
+  if (!kb && !cve) { out.replaceChildren(el("p", L.bad)); return; }
+  try { data ||= { e: await load("exposure"), p: await load("patches") }; if (cve) fixes ||= await load("fixes"); } catch { out.replaceChildren(el("p", L.fail)); return; }
+  const ul = el("ul"), parts = [];
+  if (kb) {
+    const id = "KB" + kb[1], rows = kbRows(id);
+    if (rows.length) {
+      parts.push(el("h2", id), el("p", put(L.is, { d: rows[0].date })));
+      for (const r of rows) { const li = el("li"); li.append(el("strong", r.product), ` · ${r.build} · ${r.n === 1 ? L.fix1 : r.n ? put(L.fix, { n: r.n.toLocaleString(document.documentElement.lang) }) : L.nofix}. ${r.next ? put(L.newer, { k: r.next[0], b: r.next[1] }) : L.newest}`); ul.append(li); }
+      parts.push(ul, link(L.ms, "https://support.microsoft.com/help/" + kb[1]));
+    }
+  } else {
+    const id = `CVE-${cve[1]}-${cve[2]}`, found = fixes.cves[id], known = data.e.cves[id] || data.p.cves[id];
+    const more = Object.entries(data.p.sql).flatMap(([v, t]) => Object.entries(t).flatMap(([k, l]) => l.filter((r) => r[5].includes(id)).map((r) => [`SQL Server ${v} (${k})`, r[0]]))).concat(data.p.exchange.filter((r) => r[5].includes(id)).map((r) => [r[0], r[2]]));
+    if (found || known) {
+      parts.push(el("h2", id));
+      if (known) parts.push(el("p", known[0]));
+      parts.push(el("p", known ? put(L.kev, { d: known[1] }) + (known[2] ? L.ran : "") : L.nokev));
+      if (found) for (const [i, s] of fixes.servers.entries()) { const li = el("li"); li.append(el("strong", NAME[s]), found[i] ? `: ${L.in} ${data.e.servers[s].build}.${found[i]} ${L.or}` : `: ${L.not}`); ul.append(li); }
+      for (const [n, b] of more) { const li = el("li"); li.append(el("strong", n), `: ${L.in} ${b} ${L.or}`); ul.append(li); }
+      parts.push(ul, link(L.ms, "https://msrc.microsoft.com/update-guide/vulnerability/" + id));
+    }
+  }
+  out.replaceChildren(...(parts.length ? parts : [el("h2", L.none), el("p", L.noneText)])); out.focus(); window.caCount?.("uso");
+}
+$("find").addEventListener("submit", (e) => { e.preventDefault(); run($("q").value.trim()); });
+const fromHash = () => { const q = decodeURIComponent(location.hash.slice(1)); if (/^(kb|cve)/i.test(q)) { $("q").value = q; run(q); } };
+addEventListener("hashchange", fromHash); fromHash();
+</script>
+</div>
+</main>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a><p>Publicación técnica independiente.</p></div><div class="footer-links"><a href="/es/articulos/">Artículos</a><a data-catalog-footer href="/es/laboratorios/">Laboratorios</a><a data-path-footer href="/es/rutas/">Rutas</a><a href="/es/recursos/">Recursos</a><a href="/es/tienda/">Tienda</a><a href="/es/sobre/">Sobre</a><a href="/es/contacto/">Contacto editorial</a><a href="/es/aviso-legal/">Aviso legal</a><a href="/es/privacidad/">Privacidad</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Configurar cookies y privacidad</a><a href="/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© <span data-year>2026</span> Consola Abierta.</div></footer>
+<script src="/assets/site.js" defer></script>
+</body></html>

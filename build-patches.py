@@ -6,6 +6,7 @@ Use --check in CI to confirm the committed files are current.
 """
 import datetime as dt
 import html
+import importlib.util
 import json
 import re
 import sys
@@ -102,6 +103,8 @@ def table(head, rows):
 
 
 def link(kb):
+    if not kb:
+        return "—"
     return f'<a href="https://support.microsoft.com/help/{kb[2:]}" target="_blank" rel="noopener">{kb}</a>'
 
 
@@ -155,30 +158,35 @@ def body(data, lang):
         rows.append(row)
     out.append(f"<h2>{t['hist']}</h2><p>{t['hist_p']}</p>" + table([t["month"], *NAMES.values()], rows))
     out.append(f"<h2>{t['how']}</h2><ul>" + "".join(f"<li>{x}</li>" for x in t["how_l"]) + "</ul>")
+    versions = " · ".join(f'<a href="/{"es/versiones" if lang == "es" else "en/lifecycle"}/windows-server-{n}/">{n}</a>' for n in NAMES.values())
+    out.append(f"<h2>{'Cada versión, al detalle' if lang == 'es' else 'Each version in detail'}</h2><p>Windows Server {versions}. {'También' if lang == 'es' else 'Also'} " + ("<a href=\"/es/parches-sql-server/\">SQL Server</a>, <a href=\"/es/parches-exchange-server/\">Exchange</a>, <a href=\"/es/parches-windows-11/\">Windows 11</a> y el <a href=\"/es/buscador-kb-cve/\">buscador de KB y CVE</a>. Si usas un lector de noticias, suscríbete al <a href=\"/es/parches.xml\">canal RSS</a>." if lang == "es" else "<a href=\"/en/sql-server-patches/\">SQL Server</a>, <a href=\"/en/exchange-server-patches/\">Exchange</a>, <a href=\"/en/windows-11-patches/\">Windows 11</a> and the <a href=\"/en/kb-cve-lookup/\">KB and CVE lookup</a>. If you use a news reader, subscribe to the <a href=\"/en/patches.xml\">RSS feed</a>.") + "</p>")
     out.append(f"<h2>{t['nextstep']}</h2><div class=\"start-grid\">" + "".join(f'<a class="start-card" href="{u}"><strong>{a}</strong><span>{b}</span></a>' for u, a, b in t["cards"]) + "</div>")
     return month, "\n".join(out)
 
 
-def page(data, lang):
-    t, s = T[lang], (ROOT / SRC[lang] / "index.html").read_text("utf-8")
-    month, content = body(data, lang)
-    m = month_name(month, lang)
-    title, desc, h1 = t["title"].format(m=m), t["desc"].format(m=m), t["h1"].format(m=m)
+def wrap(lang, dst, meta, content, modified):
+    """A full page: the head, menu and footer of the exploited vulnerabilities page with another body."""
+    s = (ROOT / SRC[lang] / "index.html").read_text("utf-8")
     was = {"title": re.search(r"<title>(.*?) \| Consola Abierta</title>", s)[1], "desc": re.search(r'name="description" content="(.*?)"', s)[1], "h1": re.search(r"<h1>(.*?)</h1>", s)[1],
            "crumb": re.search(r'aria-current="page">([^<]*)</span></nav>', s)[1]}
     start, end = s.index('<div class="page-body">'), s.index("</main>")
-    s = s[:start] + f'<div class="page-body">\n{content}\n</div>\n' + s[end:]
-    s = re.sub(r'<div class="kicker">.*?</div>', lambda _: f'<div class="kicker">{t["kicker"]}</div>', s, count=1)
-    s = re.sub(r'<p class="article-deck">.*?</p>', lambda _: f'<p class="article-deck">{t["deck"]}</p>', s, count=1)
-    s = s.replace(f'aria-current="page">{was["crumb"]}</span></nav>', f'aria-current="page">{t["crumb"]}</span></nav>').replace(f'"name": "{was["crumb"]}"', f'"name": "{t["crumb"]}"')
-    for old, new in ((was["desc"], desc), (was["h1"], h1), (was["title"], title)):
-        s = s.replace(old, new)
+    head, tail = s[:start], s[end:]
+    head = re.sub(r'<div class="kicker">.*?</div>', lambda _: f'<div class="kicker">{meta["kicker"]}</div>', head, count=1)
+    head = re.sub(r'<p class="article-deck">.*?</p>', lambda _: f'<p class="article-deck">{meta["deck"]}</p>', head, count=1)
+    head = head.replace(f'aria-current="page">{was["crumb"]}</span></nav>', f'aria-current="page">{meta["crumb"]}</span></nav>').replace(f'"name": "{was["crumb"]}"', f'"name": "{meta["crumb"]}"')
+    for old, new in ((was["desc"], meta["desc"]), (was["h1"], meta["h1"]), (was["title"], meta["title"])):
+        head = head.replace(old, new)
     for l in SRC:
-        s = s.replace(f"/{SRC[l]}/\"", f"/{DST[l]}/\"").replace(f"/{SRC[l]}/#", f"/{DST[l]}/#")
-    # The links to the free lookup inside the text stay.
-    keep = f'<a href="/{SRC[lang]}/">'
-    s = s.replace(f'<a href="/{DST[lang]}/">', keep)
-    return re.sub(r'"dateModified": "[^"]*"', f'"dateModified": "{data["version"]}"', s)
+        head = head.replace(f"/{SRC[l]}/", f"/{dst[l]}/")
+    head = re.sub(r'"dateModified": "[^"]*"', f'"dateModified": "{modified}"', head)
+    return head + f'<div class="page-body">\n{content}\n</div>\n' + tail
+
+
+def page(data, lang):
+    t = T[lang]
+    month, content = body(data, lang)
+    m = month_name(month, lang)
+    return wrap(lang, DST, {"title": t["title"].format(m=m), "desc": t["desc"].format(m=m), "h1": t["h1"].format(m=m), "crumb": t["crumb"], "kicker": t["kicker"], "deck": t["deck"]}, content, data["version"])
 
 
 def calendar(data, lang):
@@ -190,14 +198,25 @@ def calendar(data, lang):
 
 
 def build():
+    more = importlib.util.spec_from_file_location("more", ROOT / "content/patches/pages.py")
+    module = importlib.util.module_from_spec(more)
+    module.kit = sys.modules[__name__]
+    more.loader.exec_module(module)
     data = json.loads((ROOT / "assets/data/exposure.json").read_text("utf-8"))
     files = {}
     for lang in SRC:
         files[f"{DST[lang]}/index.html"] = page(data, lang)
         files[ICS[lang]] = calendar(data, lang)
+    extra, routes = module.build(data)
+    files.update(extra)
     sitemap = (ROOT / "sitemap.xml").read_text("utf-8")
-    for lang in DST:
-        sitemap = re.sub(rf"(<loc>https://consolaabierta.com/{DST[lang]}/</loc><lastmod>)[^<]*", rf"\g<1>{data['version']}", sitemap)
+    for dst in [DST, *routes]:
+        for lang in ("es", "en"):
+            url = f"https://consolaabierta.com/{dst[lang]}/"
+            if f"<loc>{url}</loc>" not in sitemap:
+                links = "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="https://consolaabierta.com/{dst[l]}/"/>' for h, l in (("es", "es"), ("en", "en"), ("x-default", "es")))
+                sitemap = sitemap.replace("</urlset>", f" <url><loc>{url}</loc><lastmod>{data['version']}</lastmod>{links}</url>\n</urlset>")
+            sitemap = re.sub(rf"(<loc>{re.escape(url)}</loc><lastmod>)[^<]*", rf"\g<1>{data['version']}", sitemap)
     return {**files, "sitemap.xml": sitemap}
 
 
