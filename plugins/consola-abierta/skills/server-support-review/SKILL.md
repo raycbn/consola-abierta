@@ -7,7 +7,7 @@ description: Review which Microsoft servers and products are out of support or h
 
 Answer in the user's language. Take every date and minimum patch from the `consola-abierta` tools, not from memory.
 
-1. **Get the versions.** If the user has a list, use it. If not, call `get_inventory_script`, show the script and explain how to run it. Run it yourself only if the user asks and you are on their machine.
+1. **Get the versions.** If the user has a list, use it. If not, call `get_inventory_script` and give the download link and the commands. Print the whole script only if the user wants to see it. If their company does not allow versions to be sent out, point them to the checker that runs in the browser. Run it yourself only if the user asks and you are on their machine.
 2. **Clean the list.** Send only product names and version numbers. Leave out server names, IP addresses and user names. Keep any mapping from line to server in the conversation.
 3. **Check it** with `check_versions`. Tell the user about every line in `notRecognised`: it was not checked, which does not mean it is fine.
 4. **Add the deadlines** that touch these products with `list_deadlines`. Leave out the ones that do not apply.
