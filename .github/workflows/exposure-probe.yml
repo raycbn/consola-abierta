@@ -1,0 +1,25 @@
+name: Exposure probe
+on: { push: { branches: [exposure] } }
+permissions: { contents: read }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -sSL -m 60 -o kev.json -w "kev %{http_code} %{size_download}\n" https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json || true
+          curl -sSL -m 60 -o kev2.json -w "kev2 %{http_code} %{size_download}\n" https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json || true
+          curl -sSL -m 60 -H 'Accept: application/json' -o up.json -w "updates %{http_code} %{size_download}\n" https://api.msrc.microsoft.com/cvrf/v3.0/updates
+          curl -sSL -m 120 -H 'Accept: application/json' -o m.json -w "dec %{http_code} %{size_download}\n" https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Dec
+          python3 - <<'P'
+          import json,collections
+          for f in('kev.json','kev2.json'):
+            try:
+              k=json.load(open(f)); print(f,k['catalogVersion'],k['count'],sum(v['vendorProject']=='Microsoft' for v in k['vulnerabilities'])); print(json.dumps(k['vulnerabilities'][0])[:600])
+            except Exception as e: print(f,e)
+          u=json.load(open('up.json'))['value']; print(len(u),u[0]['ID'],u[-1]['ID'],[x['ID'] for x in u][-40:])
+          m=json.load(open('m.json')); print(m.keys()); T=m['ProductTree']['FullProductName']; P={p['ProductID']:p['Value'] for p in T}
+          print([v for v in P.values() if 'Server' in v])
+          V=m['Vulnerability']; print(len(V)); v=next(v for v in V if any('Server 2019' in P.get(i,'') for r in v['Remediations'] for i in r.get('ProductID',[])))
+          print(v['CVE'],json.dumps(v['Remediations'],ensure_ascii=False)[:3500]); print(json.dumps(v.get('Threats'))[:900])
+          print(collections.Counter((r.get('SubType'),r.get('Type')) for v in V for r in v['Remediations']))
+          P
