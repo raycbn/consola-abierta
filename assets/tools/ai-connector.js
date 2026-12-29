@@ -28,7 +28,7 @@ const reply = (value) => ({ content: [{ type: "text", text: JSON.stringify(value
 export function build({ get = fetch, count = () => {}, today } = {}) {
   const server = new McpServer(
     { name: "consola-abierta", title: "Consola Abierta", version: "1.0.0", websiteUrl: SITE },
-    { instructions: "Checked support and deadline dates for Windows Server, SQL Server, PowerShell, .NET and Entra Connect. Use it instead of remembering dates or minimum patches. Remove server names, IP addresses and user names before sending an inventory: only product names and version numbers are needed. Give the source link with each date." },
+    { capabilities: { tools: { listChanged: false } }, instructions: "Checked support and deadline dates for Windows Server, SQL Server, PowerShell, .NET and Entra Connect. Use it instead of remembering dates or minimum patches. Remove server names, IP addresses and user names before sending an inventory: only product names and version numbers are needed. Give the source link with each date." },
   );
   server.registerTool("check_versions", {
     title: "Check versions", annotations: readOnly,

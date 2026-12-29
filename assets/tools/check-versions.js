@@ -9,6 +9,7 @@ const T = {
     wuOk: "Tiene los certificados nuevos de Windows Update", wuAsk: (v) => `Falta el número de compilación completo para saber si perderá Windows Update. Necesita la ${v} o posterior`,
     client: "Este número también lo usa Windows de escritorio. Confirma que es un servidor", patch: (v) => `Hay una versión más reciente: ${v}`,
     entraBad: (v, d) => `Dejará de sincronizar el ${d}. Necesita la ${v} o posterior`, entraOk: (v, d) => `Cumple la versión mínima (${v}). Comprueba también que no use la cuenta antigua: es la otra condición del ${d}`,
+    psOld: (v) => `Sin soporte. Es anterior a la ${v}, que también terminó`,
     ps5: "Es parte de Windows: su soporte es el del sistema operativo",
   },
   en: {
@@ -18,6 +19,7 @@ const T = {
     wuOk: "It has the new Windows Update certificates", wuAsk: (v) => `The full build number is needed to know whether it will lose Windows Update. It needs ${v} or later`,
     client: "Desktop Windows uses this number too. Confirm that it is a server", patch: (v) => `There is a newer version: ${v}`,
     entraBad: (v, d) => `It will stop syncing on ${d}. It needs ${v} or later`, entraOk: (v, d) => `It meets the minimum version (${v}). Also check that it does not use the old account: that is the other condition for ${d}`,
+    psOld: (v) => `Out of support. It is older than ${v}, which has also ended`,
     ps5: "It is part of Windows: its support is that of the operating system",
   },
 };
@@ -77,7 +79,7 @@ export function checkVersions(text, data, { language = "es", today = new Date().
         if (p.latest && ps[2] && older(version, p.latest)) s.notes.push(t.patch(p.latest));
         add(p.name, s.state, s.notes, s.date, p.guide, p.source, version);
       } else if (ps[1] === "5.1") add("Windows PowerShell 5.1", "ok", [t.ps5], null, data.powershell[0].guide, data.powershell[0].source, version);
-      else if (Number(ps[1].split(".")[0]) >= 6 && older(ps[1], "7.4")) add(`PowerShell ${ps[1]}`, "expired", [t.ended(data.powershell.at(-1).end)], null, data.powershell[0].guide, data.powershell[0].source, version);
+      else if (Number(ps[1].split(".")[0]) >= 6 && older(ps[1], "7.4")) add(`PowerShell ${ps[1]}`, "expired", [t.psOld(data.powershell.at(-1).branch)], null, data.powershell[0].guide, data.powershell[0].source, version);
     }
 
     const net = line.match(/(?:^|\s|,|;)(?:\.net|dotnet)(?:\s+(?:core|runtime|sdk))*[\s:v-]*(\d+)(?:\.\d+)*/i);

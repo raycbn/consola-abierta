@@ -39,6 +39,7 @@ test("the last day is still supported", () => assert.equal(one("Windows Server 2
 test("paid patches are mentioned", () => assert.ok(one("Windows Server 2016").notes.some((n) => n.includes("2030-01-08"))));
 test("long and hostile input ends quickly", () => { const s = Date.now(); run(("a".repeat(5000) + "\n").repeat(2000)); run("sql server ".repeat(20000)); run("10.0.".repeat(50000)); assert.ok(Date.now() - s < 1500); });
 test("skipped lines are counted", () => assert.equal(run("Windows Server 2022\n".repeat(600)).skippedLines, 100));
+test("an old PowerShell gets no invented date", () => { const r = one("PowerShell 7.2.1"); assert.equal(r.status, "expired"); assert.equal(r.date, null); assert.doesNotMatch(r.notes.join(), /\d{4}-/); });
 test("both languages have a guide for every result", () => { for (const l of ["es", "en"]) for (const r of run(cases.map((c) => c[0]).join("\n"), undefined, l).results) assert.match(r.guide, new RegExp(`^https://consolaabierta.com/${l}/`)); });
 test("the dates match the public version tables", () => {
   const page = readFileSync(new URL("../es/versiones/index.html", import.meta.url), "utf8");
