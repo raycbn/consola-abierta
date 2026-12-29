@@ -10,6 +10,14 @@
     <lastBuildDate>Mon, 28 Dec 2026 21:30:00 +0100</lastBuildDate>
     <atom:link href="https://consolaabierta.com/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Entra Connect Sync se detiene el 7 de abril de 2027 si no cumples dos condiciones</title>
+      <link>https://consolaabierta.com/es/analisis/entra-connect-sync-abril-2027/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/es/analisis/entra-connect-sync-abril-2027/</guid>
+      <pubDate>Mon, 28 Dec 2026 21:30:00 +0100</pubDate>
+      <description>Dos condiciones, cómo comprobarlas en cinco minutos, qué versión instalar y cómo activar la autenticación nueva.</description>
+      <category>Microsoft Entra</category>
+    </item>
+    <item>
       <title>Sustituir WSUS: cuánto tiempo tienes de verdad y cómo decidir</title>
       <link>https://consolaabierta.com/es/analisis/sustituir-wsus/</link>
       <guid isPermaLink="true">https://consolaabierta.com/es/analisis/sustituir-wsus/</guid>
