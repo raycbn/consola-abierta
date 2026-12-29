@@ -46,6 +46,7 @@ Support dates change. Read them from the data file or the connector instead of r
 - [Version checker](https://consolaabierta.com/en/version-checker/): paste versions and see what loses support. Runs in the browser
 - [Version table](https://consolaabierta.com/en/lifecycle/)
 - [KB and CVE lookup](https://consolaabierta.com/en/kb-cve-lookup/): add #KB5143584 or #CVE-2026-105519 to the address
+- [PowerShell 7.6 versions](https://consolaabierta.com/en/powershell-7-6-versions/): latest LTS version, official MSI, SHA-256, dates and changes. Checked daily
 - [SQL Server](https://consolaabierta.com/en/sql-server-patches/), [Exchange](https://consolaabierta.com/en/exchange-server-patches/) and [Windows 11](https://consolaabierta.com/en/windows-11-patches/) patches
 - [This month's Windows Server patches](https://consolaabierta.com/en/windows-server-patches/): update, build and exploited flaws per version. Rebuilt daily
 - [Shop](https://consolaabierta.com/en/shop/): paid offline tools

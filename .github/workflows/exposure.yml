@@ -19,11 +19,18 @@ jobs:
         run: |
           python build-exposure.py
           python build-patches.py
+      - name: Read the PowerShell releases
+        # A problem here must not stop the exposure data.
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python build-powershell.py
       - name: Check the result with the version checker
         run: |
           python build-search-index.py
           python build-exposure.py --check
           python build-patches.py --check
+          python build-powershell.py --check
           node validate-structured-data.cjs
           node --test connector/check-versions.test.mjs connector/inventory-tools.test.mjs
           node validate-internal-links.cjs
