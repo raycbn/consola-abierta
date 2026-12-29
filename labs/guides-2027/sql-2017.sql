@@ -1,6 +1,6 @@
 -- Read-only / Solo lectura. Run it in every instance / Ejecútalo en cada instancia.
 SELECT SERVERPROPERTY('ServerName') AS instance, SERVERPROPERTY('ProductVersion') AS build,
-       SERVERPROPERTY('Edition') AS edition, SERVERPROPERTY('IsClustered') AS clustered, SERVERPROPERTY('IsHadrEnabled') AS always_on;
+       SERVERPROPERTY('Edition') AS edition, SERVERPROPERTY('IsClustered') AS is_clustered, SERVERPROPERTY('IsHadrEnabled') AS always_on;
 SELECT d.name, d.compatibility_level, d.recovery_model_desc, d.is_query_store_on, d.is_encrypted,
        (SELECT SUM(CAST(f.size AS bigint)) * 8 / 1024 FROM sys.master_files f WHERE f.database_id = d.database_id) AS size_mb,
        (SELECT MAX(b.backup_finish_date) FROM msdb.dbo.backupset b WHERE b.database_name = d.name AND b.type = 'D') AS last_full_backup

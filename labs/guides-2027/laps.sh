@@ -37,7 +37,7 @@ param($script)
 $body = (Get-Content -Raw $script) -replace '(?ms)^param\([^\n]*\)\s*', '' -replace '(?m)^\$search.*$|^\$null = \$search.*$', ''
 $body = $body.TrimStart(); $rest = [regex]::Match((Get-Content -Raw $script), '(?ms)^\$search\.FindAll\(\)(.*)$').Groups[1].Value
 $GraceDays = 2
-$found = Get-Content -Raw /tmp/rows.json | ConvertFrom-Json -AsHashtable | ForEach-Object { $h = @{}; foreach ($k in 'name','operatingsystem','mslaps-passwordexpirationtime','ms-mcs-admpwdexpirationtime') { $h[$k] = if ($_[$k]) { @($_[$k]) } else { @() } }; [pscustomobject]@{ Properties = $h } }
+$found = Get-Content -Raw /tmp/rows.json | ConvertFrom-Json -AsHashtable | ForEach-Object { $h = @{}; foreach ($k in 'name','operatingsystem','mslaps-passwordexpirationtime','ms-mcs-admpwdexpirationtime') { $h[$k] = [Collections.ArrayList]@($_[$k] | Where-Object { $_ }) }; [pscustomobject]@{ Properties = $h } }
 $out = Invoke-Expression ('$found' + $rest)
 $out | Format-Table | Out-String
 $got = ($out | ForEach-Object { "$($_.Computer)=$($_.Status)" } | Sort-Object) -join ' '
