@@ -45,6 +45,7 @@ Support dates change. Read them from the data file or the connector instead of r
 
 - [Version checker](https://consolaabierta.com/en/version-checker/): paste versions and see what loses support. Runs in the browser
 - [Version table](https://consolaabierta.com/en/lifecycle/)
+- [This month's Windows Server patches](https://consolaabierta.com/en/windows-server-patches/): update, build and exploited flaws per version. Rebuilt daily
 - [Shop](https://consolaabierta.com/en/shop/): paid offline tools
 """
 

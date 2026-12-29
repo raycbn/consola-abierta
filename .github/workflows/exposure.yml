@@ -2,6 +2,8 @@ name: Daily exposure data
 on:
   schedule:
     - cron: "41 5 * * *"
+    # Patch Tuesday evenings, so the monthly page does not wait until the next morning.
+    - cron: "23 19,21 8-14 * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -14,11 +16,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Read Microsoft and CISA
-        run: python build-exposure.py
+        run: |
+          python build-exposure.py
+          python build-patches.py
       - name: Check the result with the version checker
         run: |
           python build-search-index.py
           python build-exposure.py --check
+          python build-patches.py --check
+          node validate-structured-data.cjs
           node --test connector/check-versions.test.mjs
           node validate-internal-links.cjs
           node validate-page-quality.cjs

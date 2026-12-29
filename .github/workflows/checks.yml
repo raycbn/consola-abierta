@@ -47,6 +47,8 @@ jobs:
         run: python build-llm-labs.py --check
       - name: Check exposure data
         run: python build-exposure.py --check
+      - name: Check patch pages
+        run: python build-patches.py --check
       - name: Check full-text search data
         run: python build-search-index.py --check
       - name: Assemble public site
