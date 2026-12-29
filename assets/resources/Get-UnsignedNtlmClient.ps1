@@ -31,19 +31,18 @@ if ($oldest -and $oldest.TimeCreated -gt $from) {
 $rows = Get-WinEvent -FilterHashtable @{ LogName = $log; Id = 4022, 4023; StartTime = $from } -ErrorAction SilentlyContinue | ForEach-Object {
     $data = @{}
     foreach ($d in ([xml]$_.ToXml()).Event.EventData.Data) { $data[$d.Name] = $d.'#text' }
-    $flagName = $data.Keys | Where-Object { $_ -match 'Negotiate.*Flags$|^NegotiatedFlags$|^NegFlags$' } | Select-Object -First 1
-    if (-not $flagName -or "$($data[$flagName])" -notmatch '^(0x)?[0-9a-fA-F]+$') { return }
-    $flags = [Convert]::ToInt64(("$($data[$flagName])" -replace '^0x', ''), 16)
+    if ("$($data.NegotiatedFlags)" -notmatch '^(0x)?[0-9a-fA-F]+$') { return }
+    $flags = [Convert]::ToInt64(($data.NegotiatedFlags -replace '^0x', ''), 16)
     # Both bits are needed: SIGN (0x10) and KEY_EXCH (0x40000000).
     $signed = (($flags -band 0x10) -ne 0) -and (($flags -band 0x40000000) -ne 0)
-    $value = { param($pattern) ($data.GetEnumerator() | Where-Object { $_.Key -match $pattern } | Select-Object -First 1).Value }
+    $client = if ($data.RemoteClientMachine -and $data.RemoteClientMachine -ne 'Null') { $data.RemoteClientMachine } else { '(not given)' }
     [pscustomobject]@{
         Signed  = $signed
-        Client  = & $value '^Client(Machine|Name|MachineName)$'
-        IP      = & $value '^(Client)?(IP|IpAddress)$|ClientIP'
-        User    = & $value '^(Client)?User(Name)?$'
-        Process = & $value '^ProcessName$'
-        Flags   = "$($data[$flagName])"
+        Client  = $client
+        IP      = $data.ClientIP
+        User    = $data.Username
+        Process = $data.ProcessName
+        Flags   = $data.NegotiatedFlags
         Time    = $_.TimeCreated
     }
 }

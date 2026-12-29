@@ -55,8 +55,9 @@ $n = "$PSScriptRoot\..\..\assets\resources\Get-UnsignedNtlmClient.ps1"
 $all = @(& $n -Days 30 -All 3>$null)
 'all:'; $all | Select-Object -First 12 | Format-Table -AutoSize | Out-String -Width 220
 Check 'signed client seen as signed' (@($all | Where-Object { $_.User -eq 'labuser' -and $_.Signed }).Count -ge 1)
-$raw = @(Get-WinEvent -FilterHashtable @{ LogName = $log; Id = 4022, 4023 } -ErrorAction SilentlyContinue)
-Check 'every event counted' ((($all | Measure-Object Count -Sum).Sum) -ge ($raw.Count - 5))
+$raw = @(Get-WinEvent -FilterHashtable @{ LogName = $log; Id = 4022, 4023; StartTime = (Get-Date).AddDays(-30) } -ErrorAction SilentlyContinue)
+Check 'client name read' (@($all | Where-Object { $_.User -eq 'labuser' -and $_.Client -eq $env:COMPUTERNAME }).Count -ge 1)
+Check 'every event counted' ((($all | Measure-Object Count -Sum).Sum) -eq $raw.Count)
 $noSign = @($raw | Where-Object { $_.Message -match 'Negotiated Flags: 0x([0-9A-Fa-f]+)' -and -not (([Convert]::ToInt64($Matches[1], 16) -band 0x10) -and ([Convert]::ToInt64($Matches[1], 16) -band 0x40000000)) }).Count
 "events $($raw.Count), without signing by text $noSign, by script $((($all | Where-Object { -not $_.Signed }) | Measure-Object Count -Sum).Sum)"
 '--- 3b. require signing on the server'
