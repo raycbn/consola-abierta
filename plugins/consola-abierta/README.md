@@ -9,11 +9,15 @@ Assistants often give a wrong end-of-support date or minimum patch with confiden
 ## What it contains
 
 - **Skill `server-support-review`**: how to go from a list of versions to a plan ordered by date, with a source for each item.
-- **Connector `consola-abierta`**: a remote, read-only MCP server with five tools.
+- **Connector `consola-abierta`**: a remote, read-only MCP server with nine tools.
 
 | Tool | What it does |
 |---|---|
 | `check_versions` | Checks a list of product versions. For Windows Server builds it also says how many security fixes are missing and which of those flaws have confirmed exploitation |
+| `plan_patching` | Orders Windows Server builds by urgency, with what to install and what risk is left after each step |
+| `compare_inventories` | Compares two lists of the same machines: what improved and what got worse |
+| `latest_patches` | Says which security update to install now on Windows Server, Windows 11, SQL Server and Exchange |
+| `lookup_fix` | Explains a KB or a CVE: what it fixes, whether it was superseded and whether it is exploited |
 | `list_deadlines` | Lists the 2026-2027 deadlines and their guides |
 | `get_inventory_script` | Returns a read-only PowerShell script that lists the installed versions |
 | `search_guides` | Searches the guides on consolaabierta.com |
@@ -24,6 +28,7 @@ It covers Windows Server, Windows 10 and 11, SQL Server, Exchange, SharePoint, S
 ## Try it
 
 - "Which of these servers lack fixes for flaws that are being exploited? Order them by urgency."
+- "What do I install this month? Make the plan in waves."
 - "I have Windows Server 2016, SQL Server 2017 and Exchange 2019. What loses support first?"
 - "Will a Windows Server 2019 on build 17763.8000 keep getting Windows Update in 2027?"
 - "Give me a script to list the versions on my servers, then review the output."

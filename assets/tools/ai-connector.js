@@ -2,6 +2,8 @@
 import { createMcpHandler, McpServer } from "@modelcontextprotocol/server";
 import * as z from "zod";
 import { checkVersions } from "./check-versions.js";
+import { compareInventories, patchOrder } from "./inventory-tools.js";
+import { latestPatches, lookupFix } from "./patch-data.js";
 
 const SITE = "https://consolaabierta.com", FRESH = 10 * 60e3;
 const cache = new Map();
@@ -26,7 +28,7 @@ const fold = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g,
 const reply = (value) => ({ content: [{ type: "text", text: JSON.stringify(value) }], structuredContent: value });
 
 // The site also has a shop. The connector is for information, so it leaves out the shop pages and the boxes that point to them.
-const SHOP = /\/(?:tienda|shop|informe-exposicion|exposure-report|revision-2027|2027-review|comprobador-wsus|wsus-migration-checker|kit-dr-verificable|verifiable-dr-kit|condiciones-venta|terms-of-sale)\//;
+const SHOP = /\/(?:tienda|shop|informe-exposicion|exposure-report|revision-2027|2027-review|comprobador-wsus|wsus-migration-checker|kit-dr-verificable|verifiable-dr-kit|condiciones-venta|terms-of-sale|para-consultores|for-consultants|vigilancia-pro|watch-pro)\//;
 const plain = (s) => s.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(n)).replace(/&#x([\da-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&amp;/g, "&");
 // Turns one of this site's own pages into Markdown, so the assistant reads the text and not the layout.
 export function toMarkdown(page) {
@@ -52,8 +54,8 @@ export function parts(text, size = 14000) {
 
 export function build({ get = fetch, count = () => {}, today } = {}) {
   const server = new McpServer(
-    { name: "consola-abierta", title: "Consola Abierta", version: "1.2.0", websiteUrl: SITE },
-    { capabilities: { tools: { listChanged: false }, prompts: { listChanged: false } }, instructions: "Checked support dates, 2027 deadlines, missing security fixes by Windows Server build and tested guides for Windows Server, Windows 10 and 11, SQL Server, Exchange, SharePoint, System Center, Office LTSC, PowerShell, .NET and Entra Connect. Dates and minimum patches change, so look them up here when the user asks about these products. If the user has no list of versions, get_inventory_script gives a read-only script to make one. Before you send an inventory, remove server names, IP addresses and user names: only product names and version numbers are needed. For how-to questions, search_guides and then read_guide. Give the source link with each date." },
+    { name: "consola-abierta", title: "Consola Abierta", version: "1.3.0", websiteUrl: SITE },
+    { capabilities: { tools: { listChanged: false }, prompts: { listChanged: false } }, instructions: "Checked support dates, 2027 deadlines, missing security fixes by Windows Server build and tested guides for Windows Server, Windows 10 and 11, SQL Server, Exchange, SharePoint, System Center, Office LTSC, PowerShell, .NET and Entra Connect. Dates and minimum patches change, so look them up here when the user asks about these products. For 'what do I install this month', use latest_patches; for a KB or CVE number, lookup_fix; to turn a list into waves, plan_patching. If the user has no list of versions, get_inventory_script gives a read-only script to make one. Before you send an inventory, remove server names, IP addresses and user names: only product names and version numbers are needed. For how-to questions, search_guides and then read_guide. Give the source link with each date." },
   );
   server.registerTool("check_versions", {
     title: "Check versions", annotations: readOnly,
@@ -66,6 +68,48 @@ export function build({ get = fetch, count = () => {}, today } = {}) {
     // The newest exploited ones are enough to act; the counts are complete.
     for (const x of r.results) if (x.exposure) x.exposure = { ...x.exposure, exploitedList: x.exposure.exploitedList.slice(0, 8) };
     return reply(r);
+  });
+  server.registerTool("plan_patching", {
+    title: "Plan patching", annotations: readOnly,
+    description: "Turns a list of Windows Server builds into an ordered patching plan: which go first (flaws used in ransomware, then exploited flaws, then the rest), what to install on each, and how many exploited flaws remain after each step. The figures are calculated, so do not estimate them. Domain controllers, clusters and maintenance windows are not visible here: ask the user before setting dates. One item per line, with the full build number; '3 x Windows Server 2019 17763.8000' counts three machines. Labels such as 'A' or 'web tier' are fine; do not send server names or IP addresses.",
+    inputSchema: z.object({ versions: z.string().min(1).max(20000).describe("One server per line, at most 500 lines"), language }),
+  }, async ({ versions, language }) => {
+    count("plan_patching", language);
+    const [dates, exposure] = await Promise.all([load("/assets/data/support-dates.json", get), load("/assets/data/exposure.json", get)]);
+    const r = checkVersions(versions, dates, { language, exposure, ...(today && { today }) }), order = patchOrder(r.results), times = (x) => Math.max(1, Number(/^\s*(\d{1,4})\s*x\s/i.exec(x.line)?.[1] || 1));
+    const total = order.reduce((n, x) => n + x.exposure.exploited * times(x), 0);
+    let left = total;
+    const steps = order.map((x, i) => ({ step: i + 1, item: x.line, product: x.product, machines: times(x), install: x.exposure.latestKb, build: x.exposure.latest, exploited: x.exposure.exploited, ransomware: x.exposure.ransomware, vulnerabilities: x.exposure.vulnerabilities, nextDate: x.date, exploitedFlawsLeftAfterThisStep: (left -= x.exposure.exploited * times(x)) }));
+    const servers = r.results.filter((x) => /^Windows Server/.test(x.product));
+    return reply({ dataVersion: exposure.version, today: r.today, exploitedFlawsNow: total, countedAs: "exploited flaws added up over machines", steps, upToDate: servers.filter((x) => x.exposure && !x.exposure.missingUpdates).map((x) => x.line), needFullBuildNumber: servers.filter((x) => !x.exposure && x.status !== "expired").map((x) => x.line), outOfSupport: servers.filter((x) => x.status === "expired").map((x) => x.line), notRecognised: r.notRecognised, monthlyPage: `${SITE}/${language === "es" ? "es/parches-windows-server" : "en/windows-server-patches"}/` });
+  });
+  server.registerTool("compare_inventories", {
+    title: "Compare inventories", annotations: readOnly,
+    description: "Compares two lists of versions of the same machines and says which improved, which got worse, which are new and which are gone, with the exploited flaws before and after. Each line needs a label first, the same in both lists, for example 'web-1, Windows Server 2022, 20348.4830'. Use invented labels instead of real server names.",
+    inputSchema: z.object({ before: z.string().min(1).max(20000).describe("The earlier list"), after: z.string().min(1).max(20000).describe("The current list"), language }),
+  }, async ({ before, after, language }) => {
+    count("compare_inventories", language);
+    const [dates, exposure] = await Promise.all([load("/assets/data/support-dates.json", get), load("/assets/data/exposure.json", get)]);
+    return reply({ dataVersion: exposure.version, countedAs: "exploited flaws added up over machines", ...compareInventories(before, after, dates, { language, exposure, ...(today && { today }) }) });
+  });
+  server.registerTool("latest_patches", {
+    title: "Latest patches", annotations: readOnly,
+    description: "Says which security update to install now on Windows Server, Windows 11, SQL Server (CU and GDR branches) and Exchange Server, with its build, date and the exploited vulnerabilities it fixes. Read daily from Microsoft and CISA. Use it for 'what do I install this month' or 'what is the latest build of'.",
+    inputSchema: z.object({ product: z.enum(["windows-server", "windows-11", "sql-server", "exchange", "all"]).default("windows-server"), language }),
+  }, async ({ product, language }) => {
+    count("latest_patches", language);
+    const [exposure, patches] = await Promise.all([load("/assets/data/exposure.json", get), load("/assets/data/patches.json", get)]);
+    const page = { "windows-server": ["es/parches-windows-server", "en/windows-server-patches"], "windows-11": ["es/parches-windows-11", "en/windows-11-patches"], "sql-server": ["es/parches-sql-server", "en/sql-server-patches"], exchange: ["es/parches-exchange-server", "en/exchange-server-patches"], all: ["es/parches-windows-server", "en/windows-server-patches"] }[product][language === "es" ? 0 : 1];
+    return reply({ dataVersion: exposure.version, updates: latestPatches(product, exposure, patches), page: `${SITE}/${page}/` });
+  });
+  server.registerTool("lookup_fix", {
+    title: "Look up a KB or CVE", annotations: readOnly,
+    description: "For a KB number: which product and build it is, its date, and whether a newer update supersedes it. For a CVE: from which Windows Server build it is fixed, and whether CISA confirms exploitation. Covers Windows Server 2016-2025 since June 2021, and Windows 11, SQL Server and Exchange since October 2025. If it is not found, say so: it may still exist.",
+    inputSchema: z.object({ id: z.string().min(4).max(40).describe("For example KB5143584 or CVE-2026-105519"), language }),
+  }, async ({ id, language }) => {
+    count("lookup_fix", language);
+    const [exposure, patches, fixes] = await Promise.all([load("/assets/data/exposure.json", get), load("/assets/data/patches.json", get), load("/assets/data/fixes.json", get)]);
+    return reply({ dataVersion: exposure.version, ...lookupFix(id, exposure, patches, fixes), page: `${SITE}/${language === "es" ? "es/buscador-kb-cve" : "en/kb-cve-lookup"}/#${encodeURIComponent(id.trim())}` });
   });
   server.registerTool("list_deadlines", {
     title: "List deadlines", annotations: readOnly,
@@ -114,8 +158,8 @@ export function build({ get = fetch, count = () => {}, today } = {}) {
     const es = language === "es";
     return reply({
       url: SITE + "/assets/tools/inventory.ps1",
-      howTo: es ? ["Descárgalo: Invoke-WebRequest https://consolaabierta.com/assets/tools/inventory.ps1 -OutFile inventory.ps1", "Léelo antes de ejecutarlo: notepad inventory.ps1", "En un servidor: .\\inventory.ps1", "En varios, con PowerShell remoto y permisos de administrador: .\\inventory.ps1 -ComputerName (Get-Content .\\servers.txt)", "Pasa el resultado a check_versions. No uses -WithNames si vas a compartirlo.", "Si tu empresa no permite enviar versiones fuera, pega la lista en https://consolaabierta.com/es/comprobador-versiones/: se comprueba en el navegador y no se envía."]
-        : ["Download it: Invoke-WebRequest https://consolaabierta.com/assets/tools/inventory.ps1 -OutFile inventory.ps1", "Read it before running it: notepad inventory.ps1", "On one server: .\\inventory.ps1", "On several, with PowerShell remoting and administrator rights: .\\inventory.ps1 -ComputerName (Get-Content .\\servers.txt)", "Pass the output to check_versions. Do not use -WithNames if you are going to share it.", "If your company does not allow versions to be sent out, paste the list into https://consolaabierta.com/en/version-checker/: it is checked in the browser and is not sent."],
+      howTo: es ? ["Descárgalo: Invoke-WebRequest https://consolaabierta.com/assets/tools/inventory.ps1 -OutFile inventory.ps1", "Léelo antes de ejecutarlo: notepad inventory.ps1", "En un servidor: .\\inventory.ps1", "En varios, con PowerShell remoto y permisos de administrador: .\\inventory.ps1 -ComputerName (Get-Content .\\servers.txt)", "En todo un dominio: .\\inventory.ps1 -FromActiveDirectory", "Pasa el resultado a check_versions o a plan_patching. No uses -WithNames si vas a compartirlo.", "Si tu empresa no permite enviar versiones fuera, pega la lista en https://consolaabierta.com/es/comprobador-versiones/: se comprueba en el navegador y no se envía."]
+        : ["Download it: Invoke-WebRequest https://consolaabierta.com/assets/tools/inventory.ps1 -OutFile inventory.ps1", "Read it before running it: notepad inventory.ps1", "On one server: .\\inventory.ps1", "On several, with PowerShell remoting and administrator rights: .\\inventory.ps1 -ComputerName (Get-Content .\\servers.txt)", "In a whole domain: .\\inventory.ps1 -FromActiveDirectory", "Pass the output to check_versions or plan_patching. Do not use -WithNames if you are going to share it.", "If your company does not allow versions to be sent out, paste the list into https://consolaabierta.com/en/version-checker/: it is checked in the browser and is not sent."],
       script: await load("/assets/tools/inventory.ps1", get, "text"),
     });
   });
@@ -124,6 +168,9 @@ export function build({ get = fetch, count = () => {}, today } = {}) {
   server.registerPrompt("review_my_servers", { title: "Review my servers / Revisar mis servidores", description: "From an inventory to an ordered list of what to do", argsSchema: inLanguage }, ({ language: l }) => say(l === "en"
     ? "Review the support status of my servers with Consola Abierta. If I have not given you a list of versions, give me the read-only inventory script and wait for its output. Then check the versions, order the result by date, and for each problem say what stops working, what to do first and the source link. Say which lines were not recognised. Do not fill in dates from memory."
     : "Revisa el soporte de mis servidores con Consola Abierta. Si no te he dado una lista de versiones, dame el script de inventario de solo lectura y espera el resultado. Después comprueba las versiones, ordena por fecha y, en cada problema, di qué deja de funcionar, qué hacer primero y el enlace a la fuente. Di qué líneas no se han reconocido. No completes fechas de memoria."));
+  server.registerPrompt("plan_this_month", { title: "Plan this month's patches / Plan de parches del mes", description: "Your servers in patching waves", argsSchema: inLanguage }, ({ language: l }) => say(l === "en"
+    ? "Plan this month's Windows Server patching with Consola Abierta. If I have not given you the builds, give me the read-only inventory script and wait. Then use plan_patching and group the steps into waves: one test machine per version, exposed or exploited servers, domain controllers one at a time, and the rest. Ask me which ones are domain controllers, clusters or exposed to the internet, and my maintenance windows. For each wave give the update, how to check it and how to go back. Say what the data does not show."
+    : "Planifica los parches de Windows Server de este mes con Consola Abierta. Si no te he dado las compilaciones, dame el script de inventario de solo lectura y espera. Después usa plan_patching y agrupa los pasos en tandas: una máquina de prueba por versión, los expuestos o con fallos explotados, los controladores de dominio de uno en uno y el resto. Pregúntame cuáles son controladores, clústeres o están expuestos a internet, y mis ventanas de mantenimiento. En cada tanda da la actualización, cómo comprobarla y cómo volver atrás. Di qué no enseñan los datos."));
   server.registerPrompt("plan_2027", { title: "Plan for 2027 / Plan para 2027", description: "The 2027 deadlines turned into a month-by-month plan", argsSchema: inLanguage }, ({ language: l }) => say(l === "en"
     ? "Make a month-by-month plan for the 2027 Microsoft deadlines with Consola Abierta. Ask me first which products I use. List only the dates that affect me, read the guide for each one, and give the check to run, the decision to take and who should own it. Keep dates without a confirmed day as they are."
     : "Haz un plan mes a mes para las fechas límite de Microsoft de 2027 con Consola Abierta. Pregúntame antes qué productos uso. Incluye solo las fechas que me afectan, lee la guía de cada una y da la comprobación que hay que hacer, la decisión que hay que tomar y quién debería encargarse. Si una fecha no tiene día confirmado, déjala así."));
