@@ -15,5 +15,19 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - shell: powershell
-        run: ./labs/guides-2027/probe.ps1
+      - name: SMBv1 auditing, EWS search and LAPS commands
+        shell: powershell
+        run: ./labs/guides-2027/windows.ps1
+  sql:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash labs/guides-2027/sql.sh
+  laps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo DEBIAN_FRONTEND=noninteractive apt-get install -yq samba samba-ad-dc samba-ad-provision samba-dsdb-modules samba-vfs-modules winbind krb5-user ldb-tools
+      - run: sudo bash labs/guides-2027/laps.sh
