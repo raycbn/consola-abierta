@@ -25,7 +25,13 @@ Windows comprueba con certificados que habla con un servidor auténtico de Micro
 | Otras versiones de Windows 11 y Windows 10 con soporte | Seguridad de julio de 2026 | 19 de junio de 2027 |
 | Windows 11 25H2 y posteriores | Ninguna | — |
 | Versiones sin soporte | Cambiar a una versión con soporte | Pierden Windows Update |
-Las actualizaciones son acumulativas: cualquiera posterior a la indicada también vale.
+Las actualizaciones son acumulativas: cualquiera posterior a la indicada también vale. Traducido al número que enseña Windows, tu servidor cumple si tiene esta versión o una mayor:
+| Windows Server | Versión mínima | Actualización |
+|---|---|---|
+| 2016 | `14393.9339` | KB5099535 |
+| 2019 | `17763.9020` | KB5099538 |
+| 2022 | `20348.5386` | KB5099540 |
+| 2025 | `26100.6584` | KB5065426 |
 
 ## Si usas WSUS u otra herramienta {#wsus | Si usas WSUS}
 - **WSUS:** Microsoft dice que el cambio no se aplica a los equipos que reciben de ahí sus actualizaciones. Ojo con las excepciones: un servidor que no aplica la directiva y sale directo a Windows Update sí está afectado.
@@ -46,7 +52,7 @@ $v = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
 $p = Get-HotFix | Sort-Object InstalledOn -Descending | Select-Object -First 1
 [pscustomobject]@{ Servidor = $env:COMPUTERNAME; Version = "$($v.CurrentBuild).$($v.UBR)"; Parche = $p.HotFixID; Fecha = $p.InstalledOn }
 ```
-Si la fecha es anterior a agosto de 2026, ponlo en la lista de pendientes. La fecha es solo una pista, porque un parche antiguo puede instalarse tarde. Para estar seguro, compara la versión con [el historial de Windows Server](https://learn.microsoft.com/windows/release-health/windows-server-release-info).
+Compara `Version` con la tabla de arriba. Los números salen del [historial de Windows Server](https://learn.microsoft.com/windows/release-health/windows-server-release-info). La fecha del último parche te dice, además, cuánto tiempo lleva sin atención.
 Mira sobre todo donde nadie mira: plantillas de máquinas virtuales, servidores apagados, copias que se restauran en una prueba y el centro de recuperación.
 > **El caso que duele** Restauras en julio de 2027 una copia de hace un año. El servidor arranca, pero no puede conectar con Windows Update y le faltan doce meses de parches. Guarda a mano la última actualización acumulativa de cada versión.
 
