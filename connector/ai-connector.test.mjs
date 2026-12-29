@@ -25,7 +25,7 @@ const flow = async (c) => {
   const r1 = (await c.callTool({ name: "read_guide", arguments: { url: g.structuredContent.guides[0].url } })).structuredContent; assert.equal(r1.part, 1); assert.match(r1.text, /^## /m); assert.doesNotMatch(r1.text, /<\/(p|div|td|li|pre|code)>/);
   for (const url of ["https://example.com/", "/../etc/passwd", "http://169.254.169.254/latest/", "https://consolaabierta.com.evil.test/es/versiones/", "//evil.test/es/versiones/"]) assert.ok((await c.callTool({ name: "read_guide", arguments: { url } })).isError, url);
   assert.match((await c.callTool({ name: "get_inventory_script", arguments: { language: "en" } })).structuredContent.script, /param\(\[string\[\]\]\$ComputerName/);
-  for (const [query, language] of [["tienda revisión 2027 servidores", "es"], ["shop wsus migration checker", "en"]]) assert.ok((await c.callTool({ name: "search_guides", arguments: { query, language } })).structuredContent.guides.every((x) => !/tienda|shop|revision-2027|comprobador-wsus|migration-checker/.test(x.url)));
+  for (const [query, language] of [["tienda revisión 2027 servidores", "es"], ["shop wsus migration checker", "en"]]) assert.ok((await c.callTool({ name: "search_guides", arguments: { query, language } })).structuredContent.guides.every((x) => !/tienda|shop|informe-exposicion|exposure-report|revision-2027|comprobador-wsus|migration-checker/.test(x.url)));
   assert.ok((await c.callTool({ name: "read_guide", arguments: { url: "https://consolaabierta.com/es/tienda/" } })).isError);
   const { prompts } = await c.listPrompts(); assert.deepEqual(prompts.map((x) => x.name).sort(), ["plan_2027", "review_my_servers"]);
   assert.match((await c.getPrompt({ name: "plan_2027", arguments: { language: "en" } })).messages[0].content.text, /month-by-month/);
@@ -42,7 +42,7 @@ if (!URLX) test("only the tool and language are counted", () => assert.ok(counte
 if (!URLX) test("every page of the site turns into clean Markdown", () => {
   for (const l of ["es", "en"]) for (const { url } of JSON.parse(readFileSync(`${W}/assets/search-${l}.json`))) {
     const page = readFileSync(`${W}${url}index.html`, "utf8"), md = toMarkdown(page), all = parts(md);
-    if (/\/(tienda|shop|revision-2027|2027-review|comprobador-wsus|wsus-migration-checker|kit-dr-verificable|verifiable-dr-kit|condiciones-venta|terms-of-sale)\//.test(url)) continue;
+    if (/\/(tienda|shop|informe-exposicion|exposure-report|revision-2027|2027-review|comprobador-wsus|wsus-migration-checker|kit-dr-verificable|verifiable-dr-kit|condiciones-venta|terms-of-sale)\//.test(url)) continue;
     assert.ok(md.length > 400, url + " is too short"); assert.doesNotMatch(md, /\(?(?:39|49|99|199) €\)?|€(?:39|49|99|199)\b/, url + " shows a shop price"); assert.doesNotMatch(md, /<\/(p|div|td|li|pre|code|h2|span|strong)>|\u0000|\u0001/, url); assert.ok(all.every((x) => x.length < 22000), url); assert.equal((md.match(/^```$/gm) || []).length % 2, 0, url);
     assert.equal(all.join("\n\n"), md, url);
   }
