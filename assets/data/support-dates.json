@@ -1,0 +1,382 @@
+{
+ "version": "2026-12-29",
+ "license": "CC BY 4.0. Cite consolaabierta.com",
+ "about": "https://consolaabierta.com/en/version-checker/",
+ "windowsServer": [
+  {
+   "id": "ws2025",
+   "name": "Windows Server 2025",
+   "end": "2034-11-14",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2025",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   },
+   "build": 26100,
+   "updates": {
+    "minRevision": 6584,
+    "kb": "KB5065426",
+    "deadline": "2027-06-19",
+    "guide": {
+     "es": "https://consolaabierta.com/es/analisis/certificados-windows-update-2027/",
+     "en": "https://consolaabierta.com/en/analysis/windows-update-certificates-2027/"
+    }
+   }
+  },
+  {
+   "id": "ws2022",
+   "name": "Windows Server 2022",
+   "end": "2031-10-14",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2022",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   },
+   "build": 20348,
+   "updates": {
+    "minRevision": 5386,
+    "kb": "KB5099540",
+    "deadline": "2027-06-19",
+    "guide": {
+     "es": "https://consolaabierta.com/es/analisis/certificados-windows-update-2027/",
+     "en": "https://consolaabierta.com/en/analysis/windows-update-certificates-2027/"
+    }
+   }
+  },
+  {
+   "id": "ws2019",
+   "name": "Windows Server 2019",
+   "end": "2029-01-09",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2019",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   },
+   "build": 17763,
+   "updates": {
+    "minRevision": 9020,
+    "kb": "KB5099538",
+    "deadline": "2027-05-17",
+    "guide": {
+     "es": "https://consolaabierta.com/es/analisis/certificados-windows-update-2027/",
+     "en": "https://consolaabierta.com/en/analysis/windows-update-certificates-2027/"
+    }
+   }
+  },
+  {
+   "id": "ws2016",
+   "name": "Windows Server 2016",
+   "end": "2027-01-12",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016",
+   "guide": {
+    "es": "https://consolaabierta.com/es/analisis/fin-soporte-windows-server-2016/",
+    "en": "https://consolaabierta.com/en/analysis/windows-server-2016-end-of-support/"
+   },
+   "build": 14393,
+   "esuEnd": "2030-01-08",
+   "updates": {
+    "minRevision": 9339,
+    "kb": "KB5099535",
+    "deadline": "2027-05-17",
+    "guide": {
+     "es": "https://consolaabierta.com/es/analisis/certificados-windows-update-2027/",
+     "en": "https://consolaabierta.com/en/analysis/windows-update-certificates-2027/"
+    }
+   }
+  },
+  {
+   "id": "ws2012r2",
+   "name": "Windows Server 2012 R2",
+   "end": "2023-10-10",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2012-r2",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   },
+   "build": 9600,
+   "esuEnd": "2026-10-13"
+  },
+  {
+   "id": "ws2012",
+   "name": "Windows Server 2012",
+   "end": "2023-10-10",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2012",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   },
+   "build": 9200,
+   "esuEnd": "2026-10-13"
+  },
+  {
+   "id": "ws2008r2",
+   "name": "Windows Server 2008 R2",
+   "end": "2020-01-14",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2008-r2",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   },
+   "build": 7601,
+   "esuEnd": "2024-01-09"
+  }
+ ],
+ "sqlServer": [
+  {
+   "id": "sql2025",
+   "name": "SQL Server 2025",
+   "end": "2036-01-06",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2025",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   },
+   "major": 17
+  },
+  {
+   "id": "sql2022",
+   "name": "SQL Server 2022",
+   "end": "2033-01-11",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2022",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   },
+   "major": 16
+  },
+  {
+   "id": "sql2019",
+   "name": "SQL Server 2019",
+   "end": "2030-01-08",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2019",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   },
+   "major": 15
+  },
+  {
+   "id": "sql2017",
+   "name": "SQL Server 2017",
+   "end": "2027-10-12",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2017",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   },
+   "major": 14
+  },
+  {
+   "id": "sql2016",
+   "name": "SQL Server 2016",
+   "end": "2026-07-14",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2016",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   },
+   "major": 13,
+   "esuEnd": "2029-07-17"
+  },
+  {
+   "id": "sql2014",
+   "name": "SQL Server 2014",
+   "end": "2024-07-09",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2014",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   },
+   "major": 12,
+   "esuEnd": "2027-07-12"
+  },
+  {
+   "id": "sql2012",
+   "name": "SQL Server 2012",
+   "end": "2022-07-12",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/microsoft-sql-server-2012",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   },
+   "major": 11,
+   "esuEnd": "2025-07-08"
+  }
+ ],
+ "powershell": [
+  {
+   "id": "ps7.7",
+   "name": "PowerShell 7.7",
+   "end": null,
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/powershell",
+   "guide": {
+    "es": "https://consolaabierta.com/es/analisis/powershell-7-6-migracion-empresarial/",
+    "en": "https://consolaabierta.com/en/analysis/powershell-7-6-enterprise-migration/"
+   },
+   "branch": "7.7"
+  },
+  {
+   "id": "ps7.6",
+   "name": "PowerShell 7.6 LTS",
+   "end": "2028-11-14",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/powershell",
+   "guide": {
+    "es": "https://consolaabierta.com/es/analisis/powershell-7-6-migracion-empresarial/",
+    "en": "https://consolaabierta.com/en/analysis/powershell-7-6-enterprise-migration/"
+   },
+   "branch": "7.6",
+   "latest": "7.6.11"
+  },
+  {
+   "id": "ps7.5",
+   "name": "PowerShell 7.5",
+   "end": "2026-11-10",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/powershell",
+   "guide": {
+    "es": "https://consolaabierta.com/es/analisis/powershell-7-6-migracion-empresarial/",
+    "en": "https://consolaabierta.com/en/analysis/powershell-7-6-enterprise-migration/"
+   },
+   "branch": "7.5"
+  },
+  {
+   "id": "ps7.4",
+   "name": "PowerShell 7.4",
+   "end": "2026-11-10",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/powershell",
+   "guide": {
+    "es": "https://consolaabierta.com/es/analisis/powershell-7-6-migracion-empresarial/",
+    "en": "https://consolaabierta.com/en/analysis/powershell-7-6-enterprise-migration/"
+   },
+   "branch": "7.4"
+  }
+ ],
+ "dotnet": [
+  {
+   "id": "net10",
+   "name": ".NET 10 LTS",
+   "end": "2028-11-14",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/microsoft-net-and-net-core",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   },
+   "branch": "10"
+  },
+  {
+   "id": "net9",
+   "name": ".NET 9",
+   "end": "2026-11-10",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/microsoft-net-and-net-core",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   },
+   "branch": "9"
+  },
+  {
+   "id": "net8",
+   "name": ".NET 8",
+   "end": "2026-11-10",
+   "source": "https://learn.microsoft.com/en-us/lifecycle/products/microsoft-net-and-net-core",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   },
+   "branch": "8"
+  }
+ ],
+ "entraConnect": {
+  "id": "entra",
+  "name": "Entra Connect Sync",
+  "minVersion": "2.6.84.0",
+  "deadline": "2027-04-07",
+  "source": "https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-upgrade-previous-version",
+  "guide": {
+   "es": "https://consolaabierta.com/es/analisis/entra-connect-sync-abril-2027/",
+   "en": "https://consolaabierta.com/en/analysis/entra-connect-sync-april-2027/"
+  }
+ },
+ "events": [
+  {
+   "date": "2026-10-19",
+   "es": "Caducó el último certificado de Secure Boot de 2011. Los servidores no se renuevan todos solos.",
+   "en": "The last 2011 Secure Boot certificate expired. Not all servers renew by themselves.",
+   "guide": {
+    "es": "https://consolaabierta.com/es/analisis/certificados-secure-boot-windows-server/",
+    "en": "https://consolaabierta.com/en/analysis/secure-boot-certificates-windows-server/"
+   }
+  },
+  {
+   "date": "2026-11-10",
+   "es": "Fin de soporte de PowerShell 7.4 y 7.5, .NET 8 y .NET 9.",
+   "en": "End of support for PowerShell 7.4 and 7.5, .NET 8 and .NET 9.",
+   "guide": {
+    "es": "https://consolaabierta.com/es/versiones/",
+    "en": "https://consolaabierta.com/en/lifecycle/"
+   }
+  },
+  {
+   "date": "2027-01-12",
+   "es": "Fin de soporte de Windows Server 2016.",
+   "en": "End of support for Windows Server 2016.",
+   "guide": {
+    "es": "https://consolaabierta.com/es/analisis/fin-soporte-windows-server-2016/",
+    "en": "https://consolaabierta.com/en/analysis/windows-server-2016-end-of-support/"
+   }
+  },
+  {
+   "date": "2027-04-01",
+   "es": "EWS se apaga en Exchange Online.",
+   "en": "EWS is switched off in Exchange Online.",
+   "guide": {
+    "es": "https://consolaabierta.com/es/analisis/fechas-limite-microsoft-2027/",
+    "en": "https://consolaabierta.com/en/analysis/microsoft-deadlines-2027/"
+   }
+  },
+  {
+   "date": "2027-04-07",
+   "es": "Entra Connect Sync deja de sincronizar por debajo de la 2.6.84.0 o si sigue con la cuenta antigua.",
+   "en": "Entra Connect Sync stops syncing below 2.6.84.0 or if it still uses the old account.",
+   "guide": {
+    "es": "https://consolaabierta.com/es/analisis/entra-connect-sync-abril-2027/",
+    "en": "https://consolaabierta.com/en/analysis/entra-connect-sync-april-2027/"
+   }
+  },
+  {
+   "date": "2027-05",
+   "es": "Windows Server exigirá firma NTLM. Microsoft no ha dado el día.",
+   "en": "Windows Server will require NTLM signing. Microsoft has not given the day.",
+   "guide": {
+    "es": "https://consolaabierta.com/es/analisis/firma-ntlm-obligatoria-mayo-2027/",
+    "en": "https://consolaabierta.com/en/analysis/ntlm-signing-required-may-2027/"
+   }
+  },
+  {
+   "date": "2027-05-17",
+   "es": "Windows Server 2016 y 2019 sin el parche mínimo pierden Windows Update. No afecta a los que usan WSUS.",
+   "en": "Windows Server 2016 and 2019 without the minimum patch lose Windows Update. Servers on WSUS are not affected.",
+   "guide": {
+    "es": "https://consolaabierta.com/es/analisis/certificados-windows-update-2027/",
+    "en": "https://consolaabierta.com/en/analysis/windows-update-certificates-2027/"
+   }
+  },
+  {
+   "date": "2027-06-19",
+   "es": "Lo mismo para Windows Server 2022 y 2025.",
+   "en": "The same for Windows Server 2022 and 2025.",
+   "guide": {
+    "es": "https://consolaabierta.com/es/analisis/certificados-windows-update-2027/",
+    "en": "https://consolaabierta.com/en/analysis/windows-update-certificates-2027/"
+   }
+  },
+  {
+   "date": "2027-10-12",
+   "es": "Fin de soporte de SQL Server 2017.",
+   "en": "End of support for SQL Server 2017.",
+   "guide": {
+    "es": "https://consolaabierta.com/es/analisis/fechas-limite-microsoft-2027/",
+    "en": "https://consolaabierta.com/en/analysis/microsoft-deadlines-2027/"
+   }
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Comprobador de versiones de Windows Server y SQL | Consola Abierta</title>
+<meta name="description" content="Pega tu lista de servidores y mira qué está sin soporte, qué caduca en 2027 y qué perderá Windows Update. Gratis y sin enviar datos."><meta name="robots" content="index,follow"><link rel="canonical" href="https://consolaabierta.com/es/comprobador-versiones/">
+<link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/comprobador-versiones/"><link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/version-checker/"><link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/comprobador-versiones/">
+<link rel="icon" type="image/svg+xml" href="/assets/brand.svg"><script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Consola Abierta"><meta property="og:title" content="Comprobador de versiones de Windows Server y SQL"><meta property="og:description" content="Pega tu lista de servidores y mira qué está sin soporte, qué caduca en 2027 y qué perderá Windows Update. Gratis y sin enviar datos."><meta property="og:url" content="https://consolaabierta.com/es/comprobador-versiones/"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://consolaabierta.com/assets/og/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://consolaabierta.com/es/comprobador-versiones/#webpage",
+  "url": "https://consolaabierta.com/es/comprobador-versiones/",
+  "name": "¿Qué se queda sin soporte en tus servidores?",
+  "description": "Pega tu lista de servidores y mira qué está sin soporte, qué caduca en 2027 y qué perderá Windows Update. Gratis y sin enviar datos.",
+  "inLanguage": "es",
+  "dateModified": "2026-12-29",
+  "isPartOf": {
+    "@id": "https://consolaabierta.com/#website"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://consolaabierta.com/#organization",
+    "name": "Consola Abierta",
+    "url": "https://consolaabierta.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://consolaabierta.com/es/comprobador-versiones/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://consolaabierta.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Recursos",
+      "item": "https://consolaabierta.com/es/recursos/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Comprobador de versiones"
+    }
+  ]
+}
+</script>
+</head><body>
+<a class="skip-link" href="#content">Saltar al contenido</a>
+<header class="masthead"><div class="site-shell"><div class="masthead-top"><a class="brand" href="/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a><div class="header-meta"><span>Publicación independiente</span><a href="/en/version-checker/" lang="en">EN</a></div></div>
+<nav class="primary-nav" aria-label="Navegación principal"><div class="nav-links"><a href="/">Inicio</a><a href="/es/articulos/">Artículos</a><a href="/es/laboratorios/">Laboratorios</a><a href="/es/rutas/">Rutas</a><a href="/es/recursos/">Recursos</a><a href="/es/tienda/">Tienda</a><a href="/es/sobre/">Sobre</a><a href="/es/contacto/">Contacto</a></div></nav></div></header>
+<main id="content" class="site-shell"><header class="article-header"><nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="/">Inicio</a> / <a href="/es/recursos/">Recursos</a> / <span aria-current="page">Comprobador de versiones</span></nav><div class="kicker">Herramienta gratuita</div><h1>¿Qué se queda sin soporte en tus servidores?</h1><p class="article-deck">Pega tu lista. La comprobación se hace en tu navegador y no se envía a ningún sitio.</p></header>
+<div class="page-body">
+<form id="check" class="version-check"><label for="versions">Una versión por línea, o las filas de un CSV</label><textarea id="versions" rows="9" spellcheck="false" autocomplete="off" placeholder="SRV01, Windows Server 2019, 17763.8000"></textarea><div class="version-actions"><button class="action-button" type="submit">Comprobar</button><button id="sample" class="text-button" type="button">Ver un ejemplo</button><label class="file-label">Abrir un CSV o TXT<input id="file" type="file" accept=".csv,.txt,text/csv,text/plain"></label></div></form><div id="result" tabindex="-1" aria-live="polite"></div><script type="module">
+import { checkVersions, MAX_LINES } from "/assets/tools/check-versions.js";
+const L = {"title": "Resultado", "empty": "Pega al menos una línea.", "fail": "No se han podido cargar las fechas. Recarga la página.", "sum": "Sin soporte: {e}. Terminan en menos de un año: {s}. Con soporte más tiempo: {o}. Fechas revisadas el {v}.", "cols": ["Estado", "Producto", "Qué significa"], "expired": "Sin soporte", "soon": "Menos de un año", "ok": "Con soporte", "guide": "Ver la guía", "unknown": "No reconocido", "unknownText": "Estas líneas no tienen un producto o una versión que sepamos comprobar. No significa que estén bien.", "skipped": "Se han quedado fuera {n} líneas: el máximo es {m}.", "example": "SRV-APP01, Windows Server 2016, 14393.9200\nSRV-FILE01, Windows Server 2019, 17763.9625\nSRV-WEB01, Windows Server 2025\nSRV-DB01, SQL Server 2017\nSRV-DB02, SQL Server 16.0.4210.1\nSRV-AUTO01, PowerShell 7.4.12\nSRV-SYNC01, Entra Connect Sync 2.5.76.0"}, l = document.documentElement.lang, $ = (id) => document.getElementById(id), box = $("versions"), out = $("result");
+const el = (tag, text, cls) => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
+let data;
+async function run() {
+  if (!box.value.trim()) { out.replaceChildren(el("p", L.empty)); return; }
+  try { data ||= await fetch("/assets/data/support-dates.json").then((r) => { if (!r.ok) throw 0; return r.json(); }); } catch { out.replaceChildren(el("p", L.fail)); return; }
+  const r = checkVersions(box.value, data, { language: l });
+  const parts = [el("h2", L.title), el("p", L.sum.replace("{e}", r.counts.expired).replace("{s}", r.counts.soon).replace("{o}", r.counts.ok).replace("{v}", r.dataVersion))];
+  if (r.results.length) {
+    const wrap = el("div", "", "table-wrap"), table = el("table", "", "data-table wrap-cells"), head = el("tr"), body = el("tbody"), th = el("thead");
+    for (const h of L.cols) { const c = el("th", h); c.scope = "col"; head.append(c); }
+    for (const x of r.results) {
+      const tr = el("tr"), state = el("td"), what = el("td"), why = el("td"), a = el("a", L.guide);
+      state.append(el("span", L[x.status], "support-state " + { expired: "out", soon: "soon", ok: "ok" }[x.status]));
+      what.append(el("strong", x.product), el("br"), el("span", x.line));
+      a.href = new URL(x.guide).pathname; why.append(el("span", x.notes.join(". ") + ". "), a); tr.append(state, what, why); body.append(tr);
+    }
+    th.append(head); table.append(th, body); wrap.append(table); parts.push(wrap);
+  }
+  if (r.notRecognised.length) { parts.push(el("h3", L.unknown), el("p", L.unknownText)); const ul = el("ul"); r.notRecognised.slice(0, 50).forEach((x) => ul.append(el("li", x))); parts.push(ul); }
+  if (r.skippedLines) parts.push(el("p", L.skipped.replace("{n}", r.skippedLines).replace("{m}", MAX_LINES)));
+  out.replaceChildren(...parts); out.focus(); window.caCount?.("uso");
+}
+$("check").addEventListener("submit", (e) => { e.preventDefault(); run(); });
+$("sample").addEventListener("click", () => { box.value = L.example; run(); });
+$("file").addEventListener("change", async (e) => { const f = e.target.files[0]; if (f && f.size < 2e6) { box.value = await f.text(); run(); } });
+</script><h2>Qué reconoce</h2><ul><li><strong>Windows Server</strong> 2008 R2 a 2025, por nombre o por número de compilación. Con el número completo dice también si le falta el parche para <a href="/es/analisis/certificados-windows-update-2027/">no perder Windows Update en 2027</a>.</li><li><strong>SQL Server</strong> 2012 a 2025.</li><li><strong>PowerShell</strong> 7.4 a 7.7 y <strong>.NET</strong> 8, 9 y 10.</li><li><strong>Entra Connect Sync</strong>, frente a <a href="/es/analisis/entra-connect-sync-abril-2027/">la versión mínima de abril de 2027</a>.</li></ul><h2>Sacar la lista de tus servidores</h2><p>Con permisos de administrador y PowerShell remoto. Solo lee, y deja el resultado en el portapapeles:</p><div class="article-body"><pre><code>$versiones = Invoke-Command -ComputerName (Get-Content .\servers.txt) {
+  $v = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
+  "Windows Server $($v.CurrentBuild).$($v.UBR)"
+}
+$versiones | Set-Clipboard</code></pre></div><h2>Qué no hace</h2><ul><li>Compara versiones con fechas. No mira el servidor.</li><li>No sabe si tienes contratados los parches de pago ni si un equipo se actualiza por WSUS.</li><li>Si no reconoce una línea, lo dice. No la da por buena.</li></ul><h2>Siguiente paso</h2><div class="start-grid"><a class="start-card" href="/es/conector-ia/"><strong>Úsalo desde tu IA</strong><span>Tu asistente consulta estas mismas fechas.</span></a><a class="start-card" href="/es/revision-2027/"><strong>Revisión 2027 · 49 €</strong><span>Lee los servidores, busca clientes NTLM, SQL y certificados, y comprueba tu plan.</span></a><a class="start-card" href="/es/versiones/"><strong>Tabla de fechas</strong><span>Todas las versiones con su ficha oficial.</span></a><a class="start-card" href="/es/analisis/fechas-limite-microsoft-2027/"><strong>Calendario 2027</strong><span>Con archivo para tu agenda.</span></a></div>
+</div>
+</main>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a><p>Publicación técnica independiente.</p></div><div class="footer-links"><a href="/es/articulos/">Artículos</a><a data-catalog-footer href="/es/laboratorios/">Laboratorios</a><a data-path-footer href="/es/rutas/">Rutas</a><a href="/es/recursos/">Recursos</a><a href="/es/tienda/">Tienda</a><a href="/es/sobre/">Sobre</a><a href="/es/contacto/">Contacto editorial</a><a href="/es/aviso-legal/">Aviso legal</a><a href="/es/privacidad/">Privacidad</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Configurar cookies y privacidad</a><a href="/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© <span data-year>2026</span> Consola Abierta.</div></footer>
+<script src="/assets/site.js" defer></script>
+</body></html>

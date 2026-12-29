@@ -7,8 +7,16 @@
     <description>Systems engineering, infrastructure and technical operations explained from the inside.</description>
     <language>en</language>
     <generator>Consola Abierta</generator>
-    <lastBuildDate>Tue, 29 Dec 2026 10:29:43 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 11:32:52 +0000</lastBuildDate>
     <atom:link href="https://consolaabierta.com/en/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Microsoft deadlines in 2027 for people who run servers</title>
+      <link>https://consolaabierta.com/en/analysis/microsoft-deadlines-2027/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/en/analysis/microsoft-deadlines-2027/</guid>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
+      <description>A calendar of what stops working, who is affected and what to check first, with a calendar file.</description>
+      <category>2027 deadlines</category>
+    </item>
     <item>
       <title>What Windows Server 2028 removes and how to tell whether you use it today</title>
       <link>https://consolaabierta.com/en/analysis/windows-server-2028-removed-features/</link>
@@ -32,14 +40,6 @@
       <pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
       <description>What changes in May 2027, a tested script that lists clients without signing and how to turn enforcement on calmly.</description>
       <category>NTLM signing</category>
-    </item>
-    <item>
-      <title>Microsoft deadlines in 2027 for people who run servers</title>
-      <link>https://consolaabierta.com/en/analysis/microsoft-deadlines-2027/</link>
-      <guid isPermaLink="true">https://consolaabierta.com/en/analysis/microsoft-deadlines-2027/</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
-      <description>A calendar of what stops working, who is affected and what to check first, with a calendar file.</description>
-      <category>2027 deadlines</category>
     </item>
     <item>
       <title>Windows Update certificates expire in May and June 2027: which servers will stop getting patches</title>
