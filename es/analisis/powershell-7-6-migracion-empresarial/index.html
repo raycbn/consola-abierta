@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
-<title>PowerShell 7.6 LTS: migración empresarial | Consola Abierta</title>
-<meta name="description" content="Guía para migrar PowerShell 7.4 y 7.5 a 7.6 LTS: inventario, compatibilidad de módulos, despliegue por anillos, validación y rollback.">
+<title>PowerShell 7.6 LTS: MSI, WSUS y migración | Consola Abierta</title>
+<meta name="description" content="Por qué elegir PowerShell 7.6 LTS y no 7.7 en Windows Server: instalador MSI, actualización por WSUS, inventario, despliegue por anillos y reversión.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://consolaabierta.com/es/analisis/powershell-7-6-migracion-empresarial/">
 <link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/analisis/powershell-7-6-migracion-empresarial/">
@@ -22,9 +22,9 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "PowerShell 7.4 y 7.5 llegan al fin de soporte: cómo planificar la migración empresarial a 7.6 LTS",
-  "description": "Guía para migrar PowerShell 7.4 y 7.5 a 7.6 LTS: inventario, compatibilidad de módulos, despliegue por anillos, validación y rollback.",
+  "description": "Por qué elegir PowerShell 7.6 LTS y no 7.7 en Windows Server: instalador MSI, actualización por WSUS, inventario, despliegue por anillos y reversión.",
   "datePublished": "2026-11-11",
-  "dateModified": "2026-12-28",
+  "dateModified": "2026-12-29",
   "inLanguage": "es",
   "author": {
     "@type": "Person",
@@ -97,7 +97,7 @@
     <div class="kicker">Systems Engineering · Lifecycle Management</div>
     <h1>PowerShell 7.4 y 7.5 llegan al fin de soporte: cómo planificar la migración empresarial a 7.6 LTS</h1>
     <p class="article-deck">El 10 de noviembre de 2026 se cerró el soporte de PowerShell 7.4 y 7.5. La respuesta profesional no es ejecutar un instalador a escala: es identificar dónde se ejecuta PowerShell, qué depende de él y cómo validar el cambio antes de extenderlo.</p>
-    <div class="article-meta"><span>Por Ray Vega</span><span>11 noviembre 2026</span><span>Actualizado 28 diciembre 2026</span><span>12–15 min de lectura</span><span>Mid-senior · Senior</span></div>
+    <div class="article-meta"><span>Por Ray Vega</span><span>11 noviembre 2026</span><span>Actualizado 29 diciembre 2026</span><span>12–15 min de lectura</span><span>Mid-senior · Senior</span></div>
     <div class="status-line">Documentación oficial contrastada · comandos de inventario revisables · no declarado como lab verified</div>
   </header>
 
@@ -105,6 +105,7 @@
     <nav class="toc" aria-label="Contenido del artículo">
       <div class="toc-title">En este análisis</div>
       <ol>
+        <li><a href="#version">Qué versión instalar</a></li>
         <li><a href="#decision">La decisión de lifecycle</a></li>
         <li><a href="#scope">Alcance real</a></li>
         <li><a href="#inventory">Inventario</a></li>
@@ -118,6 +119,22 @@
 
     <article class="article-body">
       <div class="callout"><strong>Conclusión ejecutiva</strong><p>PowerShell 7.6 LTS es el destino lógico para las cargas que requieren un canal de mantenimiento prolongado. Antes de migrar, separa las dependencias de PowerShell 7 de las que siguen requiriendo Windows PowerShell 5.1. No conviertas el fin de soporte en un cambio masivo sin inventario, pruebas y criterio de reversión.</p></div>
+
+      <h2 id="version">Qué versión instalar hoy</h2>
+      <p>En Windows Server, instala <strong>PowerShell 7.6 LTS</strong>, no 7.7. Es la rama con soporte hasta el 14 de noviembre de 2028 y la única con soporte vigente que se publica como MSI. Datos comprobados el 29 de diciembre de 2026:</p>
+      <table class="data-table">
+        <thead><tr><th>Dato</th><th>PowerShell 7.6 LTS</th><th>PowerShell 7.7 STS</th></tr></thead>
+        <tbody>
+          <tr><td>Última actualización</td><td><a href="https://github.com/PowerShell/PowerShell/releases/tag/v7.6.11" target="_blank" rel="noopener">7.6.11</a> (8 dic 2026)</td><td><a href="https://github.com/PowerShell/PowerShell/releases/tag/v7.7.1" target="_blank" rel="noopener">7.7.1</a> (8 dic 2026)</td></tr>
+          <tr><td>Instalador MSI</td><td>Sí: x64, x86 y Arm64</td><td>No se publica</td></tr>
+          <tr><td>Otros paquetes para Windows</td><td>ZIP y MSIX</td><td>ZIP y MSIX</td></tr>
+          <tr><td>Uso razonable</td><td>Servidores, tareas programadas y cuentas de servicio</td><td>Equipos de usuario y pruebas</td></tr>
+        </tbody>
+      </table>
+      <p>Microsoft <a href="https://devblogs.microsoft.com/powershell/powershell-msi-deprecation/" target="_blank" rel="noopener">anunció en abril de 2026</a> que deja de publicar el MSI a partir de PowerShell 7.7 y que lo mantiene en las versiones existentes, incluida la 7.6. El mismo aviso reconoce que MSIX todavía no cubre la comunicación remota ni la ejecución por servicios del sistema, como el Programador de tareas. En un servidor, esas dos funciones suelen ser el motivo de tener PowerShell 7 instalado.</p>
+      <p>Para x64, el archivo es <code>PowerShell-7.6.11-win-x64.msi</code> y su SHA-256 publicado es:</p>
+      <pre><code>630C66F5D33CC658B30A3D1DF597DA9A02324A8704F4A912D20A99A09AB9DB87</code></pre>
+      <p>Compáralo siempre con el que figura en la <a href="https://github.com/PowerShell/PowerShell/releases/tag/v7.6.11" target="_blank" rel="noopener">página oficial de la versión</a>: si ya hay una actualización posterior, usa esa y su propio hash.</p>
 
       <h2 id="decision">1. La decisión de lifecycle: qué ha cambiado</h2>
       <p>Microsoft fija el <strong>10 de noviembre de 2026</strong> como fecha de fin de soporte de PowerShell 7.4 LTS y PowerShell 7.5. La rama 7.4 está basada en .NET 8 LTS; la rama 7.5, en .NET 9. PowerShell 7.6 es la línea LTS actual, basada en .NET 10, con soporte previsto hasta el <strong>14 de noviembre de 2028</strong>.</p>
@@ -242,6 +259,30 @@ Get-FileHash .\PowerShell-7.6.11-win-x64.msi -Algorithm SHA256
 & "$env:ProgramFiles\PowerShell\7\pwsh.exe" -NoLogo -NoProfile -Command '$PSVersionTable | Format-List'</code></pre>
       <p>En MSI, propiedades como <code>USE_MU</code>, <code>ENABLE_MU</code>, <code>ENABLE_PSREMOTING</code>, <code>REGISTER_MANIFEST</code> y <code>ADD_PATH</code> afectan al resultado de instalación y a la operación posterior. No habilites remoting ni modifiques PATH en toda la flota sin una decisión de seguridad y operación.</p>
 
+      <h3>5.2 Instalación silenciosa del MSI</h3>
+      <p>Este ejemplo parte de las propiedades documentadas por Microsoft. No se ha ejecutado para esta guía: pruébalo antes en una máquina representativa.</p>
+      <pre><code>$msi = @(
+  '/package', 'PowerShell-7.6.11-win-x64.msi',
+  '/quiet', '/norestart', '/log', 'C:\Temp\pwsh-7.6.11.log',
+  'USE_MU=1',            # acepta actualizaciones por Microsoft Update, WSUS o ConfigMgr
+  'ENABLE_MU=0',         # no activa Microsoft Update; tampoco lo desactiva
+  'ENABLE_PSREMOTING=0', # no cambia la configuración remota
+  'ADD_PATH=1'
+)
+$p = Start-Process msiexec.exe -ArgumentList $msi -Wait -PassThru
+$p.ExitCode   # 0 = correcto; 3010 = correcto, falta reiniciar</code></pre>
+      <p>La carpeta de <code>/log</code> debe existir. <code>USE_MU</code> y <code>ENABLE_MU</code> valen <code>1</code> si no los indicas, así que decide su valor de forma explícita. Server Core admite el ZIP, según la <a href="https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-windows?view=powershell-7.6" target="_blank" rel="noopener">guía de instalación</a>.</p>
+      <h3 id="wsus">5.3 Actualizar PowerShell 7 con WSUS</h3>
+      <p>PowerShell 7 puede actualizarse por Microsoft Update, WSUS o Configuration Manager cuando se instala con el MSI y <code>USE_MU=1</code>. La <a href="https://learn.microsoft.com/en-us/powershell/scripting/install/microsoft-update-faq" target="_blank" rel="noopener">documentación de Microsoft</a> fija límites que conviene conocer antes de contar con ello:</p>
+      <ul>
+        <li><strong>Windows Server 2016 queda fuera.</strong> Hace falta Windows 1809 o posterior en x64, es decir, Windows Server 2019 en adelante. En 2016 tendrás que distribuir el MSI por otra vía; aprovecha para revisar su <a href="/es/analisis/fin-soporte-windows-server-2016/">fin de soporte</a>.</li>
+        <li><strong>No esperes que WSUS haga la migración.</strong> Las actualizaciones siguen dentro de la rama instalada, y una LTS nunca pasa a una versión estable que no lo sea. La página no documenta un salto automático de 7.4 a 7.6: planifícalo como un despliegue propio.</li>
+        <li><strong>Puede haber retraso.</strong> Una versión puede tardar hasta dos semanas en aparecer, y Microsoft no garantiza su disponibilidad.</li>
+        <li><strong>Son actualizaciones opcionales</strong>, aunque corrijan un fallo de seguridad. Revisa tus reglas de aprobación automática para no darlas por incluidas.</li>
+      </ul>
+      <p>Si tu WSUS todavía decide qué se instala, empieza por saber qué productos y aprobaciones tiene con el <a href="/es/recursos/inventario-wsus-powershell/">inventario de WSUS en solo lectura</a>. Si estás pensando en retirarlo, compara antes las <a href="/es/analisis/sustituir-wsus/">alternativas para sustituir WSUS</a>.</p>
+      <div class="callout"><strong>Si actualizas servidores este trimestre</strong><p>Cambiar PowerShell, el sistema operativo o WSUS afecta a tareas que quizá formen parte de tu plan de recuperación. Repasa la <a href="/es/recursos/lista-comprobacion-dr/">lista gratuita de comprobación de DR</a> antes de cerrar el cambio.</p></div>
+
       <h2 id="validation">6. Validación y rollback: criterios de aceptación</h2>
       <p>La validación debe observar el servicio que ejecuta el script, no solo que <code>pwsh.exe</code> arranque. Por cada automatización crítica registra código de salida, duración, errores, resultado funcional y dependencias externas.</p>
       <ol>
@@ -276,8 +317,10 @@ Get-FileHash .\PowerShell-7.6.11-win-x64.msi -Algorithm SHA256
         <li><a href="https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-windows?view=powershell-7.6" target="_blank" rel="noopener">Microsoft Learn — Installing PowerShell on Windows</a>. MSI, MSIX, WinGet, ZIP, actualización y coexistencia con Windows PowerShell 5.1.</li>
         <li><a href="https://learn.microsoft.com/en-us/powershell/scripting/whats-new/what-s-new-in-powershell-76?view=powershell-7.6" target="_blank" rel="noopener">Microsoft Learn — What's New in PowerShell 7.6</a>. Cambios documentados, incluido ThreadJob.</li>
         <li><a href="https://github.com/PowerShell/PowerShell/releases" target="_blank" rel="noopener">PowerShell/PowerShell — Releases</a>. Historial de releases y artefactos.</li>
+      <li><a href="https://devblogs.microsoft.com/powershell/powershell-msi-deprecation/" target="_blank" rel="noopener">PowerShell Team — PowerShell MSI package deprecation</a>. Retirada del MSI desde 7.7 y límites actuales de MSIX.</li>
+        <li><a href="https://learn.microsoft.com/en-us/powershell/scripting/install/microsoft-update-faq" target="_blank" rel="noopener">Microsoft Learn — Microsoft Update for PowerShell</a>. Requisitos, canales y reglas de actualización por WSUS.</li>
       </ol>
-      <p class="page-end">Última revisión documental: 11 noviembre 2026. Guía de planificación contrastada con documentación pública; no se afirma validación práctica en una flota real. Prueba los comandos en un entorno representativo antes de usarlos en producción. <strong>Actualización del 28 de diciembre de 2026: versión LTS vigente, PowerShell 7.7, anuncio de PowerShell 7 en Windows y corrección del inventario remoto, que perdía columnas al exportar a CSV.</strong></p>
+      <p class="page-end">Última revisión documental: 11 noviembre 2026. Guía de planificación contrastada con documentación pública; no se afirma validación práctica en una flota real. Prueba los comandos en un entorno representativo antes de usarlos en producción. <strong>Actualización del 28 de diciembre de 2026: versión LTS vigente, PowerShell 7.7, anuncio de PowerShell 7 en Windows y corrección del inventario remoto, que perdía columnas al exportar a CSV. Actualización del 29 de diciembre de 2026: retirada del MSI en PowerShell 7.7, instalación silenciosa y límites de la actualización por WSUS.</strong></p>
     <section class="article-continuity" aria-label="Continúa tu recorrido" data-learning-route="systems" data-learning-step="2">
 <div class="article-continuity-head"><span class="article-continuity-kicker">SIGUIENTE PASO DE APRENDIZAJE</span><h2>Continúa tu recorrido</h2></div>
 <div class="article-continuity-grid">
