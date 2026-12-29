@@ -4,10 +4,11 @@ Read-only. Sends nothing. Solo lee y no envia nada.
 
 This computer:   powershell -File .\inventory.ps1
 Several servers: .\inventory.ps1 -ComputerName (Get-Content .\servers.txt)
+Whole domain:    .\inventory.ps1 -FromActiveDirectory   (enabled servers active in the last 60 days / servidores activos)
 Prints totals without server names. -WithNames adds them: keep that list to yourself.
 #>
 [CmdletBinding()]
-param([string[]]$ComputerName, [switch]$WithNames)
+param([string[]]$ComputerName, [switch]$WithNames, [switch]$FromActiveDirectory, [string]$SearchBase, [int]$ActiveDays = 60)
 
 $read = {
   $os = Get-CimInstance Win32_OperatingSystem
@@ -36,6 +37,17 @@ $read = {
   } | Select-Object -Unique
 }
 
+if ($FromActiveDirectory) {
+  # Plain LDAP, so the ActiveDirectory module is not needed. It skips disabled accounts and clusters' virtual names.
+  $root = if ($SearchBase) { [adsi]$SearchBase } else { [adsi]'' }
+  $since = (Get-Date).AddDays(-$ActiveDays).ToFileTimeUtc()
+  $search = New-Object System.DirectoryServices.DirectorySearcher($root, "(&(objectCategory=computer)(operatingSystem=*Server*)(!(userAccountControl:1.2.840.113556.1.4.803:=2))(!(servicePrincipalName=MSClusterVirtualServer/*))(lastLogonTimestamp>=$since))")
+  $search.PageSize = 500
+  $null = $search.PropertiesToLoad.AddRange([string[]]('dNSHostName', 'name'))
+  $ComputerName = @($search.FindAll() | ForEach-Object { if ($_.Properties['dnshostname'].Count) { [string]$_.Properties['dnshostname'][0] } else { [string]$_.Properties['name'][0] } } | Sort-Object -Unique)
+  if (-not $ComputerName) { throw 'No servers found in Active Directory / No hay servidores en Active Directory' }
+  Write-Warning "$($ComputerName.Count) servers in Active Directory / servidores en Active Directory"
+}
 if ($ComputerName) {
   $found = Invoke-Command -ComputerName $ComputerName -ScriptBlock $read -ErrorAction SilentlyContinue -ErrorVariable failed |
     ForEach-Object { [pscustomobject]@{ Name = $_.PSComputerName; Line = [string]$_ } }

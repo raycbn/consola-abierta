@@ -25,7 +25,7 @@ jobs:
           python build-exposure.py --check
           python build-patches.py --check
           node validate-structured-data.cjs
-          node --test connector/check-versions.test.mjs
+          node --test connector/check-versions.test.mjs connector/inventory-tools.test.mjs
           node validate-internal-links.cjs
           node validate-page-quality.cjs
       - name: Publish when something changed

@@ -42,7 +42,7 @@ jobs:
       - name: Validate page quality
         run: node validate-page-quality.cjs
       - name: Test the version checker
-        run: node --test connector/check-versions.test.mjs
+        run: node --test connector/check-versions.test.mjs connector/inventory-tools.test.mjs
       - name: Check LLM lab ZIPs
         run: python build-llm-labs.py --check
       - name: Check exposure data

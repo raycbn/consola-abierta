@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Calculadora de ESU para Windows Server 2016 | Consola Abierta</title>
+<meta name="description" content="Calcula el coste de los parches de pago (ESU) de Windows Server 2016 con Azure Arc: por mes y hasta 2028, 2029 y 2030, con los mínimos de núcleos."><meta name="robots" content="index,follow"><link rel="canonical" href="https://consolaabierta.com/es/recursos/calculadora-esu-windows-server-2016/">
+<link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/recursos/calculadora-esu-windows-server-2016/"><link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/resources/windows-server-2016-esu-calculator/"><link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/recursos/calculadora-esu-windows-server-2016/">
+<link rel="icon" type="image/svg+xml" href="/assets/brand.svg"><script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Consola Abierta"><meta property="og:title" content="Calculadora de ESU para Windows Server 2016"><meta property="og:description" content="Calcula el coste de los parches de pago (ESU) de Windows Server 2016 con Azure Arc: por mes y hasta 2028, 2029 y 2030, con los mínimos de núcleos."><meta property="og:url" content="https://consolaabierta.com/es/recursos/calculadora-esu-windows-server-2016/"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://consolaabierta.com/assets/og/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://consolaabierta.com/es/recursos/calculadora-esu-windows-server-2016/#webpage",
+  "url": "https://consolaabierta.com/es/recursos/calculadora-esu-windows-server-2016/",
+  "name": "Cuánto cuesta la ESU de Windows Server 2016",
+  "description": "Calcula el coste de los parches de pago (ESU) de Windows Server 2016 con Azure Arc: por mes y hasta 2028, 2029 y 2030, con los mínimos de núcleos.",
+  "inLanguage": "es",
+  "dateModified": "2026-12-29",
+  "isPartOf": {
+    "@id": "https://consolaabierta.com/#website"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://consolaabierta.com/#organization",
+    "name": "Consola Abierta",
+    "url": "https://consolaabierta.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://consolaabierta.com/es/recursos/calculadora-esu-windows-server-2016/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://consolaabierta.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Recursos",
+      "item": "https://consolaabierta.com/es/recursos/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Calculadora de ESU"
+    }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5250134414402941" crossorigin="anonymous"></script>
+</head><body>
+<a class="skip-link" href="#content">Saltar al contenido</a>
+<header class="masthead"><div class="site-shell"><div class="masthead-top"><a class="brand" href="/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a><div class="header-meta"><span>Publicación independiente</span><a href="/en/resources/windows-server-2016-esu-calculator/" lang="en">EN</a></div></div>
+<nav class="primary-nav" aria-label="Navegación principal"><div class="nav-links"><a href="/">Inicio</a><a href="/es/articulos/">Artículos</a><a href="/es/laboratorios/">Laboratorios</a><a href="/es/rutas/">Rutas</a><a href="/es/recursos/">Recursos</a><a href="/es/tienda/">Tienda</a><a href="/es/sobre/">Sobre</a><a href="/es/contacto/">Contacto</a></div></nav></div></header>
+<main id="content" class="site-shell"><header class="article-header"><nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="/">Inicio</a> / <a href="/es/recursos/">Recursos</a> / <span aria-current="page">Calculadora de ESU</span></nav><div class="kicker">Calculadora gratuita</div><h1>Cuánto cuesta la ESU de Windows Server 2016</h1><p class="article-deck">Por mes y por cada año que aguantes, con los mínimos de núcleos incluidos.</p></header>
+<div class="page-body">
+<form class="esu-calc" id="esu-calc"><label>Cómo licencias<select name="m"><option value="v">Máquinas virtuales, Standard</option><option value="s">Servidores físicos, Standard</option><option value="d">Servidores físicos, Datacenter</option></select></label><label>Número de máquinas<input name="n" type="number" min="1" max="100000" value="10" inputmode="numeric"></label><label>Núcleos por máquina<input name="c" type="number" min="1" max="1024" value="4" inputmode="numeric"></label><output name="o" aria-live="polite">Activa JavaScript para calcular el coste.</output></form>
+<div class="table-wrap"><table class="data-table" tabindex="0"><thead><tr><th scope="col">Si los mantienes</th><th scope="col">Coste acumulado</th></tr></thead><tbody id="esu-years"></tbody></table></div>
+<p class="page-end">Estimación en dólares con la <a href="https://prices.azure.com/api/retail/prices?$filter=contains(productName,%27Extended%20Security%20Updates%27)" target="_blank" rel="noopener">tarifa pública de Azure Arc</a> consultada el 28 de diciembre de 2026: 0,007132 USD por núcleo y hora en Standard y 0,041067 en Datacenter. Sin impuestos, descuentos ni Software Assurance. No sirve para licencias por volumen.</p>
+<h2>Tres reglas que cambian la cuenta</h2><ul><li><strong>Hay un mínimo.</strong> 8 núcleos por máquina virtual y 16 por servidor físico. Una máquina virtual de 2 núcleos paga 8.</li><li><strong>Llegar tarde no ahorra.</strong> Con Azure Arc se paga desde el 12 de enero de 2027, contrates cuando contrates.</li><li><strong>En Azure también se paga.</strong> Con Windows Server 2012 era gratis allí. Con 2016, no.</li></ul>
+<h2>Antes de pagar</h2><p>La ESU compra tiempo, no arregla el servidor. Mira en <a href="/es/analisis/fin-soporte-windows-server-2016/">la guía de fin de soporte</a> cuándo compensa retirar, sustituir o actualizar.</p>
+<h2>Fuentes</h2><ul><li><a href="https://learn.microsoft.com/en-us/lifecycle/faq/extended-security-updates" target="_blank" rel="noopener">Microsoft: preguntas frecuentes sobre la ESU</a></li><li><a href="https://learn.microsoft.com/en-us/azure/azure-arc/servers/billing-extended-security-updates" target="_blank" rel="noopener">Microsoft: facturación con Azure Arc</a></li></ul>
+<h2>Siguiente paso</h2><div class="start-grid"><a class="start-card" href="/es/analisis/fin-soporte-windows-server-2016/"><strong>Fin de soporte de Windows Server 2016</strong><span>Cómo decidir servidor a servidor.</span></a><a class="start-card" href="/es/versiones/windows-server-2016/"><strong>Windows Server 2016</strong><span>Compilaciones y parches.</span></a><a class="start-card" href="/es/comprobador-versiones/"><strong>Comprueba tu lista</strong><span>Qué servidores están afectados. Gratis.</span></a></div>
+<script>(()=>{const L={"bad": "Revisa los valores: al menos una máquina y un núcleo.", "sum": "{m} al mes. Se facturan {b} núcleos por máquina{x}.", "min": ", el mínimo", "years": ["Hasta el 11 de enero de 2028 (año 1)", "Hasta el 9 de enero de 2029 (año 2)", "Hasta el 8 de enero de 2030 (año 3)"]},f=document.getElementById("esu-calc"),e=f.elements,P={v:[.007132,8],s:[.007132,16],d:[.041067,16]},E=[364,728,1092],$=x=>new Intl.NumberFormat("es-ES",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(x),y=document.getElementById("esu-years");const r=()=>{const [p,min]=P[e.m.value],n=+e.n.value,c=+e.c.value;if(!(n>=1&&c>=1)){e.o.textContent=L.bad;y.replaceChildren();return;}const b=Math.max(c,min);e.o.textContent=L.sum.replace("{m}",$(n*b*p*730)).replace("{b}",b).replace("{x}",b>c?L.min:"");y.replaceChildren(...E.map((d,i)=>{const tr=document.createElement("tr");for(const t of [L.years[i],$(n*b*p*24*d)]){const td=document.createElement("td");td.textContent=t;tr.append(td);}return tr;}));};f.addEventListener("input",r);f.addEventListener("submit",x=>x.preventDefault());r();})();</script>
+</div>
+</main>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a><p>Publicación técnica independiente.</p></div><div class="footer-links"><a href="/es/articulos/">Artículos</a><a data-catalog-footer href="/es/laboratorios/">Laboratorios</a><a data-path-footer href="/es/rutas/">Rutas</a><a href="/es/recursos/">Recursos</a><a href="/es/tienda/">Tienda</a><a href="/es/sobre/">Sobre</a><a href="/es/contacto/">Contacto editorial</a><a href="/es/aviso-legal/">Aviso legal</a><a href="/es/privacidad/">Privacidad</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Configurar cookies y privacidad</a><a href="/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© <span data-year>2026</span> Consola Abierta.</div></footer>
+<script src="/assets/site.js" defer></script>
+</body></html>
