@@ -1,0 +1,135 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Consola Abierta//Patch Tuesday//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:patch-tuesday-20261208-en@consolaabierta.com
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:Microsoft Patch Tuesday
+DESCRIPTION:What to install on each version: https://consolaabie
+ rta.com/en/windows-server-patches/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:patch-tuesday-20270112-en@consolaabierta.com
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:Microsoft Patch Tuesday
+DESCRIPTION:What to install on each version: https://consolaabie
+ rta.com/en/windows-server-patches/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:patch-tuesday-20270209-en@consolaabierta.com
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270209
+DTEND;VALUE=DATE:20270210
+SUMMARY:Microsoft Patch Tuesday
+DESCRIPTION:What to install on each version: https://consolaabie
+ rta.com/en/windows-server-patches/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:patch-tuesday-20270309-en@consolaabierta.com
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270309
+DTEND;VALUE=DATE:20270310
+SUMMARY:Microsoft Patch Tuesday
+DESCRIPTION:What to install on each version: https://consolaabie
+ rta.com/en/windows-server-patches/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:patch-tuesday-20270413-en@consolaabierta.com
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270413
+DTEND;VALUE=DATE:20270414
+SUMMARY:Microsoft Patch Tuesday
+DESCRIPTION:What to install on each version: https://consolaabie
+ rta.com/en/windows-server-patches/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:patch-tuesday-20270511-en@consolaabierta.com
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270511
+DTEND;VALUE=DATE:20270512
+SUMMARY:Microsoft Patch Tuesday
+DESCRIPTION:What to install on each version: https://consolaabie
+ rta.com/en/windows-server-patches/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:patch-tuesday-20270608-en@consolaabierta.com
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270608
+DTEND;VALUE=DATE:20270609
+SUMMARY:Microsoft Patch Tuesday
+DESCRIPTION:What to install on each version: https://consolaabie
+ rta.com/en/windows-server-patches/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:patch-tuesday-20270713-en@consolaabierta.com
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270713
+DTEND;VALUE=DATE:20270714
+SUMMARY:Microsoft Patch Tuesday
+DESCRIPTION:What to install on each version: https://consolaabie
+ rta.com/en/windows-server-patches/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:patch-tuesday-20270810-en@consolaabierta.com
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270810
+DTEND;VALUE=DATE:20270811
+SUMMARY:Microsoft Patch Tuesday
+DESCRIPTION:What to install on each version: https://consolaabie
+ rta.com/en/windows-server-patches/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:patch-tuesday-20270914-en@consolaabierta.com
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270914
+DTEND;VALUE=DATE:20270915
+SUMMARY:Microsoft Patch Tuesday
+DESCRIPTION:What to install on each version: https://consolaabie
+ rta.com/en/windows-server-patches/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:patch-tuesday-20271012-en@consolaabierta.com
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20271012
+DTEND;VALUE=DATE:20271013
+SUMMARY:Microsoft Patch Tuesday
+DESCRIPTION:What to install on each version: https://consolaabie
+ rta.com/en/windows-server-patches/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:patch-tuesday-20271109-en@consolaabierta.com
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20271109
+DTEND;VALUE=DATE:20271110
+SUMMARY:Microsoft Patch Tuesday
+DESCRIPTION:What to install on each version: https://consolaabie
+ rta.com/en/windows-server-patches/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:patch-tuesday-20271214-en@consolaabierta.com
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20271214
+DTEND;VALUE=DATE:20271215
+SUMMARY:Microsoft Patch Tuesday
+DESCRIPTION:What to install on each version: https://consolaabie
+ rta.com/en/windows-server-patches/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
