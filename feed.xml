@@ -7,8 +7,16 @@
     <description>Ingeniería y tecnología explicadas desde dentro.</description>
     <language>es</language>
     <generator>Consola Abierta</generator>
-    <lastBuildDate>Tue, 29 Dec 2026 10:08:56 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 10:23:22 +0000</lastBuildDate>
     <atom:link href="https://consolaabierta.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Fechas límite de Microsoft en 2027 para quien administra servidores</title>
+      <link>https://consolaabierta.com/es/analisis/fechas-limite-microsoft-2027/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/es/analisis/fechas-limite-microsoft-2027/</guid>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Calendario con lo que deja de funcionar, a quién afecta y qué comprobar primero, con archivo para el calendario.</description>
+      <category>Fechas límite 2027</category>
+    </item>
     <item>
       <title>Los certificados de Windows Update caducan en mayo y junio de 2027: qué servidores se quedan sin parches</title>
       <link>https://consolaabierta.com/es/analisis/certificados-windows-update-2027/</link>
@@ -18,12 +26,12 @@
       <category>Certificados de Windows Update</category>
     </item>
     <item>
-      <title>Fechas límite de Microsoft en 2027 para quien administra servidores</title>
-      <link>https://consolaabierta.com/es/analisis/fechas-limite-microsoft-2027/</link>
-      <guid isPermaLink="true">https://consolaabierta.com/es/analisis/fechas-limite-microsoft-2027/</guid>
+      <title>Certificados de Secure Boot en Windows Server: cómo saber si tus servidores ya tienen los de 2023</title>
+      <link>https://consolaabierta.com/es/analisis/certificados-secure-boot-windows-server/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/es/analisis/certificados-secure-boot-windows-server/</guid>
       <pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
-      <description>Calendario con lo que deja de funcionar, a quién afecta y qué comprobar primero, con archivo para el calendario.</description>
-      <category>Fechas límite 2027</category>
+      <description>Un script de solo lectura que mira los certificados del firmware, qué significa cada resultado y qué hacer si la actualización se atasca.</description>
+      <category>Certificados de Secure Boot</category>
     </item>
     <item>
       <title>Windows Server exigirá firma NTLM en mayo de 2027: cómo saber qué dejará de entrar</title>

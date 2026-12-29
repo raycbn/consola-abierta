@@ -31,14 +31,15 @@ next: Start here | Windows Server 2016 out of support | /en/analysis/windows-ser
 If any of these is still pending, it comes before the whole calendar:
 - **PowerShell 7.4 and 7.5** went out of support on 10 November. The target is [7.6 LTS](/en/analysis/powershell-7-6-enterprise-migration/).
 - **SQL Server 2016** ended its extended support on 14 July.
-- **Secure Boot certificates.** The 2011 ones began to expire in June 2026. On Windows Server [they are not renewed automatically](https://techcommunity.microsoft.com/t5/windows-server-news-and-best/windows-server-secure-boot-playbook-for-certificates-expiring-in/ba-p/4495789): an administrator has to start it.
+- **Secure Boot certificates.** The 2011 ones began to expire in June 2026. On Windows Server [do not assume they renew themselves](/en/analysis/secure-boot-certificates-windows-server/): Microsoft asks an administrator to start it.
 To check the last one on each server:
 ```
-# Read-only. The right value is "Updated".
+# Read-only. "Updated" is the expected value, but it is not enough.
+Confirm-SecureBootUEFI
 Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\SecureBoot\Servicing' -ErrorAction SilentlyContinue |
   Select-Object UEFICA2023Status, UEFICA2023Error
 ```
-We tried it on 29 December on two public GitHub machines: Windows Server 2022 returned `Updated`, and 2025 returned `InProgress` with an error code. A modern version does not guarantee that it is done.
+The first line has to return `True`. On two public GitHub machines with Secure Boot off, the registry said `Updated` on one and `InProgress` on the other. Use [the script that reads the certificates in the firmware](/en/analysis/secure-boot-certificates-windows-server/).
 
 ## In what order {#order | Order}
 1. **This week:** count your Windows Server 2016 machines and SQL Server 2017 instances.
@@ -58,4 +59,4 @@ This list covers Windows servers and what connects to them. It does not include 
 - [Microsoft — NTLM signing](https://support.microsoft.com/help/5135557): November 2026 and May 2027 phases.
 - [Microsoft — Windows Update certificates](https://techcommunity.microsoft.com/blog/windows-itpro-blog/prepare-for-windows-update-certificate-rotation-in-2027/4562463): 17 May and 19 June 2027.
 - [Microsoft — SQL Server 2017 lifecycle](https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2017): 12 October 2027.
-Review: 29 December 2026. Microsoft can move dates: confirm the source before you plan.
+Review: 29 December 2026. Correction on the same day: the Windows Server 2025 error we quoted only meant that Secure Boot was off. Microsoft can move dates: confirm the source before you plan.

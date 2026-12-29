@@ -33,6 +33,8 @@ Las actualizaciones son acumulativas: cualquiera posterior a la indicada tambié
 | 2022 | `20348.5386` | KB5099540 |
 | 2025 | `26100.6584` | KB5065426 |
 
+No los confundas con [los certificados de Secure Boot](/es/analisis/certificados-secure-boot-windows-server/), que están en el firmware y se actualizan aparte.
+
 ## Si usas WSUS u otra herramienta {#wsus | Si usas WSUS}
 - **WSUS:** Microsoft dice que el cambio no se aplica a los equipos que reciben de ahí sus actualizaciones. Ojo con las excepciones: un servidor que no aplica la directiva y sale directo a Windows Update sí está afectado.
 - **Herramientas de terceros:** pregunta si usan Windows Update por debajo para detectar o descargar. Si lo hacen, cuenta como conexión directa.
