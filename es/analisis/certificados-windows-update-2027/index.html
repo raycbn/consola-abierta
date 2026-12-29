@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Certificados de Windows Update en 2027 | Consola Abierta</title>
+<meta name="description" content="El 17 de mayo y el 19 de junio de 2027 caducan certificados de Windows Update. Qué actualización necesita cada servidor y qué pasa si usas WSUS.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://consolaabierta.com/es/analisis/certificados-windows-update-2027/">
+<link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/analisis/certificados-windows-update-2027/">
+<link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/analysis/windows-update-certificates-2027/">
+<link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/analisis/certificados-windows-update-2027/">
+<link rel="icon" type="image/svg+xml" href="/assets/brand.svg">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Los certificados de Windows Update caducan en mayo y junio de 2027: qué servidores se quedan sin parches">
+<meta property="og:description" content="El 17 de mayo y el 19 de junio de 2027 caducan certificados de Windows Update. Qué actualización necesita cada servidor y qué pasa si usas WSUS.">
+<meta property="og:url" content="https://consolaabierta.com/es/analisis/certificados-windows-update-2027/">
+<meta property="og:site_name" content="Consola Abierta"><link rel="alternate" type="application/rss+xml" title="Consola Abierta — RSS" href="/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Los certificados de Windows Update caducan en mayo y junio de 2027: qué servidores se quedan sin parches",
+  "description": "El 17 de mayo y el 19 de junio de 2027 caducan certificados de Windows Update. Qué actualización necesita cada servidor y qué pasa si usas WSUS.",
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "inLanguage": "es",
+  "author": {
+    "@type": "Person",
+    "@id": "https://consolaabierta.com/#ray-vega",
+    "name": "Ray Vega",
+    "url": "https://consolaabierta.com/es/sobre/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://consolaabierta.com/#organization",
+    "name": "Consola Abierta",
+    "url": "https://consolaabierta.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://consolaabierta.com/es/analisis/certificados-windows-update-2027/"
+  },
+  "@id": "https://consolaabierta.com/es/analisis/certificados-windows-update-2027/#article",
+  "image": ["https://consolaabierta.com/assets/og/articles/es-certificados-windows-update-2027.png"],
+  "articleSection": "Systems Engineering"
+}
+</script>
+<meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://consolaabierta.com/assets/og/articles/es-certificados-windows-update-2027.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5250134414402941"
+     crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/assets/article-continuity.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://consolaabierta.com/es/analisis/certificados-windows-update-2027/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://consolaabierta.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Systems Engineering",
+      "item": "https://consolaabierta.com/#especialidades"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Certificados de Windows Update"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="masthead"><div class="site-shell">
+  <div class="masthead-top">
+    <a class="brand" href="/" aria-label="Consola Abierta, inicio"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a>
+    <div class="header-meta"><span>Publicación independiente</span><a href="/en/analysis/windows-update-certificates-2027/" lang="en">EN</a></div>
+  </div>
+  <nav class="primary-nav" aria-label="Navegación principal">
+    <div class="nav-links"><a href="/">Inicio</a><a href="/es/articulos/">Artículos</a><a data-catalog-nav href="/es/laboratorios/">Laboratorios</a><a data-path-nav href="/es/rutas/">Rutas</a><a href="/es/recursos/">Recursos</a><a href="/#especialidades">Especialidades</a><a href="/#criterio">Criterio editorial</a></div>
+    <div class="nav-tools"><span class="edition">ANÁLISIS TÉCNICO</span><a class="text-link" href="/">Volver a portada ↗</a></div>
+  </nav>
+</div></header>
+
+<main id="contenido" class="site-shell">
+  <header class="article-header">
+    <div class="breadcrumbs"><a href="/">Inicio</a> / <a href="/#especialidades">Systems Engineering</a> / Certificados de Windows Update</div><div class="kicker">Systems &amp; Infrastructure · IT Operations</div><h1>Los certificados de Windows Update caducan en mayo y junio de 2027: qué servidores se quedan sin parches</h1><p class="article-deck">Un servidor al día no tiene que hacer nada. El que nadie parchea desde hace meses perderá justo el canal por el que podría ponerse al día.</p><div class="article-meta"><span>Por Ray Vega</span><span>29 diciembre 2026</span><span>4 min de lectura</span></div><div class="status-line">Documentación oficial contrastada · comando de comprobación probado en Windows Server 2022 y 2025</div>
+  </header>
+
+  <div class="article-layout">
+    <nav class="toc" aria-label="Contenido del artículo"><div class="toc-title">En este análisis</div><ol><li><a href="#versions">Por versión</a></li><li><a href="#wsus">Si usas WSUS</a></li><li><a href="#find">Encontrarlos</a></li><li><a href="#late">Si llegas tarde</a></li><li><a href="#sources">Fuentes</a></li></ol></nav>
+
+    <article class="article-body"><div class="callout"><strong>En resumen</strong><p>Los servidores que se actualizan directamente desde Windows Update necesitan un parche mínimo antes de la fecha de su versión: 17 de mayo de 2027 para Windows Server 2016 y 2019, y 19 de junio para 2022 y 2025. Los que reciben parches de WSUS no están afectados.</p></div>
+<h2 id="versions">1. Qué necesita cada versión</h2>
+<p>Windows comprueba con certificados que habla con un servidor auténtico de Microsoft. Algunos caducan en 2027 y sus sustitutos ya se han repartido con las actualizaciones mensuales. <a href="https://techcommunity.microsoft.com/blog/windows-itpro-blog/prepare-for-windows-update-certificate-rotation-in-2027/4562463" target="_blank" rel="noopener">Este es el mínimo</a> que hace falta:</p>
+<table tabindex="0" class="data-table"><thead><tr><th>Versión</th><th>Actualización mínima</th><th>Antes del</th></tr></thead><tbody><tr><td>Windows Server 2016 y 2019</td><td>Seguridad de julio de 2026</td><td>17 de mayo de 2027</td></tr><tr><td>Windows Server 2022</td><td>Seguridad de julio de 2026</td><td>19 de junio de 2027</td></tr><tr><td>Windows Server 2025 y Windows 11 24H2</td><td>Seguridad de septiembre de 2025</td><td>19 de junio de 2027</td></tr><tr><td>Otras versiones de Windows 11 y Windows 10 con soporte</td><td>Seguridad de julio de 2026</td><td>19 de junio de 2027</td></tr><tr><td>Windows 11 25H2 y posteriores</td><td>Ninguna</td><td>—</td></tr><tr><td>Versiones sin soporte</td><td>Cambiar a una versión con soporte</td><td>Pierden Windows Update</td></tr></tbody></table>
+<p>Las actualizaciones son acumulativas: cualquiera posterior a la indicada también vale.</p>
+<h2 id="wsus">2. Si usas WSUS u otra herramienta</h2>
+<ul><li><strong>WSUS:</strong> Microsoft dice que el cambio no se aplica a los equipos que reciben de ahí sus actualizaciones. Ojo con las excepciones: un servidor que no aplica la directiva y sale directo a Windows Update sí está afectado.</li><li><strong>Herramientas de terceros:</strong> pregunta si usan Windows Update por debajo para detectar o descargar. Si lo hacen, cuenta como conexión directa.</li><li><strong>Servidores sin internet:</strong> no usan ese canal, así que no pierden nada.</li></ul>
+<p>Para saber de dónde saca un servidor sus parches:</p>
+<pre><code># Solo lectura. Si UseWUServer vale 1, usa WSUS.
+$ruta = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate'
+Get-ItemProperty $ruta -ErrorAction SilentlyContinue | Select-Object WUServer
+Get-ItemProperty "$ruta\AU" -ErrorAction SilentlyContinue | Select-Object UseWUServer</code></pre>
+<h2 id="find">3. Encuentra los servidores atrasados</h2>
+<pre><code># Solo lectura. Versión exacta y fecha del último parche instalado.
+$v = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
+$p = Get-HotFix | Sort-Object InstalledOn -Descending | Select-Object -First 1
+[pscustomobject]@{ Servidor = $env:COMPUTERNAME; Version = "$($v.CurrentBuild).$($v.UBR)"; Parche = $p.HotFixID; Fecha = $p.InstalledOn }</code></pre>
+<p>Si la fecha es anterior a agosto de 2026, ponlo en la lista de pendientes. La fecha es solo una pista, porque un parche antiguo puede instalarse tarde. Para estar seguro, compara la versión con <a href="https://learn.microsoft.com/windows/release-health/windows-server-release-info" target="_blank" rel="noopener">el historial de Windows Server</a>.</p>
+<p>Mira sobre todo donde nadie mira: plantillas de máquinas virtuales, servidores apagados, copias que se restauran en una prueba y el centro de recuperación.</p>
+<div class="callout"><strong>El caso que duele</strong><p>Restauras en julio de 2027 una copia de hace un año. El servidor arranca, pero no puede conectar con Windows Update y le faltan doce meses de parches. Guarda a mano la última actualización acumulativa de cada versión.</p></div>
+<h2 id="late">4. Si llegas tarde</h2>
+<p>No es definitivo. Descarga la actualización acumulativa del Catálogo de Microsoft Update, instálala a mano o con tu herramienta de gestión, y la conexión vuelve.</p>
+<p>Windows Server 2016 es distinto: <a href="/es/analisis/fin-soporte-windows-server-2016/">pierde el soporte el 12 de enero</a>, cuatro meses antes. Solo seguirá recibiendo parches con ESU.</p>
+<h2 id="sources">5. Fuentes y límites</h2>
+<ol class="reference-list"><li><a href="https://techcommunity.microsoft.com/blog/windows-itpro-blog/prepare-for-windows-update-certificate-rotation-in-2027/4562463" target="_blank" rel="noopener">Microsoft — Rotación de certificados de Windows Update en 2027</a>: anuncio del 8 de octubre de 2026.</li><li><a href="https://mc.merill.net/message/MC1491763" target="_blank" rel="noopener">Aviso MC1491763</a>: copia pública del mensaje de Microsoft 365, con la tabla y la excepción de WSUS.</li><li><a href="https://learn.microsoft.com/windows/release-health/windows-server-release-info" target="_blank" rel="noopener">Microsoft — Información de versiones de Windows Server</a>: qué actualización corresponde a cada número.</li></ol>
+<p class="page-end">Revisión: 29 de diciembre de 2026. El caso de la copia restaurada es un ejemplo, no un incidente real.</p><section class="article-continuity" aria-label="Continúa tu recorrido"><div class="article-continuity-head"><span class="article-continuity-kicker">SIGUIENTE PASO</span><h2>Continúa tu recorrido</h2></div><div class="article-continuity-grid"><div class="article-continuity-card"><p class="article-continuity-label">También en 2027</p><h3><a href="/es/analisis/fechas-limite-microsoft-2027/">Todas las fechas límite de Microsoft</a></h3><p>Calendario para servidores, con archivo para tu agenda.</p></div><div class="article-continuity-card"><p class="article-continuity-label">En mayo también</p><h3><a href="/es/analisis/firma-ntlm-obligatoria-mayo-2027/">Firma NTLM obligatoria</a></h3><p>Un script encuentra los clientes que quedarán fuera.</p></div><div class="article-continuity-card"><p class="article-continuity-label">Si usas WSUS</p><h3><a href="/es/recursos/inventario-wsus-powershell/">Inventario de WSUS</a></h3><p>Script de solo lectura para ver equipos y aprobaciones.</p></div></div></section></article>
+    <aside class="article-aside"><div class="toc-title">Ficha técnica</div><p><strong>Producto</strong><br>Windows Server y Windows cliente</p><p><strong>Fechas límite</strong><br>17 de mayo y 19 de junio de 2027</p><p><strong>Audiencia</strong><br>Administración de sistemas</p><p><strong>Riesgo principal</strong><br>Servidores olvidados que pierden Windows Update</p><p><strong>Validación</strong><br>Documentación oficial contrastada</p></aside>
+  </div>
+</main>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a><p>Una publicación independiente fundada y editada por Ray Vega.</p></div><div class="footer-links"><a href="/es/articulos/">Artículos</a><a data-catalog-footer href="/es/laboratorios/">Laboratorios</a><a data-path-footer href="/es/rutas/">Rutas</a><a href="/es/recursos/">Recursos</a><a href="/es/sobre/">Sobre</a><a href="/es/contacto/">Contacto editorial</a><a href="/es/aviso-legal/">Aviso legal</a><a href="/es/privacidad/">Privacidad</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Configurar cookies y privacidad</a><a href="/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© <span data-year>2026</span> Consola Abierta · Contenido técnico con fuentes y contexto.</div></footer>
+<script src="/assets/site.js" defer></script>
+
+</body></html>

@@ -1,0 +1,121 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Consola Abierta//2027//ES
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Microsoft deadlines 2027
+BEGIN:VEVENT
+UID:microsoft-deadlines-2027-0112@consolaabierta.com
+DTSTAMP:20261229T090000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:End of support: Windows Server 2016
+URL:https://consolaabierta.com/en/analysis/windows-server-2016-end-of-sup
+ port/
+DESCRIPTION:https://consolaabierta.com/en/analysis/windows-server-2016-en
+ d-of-support/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P30D
+DESCRIPTION:End of support: Windows Server 2016
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:microsoft-deadlines-2027-0401@consolaabierta.com
+DTSTAMP:20261229T090000Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270402
+SUMMARY:EWS switched off in Exchange Online
+URL:https://consolaabierta.com/en/analysis/microsoft-deadlines-2027/
+DESCRIPTION:https://consolaabierta.com/en/analysis/microsoft-deadlines-20
+ 27/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P30D
+DESCRIPTION:EWS switched off in Exchange Online
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:microsoft-deadlines-2027-0407@consolaabierta.com
+DTSTAMP:20261229T090000Z
+DTSTART;VALUE=DATE:20270407
+DTEND;VALUE=DATE:20270408
+SUMMARY:Entra Connect Sync: new version and authentication
+URL:https://consolaabierta.com/en/analysis/entra-connect-sync-april-2027/
+DESCRIPTION:https://consolaabierta.com/en/analysis/entra-connect-sync-apr
+ il-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P30D
+DESCRIPTION:Entra Connect Sync: new version and authentication
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:microsoft-deadlines-2027-0501@consolaabierta.com
+DTSTAMP:20261229T090000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:May: NTLM signing required (Microsoft gives no day)
+URL:https://consolaabierta.com/en/analysis/ntlm-signing-required-may-2027
+ /
+DESCRIPTION:https://consolaabierta.com/en/analysis/ntlm-signing-required-
+ may-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P30D
+DESCRIPTION:May: NTLM signing required (Microsoft gives no day)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:microsoft-deadlines-2027-0517@consolaabierta.com
+DTSTAMP:20261229T090000Z
+DTSTART;VALUE=DATE:20270517
+DTEND;VALUE=DATE:20270518
+SUMMARY:Windows Update certificates: Server 2016 and 2019
+URL:https://consolaabierta.com/en/analysis/windows-update-certificates-20
+ 27/
+DESCRIPTION:https://consolaabierta.com/en/analysis/windows-update-certifi
+ cates-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P30D
+DESCRIPTION:Windows Update certificates: Server 2016 and 2019
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:microsoft-deadlines-2027-0619@consolaabierta.com
+DTSTAMP:20261229T090000Z
+DTSTART;VALUE=DATE:20270619
+DTEND;VALUE=DATE:20270620
+SUMMARY:Windows Update certificates: Server 2022 and 2025
+URL:https://consolaabierta.com/en/analysis/windows-update-certificates-20
+ 27/
+DESCRIPTION:https://consolaabierta.com/en/analysis/windows-update-certifi
+ cates-2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P30D
+DESCRIPTION:Windows Update certificates: Server 2022 and 2025
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:microsoft-deadlines-2027-1012@consolaabierta.com
+DTSTAMP:20261229T090000Z
+DTSTART;VALUE=DATE:20271012
+DTEND;VALUE=DATE:20271013
+SUMMARY:End of support: SQL Server 2017
+URL:https://consolaabierta.com/en/lifecycle/
+DESCRIPTION:https://consolaabierta.com/en/lifecycle/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P30D
+DESCRIPTION:End of support: SQL Server 2017
+END:VALARM
+END:VEVENT
+END:VCALENDAR
