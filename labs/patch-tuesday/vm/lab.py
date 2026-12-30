@@ -57,12 +57,12 @@ def fetch(url, target=None, data=None):
 def catalog(kb, build):
     """Files of one update in the Microsoft Update Catalog, for the x64 server of that build."""
     page = fetch(f"https://www.catalog.update.microsoft.com/Search.aspx?q={kb}")
-    rows = re.findall(r'id="([0-9a-f-]{36})_link"[^>]*>\s*(.*?)\s*</a>', page, re.S)
+    rows = re.findall(r"id=[\"']([0-9a-f-]{36})_link[\"'][^>]*>\s*(.*?)\s*</a>", page, re.S)
     name = {14393: "Server 2016", 17763: "Server 2019", 20348: "21H2", 26100: "24H2"}[build]
     rows = [(i, re.sub(r"\s+", " ", t)) for i, t in rows if "x64" in t and "Dynamic" not in t]
     pick = [r for r in rows if name in r[1] and "erver" in r[1]] or [r for r in rows if "erver" in r[1]]
     if not pick:
-        sys.exit(f"{kb}: not found in the catalog: {rows}")
+        sys.exit(f"{kb}: not found in the catalog: {rows or re.sub("<[^>]+>|[ \\n\\r\\t]+", " ", page)[:600]}")
     say("catalog", kb, pick[0][1])
     body = urllib.parse.urlencode({"updateIDs": json.dumps([{"size": 0, "languages": "", "uidInfo": pick[0][0], "updateID": pick[0][0]}])}).encode()
     links = re.findall(r"url = '([^']+)'", fetch("https://www.catalog.update.microsoft.com/DownloadDialog.aspx", data=body))
