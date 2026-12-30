@@ -56,13 +56,16 @@ def fetch(url, target=None, data=None):
 
 def catalog(kb, build):
     """Files of one update in the Microsoft Update Catalog, for the x64 server of that build."""
-    page = fetch(f"https://www.catalog.update.microsoft.com/Search.aspx?q={kb}")
+    page = fetch(f"https://www.catalog.update.microsoft.com/Search.aspx?q={urllib.parse.quote(kb)}")
     rows = re.findall(r"id=[\"']([0-9a-f-]{36})_link[\"'][^>]*>\s*(.*?)\s*</a>", page, re.S)
     name = {14393: "Server 2016", 17763: "Server 2019", 20348: "21H2", 26100: "24H2"}[build]
     rows = [(i, re.sub(r"\s+", " ", t)) for i, t in rows if "x64" in t and "Dynamic" not in t]
     pick = [r for r in rows if name in r[1] and "erver" in r[1]] or [r for r in rows if "erver" in r[1]]
     if not pick:
         sys.exit(f"{kb}: not found in the catalog: {rows or re.sub("<[^>]+>|[ \\n\\r\\t]+", " ", page)[:600]}")
+    if " " in kb:  # a search by words: the newest one
+        pick = sorted((r for r in pick if "Servicing Stack" in r[1]), key=lambda r: r[1], reverse=True)
+        kb = re.search(r"KB\d+", pick[0][1])[0]
     say("catalog", kb, pick[0][1])
     body = urllib.parse.urlencode({"updateIDs": json.dumps([{"size": 0, "languages": "", "uidInfo": pick[0][0], "updateID": pick[0][0]}])}).encode()
     links = re.findall(r"url = '([^']+)'", fetch("https://www.catalog.update.microsoft.com/DownloadDialog.aspx", data=body))
@@ -74,7 +77,7 @@ def catalog(kb, build):
         fetch(link, f)
         files.append({"name": f.name, "mb": round(f.stat().st_size / 1048576)})
     say("files", files)
-    return pick[0][1], files
+    return pick[0][1], files, kb
 
 
 class Machine:
@@ -227,12 +230,17 @@ def main():
     machine = Machine(version)
     try:
         titles = {r[2]: catalog(r[2], build) for r in (old, new)}
-        report["title"], report["files"] = titles[new[2]]
+        report["title"], report["files"], _ = titles[new[2]]
+        # Evaluation copies are old: Microsoft asks for a newer servicing stack first.
+        first = {"2016": "Servicing Stack Update Windows Server 2016 x64", "2019": "KB5005112"}.get(version)
+        stack = catalog(first, build) if first else None
         prepare(version, machine)
         machine.wait(lambda: machine.boot, 45, "first start")
         say("first start done")
         tests = HERE / "tests.ps1"
         install = HERE / "install.ps1"
+        if stack:
+            machine.run(install, 60, f"install {stack[2]}", True, KB=stack[2], BUILD=0, FILES=",".join(f["name"] for f in stack[1]))
         machine.run(install, 150, f"install {old[2]}", True, KB=old[2], BUILD=f"{build}.{old[0]}", FILES=",".join(f["name"] for f in titles[old[2]][1]))
         machine.run(HERE / "roles.ps1", 40, "roles", True, PASS=machine.password)
         machine.run(HERE / "domain.ps1", 40, "domain", True, PASS=machine.password)

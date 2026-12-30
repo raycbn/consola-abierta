@@ -5,7 +5,7 @@ on:
     branches: [patch-lab]
 permissions:
   contents: read
-concurrency: patch-lab-${{ github.ref }}
+concurrency: patch-lab-${{ github.sha }}
 jobs:
   machine:
     strategy:
