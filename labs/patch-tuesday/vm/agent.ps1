@@ -2,7 +2,11 @@
 $ErrorActionPreference = 'SilentlyContinue'; $ProgressPreference = 'SilentlyContinue'
 [Net.WebRequest]::DefaultWebProxy = $null; [Net.ServicePointManager]::Expect100Continue = $false
 "start $(Get-Date -Format s)" | Add-Content C:\lab\agent.log
-$hostUrl = 'http://10.0.2.2:8000'; $boot = (Get-CimInstance Win32_OperatingSystem).LastBootUpTime.ToUniversalTime().ToString('s')
+$hostUrl = 'http://10.0.2.2:8000'
+# A mark that a restart erases. The start time that Windows gives can move when it sets the clock.
+$key = [Microsoft.Win32.Registry]::LocalMachine.CreateSubKey('SOFTWARE\LabBoot', [Microsoft.Win32.RegistryKeyPermissionCheck]::ReadWriteSubTree, [Microsoft.Win32.RegistryOptions]::Volatile)
+if (-not $key.GetValue('Id')) { $key.SetValue('Id', [guid]::NewGuid().ToString('N')) }
+$boot = $key.GetValue('Id')
 while ($true) {
     $job = $null
     try { $job = Invoke-WebRequest "$hostUrl/next?boot=$boot" -UseBasicParsing -TimeoutSec 20 } catch { if ($_.Exception.Message -ne $said) { $said = $_.Exception.Message; $said | Add-Content C:\lab\agent.log } }
