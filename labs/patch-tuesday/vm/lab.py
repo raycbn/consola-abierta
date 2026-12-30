@@ -241,7 +241,17 @@ def choose(version):
     return build, old, new
 
 
+def plan():
+    """The servers whose newest update has no result yet, as a list for GitHub Actions."""
+    if datetime.date.today() > LAST_DAY:
+        return []
+    done = {json.loads(f.read_text())["kb"] for f in (HERE.parent / "results").glob("*.json")}
+    return [v for v in IMAGES if choose(v)[2][2] not in done]
+
+
 def main():
+    if sys.argv[1] == "plan":
+        return print(json.dumps(plan()))
     version, out = sys.argv[1], Path(sys.argv[2])
     if datetime.date.today() > LAST_DAY:
         sys.exit("The evaluation period of this lab has ended. See labs/patch-tuesday/README.md")
@@ -275,6 +285,9 @@ def main():
             bad = [t["name"] for t in report["stages"][name]["tests"] if not t["ok"]]
             say(name, report["stages"][name]["build"], len(report["stages"][name]["tests"]), "tests, failed:", bad)
 
+        # Twice, with a restart in between: what changes here, changes by itself.
+        stage("first")
+        machine.run("exit 3010", 20, "restart", True)
         stage("before")
         machine.run(install, 180, f"install {new[2]}", True, KB=new[2], BUILD=f"{build}.{new[0]}", FILES=",".join(f["name"] for f in titles[new[2]][1]))
         report["install"] = {"minutes": machine.times[0], "restart": machine.times[1]}

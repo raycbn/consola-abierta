@@ -8,8 +8,7 @@ New-Item -ItemType Directory C:\data, C:\web -Force | Out-Null; 'hello' | Set-Co
 New-SmbShare data -Path C:\data -FullAccess 'LAB\ana' | Out-Null
 # DHCP only serves from a fixed address.
 $card = (Get-NetAdapter | Where-Object Status -eq Up)[0].InterfaceIndex
-Set-NetIPInterface -InterfaceIndex $card -Dhcp Disabled; Get-NetIPAddress -InterfaceIndex $card -AddressFamily IPv4 -ErrorAction SilentlyContinue | Remove-NetIPAddress -Confirm:$false
-New-NetIPAddress -InterfaceIndex $card -IPAddress 10.0.2.15 -PrefixLength 24 -DefaultGateway 10.0.2.2 -ErrorAction SilentlyContinue | Out-Null; Set-DnsClientServerAddress -InterfaceIndex $card -ServerAddresses 127.0.0.1
+netsh interface ipv4 set address name=$card static 10.0.2.15 255.255.255.0 10.0.2.2 | Out-Null; Set-DnsClientServerAddress -InterfaceIndex $card -ServerAddresses 127.0.0.1; Start-Sleep 5
 Add-DhcpServerInDC -ErrorAction SilentlyContinue; Add-DhcpServerv4Scope -Name lab -StartRange 10.9.0.10 -EndRange 10.9.0.99 -SubnetMask 255.255.255.0
 $cert = New-SelfSignedCertificate -DnsName lab01.lab.test, lab01 -CertStoreLocation Cert:\LocalMachine\My
 $store = New-Object Security.Cryptography.X509Certificates.X509Store 'Root', 'LocalMachine'; $store.Open('ReadWrite'); $store.Add($cert); $store.Close()
