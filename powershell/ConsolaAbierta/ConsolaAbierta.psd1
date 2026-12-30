@@ -12,5 +12,5 @@
     CmdletsToExport   = @()
     VariablesToExport = @()
     AliasesToExport   = @()
-    PrivateData       = @{ PSData = @{ Tags = @('WindowsServer', 'Patching', 'Security', 'EndOfSupport', 'CISA', 'KEV', 'SQLServer', 'Windows', 'PSEdition_Desktop', 'PSEdition_Core'); LicenseUri = 'https://github.com/raycbn/consola-abierta/blob/main/powershell/LICENSE'; ProjectUri = 'https://consolaabierta.com/en/open-data/'; ReleaseNotes = 'Same output. More consistent code style, after feedback.' } }
+    PrivateData       = @{ PSData = @{ Tags = @('WindowsServer', 'Patching', 'Security', 'EndOfSupport', 'CISA', 'KEV', 'SQLServer', 'Windows', 'PSEdition_Desktop', 'PSEdition_Core'); LicenseUri = 'https://github.com/raycbn/consola-abierta/blob/main/powershell/LICENSE'; ProjectUri = 'https://consolaabierta.com/en/open-data/'; ReleaseNotes = 'Says so when the computer is a Windows workstation instead of taking it for a server. More consistent code style, after feedback.' } }
 }

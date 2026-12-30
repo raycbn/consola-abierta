@@ -47,9 +47,11 @@ function Test-CAPatchLevel {
     Test-CAPatchLevel -Build 20348.5761
     #>
     [CmdletBinding()]
-    param([Parameter(ValueFromPipelineByPropertyName, ValueFromPipeline)][string]$Build, [Parameter(ValueFromPipelineByPropertyName)][string]$Computer, [string]$DataPath)
+    param([Parameter(ValueFromPipelineByPropertyName, ValueFromPipeline)][string]$Build, [Parameter(ValueFromPipelineByPropertyName)][string]$Computer, [Parameter(ValueFromPipelineByPropertyName)][string]$Product, [string]$DataPath)
     process {
-        if (-not $Build) { $local = Get-CABuild; $Build = $local.Build; $Computer = $local.Computer }
+        if (-not $Build) { $local = Get-CABuild; $Build = $local.Build; $Computer = $local.Computer; $Product = $local.Product }
+        # Windows 10 and 11 share some build numbers with Windows Server.
+        if ($Product -and $Product -notmatch 'Server') { Write-Error "$Computer runs $Product. Only Windows Server is covered."; return }
         if ($Build -notmatch '^(?:10\.0\.)?(\d{5})\.(\d+)$') { Write-Error "Not a full build number: '$Build'. Example: 20348.5761"; return }
         $base, $revision = [int]$Matches[1], [int]$Matches[2]
         $data = Get-CAData -Name exposure -Path $DataPath
