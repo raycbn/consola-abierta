@@ -271,9 +271,19 @@ def main():
         say("first start done")
         tests = HERE / "tests.ps1"
         install = HERE / "install.ps1"
+        def earlier(kb, build_number, files):
+            """What goes before the test. Windows sometimes fails once and then installs the same file. The update under test gets no second chance here."""
+            for last in (False, True):
+                try:
+                    return machine.run(install, 150, f"install {kb}", True, KB=kb, BUILD=build_number, FILES=",".join(f["name"] for f in files))
+                except RuntimeError as error:
+                    if last or "code" not in str(error):
+                        raise RuntimeError(f"preparation: {error}")
+                    say("one more try:", kb, str(error)[-300:])
+
         if stack:
-            machine.run(install, 60, f"install {stack[2]}", True, KB=stack[2], BUILD=0, FILES=",".join(f["name"] for f in stack[1]))
-        machine.run(install, 150, f"install {old[2]}", True, KB=old[2], BUILD=f"{build}.{old[0]}", FILES=",".join(f["name"] for f in titles[old[2]][1]))
+            earlier(stack[2], 0, stack[1])
+        earlier(old[2], f"{build}.{old[0]}", titles[old[2]][1])
         machine.run(HERE / "roles.ps1", 40, "roles", True, PASS=machine.password)
         machine.run(HERE / "domain.ps1", 40, "domain", True, PASS=machine.password)
         machine.run(HERE / "services.ps1", 40, "services", True, PASS=machine.password)
