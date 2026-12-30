@@ -1,23 +1,25 @@
 name: Patch lab
 on:
+  workflow_dispatch:
   push:
     branches: [patch-lab]
 permissions:
   contents: read
+concurrency: patch-lab-${{ github.ref }}
 jobs:
-  probe:
+  machine:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { v: 2022, id: 2195166, p: 1 }
+        server: ["2016", "2019", "2022", "2025"]
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 350
     steps:
-      - run: |
-          sudo apt-get update -q >/dev/null; sudo apt-get install -yq qemu-utils ntfs-3g unrtf >/dev/null
-          cd "$RUNNER_TEMP"; curl -sSL -o disk.img "https://go.microsoft.com/fwlink/p/?linkid=${{ matrix.id }}&clcid=0x409&culture=en-us&country=us"
-          sudo modprobe nbd max_part=8; sudo qemu-nbd --read-only -c /dev/nbd0 disk.img; sleep 3; sudo mkdir -p /m; sudo mount -o ro /dev/nbd0p${{ matrix.p }} /m
-          sudo find /m/Windows/System32 -iname "license*.rtf" | head -20
-          f=$(sudo find /m/Windows/System32 -ipath "*eval*" -iname "license*.rtf" | head -1); [ -z "$f" ] && f=$(sudo find /m/Windows/System32 -iname "license*.rtf" | head -1)
-          echo "FILE $f"; sudo cat "$f" > l.rtf; unrtf --text l.rtf 2>/dev/null | tr -s '\n ' | fold -sw 240 | head -48
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q >/dev/null && sudo apt-get install -yq --no-install-recommends qemu-system-x86 qemu-utils ntfs-3g ovmf mtools socat imagemagick >/dev/null
+      - run: mkdir -p out && sudo --preserve-env=RUNNER_TEMP,PATH python3 -u labs/patch-tuesday/vm/lab.py ${{ matrix.server }} out/${{ matrix.server }}.json
+      - if: always()
+        run: sudo cp "$RUNNER_TEMP"/lab/*.png out/ 2>/dev/null || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "server-${{ matrix.server }}", path: out }

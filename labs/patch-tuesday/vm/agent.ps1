@@ -1,0 +1,14 @@
+# Runs inside the throwaway machine, as SYSTEM, at every start. It asks the host for the next job and returns its output.
+$ErrorActionPreference = 'SilentlyContinue'; $ProgressPreference = 'SilentlyContinue'
+$hostUrl = 'http://10.0.2.2:8000'; $boot = (Get-CimInstance Win32_OperatingSystem).LastBootUpTime.ToUniversalTime().ToString('s')
+while ($true) {
+    $job = $null
+    try { $job = Invoke-WebRequest "$hostUrl/next?boot=$boot" -UseBasicParsing -TimeoutSec 20 } catch { }
+    if (-not $job -or $job.StatusCode -ne 200) { Start-Sleep 3; continue }
+    $id = $job.Headers['X-Job']; $file = "C:\lab\job-$id.ps1"
+    [IO.File]::WriteAllText($file, [Text.Encoding]::UTF8.GetString($job.RawContentStream.ToArray()), (New-Object Text.UTF8Encoding $true))
+    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $file > "C:\lab\out-$id.txt" 2>&1; $code = $LASTEXITCODE
+    $body = [Text.Encoding]::UTF8.GetBytes([IO.File]::ReadAllText("C:\lab\out-$id.txt"))
+    for ($i = 0; $i -lt 20; $i++) { try { Invoke-WebRequest "$hostUrl/done?id=$id&code=$code" -Method Post -Body $body -UseBasicParsing -TimeoutSec 60 | Out-Null; break } catch { Start-Sleep 3 } }
+    if ($code -eq 3010) { Restart-Computer -Force; Start-Sleep 600 }
+}
