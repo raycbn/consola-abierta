@@ -19,10 +19,10 @@ jobs:
     defaults:
       run:
         working-directory: powershell
+        shell: ${{ matrix.shell }}
     steps:
       - uses: actions/checkout@v4
       - name: Analyse and test
-        shell: ${{ matrix.shell }} -NoProfile -File {0}
         run: |
           $ErrorActionPreference = 'Stop'
           [Net.ServicePointManager]::SecurityProtocol = 'Tls12'
@@ -36,7 +36,6 @@ jobs:
           $r = Invoke-Pester ./tests -PassThru -Output Detailed
           if ($r.FailedCount) { exit 1 }
       - name: Run the scripts that work on any server
-        shell: ${{ matrix.shell }} -NoProfile -File {0}
         run: |
           $ErrorActionPreference = 'Stop'
           ./scripts/inventory.ps1
