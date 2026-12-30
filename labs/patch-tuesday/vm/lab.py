@@ -221,7 +221,7 @@ def autopsy(version, out):
     mount = WORK / "mount"
     mount.mkdir(exist_ok=True)
     subprocess.run(["mount", "-t", "ntfs-3g", "-o", "ro", "/dev/nbd0p3" if kind == "vhdx" else "/dev/nbd0p1", str(mount)])
-    for name in ("lab/setup.txt", "Windows/Panther/UnattendGC/setupact.log", "Windows/Panther/setuperr.log", "Windows/Panther/UnattendGC/setuperr.log", "Windows/Panther/setupact.log"):
+    for name in ("lab/setup.txt", "lab/agent.log", "Windows/Panther/UnattendGC/setuperr.log"):
         f = mount / name
         if f.exists():
             raw = f.read_bytes()[-9000:]

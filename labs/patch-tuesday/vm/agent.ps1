@@ -1,9 +1,11 @@
 # Runs inside the throwaway machine, as SYSTEM, at every start. It asks the host for the next job and returns its output.
 $ErrorActionPreference = 'SilentlyContinue'; $ProgressPreference = 'SilentlyContinue'
+[Net.WebRequest]::DefaultWebProxy = $null; [Net.ServicePointManager]::Expect100Continue = $false
+"start $(Get-Date -Format s)" | Add-Content C:\lab\agent.log
 $hostUrl = 'http://10.0.2.2:8000'; $boot = (Get-CimInstance Win32_OperatingSystem).LastBootUpTime.ToUniversalTime().ToString('s')
 while ($true) {
     $job = $null
-    try { $job = Invoke-WebRequest "$hostUrl/next?boot=$boot" -UseBasicParsing -TimeoutSec 20 } catch { }
+    try { $job = Invoke-WebRequest "$hostUrl/next?boot=$boot" -UseBasicParsing -TimeoutSec 20 } catch { if ($_.Exception.Message -ne $said) { $said = $_.Exception.Message; $said | Add-Content C:\lab\agent.log } }
     if (-not $job -or $job.StatusCode -ne 200) { Start-Sleep 3; continue }
     $id = $job.Headers['X-Job']; $file = "C:\lab\job-$id.ps1"
     [IO.File]::WriteAllText($file, [Text.Encoding]::UTF8.GetString($job.RawContentStream.ToArray()), (New-Object Text.UTF8Encoding $true))
