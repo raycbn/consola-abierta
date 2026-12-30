@@ -19,6 +19,8 @@ A "wait" verdict is published only when two separate machines agree.
 - The times compare one update with another. They do not predict your downtime.
 - The verdict is not a guarantee. Test on a server of yours first.
 
+- Some restarts of the 2016 and 2019 machines stop at the Windows logo, with or without an update. The lab presses reset after 25 minutes and the result says so when it happened with the update under test.
+
 ## End date
 
 Microsoft evaluation copies last 180 days. The lab uses them only for testing, does not extend the period and stops after 27 June 2027 (`LAST_DAY` in `vm/lab.py`).

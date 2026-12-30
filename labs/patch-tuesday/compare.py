@@ -47,7 +47,7 @@ def compare(raw):
     for stage in stages.values():  # PowerShell 5.1 writes some strings as objects, and leaves gaps
         stage["state"] = {k: [y for x in (v if isinstance(v, list) else [v]) if isinstance(y := x.get("value") if isinstance(x, dict) else x, str) and y] for k, v in stage["state"].items()}
     a, b, c = tests(before), tests(after), tests(removed) if removed else {}
-    done.update(attempts=raw.get("attempts", 1), install=raw.get("install"), remove=raw.get("remove") if removed else None, tests=len(b), passed=sum(t["ok"] for t in b.values()),
+    done.update(attempts=raw.get("attempts", 1), resets=[x for x in raw.get("resets", []) if raw["to"][2] in x], install=raw.get("install"), remove=raw.get("remove") if removed else None, tests=len(b), passed=sum(t["ok"] for t in b.values()),
                 broken=[{"test": n, "says": b[n]["value"][:300], "back": c.get(n, {}).get("ok")} for n in b if n in a and a[n]["ok"] and not b[n]["ok"]],
                 already=[n for n in b if n in a and not a[n]["ok"] and not b[n]["ok"]], repaired=[n for n in b if n in a and not a[n]["ok"] and b[n]["ok"]],
                 answers=[{"test": n, "was": a[n]["value"][:200], "now": b[n]["value"][:200]} for n in b if n in a and a[n]["ok"] and b[n]["ok"] and a[n]["value"] != b[n]["value"]])
