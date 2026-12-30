@@ -154,3 +154,4 @@ a.action-button{display:inline-block;border-bottom:1px solid var(--blue)!importa
 @media print{.no-print{display:none!important}.only-result .article-header,.only-result .page-body>:not(#result){display:none!important}.only-result .data-table{font-size:11px}}
 .wave{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 18px;border:1px solid var(--line);margin:0 0 16px;padding:10px 16px}.wave p{margin:0 0 10px}.wave legend{font-weight:650;padding:0 6px}
 .pick{display:inline-flex;align-items:center;gap:7px;margin:4px 14px 4px 0;min-height:32px}
+.offer{margin:30px 0;padding:16px 20px;border:1px solid var(--line);border-left:4px solid var(--blue);background:var(--surface)}.offer p{margin:0 0 8px;max-width:75ch}.offer p:last-child{margin:0}

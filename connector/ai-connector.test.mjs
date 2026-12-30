@@ -56,7 +56,7 @@ if (!URLX) test("only the tool and language are counted", () => assert.ok(counte
 if (!URLX) test("every page of the site turns into clean Markdown", () => {
   for (const l of ["es", "en"]) for (const { url } of JSON.parse(readFileSync(`${W}/assets/search-${l}.json`))) {
     const page = readFileSync(`${W}${url}index.html`, "utf8"), md = toMarkdown(page), all = parts(md);
-    if (/\/(tienda|shop|informe-exposicion|exposure-report|revision-2027|2027-review|comprobador-wsus|wsus-migration-checker|kit-dr-verificable|verifiable-dr-kit|condiciones-venta|terms-of-sale|para-consultores|for-consultants|vigilancia-pro|watch-pro)\//.test(url)) continue;
+    if (/\/(tienda|shop|informe-exposicion|exposure-report|revision-2027|2027-review|comprobador-wsus|wsus-migration-checker|kit-dr-verificable|verifiable-dr-kit|kit-salida-windows-server-2016|windows-server-2016-exit-kit|kit-clientes-antiguos|old-clients-kit|condiciones-venta|terms-of-sale|para-consultores|for-consultants|vigilancia-pro|watch-pro)\//.test(url)) continue;
     assert.ok(md.length > 400, url + " is too short"); assert.doesNotMatch(md, /\(?(?:39|49|99|199) €\)?|€(?:39|49|99|199)\b/, url + " shows a shop price"); assert.doesNotMatch(md, /<\/(p|div|td|li|pre|code|h2|span|strong)>|\u0000|\u0001/, url); assert.ok(all.every((x) => x.length < 22000), url); assert.equal((md.match(/^```$/gm) || []).length % 2, 0, url);
     assert.equal(all.join("\n\n"), md, url);
   }

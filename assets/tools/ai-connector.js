@@ -31,13 +31,13 @@ const cited = (value, language, date, path) => ({ ...value, cite: { text: langua
 const reply = (value) => ({ content: [{ type: "text", text: JSON.stringify(value) }], structuredContent: value });
 
 // The site also has a shop. The connector is for information, so it leaves out the shop pages and the boxes that point to them.
-const SHOP = /\/(?:tienda|shop|informe-exposicion|exposure-report|revision-2027|2027-review|comprobador-wsus|wsus-migration-checker|kit-dr-verificable|verifiable-dr-kit|condiciones-venta|terms-of-sale|para-consultores|for-consultants|vigilancia-pro|watch-pro)\//;
+const SHOP = /\/(?:tienda|shop|informe-exposicion|exposure-report|revision-2027|2027-review|comprobador-wsus|wsus-migration-checker|kit-dr-verificable|verifiable-dr-kit|kit-salida-windows-server-2016|windows-server-2016-exit-kit|kit-clientes-antiguos|old-clients-kit|condiciones-venta|terms-of-sale|para-consultores|for-consultants|vigilancia-pro|watch-pro)\//;
 const plain = (s) => s.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(n)).replace(/&#x([\da-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&amp;/g, "&");
 // Turns one of this site's own pages into Markdown, so the assistant reads the text and not the layout.
 export function toMarkdown(page) {
   const code = [];
   let s = (page.match(/<article class="article-body"[\s\S]*?<\/article>/) || page.match(/<div class="page-body">[\s\S]*?<\/main>/) || page.match(/<main[\s\S]*?<\/main>/) || [""])[0];
-  s = s.replace(/<(script|style|svg|nav|form|button)\b[\s\S]*?<\/\1>/g, "").replace(/<div class="callout">(?:(?!<\/div>)[\s\S])*<\/div>/g, (box) => (SHOP.test(box) ? "" : box)).replace(/<a class="start-card"[^>]*>[\s\S]*?<\/a>/g, (card) => (SHOP.test(card) ? "" : card)).replace(/<section class="article-continuity"[\s\S]*?<\/section>/g, "");
+  s = s.replace(/<!--offer-->[\s\S]*?<!--\/offer-->/g, "").replace(/<(script|style|svg|nav|form|button)\b[\s\S]*?<\/\1>/g, "").replace(/<div class="callout">(?:(?!<\/div>)[\s\S])*<\/div>/g, (box) => (SHOP.test(box) ? "" : box)).replace(/<a class="start-card"[^>]*>[\s\S]*?<\/a>/g, (card) => (SHOP.test(card) ? "" : card)).replace(/<section class="article-continuity"[\s\S]*?<\/section>/g, "");
   s = s.replace(/<pre[^>]*>([\s\S]*?)<\/pre>/g, (_, x) => `\n\n\u0000${code.push("```\n" + plain(x).trim() + "\n```") - 1}\u0000\n\n`).replace(/\s+/g, " ").replace(/\u0000\d+\u0000/g, "\n\n$&\n\n");
   s = s.replace(/<h([1-6])[^>]*>(.*?)<\/h\1>/g, (_, n, x) => `\n\n${"#".repeat(n)} ${x}\n\n`).replace(/<a [^>]*?href="([^"]*)"[^>]*>(.*?)<\/a>/g, (_, h, x) => (h.startsWith("#") ? x : `[${x}](${h.startsWith("/") ? SITE + h : h})`));
   s = s.replace(/<code[^>]*>(.*?)<\/code>/g, "`$1`").replace(/<(strong|b)>(.*?)<\/\1>/g, "**$2** ").replace(/<li[^>]*>/g, "\n- ").replace(/<\/thead>/g, "\u0001").replace(/<tr[^>]*>/g, "\n| ").replace(/<\/t[dh]>/g, " | ").replace(/<\/(p|div|ul|ol|table|blockquote|figure|details|summary|section)>|<br\s*\/?>/g, "\n\n");

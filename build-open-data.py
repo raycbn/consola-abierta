@@ -171,7 +171,7 @@ def build():
 if __name__ == "__main__":
     made = build()
     if "--check" in sys.argv[1:]:
-        stale = [f for f, text in made.items() if not (ROOT / f).exists() or (ROOT / f).read_text("utf-8") != text]
+        stale = [f for f, text in made.items() if not (ROOT / f).exists() or re.sub(r"<!--offer-->.*?<!--/offer-->", "", (ROOT / f).read_text("utf-8"), flags=re.S) != re.sub(r"<!--offer-->.*?<!--/offer-->", "", text, flags=re.S)]
         sys.exit("Outdated, run build-open-data.py: " + ", ".join(stale)) if stale else print("OPEN DATA IS CURRENT")
     else:
         for f, text in made.items():

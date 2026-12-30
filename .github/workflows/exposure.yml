@@ -29,6 +29,7 @@ jobs:
         run: python build-powershell.py
       - name: Check the result with the version checker
         run: |
+          python build-offers.py
           python build-search-index.py
           python build-exposure.py --check
           python build-details.py --check
@@ -36,6 +37,7 @@ jobs:
           python build-open-data.py --check
           node --test connector/quick-tools.test.mjs
           python build-powershell.py --check
+          python build-offers.py --check
           node validate-structured-data.cjs
           node --test connector/check-versions.test.mjs connector/inventory-tools.test.mjs
           node validate-internal-links.cjs
