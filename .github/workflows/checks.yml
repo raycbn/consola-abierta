@@ -49,6 +49,8 @@ jobs:
         run: python build-exposure.py --check
       - name: Check patch pages
         run: python build-details.py --check && python build-patches.py --check && python build-tools.py --check && python build-open-data.py --check && python build-powershell.py --check
+      - name: Check the published scripts
+        run: bash powershell/sync.sh --check
       - name: Check full-text search data
         run: python build-search-index.py --check
       - name: Assemble public site
@@ -56,5 +58,5 @@ jobs:
           mkdir _site
           tar -c --anchored --exclude='./_site' --exclude='./.git' --exclude='./.github' --exclude='./.gitignore' \
             --exclude='./README.md' --exclude='./DEPLOY_GITHUB_PAGES.md' --exclude='./EDITORIAL_STANDARD.md' \
-            --exclude='./validate-*.cjs' --exclude='./build-*.py' --exclude='./watch-*.py' --exclude='./ping-*.py' --exclude='./content' --exclude='./connector' --exclude='./plugins' --exclude='./.claude-plugin' --exclude='./*/__pycache__' . | tar -x -C _site
+            --exclude='./validate-*.cjs' --exclude='./build-*.py' --exclude='./watch-*.py' --exclude='./ping-*.py' --exclude='./content' --exclude='./connector' --exclude='./powershell' --exclude='./plugins' --exclude='./.claude-plugin' --exclude='./*/__pycache__' . | tar -x -C _site
           test -f _site/index.html && test -f _site/CNAME

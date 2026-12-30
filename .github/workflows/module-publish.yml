@@ -1,0 +1,16 @@
+# Ready, and off until there is a PowerShell Gallery key in the secret PSGALLERY_KEY. Only runs by hand.
+name: Publish module to the PowerShell Gallery
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+      - shell: pwsh
+        env:
+          KEY: ${{ secrets.PSGALLERY_KEY }}
+        run: |
+          if (-not $env:KEY) { throw 'The secret PSGALLERY_KEY is missing.' }
+          Publish-PSResource -Path ./powershell/ConsolaAbierta -Repository PSGallery -ApiKey $env:KEY
