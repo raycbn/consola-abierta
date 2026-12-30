@@ -33,7 +33,7 @@ T = {
         "s_2016": "<strong>El {d} es también el último día con soporte de Windows Server 2016.</strong> Mira <a href=\"/es/analisis/fin-soporte-windows-server-2016/\">qué hacer con cada servidor</a>.",
         "s_2016b": "Windows Server 2016 está sin soporte. La actualización del 12 de enero de 2027 fue la última incluida; las siguientes son solo para quien paga <a href=\"/es/analisis/fin-soporte-windows-server-2016/\">soporte ampliado (ESU)</a>.",
         "what": "Qué instalar", "when": "Datos del {}.", "h_what": ["Windows Server", "Actualización", "Compilación", "Publicada", "Fallos corregidos en el mes", "Explotados"], "esu": "solo con ESU",
-        "known": "Antes de instalar, abre el enlace de la actualización: ahí publica Microsoft los problemas conocidos y si hace falta otra antes (SSU).",
+        "known": "Antes de instalar, abre la página oficial de la actualización: ahí publica Microsoft los problemas conocidos y si hace falta otra antes (SSU).",
         "exp": "Fallos explotados que se corrigen", "exp_p": "Están en la lista de CISA de vulnerabilidades con explotación confirmada. Algunos necesitan un rol que tu servidor puede no tener.", "h_exp": ["Vulnerabilidad", "En la lista desde", "Ransomware", "Afecta a Windows Server"], "yes": "Sí",
         "all": "Todo lo publicado este mes", "h_all": ["Fecha", "Windows Server", "Actualización", "Compilación", "Fallos corregidos"], "tuesday": "martes de parches", "later": "fuera de ese día", "nosec": "Ninguno de seguridad",
         "hot": "Con hotpatch, la compilación equivalente a la del martes de parches es más baja: {}.",
@@ -57,7 +57,7 @@ T = {
         "s_2016": "<strong>{d} is also the last day of support for Windows Server 2016.</strong> See <a href=\"/en/analysis/windows-server-2016-end-of-support/\">what to do with each server</a>.",
         "s_2016b": "Windows Server 2016 is out of support. The update of 12 January 2027 was the last one included; later ones are only for those who pay for <a href=\"/en/analysis/windows-server-2016-end-of-support/\">extended support (ESU)</a>.",
         "what": "What to install", "when": "Data from {}.", "h_what": ["Windows Server", "Update", "Build", "Published", "Flaws fixed this month", "Exploited"], "esu": "ESU only",
-        "known": "Before you install, open the link of the update: Microsoft publishes the known issues there and says whether another one is needed first (SSU).",
+        "known": "Before you install, open the official page of the update: Microsoft publishes the known issues there and says whether another one is needed first (SSU).",
         "exp": "Exploited flaws that get fixed", "exp_p": "They are on CISA’s list of vulnerabilities with confirmed exploitation. Some need a role that your server may not have.", "h_exp": ["Vulnerability", "Listed since", "Ransomware", "Affects Windows Server"], "yes": "Yes",
         "all": "Everything published this month", "h_all": ["Date", "Windows Server", "Update", "Build", "Flaws fixed"], "tuesday": "Patch Tuesday", "later": "outside that day", "nosec": "No security fixes",
         "hot": "With hotpatch, the build equivalent to the Patch Tuesday one is lower: {}.",
@@ -199,18 +199,27 @@ def calendar(data, lang):
     return "\r\n".join(lines + ["END:VCALENDAR", ""])
 
 
+def module(name):
+    spec = importlib.util.spec_from_file_location(name, ROOT / f"content/patches/{name}.py")
+    loaded = importlib.util.module_from_spec(spec)
+    loaded.kit = sys.modules[__name__]
+    spec.loader.exec_module(loaded)
+    return loaded
+
+
 def build():
-    more = importlib.util.spec_from_file_location("more", ROOT / "content/patches/pages.py")
-    module = importlib.util.module_from_spec(more)
-    module.kit = sys.modules[__name__]
-    more.loader.exec_module(module)
     data = json.loads((ROOT / "assets/data/exposure.json").read_text("utf-8"))
     files = {}
     for lang in SRC:
         files[f"{DST[lang]}/index.html"] = page(data, lang)
         files[ICS[lang]] = calendar(data, lang)
-    extra, routes = module.build(data)
+        files[f"{SRC[lang]}/index.html"] = (ROOT / SRC[lang] / "index.html").read_text("utf-8")  # its body comes from build-exposure.py
+    extra, routes = module("pages").build(data)
     files.update(extra)
+    detail, more_routes, internal = module("detail_pages").build(data)
+    files = {f: internal(text, f[:2]) if f.endswith(".html") else text for f, text in files.items()}
+    files.update(detail)
+    routes += more_routes
     sitemap = (ROOT / "sitemap.xml").read_text("utf-8")
     for dst in [DST, *routes]:
         for lang in ("es", "en"):
@@ -231,4 +240,4 @@ if __name__ == "__main__":
         for f, text in made.items():
             (ROOT / f).parent.mkdir(parents=True, exist_ok=True)
             (ROOT / f).write_bytes(text.encode("utf-8"))
-        print("Built", ", ".join(made))
+        print("Built", len(made), "files")

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>KB5143582: Windows Server 2019, build 17763.9625 | Consola Abierta</title>
+<meta name="description" content="KB5143582 takes Windows Server 2019 to 17763.9625. It fixes 1 flaw, 1 exploited. Which components it touches, how to check it and whether there is a newer one."><meta name="robots" content="index,follow"><link rel="canonical" href="https://consolaabierta.com/en/kb/kb5143582/">
+<link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/kb/kb5143582/"><link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/kb/kb5143582/"><link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/kb/kb5143582/">
+<link rel="icon" type="image/svg+xml" href="/assets/brand.svg"><script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Consola Abierta"><meta property="og:title" content="KB5143582: Windows Server 2019, build 17763.9625"><meta property="og:description" content="KB5143582 takes Windows Server 2019 to 17763.9625. It fixes 1 flaw, 1 exploited. Which components it touches, how to check it and whether there is a newer one."><meta property="og:url" content="https://consolaabierta.com/en/kb/kb5143582/"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://consolaabierta.com/assets/og/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://consolaabierta.com/en/kb/kb5143582/#webpage",
+  "url": "https://consolaabierta.com/en/kb/kb5143582/",
+  "name": "KB5143582 for Windows Server 2019: what it fixes and what to test",
+  "description": "KB5143582 takes Windows Server 2019 to 17763.9625. It fixes 1 flaw, 1 exploited. Which components it touches, how to check it and whether there is a newer one.",
+  "inLanguage": "en",
+  "dateModified": "2026-12-10",
+  "isPartOf": {
+    "@id": "https://consolaabierta.com/#website"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://consolaabierta.com/#organization",
+    "name": "Consola Abierta",
+    "url": "https://consolaabierta.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://consolaabierta.com/en/kb/kb5143582/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://consolaabierta.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Resources",
+      "item": "https://consolaabierta.com/en/resources/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "KB5143582"
+    }
+  ]
+}
+</script>
+</head><body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead"><div class="site-shell"><div class="masthead-top"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering &amp; technology</span></span></a><div class="header-meta"><span>Independent publication</span><a href="/es/kb/kb5143582/" lang="es">ES</a></div></div>
+<nav class="primary-nav" aria-label="Primary navigation"><div class="nav-links"><a href="/en/">Home</a><a href="/en/articles/">Articles</a><a href="/en/labs/">Labs</a><a href="/en/paths/">Learning paths</a><a href="/en/resources/">Resources</a><a href="/en/shop/">Shop</a><a href="/en/about/">About</a><a href="/en/contact/">Contact</a></div></nav></div></header>
+<main id="content" class="site-shell"><header class="article-header"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/en/">Home</a> / <a href="/en/resources/">Resources</a> / <span aria-current="page">KB5143582</span></nav><div class="kicker">Updates itself · Daily data</div><h1>KB5143582 for Windows Server 2019: what it fixes and what to test</h1><p class="article-deck">The flaws it fixes, where to start testing and how to know whether you have it.</p></header>
+<div class="page-body">
+<h2>In short</h2><ul><li>It is the <strong>Windows Server 2019</strong> update of 10 December 2026. It takes the server to build <strong><code>17763.9625</code></strong>.</li><li>It fixes <strong>1 flaw</strong>.</li><li><strong>1</strong> is on CISA’s list of exploited flaws: do not wait for the next window on exposed servers.</li><li>It needs a restart. It is cumulative: it includes the earlier ones.</li><li>It is the latest security update for this version.</li></ul>
+<p><a class="action-button" href="https://support.microsoft.com/help/5143582" rel="noopener" target="_blank">Known issues, at Microsoft</a> <a href="https://catalog.update.microsoft.com/Search.aspx?q=KB5143582" rel="noopener" target="_blank">Download it from the catalogue</a></p>
+<h2>Exploited flaws it fixes</h2><div class="table-wrap"><table class="data-table" tabindex="0"><thead><tr><th scope="col">Vulnerability</th><th scope="col">Listed since</th><th scope="col">What it allows</th></tr></thead><tbody><tr><td><a href="/en/cve/cve-2026-105519/">CVE-2026-105519</a><br>Improper Resolution of Path Equivalence</td><td>2026-12-10</td><td>Remote Code Execution</td></tr></tbody></table></div>
+<h2>What to test after installing it</h2><p>Sorted by how many flaws it touches in each component. It does not mean it will break: it is where to start looking. Skip what you do not use.</p><ul><li>IIS sites: open each site and look for 5xx errors in the log. <em>(1 flaw)</em></li></ul>
+<h2>Check that it is installed</h2><p>The build is a better check than the KB: when a later cumulative update goes in, the KB may stop being listed. Read-only:</p><div class="article-body"><pre><code>$v = Get-ItemProperty &#x27;HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion&#x27;
+&quot;$($v.CurrentBuild).$($v.UBR)&quot;
+[int]$v.CurrentBuild -eq 17763 -and $v.UBR -ge 9625</code></pre></div><p>If the last line says <code>True</code>, you have it, or a later one.</p>
+<h2>If you have to remove it</h2><p>Removing it brings back the flaw it fixes. Look for the problem on Microsoft’s page first, and take a backup you know how to restore. The package also carries the servicing stack update, so <code>wusa /uninstall</code> does not work: it is removed with DISM, by package name.</p><div class="article-body"><pre><code># Read-only: find the cumulative package
+Get-WindowsPackage -Online | Where-Object PackageName -like &#x27;*RollupFix*17763.9625*&#x27; | Select-Object PackageName, PackageState</code></pre></div><p>With that name, <code>Remove-WindowsPackage -Online -PackageName …</code> removes it and asks for a restart.</p>
+<h2>Where this comes from and what it does not cover</h2><ul><li>The flaws are the ones Microsoft says are fixed in this build and not in the previous security one, <code>17763.9623</code> (<a href="/en/kb/kb5134640/">KB5134640</a>, 2026-12-08).</li><li>Type, component and score come from <a href="https://msrc.microsoft.com/update-guide" target="_blank" rel="noopener">Microsoft’s Security Update Guide</a>; the exploited ones, from <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA</a>. A program matches them every day.</li><li>We have not installed this update. Only Microsoft publishes the known issues.</li></ul>
+<h2>Next step</h2><div class="start-grid"><a class="start-card" href="/en/lifecycle/windows-server-2019/"><strong>Windows Server 2019</strong><span>All its builds and what each one is missing.</span></a><a class="start-card" href="/en/version-checker/"><strong>Check all your servers</strong><span>Paste the list and see which are behind. Free.</span></a><a class="start-card" href="/en/watch/"><strong>Get an alert</strong><span>An email when your versions lack the fix for a newly exploited flaw.</span></a></div>
+</div>
+</main>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering &amp; technology</span></span></a><p>An independent technical publication.</p></div><div class="footer-links"><a href="/en/articles/">Articles</a><a data-catalog-footer href="/en/labs/">Labs</a><a data-path-footer href="/en/paths/">Learning paths</a><a href="/en/resources/">Resources</a><a href="/en/shop/">Shop</a><a href="/en/about/">About</a><a href="/en/contact/">Editorial contact</a><a href="/en/legal-notice/">Legal notice</a><a href="/en/privacy/">Privacy</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Cookie &amp; privacy settings</a><a href="/en/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© <span data-year>2026</span> Consola Abierta.</div></footer>
+<script src="/assets/site.js" defer></script>
+</body></html>

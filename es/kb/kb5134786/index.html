@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>KB5134786: Windows Server 2016, compilación 14393.9782 | Consola Abierta</title>
+<meta name="description" content="KB5134786 deja Windows Server 2016 en la 14393.9782. Corrige 576 fallos. Qué componentes toca, cómo comprobarla y si hay otra más nueva."><meta name="robots" content="index,follow"><link rel="canonical" href="https://consolaabierta.com/es/kb/kb5134786/">
+<link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/kb/kb5134786/"><link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/kb/kb5134786/"><link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/kb/kb5134786/">
+<link rel="icon" type="image/svg+xml" href="/assets/brand.svg"><script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Consola Abierta"><meta property="og:title" content="KB5134786: Windows Server 2016, compilación 14393.9782"><meta property="og:description" content="KB5134786 deja Windows Server 2016 en la 14393.9782. Corrige 576 fallos. Qué componentes toca, cómo comprobarla y si hay otra más nueva."><meta property="og:url" content="https://consolaabierta.com/es/kb/kb5134786/"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://consolaabierta.com/assets/og/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://consolaabierta.com/es/kb/kb5134786/#webpage",
+  "url": "https://consolaabierta.com/es/kb/kb5134786/",
+  "name": "KB5134786 para Windows Server 2016: qué corrige y qué probar",
+  "description": "KB5134786 deja Windows Server 2016 en la 14393.9782. Corrige 576 fallos. Qué componentes toca, cómo comprobarla y si hay otra más nueva.",
+  "inLanguage": "es",
+  "dateModified": "2026-12-10",
+  "isPartOf": {
+    "@id": "https://consolaabierta.com/#website"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://consolaabierta.com/#organization",
+    "name": "Consola Abierta",
+    "url": "https://consolaabierta.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://consolaabierta.com/es/kb/kb5134786/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://consolaabierta.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Recursos",
+      "item": "https://consolaabierta.com/es/recursos/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "KB5134786"
+    }
+  ]
+}
+</script>
+</head><body>
+<a class="skip-link" href="#content">Saltar al contenido</a>
+<header class="masthead"><div class="site-shell"><div class="masthead-top"><a class="brand" href="/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a><div class="header-meta"><span>Publicación independiente</span><a href="/en/kb/kb5134786/" lang="en">EN</a></div></div>
+<nav class="primary-nav" aria-label="Navegación principal"><div class="nav-links"><a href="/">Inicio</a><a href="/es/articulos/">Artículos</a><a href="/es/laboratorios/">Laboratorios</a><a href="/es/rutas/">Rutas</a><a href="/es/recursos/">Recursos</a><a href="/es/tienda/">Tienda</a><a href="/es/sobre/">Sobre</a><a href="/es/contacto/">Contacto</a></div></nav></div></header>
+<main id="content" class="site-shell"><header class="article-header"><nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="/">Inicio</a> / <a href="/es/recursos/">Recursos</a> / <span aria-current="page">KB5134786</span></nav><div class="kicker">Se actualiza sola · Datos diarios</div><h1>KB5134786 para Windows Server 2016: qué corrige y qué probar</h1><p class="article-deck">Los fallos que corrige, por dónde empezar a probar y cómo saber si la tienes.</p></header>
+<div class="page-body">
+<h2>En corto</h2><ul><li>Es la actualización de <strong>Windows Server 2016</strong> del 8 de diciembre de 2026. Deja el servidor en la compilación <strong><code>14393.9782</code></strong>.</li><li>Corrige <strong>576 fallos</strong>, 48 de ellos críticos según Microsoft.</li><li>Ninguno está por ahora en la lista de fallos explotados de CISA.</li><li>Hay que reiniciar. Es acumulativa: incluye las anteriores.</li><li><strong>Hay una más nueva: <a href="/es/kb/kb5143581/">KB5143581</a></strong> (<code>14393.9784</code>), que corrige 1 fallo más. Instala esa.</li></ul>
+<p><a class="action-button" href="https://support.microsoft.com/help/5134786" rel="noopener" target="_blank">Problemas conocidos, en Microsoft</a> <a href="https://catalog.update.microsoft.com/Search.aspx?q=KB5134786" rel="noopener" target="_blank">Descargarla del catálogo</a></p>
+<h2>Qué tipo de fallos corrige</h2><div class="table-wrap"><table class="data-table" tabindex="0"><thead><tr><th scope="col">Tipo</th><th scope="col">Fallos</th><th scope="col">Críticos</th><th scope="col">Qué significa</th></tr></thead><tbody><tr><td>Elevación de privilegios</td><td>301</td><td>18</td><td>Quien ya ha entrado, aunque sea con una cuenta normal, puede hacerse con más permisos. Es el segundo paso de muchos ataques.</td></tr><tr><td>Ejecución remota de código</td><td>113</td><td>30</td><td>Alguien puede ejecutar su propio código en el servidor desde fuera de él.</td></tr><tr><td>Filtración de información</td><td>110</td><td>0</td><td>Permite leer datos que no deberían verse, como trozos de memoria.</td></tr><tr><td>Denegación de servicio</td><td>34</td><td>0</td><td>Permite dejar el servicio sin responder.</td></tr><tr><td>Salto de una protección</td><td>11</td><td>0</td><td>Permite saltarse una protección que debería frenar otro ataque.</td></tr><tr><td>Manipulación</td><td>5</td><td>0</td><td>Permite cambiar datos sin permiso.</td></tr><tr><td>Suplantación</td><td>2</td><td>0</td><td>Permite hacerse pasar por otro.</td></tr></tbody></table></div>
+<h2>Los que se alcanzan por red, sin cuenta y sin clic</h2><p>Son 49 de 576, según la puntuación CVSS de Microsoft. Pesan más en un servidor expuesto. Muchos necesitan un rol concreto: si no lo tienes instalado, no te afectan.</p><div class="table-wrap"><table class="data-table" tabindex="0"><thead><tr><th scope="col">Vulnerabilidad</th><th scope="col">Componente</th><th scope="col">Qué permite</th><th scope="col">CVSS</th></tr></thead><tbody><tr><td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122851" target="_blank" rel="noopener">CVE-2026-122851</a></td><td>Windows DNS</td><td>Elevación de privilegios</td><td>9,8</td></tr><tr><td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-132566" target="_blank" rel="noopener">CVE-2026-132566</a></td><td>Windows Kerberos</td><td>Ejecución remota de código</td><td>9,8</td></tr><tr><td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-135353" target="_blank" rel="noopener">CVE-2026-135353</a></td><td>Windows OLE</td><td>Ejecución remota de código</td><td>9,8</td></tr><tr><td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-144371" target="_blank" rel="noopener">CVE-2026-144371</a></td><td>Windows Hyper-V</td><td>Elevación de privilegios</td><td>9,0</td></tr><tr><td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122199" target="_blank" rel="noopener">CVE-2026-122199</a></td><td>Windows Routing and Remote Access Service (RRAS)</td><td>Ejecución remota de código</td><td>8,1</td></tr><tr><td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122206" target="_blank" rel="noopener">CVE-2026-122206</a></td><td>Windows DNS</td><td>Ejecución remota de código</td><td>8,1</td></tr><tr><td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122217" target="_blank" rel="noopener">CVE-2026-122217</a></td><td>Windows Hyper-V</td><td>Elevación de privilegios</td><td>8,1</td></tr><tr><td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122275" target="_blank" rel="noopener">CVE-2026-122275</a></td><td>Windows Hyper-V</td><td>Elevación de privilegios</td><td>8,1</td></tr><tr><td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122277" target="_blank" rel="noopener">CVE-2026-122277</a></td><td>Windows Hyper-V</td><td>Ejecución remota de código</td><td>8,1</td></tr><tr><td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122283" target="_blank" rel="noopener">CVE-2026-122283</a></td><td>Windows DNS</td><td>Elevación de privilegios</td><td>8,1</td></tr><tr><td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122781" target="_blank" rel="noopener">CVE-2026-122781</a></td><td>Windows DHCP Server</td><td>Ejecución remota de código</td><td>8,1</td></tr><tr><td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122879" target="_blank" rel="noopener">CVE-2026-122879</a></td><td>Windows DNS</td><td>Ejecución remota de código</td><td>8,1</td></tr></tbody></table></div>
+<p>La tabla enseña los 12 con más puntuación.</p>
+<h2>Qué probar después de instalarla</h2><p>Lo hemos ordenado por la cantidad de fallos que toca en cada componente. No significa que vaya a fallar: es por dónde empezar a mirar. Salta lo que no uses.</p><ul><li>Hyper-V: arranca una máquina virtual y, si hay clúster, muévela de nodo. <em>(37 fallos)</em></li><li>Almacenamiento: mira que todos los volúmenes estén montados y correctos con <code>Get-Volume</code>. <em>(31 fallos)</em></li><li>VPN: conecta un equipo desde fuera de la red. <em>(24 fallos)</em></li><li>Automatización: lanza a mano una tarea programada que use PowerShell o WMI. <em>(23 fallos)</em></li><li>DNS: resuelve un nombre interno y otro externo con <code>Resolve-DnsName</code>. <em>(21 fallos)</em></li><li>Archivos compartidos: abre, guarda y renombra un archivo en un recurso compartido. <em>(16 fallos)</em></li><li>Webs en IIS: abre cada sitio y mira si hay errores 5xx en el registro. <em>(11 fallos)</em></li><li>DHCP: renueva la dirección de un equipo y comprueba que recibe la suya. <em>(11 fallos)</em></li></ul>
+<h2>Comprobar que está instalada</h2><p>Mejor por la compilación que por el KB: si después entra otra acumulativa, el KB puede dejar de salir. Solo lee:</p><div class="article-body"><pre><code>$v = Get-ItemProperty &#x27;HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion&#x27;
+&quot;$($v.CurrentBuild).$($v.UBR)&quot;
+[int]$v.CurrentBuild -eq 14393 -and $v.UBR -ge 9782</code></pre></div><p>Si la última línea dice <code>True</code>, la tienes, o tienes una posterior.</p>
+<h2>Si hay que quitarla</h2><p>Quitarla devuelve los 576 fallos que corrige. Busca antes el problema en la página de Microsoft, y haz una copia que sepas restaurar. En Windows Server 2016 se quita con <code>wusa</code>, y pide reiniciar:</p><div class="article-body"><pre><code>wusa /uninstall /kb:5134786</code></pre></div>
+<h2>De dónde sale y qué no cubre</h2><ul><li>Los fallos son los que Microsoft da por corregidos en esta compilación y no en la de seguridad anterior, <code>14393.9688</code> (<a href="/es/kb/kb5131291/">KB5131291</a>, 2026-11-10).</li><li>El tipo, el componente y la puntuación salen de la <a href="https://msrc.microsoft.com/update-guide" target="_blank" rel="noopener">guía de actualizaciones de seguridad de Microsoft</a>; los explotados, de <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA</a>. Un programa lo cruza cada día.</li><li>No hemos instalado esta actualización. Los problemas conocidos solo los publica Microsoft.</li></ul>
+<h2>Siguiente paso</h2><div class="start-grid"><a class="start-card" href="/es/versiones/windows-server-2016/"><strong>Windows Server 2016</strong><span>Todas sus compilaciones y qué le falta a cada una.</span></a><a class="start-card" href="/es/comprobador-versiones/"><strong>Comprueba todos tus servidores</strong><span>Pega la lista y mira cuáles van por detrás. Gratis.</span></a><a class="start-card" href="/es/vigilancia/"><strong>Recibe un aviso</strong><span>Un correo cuando a tus versiones les falte un fallo explotado nuevo.</span></a></div>
+</div>
+</main>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a><p>Publicación técnica independiente.</p></div><div class="footer-links"><a href="/es/articulos/">Artículos</a><a data-catalog-footer href="/es/laboratorios/">Laboratorios</a><a data-path-footer href="/es/rutas/">Rutas</a><a href="/es/recursos/">Recursos</a><a href="/es/tienda/">Tienda</a><a href="/es/sobre/">Sobre</a><a href="/es/contacto/">Contacto editorial</a><a href="/es/aviso-legal/">Aviso legal</a><a href="/es/privacidad/">Privacidad</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Configurar cookies y privacidad</a><a href="/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© <span data-year>2026</span> Consola Abierta.</div></footer>
+<script src="/assets/site.js" defer></script>
+</body></html>

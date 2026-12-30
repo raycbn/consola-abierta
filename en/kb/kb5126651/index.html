@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>KB5126651: Windows Server 2019, build 17763.9376 | Consola Abierta</title>
+<meta name="description" content="KB5126651 takes Windows Server 2019 to 17763.9376. It fixes 970 flaws, 1 exploited. Which components it touches, how to check it and whether there is a newer one."><meta name="robots" content="index,follow"><link rel="canonical" href="https://consolaabierta.com/en/kb/kb5126651/">
+<link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/kb/kb5126651/"><link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/kb/kb5126651/"><link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/kb/kb5126651/">
+<link rel="icon" type="image/svg+xml" href="/assets/brand.svg"><script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Consola Abierta"><meta property="og:title" content="KB5126651: Windows Server 2019, build 17763.9376"><meta property="og:description" content="KB5126651 takes Windows Server 2019 to 17763.9376. It fixes 970 flaws, 1 exploited. Which components it touches, how to check it and whether there is a newer one."><meta property="og:url" content="https://consolaabierta.com/en/kb/kb5126651/"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://consolaabierta.com/assets/og/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://consolaabierta.com/en/kb/kb5126651/#webpage",
+  "url": "https://consolaabierta.com/en/kb/kb5126651/",
+  "name": "KB5126651 for Windows Server 2019: what it fixes and what to test",
+  "description": "KB5126651 takes Windows Server 2019 to 17763.9376. It fixes 970 flaws, 1 exploited. Which components it touches, how to check it and whether there is a newer one.",
+  "inLanguage": "en",
+  "dateModified": "2026-12-10",
+  "isPartOf": {
+    "@id": "https://consolaabierta.com/#website"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://consolaabierta.com/#organization",
+    "name": "Consola Abierta",
+    "url": "https://consolaabierta.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://consolaabierta.com/en/kb/kb5126651/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://consolaabierta.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Resources",
+      "item": "https://consolaabierta.com/en/resources/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "KB5126651"
+    }
+  ]
+}
+</script>
+</head><body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead"><div class="site-shell"><div class="masthead-top"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering &amp; technology</span></span></a><div class="header-meta"><span>Independent publication</span><a href="/es/kb/kb5126651/" lang="es">ES</a></div></div>
+<nav class="primary-nav" aria-label="Primary navigation"><div class="nav-links"><a href="/en/">Home</a><a href="/en/articles/">Articles</a><a href="/en/labs/">Labs</a><a href="/en/paths/">Learning paths</a><a href="/en/resources/">Resources</a><a href="/en/shop/">Shop</a><a href="/en/about/">About</a><a href="/en/contact/">Contact</a></div></nav></div></header>
+<main id="content" class="site-shell"><header class="article-header"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/en/">Home</a> / <a href="/en/resources/">Resources</a> / <span aria-current="page">KB5126651</span></nav><div class="kicker">Updates itself · Daily data</div><h1>KB5126651 for Windows Server 2019: what it fixes and what to test</h1><p class="article-deck">The flaws it fixes, where to start testing and how to know whether you have it.</p></header>
+<div class="page-body">
+<h2>In short</h2><ul><li>It is the <strong>Windows Server 2019</strong> update of 13 October 2026. It takes the server to build <strong><code>17763.9376</code></strong>.</li><li>It fixes <strong>970 flaws</strong>, 30 of them critical according to Microsoft.</li><li><strong>1</strong> is on CISA’s list of exploited flaws: do not wait for the next window on exposed servers.</li><li>It needs a restart. It is cumulative: it includes the earlier ones.</li><li><strong>There is a newer one: <a href="/en/kb/kb5143582/">KB5143582</a></strong> (<code>17763.9625</code>), which fixes 1,223 more flaws. Install that one.</li></ul>
+<p><a class="action-button" href="https://support.microsoft.com/help/5126651" rel="noopener" target="_blank">Known issues, at Microsoft</a> <a href="https://catalog.update.microsoft.com/Search.aspx?q=KB5126651" rel="noopener" target="_blank">Download it from the catalogue</a></p>
+<h2>Exploited flaws it fixes</h2><div class="table-wrap"><table class="data-table" tabindex="0"><thead><tr><th scope="col">Vulnerability</th><th scope="col">Listed since</th><th scope="col">What it allows</th></tr></thead><tbody><tr><td><a href="/en/cve/cve-2026-96951/">CVE-2026-96951</a><br>Command Injection</td><td>2026-10-13</td><td>Security Feature Bypass</td></tr></tbody></table></div>
+<h2>What kind of flaws it fixes</h2><div class="table-wrap"><table class="data-table" tabindex="0"><thead><tr><th scope="col">Type</th><th scope="col">Flaws</th><th scope="col">Critical</th><th scope="col">What it means</th></tr></thead><tbody><tr><td>Elevation of Privilege</td><td>524</td><td>6</td><td>Someone already inside, even with an ordinary account, can gain more rights. It is the second step of many attacks.</td></tr><tr><td>Information Disclosure</td><td>180</td><td>0</td><td>It allows data that should not be visible, such as pieces of memory, to be read.</td></tr><tr><td>Remote Code Execution</td><td>161</td><td>22</td><td>Someone can run their own code on the server from outside it.</td></tr><tr><td>Denial of Service</td><td>50</td><td>0</td><td>It allows the service to be left unresponsive.</td></tr><tr><td>Tampering</td><td>22</td><td>0</td><td>It allows data to be changed without permission.</td></tr><tr><td>Security Feature Bypass</td><td>20</td><td>0</td><td>It allows a protection that should stop another attack to be bypassed.</td></tr><tr><td>Spoofing</td><td>13</td><td>2</td><td>It allows someone to pose as another.</td></tr></tbody></table></div>
+<h2>The ones reachable over the network, without an account or a click</h2><p>They are 118 of 970, going by Microsoft’s CVSS score. They matter more on an exposed server. Many need a particular role: if it is not installed, they do not affect you.</p><div class="table-wrap"><table class="data-table" tabindex="0"><thead><tr><th scope="col">Vulnerability</th><th scope="col">Component</th><th scope="col">What it allows</th><th scope="col">CVSS</th></tr></thead><tbody><tr><td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-100202" target="_blank" rel="noopener">CVE-2026-100202</a></td><td>Windows Message Queuing Queue Manager</td><td>Remote Code Execution</td><td>9.8</td></tr><tr><td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-100222" target="_blank" rel="noopener">CVE-2026-100222</a></td><td>Network Policy Server (NPS)</td><td>Remote Code Execution</td><td>9.8</td></tr><tr><td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-102210" target="_blank" rel="noopener">CVE-2026-102210</a></td><td>Windows Text Shaping</td><td>Remote Code Execution</td><td>9.8</td></tr><tr><td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105010" target="_blank" rel="noopener">CVE-2026-105010</a></td><td>Microsoft Windows Search Component</td><td>Elevation of Privilege</td><td>9.8</td></tr><tr><td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69634" target="_blank" rel="noopener">CVE-2026-69634</a></td><td>Windows iSCSI</td><td>Remote Code Execution</td><td>9.8</td></tr><tr><td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69639" target="_blank" rel="noopener">CVE-2026-69639</a></td><td>Windows Libarchive</td><td>Remote Code Execution</td><td>9.8</td></tr><tr><td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69705" target="_blank" rel="noopener">CVE-2026-69705</a></td><td>Windows iSCSI</td><td>Remote Code Execution</td><td>9.8</td></tr><tr><td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69883" target="_blank" rel="noopener">CVE-2026-69883</a></td><td>Windows iSCSI</td><td>Remote Code Execution</td><td>9.8</td></tr><tr><td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69886" target="_blank" rel="noopener">CVE-2026-69886</a></td><td>Windows Imaging Component</td><td>Remote Code Execution</td><td>9.8</td></tr><tr><td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70024" target="_blank" rel="noopener">CVE-2026-70024</a></td><td>Windows Internet Information Services</td><td>Remote Code Execution</td><td>9.8</td></tr><tr><td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70096" target="_blank" rel="noopener">CVE-2026-70096</a></td><td>Windows Rich Text Edit Control</td><td>Remote Code Execution</td><td>9.8</td></tr><tr><td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70147" target="_blank" rel="noopener">CVE-2026-70147</a></td><td>Microsoft PostScript Printer Driver</td><td>Remote Code Execution</td><td>9.8</td></tr></tbody></table></div>
+<p>The table shows the 12 with the highest score.</p>
+<h2>What to test after installing it</h2><p>Sorted by how many flaws it touches in each component. It does not mean it will break: it is where to start looking. Skip what you do not use.</p><ul><li>DNS: resolve one internal and one external name with <code>Resolve-DnsName</code>. <em>(58 flaws)</em></li><li>Storage: check that every volume is mounted and healthy with <code>Get-Volume</code>. <em>(56 flaws)</em></li><li>VPN: connect a device from outside the network. <em>(24 flaws)</em></li><li>Sign-in: sign in with a domain account and check replication with <code>repadmin /replsummary</code>. <em>(16 flaws)</em></li><li>DHCP: renew the address of a device and check that it gets one. <em>(16 flaws)</em></li><li>Printing: print a page from a workstation and from the print server. <em>(15 flaws)</em></li><li>AD FS: sign in to a federated application. <em>(14 flaws)</em></li><li>Hyper-V: start a virtual machine and, in a cluster, move it to another node. <em>(12 flaws)</em></li></ul>
+<h2>Check that it is installed</h2><p>The build is a better check than the KB: when a later cumulative update goes in, the KB may stop being listed. Read-only:</p><div class="article-body"><pre><code>$v = Get-ItemProperty &#x27;HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion&#x27;
+&quot;$($v.CurrentBuild).$($v.UBR)&quot;
+[int]$v.CurrentBuild -eq 17763 -and $v.UBR -ge 9376</code></pre></div><p>If the last line says <code>True</code>, you have it, or a later one.</p>
+<h2>If you have to remove it</h2><p>Removing it brings back the 970 flaws it fixes. Look for the problem on Microsoft’s page first, and take a backup you know how to restore. The package also carries the servicing stack update, so <code>wusa /uninstall</code> does not work: it is removed with DISM, by package name.</p><div class="article-body"><pre><code># Read-only: find the cumulative package
+Get-WindowsPackage -Online | Where-Object PackageName -like &#x27;*RollupFix*17763.9376*&#x27; | Select-Object PackageName, PackageState</code></pre></div><p>With that name, <code>Remove-WindowsPackage -Online -PackageName …</code> removes it and asks for a restart.</p>
+<h2>Where this comes from and what it does not cover</h2><ul><li>The flaws are the ones Microsoft says are fixed in this build and not in the previous security one, <code>17763.9245</code> (<a href="https://support.microsoft.com/help/5122876" target="_blank" rel="noopener">KB5122876</a>, 2026-09-08).</li><li>Type, component and score come from <a href="https://msrc.microsoft.com/update-guide" target="_blank" rel="noopener">Microsoft’s Security Update Guide</a>; the exploited ones, from <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA</a>. A program matches them every day.</li><li>We have not installed this update. Only Microsoft publishes the known issues.</li></ul>
+<h2>Next step</h2><div class="start-grid"><a class="start-card" href="/en/lifecycle/windows-server-2019/"><strong>Windows Server 2019</strong><span>All its builds and what each one is missing.</span></a><a class="start-card" href="/en/version-checker/"><strong>Check all your servers</strong><span>Paste the list and see which are behind. Free.</span></a><a class="start-card" href="/en/watch/"><strong>Get an alert</strong><span>An email when your versions lack the fix for a newly exploited flaw.</span></a></div>
+</div>
+</main>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering &amp; technology</span></span></a><p>An independent technical publication.</p></div><div class="footer-links"><a href="/en/articles/">Articles</a><a data-catalog-footer href="/en/labs/">Labs</a><a data-path-footer href="/en/paths/">Learning paths</a><a href="/en/resources/">Resources</a><a href="/en/shop/">Shop</a><a href="/en/about/">About</a><a href="/en/contact/">Editorial contact</a><a href="/en/legal-notice/">Legal notice</a><a href="/en/privacy/">Privacy</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Cookie &amp; privacy settings</a><a href="/en/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© <span data-year>2026</span> Consola Abierta.</div></footer>
+<script src="/assets/site.js" defer></script>
+</body></html>
