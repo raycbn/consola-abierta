@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Lo que hemos encontrado probando Windows Server | Consola Abierta</title>
+<meta name="description" content="Error 20138 al migrar DHCP a Windows Server 2025, WMIC que ya no está, tareas que fallan en silencio y otros hallazgos que puedes repetir."><meta name="robots" content="index,follow"><link rel="canonical" href="https://consolaabierta.com/es/hallazgos/">
+<link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/hallazgos/"><link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/findings/"><link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/hallazgos/">
+<link rel="icon" type="image/svg+xml" href="/assets/brand.svg"><script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Consola Abierta"><meta property="og:title" content="Lo que hemos encontrado probando Windows Server"><meta property="og:description" content="Error 20138 al migrar DHCP a Windows Server 2025, WMIC que ya no está, tareas que fallan en silencio y otros hallazgos que puedes repetir."><meta property="og:url" content="https://consolaabierta.com/es/hallazgos/"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://consolaabierta.com/assets/og/tools/es-hallazgos.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://consolaabierta.com/es/hallazgos/#webpage",
+  "url": "https://consolaabierta.com/es/hallazgos/",
+  "name": "Lo que hemos encontrado probando Windows Server",
+  "description": "Error 20138 al migrar DHCP a Windows Server 2025, WMIC que ya no está, tareas que fallan en silencio y otros hallazgos que puedes repetir.",
+  "inLanguage": "es",
+  "dateModified": "2026-12-30",
+  "isPartOf": {
+    "@id": "https://consolaabierta.com/#website"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://consolaabierta.com/#organization",
+    "name": "Consola Abierta",
+    "url": "https://consolaabierta.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://consolaabierta.com/es/hallazgos/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://consolaabierta.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Recursos",
+      "item": "https://consolaabierta.com/es/recursos/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Hallazgos"
+    }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5250134414402941" crossorigin="anonymous"></script>
+</head><body>
+<a class="skip-link" href="#content">Saltar al contenido</a>
+<header class="masthead"><div class="site-shell"><div class="masthead-top"><a class="brand" href="/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a><div class="header-meta"><span>Publicación independiente</span><a href="/en/findings/" lang="en">EN</a></div></div>
+<nav class="primary-nav" aria-label="Navegación principal"><div class="nav-links"><a href="/">Inicio</a><a href="/es/articulos/">Artículos</a><a href="/es/laboratorios/">Laboratorios</a><a href="/es/rutas/">Rutas</a><a href="/es/recursos/">Recursos</a><a href="/es/tienda/">Tienda</a><a href="/es/sobre/">Sobre</a><a href="/es/contacto/">Contacto</a></div></nav></div></header>
+<main id="content" class="site-shell"><header class="article-header"><nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="/">Inicio</a> / <a href="/es/recursos/">Recursos</a> / <span aria-current="page">Hallazgos</span></nav><div class="kicker">Hallazgos propios · Se pueden repetir</div><h1>Lo que hemos encontrado probando Windows Server</h1><p class="article-deck">Resultados de nuestras pruebas que no vimos explicados en la documentación. Cada uno enlaza el script con el que salió.</p></header>
+<div class="page-body">
+<h2>Migrar DHCP a Windows Server 2025 puede dejarte el servidor vacío</h2><p><code>Import-DhcpServer</code> muestra el error 20138, sobre NAP, y aun así lo importa todo. Pero si tu script para al primer error, con <code>-ErrorAction Stop</code>, se importan 0 ámbitos.</p><p><strong>Reproducido en Windows Server 2025. En 2022 no aparece.</strong> <a href="/es/analisis/migrar-dhcp-windows-server-2025/">Cómo migrarlo sin sustos</a>. <a href="https://github.com/raycbn/consola-abierta/blob/main/labs/guides-ops/lab-dhcp.ps1" rel="noopener">Cómo repetirlo</a>.</p><h2>WMIC ya no está en un Windows Server 2025 nuevo</h2><p>Los scripts que llaman a <code>wmic</code> fallan ahí hoy, no en 2028. VBScript sigue instalado.</p><p><strong>Visto en las máquinas de GitHub con Windows Server 2025. Comprueba la tuya.</strong> <a href="/es/analisis/vbscript-wmic-powershell/">Equivalencias comprobadas</a>. <a href="https://github.com/raycbn/consola-abierta/blob/main/labs/guides-ops/lab-vbs.ps1" rel="noopener">Cómo repetirlo</a>.</p><h2>Una tarea programada que falla puede decir que ha ido bien</h2><p>Una tarea con un script de PowerShell que falla a medias puede terminar con el código 0. El programador lo da por bueno.</p><p><strong>Probado en Windows Server 2022 y 2025.</strong> <a href="/es/analisis/tareas-programadas-powershell-7/">Cómo hacer que falle de verdad</a>. <a href="https://github.com/raycbn/consola-abierta/blob/main/labs/guides-ops/lab-tasks.ps1" rel="noopener">Cómo repetirlo</a>.</p><h2>Windows Server 2025 corrige ahora muchos más fallos que hace un año</h2><p>2.480 fallos corregidos en el último trimestre de 2026, frente a 196 en el mismo de 2025. No sabemos por qué: Microsoft no lo explica en sus datos.</p><p><strong>Contado a partir de los datos públicos de Microsoft.</strong> <a href="/es/estado-parches-microsoft/">Todas las cifras</a>. <a href="https://github.com/raycbn/consola-abierta/blob/main/build-exposure.py" rel="noopener">Cómo repetirlo</a>.</p><h2>Usa estos datos</h2><p>Puedes citarlos y copiarlos con un enlace a esta página. ¿Te sale otro resultado? Escríbenos: si nos equivocamos, lo corregimos aquí. <a href="/es/contacto/">Contacto</a>.</p><div class="start-grid"><a class="start-card" href="/es/datos-abiertos/"><strong>Datos abiertos</strong><span>JSON y CSV, cada día.</span></a><a class="start-card" href="/es/laboratorios/"><strong>Laboratorios</strong><span>Cómo probamos lo que publicamos.</span></a></div>
+</div>
+</main>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a><p>Publicación técnica independiente.</p></div><div class="footer-links"><a href="/es/articulos/">Artículos</a><a data-catalog-footer href="/es/laboratorios/">Laboratorios</a><a data-path-footer href="/es/rutas/">Rutas</a><a href="/es/recursos/">Recursos</a><a href="/es/tienda/">Tienda</a><a href="/es/sobre/">Sobre</a><a href="/es/contacto/">Contacto editorial</a><a href="/es/aviso-legal/">Aviso legal</a><a href="/es/privacidad/">Privacidad</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Configurar cookies y privacidad</a><a href="/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© <span data-year>2026</span> Consola Abierta.</div></footer>
+<script src="/assets/site.js" defer></script>
+</body></html>

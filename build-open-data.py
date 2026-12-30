@@ -22,7 +22,7 @@ sys.modules["patches"] = k
 spec.loader.exec_module(k)
 detail = k.module("detail_pages")
 L = lambda lang, es, en: es if lang == "es" else en
-PAGES = {"data": {"es": "es/datos-abiertos", "en": "en/open-data"}, "state": {"es": "es/estado-parches-microsoft", "en": "en/state-of-microsoft-patching"}, "brand": {"es": "es/marca", "en": "en/brand"}}
+PAGES = {"data": {"es": "es/datos-abiertos", "en": "en/open-data"}, "state": {"es": "es/estado-parches-microsoft", "en": "en/state-of-microsoft-patching"}, "brand": {"es": "es/marca", "en": "en/brand"}, "found": {"es": "es/hallazgos", "en": "en/findings"}}
 GROUPS = ("windowsServer", "sqlServer", "powershell", "dotnet", "windowsClient", "products")
 SITE = "https://consolaabierta.com/"
 read = lambda name: json.loads((ROOT / f"assets/data/{name}.json").read_text("utf-8"))
@@ -146,6 +146,30 @@ def brand_page(lang):
             "desc": L(lang, "Qué es Consola Abierta, de dónde viene el nombre, logotipo para descargar, colores y cómo citar la web.", "What Consola Abierta is, where the name comes from, logo to download, colours and how to cite the site."), "deck": L(lang, "Lo necesario para hablar de la web sin preguntarnos.", "What you need to write about the site without asking us.")}, content, "2026-12-30"
 
 
+def found_page(exposure, lang):
+    fixed = {q: sum(r[3] for r in exposure["servers"]["ws2025"]["releases"] if f"{q}-10" <= r[1] < f"{q}-99") for q in ("2025", "2026")}
+    guide = lambda es, en, a, b: f'<a href="{L(lang, es, en)}">{L(lang, a, b)}</a>'
+    n = lambda x: f"{x:,}".replace(",", L(lang, ".", ","))
+    items = [
+        (L(lang, "Migrar DHCP a Windows Server 2025 puede dejarte el servidor vacío", "Migrating DHCP to Windows Server 2025 can leave you with an empty server"),
+         L(lang, "<code>Import-DhcpServer</code> muestra el error 20138, sobre NAP, y aun así lo importa todo. Pero si tu script para al primer error, con <code>-ErrorAction Stop</code>, se importan 0 ámbitos.", "<code>Import-DhcpServer</code> shows error 20138, about NAP, and still imports everything. But if your script stops at the first error, with <code>-ErrorAction Stop</code>, 0 scopes are imported."),
+         L(lang, "Reproducido en Windows Server 2025. En 2022 no aparece.", "Reproduced on Windows Server 2025. It does not appear on 2022."), guide("/es/analisis/migrar-dhcp-windows-server-2025/", "/en/analysis/migrate-dhcp-windows-server-2025/", "Cómo migrarlo sin sustos", "How to migrate it safely"), "labs/guides-ops/lab-dhcp.ps1"),
+        (L(lang, "WMIC ya no está en un Windows Server 2025 nuevo", "WMIC is already missing on a new Windows Server 2025"),
+         L(lang, "Los scripts que llaman a <code>wmic</code> fallan ahí hoy, no en 2028. VBScript sigue instalado.", "Scripts that call <code>wmic</code> fail there today, not in 2028. VBScript is still installed."),
+         L(lang, "Visto en las máquinas de GitHub con Windows Server 2025. Comprueba la tuya.", "Seen on GitHub’s Windows Server 2025 machines. Check yours."), guide("/es/analisis/vbscript-wmic-powershell/", "/en/analysis/vbscript-wmic-powershell/", "Equivalencias comprobadas", "Checked equivalents"), "labs/guides-ops/lab-vbs.ps1"),
+        (L(lang, "Una tarea programada que falla puede decir que ha ido bien", "A scheduled task that fails can say that it went well"),
+         L(lang, "Una tarea con un script de PowerShell que falla a medias puede terminar con el código 0. El programador lo da por bueno.", "A task whose PowerShell script fails halfway can finish with code 0. The scheduler takes it as a success."),
+         L(lang, "Probado en Windows Server 2022 y 2025.", "Tested on Windows Server 2022 and 2025."), guide("/es/analisis/tareas-programadas-powershell-7/", "/en/analysis/scheduled-tasks-powershell-7/", "Cómo hacer que falle de verdad", "How to make it really fail"), "labs/guides-ops/lab-tasks.ps1"),
+        (L(lang, "Windows Server 2025 corrige ahora muchos más fallos que hace un año", "Windows Server 2025 now fixes far more flaws than a year ago"),
+         L(lang, f"{n(fixed['2026'])} fallos corregidos en el último trimestre de 2026, frente a {n(fixed['2025'])} en el mismo de 2025. No sabemos por qué: Microsoft no lo explica en sus datos.", f"{n(fixed['2026'])} flaws fixed in the last quarter of 2026, against {n(fixed['2025'])} in the same quarter of 2025. We do not know why: Microsoft’s data does not explain it."),
+         L(lang, "Contado a partir de los datos públicos de Microsoft.", "Counted from Microsoft’s public data."), guide("/es/estado-parches-microsoft/", "/en/state-of-microsoft-patching/", "Todas las cifras", "All the figures"), "build-exposure.py"),
+    ]
+    body = "".join(f'<h2>{a}</h2><p>{b}</p><p><strong>{c}</strong> {d}. <a href="https://github.com/raycbn/consola-abierta/blob/main/{e}" rel="noopener">{L(lang, "Cómo repetirlo", "How to repeat it")}</a>.</p>' for a, b, c, d, e in items)
+    content = f"""{body}<h2>{L(lang, "Usa estos datos", "Use these findings")}</h2><p>{L(lang, "Puedes citarlos y copiarlos con un enlace a esta página. ¿Te sale otro resultado? Escríbenos: si nos equivocamos, lo corregimos aquí.", "You may cite and copy them with a link to this page. Do you get a different result? Write to us: if we are wrong, we correct it here.")} <a href="{L(lang, "/es/contacto/", "/en/contact/")}">{L(lang, "Contacto", "Contact")}</a>.</p>{cards([(f"/{PAGES['data'][lang]}/", L(lang, "Datos abiertos", "Open data"), L(lang, "JSON y CSV, cada día.", "JSON and CSV, every day.")), (L(lang, "/es/laboratorios/", "/en/labs/"), L(lang, "Laboratorios", "Labs"), L(lang, "Cómo probamos lo que publicamos.", "How we test what we publish."))])}"""
+    return {"title": L(lang, "Lo que hemos encontrado probando Windows Server", "What we found by testing Windows Server"), "h1": L(lang, "Lo que hemos encontrado probando Windows Server", "What we found by testing Windows Server"), "crumb": L(lang, "Hallazgos", "Findings"), "kicker": L(lang, "Hallazgos propios · Se pueden repetir", "Our own findings · You can repeat them"),
+            "desc": L(lang, "Error 20138 al migrar DHCP a Windows Server 2025, WMIC que ya no está, tareas que fallan en silencio y otros hallazgos que puedes repetir.", "Error 20138 when migrating DHCP to Windows Server 2025, WMIC already gone, tasks that fail silently and other findings that you can repeat."), "deck": L(lang, "Resultados de nuestras pruebas que no vimos explicados en la documentación. Cada uno enlaza el script con el que salió.", "Results from our tests that we did not see explained in the documentation. Each one links to the script that produced it.")}, content, "2026-12-30"
+
+
 def build():
     support, exposure, details = read("support-dates"), read("exposure"), read("details")
     day, everything = exposure["version"], [(g, p) for g in GROUPS for p in support[g]]
@@ -156,7 +180,7 @@ def build():
     fixed = {i: dict(map(tuple, s["exploited"])) for i, s in exposure["servers"].items()}
     files["assets/data/exploited-windows-server.csv"] = to_csv([["cve", "name", "listed_by_cisa", "ransomware", *[f"fixed_in_{x}" for x in k.NAMES.values()]]] + [[c, v[0], v[1], "yes" if v[2] else "no", *[f"{exposure['servers'][i]['build']}.{fixed[i][c]}" if c in fixed[i] else "" for i in k.NAMES]] for c, v in sorted(exposure["cves"].items(), key=lambda x: (x[1][1], x[0]), reverse=True)])
     sitemap = (ROOT / "sitemap.xml").read_text("utf-8")
-    for key, make in (("data", lambda l: data_page(support, l)), ("state", lambda l: state_page(exposure, details, support, l)), ("brand", brand_page)):
+    for key, make in (("data", lambda l: data_page(support, l)), ("state", lambda l: state_page(exposure, details, support, l)), ("brand", brand_page), ("found", lambda l: found_page(exposure, l))):
         for lang in ("es", "en"):
             meta, content, date = make(lang)
             files[f"{PAGES[key][lang]}/index.html"] = k.wrap(lang, PAGES[key], meta, content, date)

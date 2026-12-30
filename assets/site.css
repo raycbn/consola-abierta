@@ -155,3 +155,5 @@ a.action-button{display:inline-block;border-bottom:1px solid var(--blue)!importa
 .wave{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 18px;border:1px solid var(--line);margin:0 0 16px;padding:10px 16px}.wave p{margin:0 0 10px}.wave legend{font-weight:650;padding:0 6px}
 .pick{display:inline-flex;align-items:center;gap:7px;margin:4px 14px 4px 0;min-height:32px}
 .offer{margin:30px 0;padding:16px 20px;border:1px solid var(--line);border-left:4px solid var(--blue);background:var(--surface)}.offer p{margin:0 0 8px;max-width:75ch}.offer p:last-child{margin:0}
+.pro-list{border:1px solid var(--line);padding:16px 20px;margin:0 0 20px;background:var(--surface)}.pro-list label,#app>label{display:block;margin:10px 0 4px;font-weight:600}.pro-list input,.pro-list textarea,#app>textarea,#app>input{width:100%;max-width:100%;box-sizing:border-box;padding:10px;font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line)}.pro-list .quiet{background:none;border:0;padding:12px 0;min-height:44px;color:var(--blue);text-decoration:underline;font:inherit;cursor:pointer}
+.page-body li code{overflow-wrap:anywhere}

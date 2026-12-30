@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Windows Server updates tested: install or wait? | Consola Abierta</title>
+<meta name="description" content="We install the monthly updates on Windows Server 2016, 2019, 2022 and 2025 with a domain: what breaks, what changes, how long they take and whether they can be removed."><meta name="robots" content="index,follow"><link rel="canonical" href="https://consolaabierta.com/en/windows-server-patch-tests/">
+<link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/pruebas-parches-windows-server/"><link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/windows-server-patch-tests/"><link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/pruebas-parches-windows-server/">
+<link rel="icon" type="image/svg+xml" href="/assets/brand.svg"><script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Consola Abierta"><meta property="og:title" content="Windows Server updates tested: install or wait?"><meta property="og:description" content="We install the monthly updates on Windows Server 2016, 2019, 2022 and 2025 with a domain: what breaks, what changes, how long they take and whether they can be removed."><meta property="og:url" content="https://consolaabierta.com/en/windows-server-patch-tests/"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://consolaabierta.com/assets/og/tools/en-windows-server-patch-tests.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://consolaabierta.com/en/windows-server-patch-tests/#webpage",
+  "url": "https://consolaabierta.com/en/windows-server-patch-tests/",
+  "name": "Should I install this month’s Windows Server updates yet?",
+  "description": "We install the monthly updates on Windows Server 2016, 2019, 2022 and 2025 with a domain: what breaks, what changes, how long they take and whether they can be removed.",
+  "inLanguage": "en",
+  "dateModified": "2026-12-30",
+  "isPartOf": {
+    "@id": "https://consolaabierta.com/#website"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://consolaabierta.com/#organization",
+    "name": "Consola Abierta",
+    "url": "https://consolaabierta.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://consolaabierta.com/en/windows-server-patch-tests/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://consolaabierta.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Resources",
+      "item": "https://consolaabierta.com/en/resources/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Update tests"
+    }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5250134414402941" crossorigin="anonymous"></script>
+</head><body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead"><div class="site-shell"><div class="masthead-top"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering &amp; technology</span></span></a><div class="header-meta"><span>Independent publication</span><a href="/es/pruebas-parches-windows-server/" lang="es">ES</a></div></div>
+<nav class="primary-nav" aria-label="Primary navigation"><div class="nav-links"><a href="/en/">Home</a><a href="/en/articles/">Articles</a><a href="/en/labs/">Labs</a><a href="/en/paths/">Learning paths</a><a href="/en/resources/">Resources</a><a href="/en/shop/">Shop</a><a href="/en/about/">About</a><a href="/en/contact/">Contact</a></div></nav></div></header>
+<main id="content" class="site-shell"><header class="article-header"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/en/">Home</a> / <a href="/en/resources/">Resources</a> / <span aria-current="page">Update tests</span></nav><div class="kicker">Installed and removed on each version · 2016 to 2025</div><h1>Should I install this month’s Windows Server updates yet?</h1><p class="article-deck">We install them with a working domain, repeat the same tests before and after, and remove them to know what they caused.</p></header>
+<div class="page-body">
+<div class="table-wrap"><table class="data-table" tabindex="0"><thead><tr><th scope="col">Server</th><th scope="col">Update</th><th scope="col">Verdict</th><th scope="col">Tests</th><th scope="col">Install and restart</th><th scope="col">Can be removed</th></tr></thead><tbody><tr><td><a href="#ws2025">Windows Server 2025</a></td><td><a href="https://support.microsoft.com/help/5143580" rel="noopener">KB5143580</a></td><td><strong>Install it</strong></td><td>24 / 24</td><td>10.1 + 1.6 min</td><td>Yes</td></tr><tr><td><a href="#ws2022">Windows Server 2022</a></td><td><a href="https://support.microsoft.com/help/5143584" rel="noopener">KB5143584</a></td><td><strong>Install it</strong></td><td>24 / 24</td><td>13.9 + 2.3 min</td><td>Yes</td></tr><tr><td>Windows Server 2019</td><td>—</td><td>Under way</td><td>—</td><td>—</td><td>—</td></tr><tr><td>Windows Server 2016</td><td>—</td><td>Under way</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div>
+<p>This is our verdict on a small machine, not a guarantee. Test on a server of yours before you go on.</p>
+<h2 id="ws2025">Windows Server 2025 · KB5143580: Install it</h2><p>The 24 tests that passed still pass. Install: 10.1 min, plus 1.6 to restart. It can be removed.</p><h3>It changed and did not go back when we removed the update</h3><p>We do not know whether it was the update or Windows itself, so it does not count for the verdict.</p><ul><li><code>SYSTEM\CurrentControlSet\Control\SecureBoot\AvailableUpdates</code>: <code>1026</code> → <code>23878</code>. Windows uses it to <a href="/en/analysis/secure-boot-certificates-windows-server/">renew the Secure Boot certificates</a></li><li><code>secedit</code> now shows the domain’s password and Kerberos policy (minimum of 7 characters, history of 24). Those are the normal values of a new domain; before, they showed as zero. It happened again on another machine.</li></ul><p class="page-end">From build 26100.33822 to 26100.34034. Download: 2492 MB. 813 system files change. Tested on 30 December 2026. <a href="https://github.com/raycbn/consola-abierta/blob/main/labs/patch-tuesday/results/2026-12-2025-kb5143580.json" rel="noopener">Full data</a>.</p><h2 id="ws2022">Windows Server 2022 · KB5143584: Install it</h2><p>The 24 tests that passed still pass. Install: 13.9 min, plus 2.3 to restart. It can be removed.</p><h3>It changed and did not go back when we removed the update</h3><p>We do not know whether it was the update or Windows itself, so it does not count for the verdict.</p><ul><li><code>SYSTEM\CurrentControlSet\Control\SecureBoot\AvailableUpdates</code>: <code>0</code> → <code>1026</code>. Windows uses it to <a href="/en/analysis/secure-boot-certificates-windows-server/">renew the Secure Boot certificates</a></li></ul><p class="page-end">From build 20348.5870 to 20348.6019. Download: 590 MB. 664 system files change. Tested on 30 December 2026. <a href="https://github.com/raycbn/consola-abierta/blob/main/labs/patch-tuesday/results/2026-12-2022-kb5143584.json" rel="noopener">Full data</a>.</p>
+<h2>How we test</h2><ol><li>We boot a Windows Server evaluation copy and install last month’s update.</li><li>We set up a small company: domain, DNS, DHCP, shared folder, website, printing and a task with its own account.</li><li>We run the tests and write down settings, ports, services and errors. We do it twice, with a restart in between, to know what changes by itself.</li><li>We install the new update, restart and repeat.</li><li>We remove it and repeat again. That shows what the update caused.</li></ol>
+<h2>What each verdict means</h2><ul><li><strong>Install it:</strong> everything stays the same and it can be removed.</li><li><strong>Look first:</strong> everything works, but some setting changes, an error appears or it cannot be removed. Read what it is.</li><li><strong>Wait:</strong> it does not install or something that worked stops working. We publish it only if it happens on two separate machines.</li></ul>
+<h2>What we do not test</h2><p>Your programs, your hardware, clusters, Hyper-V, several domain controllers, SQL Server or Exchange. The times are from a virtual machine with 4 processors and 10 GB: they serve to compare, not to plan your downtime. We use Microsoft evaluation copies, so the tests are secured until 27 June 2027. <a href="https://github.com/raycbn/consola-abierta/tree/main/labs/patch-tuesday" rel="noopener">The code is public</a>.</p>
+
+<h2>Get it by email</h2><div class="start-grid"><a class="start-card" href="/en/watch/"><strong>Free watch</strong><span>An email when your list lacks something.</span></a><a class="start-card" href="/en/watch-pro/"><strong>Watch Pro · €15 a month</strong><span>This verdict, only for your versions, and a report every month.</span></a></div>
+</div>
+</main>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering &amp; technology</span></span></a><p>An independent technical publication.</p></div><div class="footer-links"><a href="/en/articles/">Articles</a><a data-catalog-footer href="/en/labs/">Labs</a><a data-path-footer href="/en/paths/">Learning paths</a><a href="/en/resources/">Resources</a><a href="/en/shop/">Shop</a><a href="/en/about/">About</a><a href="/en/contact/">Editorial contact</a><a href="/en/legal-notice/">Legal notice</a><a href="/en/privacy/">Privacy</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Cookie &amp; privacy settings</a><a href="/en/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© <span data-year>2026</span> Consola Abierta.</div></footer>
+<script src="/assets/site.js" defer></script>
+</body></html>

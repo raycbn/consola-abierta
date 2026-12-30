@@ -1,0 +1,78 @@
+{
+ "server": "2025",
+ "kb": "KB5143580",
+ "to": "26100.34034",
+ "from_kb": "KB5131080",
+ "from": "26100.33822",
+ "released": "2026-12-10",
+ "tested": "2026-12-30",
+ "title": "2026-12 Cumulative Update for Microsoft server operating system version 24H2 for x64-based Systems (KB5143580) (26100.34034)",
+ "mb": 2492,
+ "install": {
+  "minutes": 10.1,
+  "restart": 1.6
+ },
+ "remove": {
+  "minutes": 2.6,
+  "restart": 1.4
+ },
+ "tests": 24,
+ "passed": 24,
+ "broken": [],
+ "already": [],
+ "repaired": [],
+ "answers": [],
+ "settings": {},
+ "stayed": {
+  "security": [
+   {
+    "what": "MaxTicketAge",
+    "now": "10"
+   },
+   {
+    "what": "MaxRenewAge",
+    "now": "7"
+   },
+   {
+    "what": "MaxServiceAge",
+    "now": "600"
+   },
+   {
+    "what": "MaxClockSkew",
+    "now": "5"
+   },
+   {
+    "what": "TicketValidateClient",
+    "now": "1"
+   },
+   {
+    "what": "SYSTEM\\CurrentControlSet\\Control\\SecureBoot\\AvailableUpdates",
+    "was": "1026",
+    "now": "23878"
+   },
+   {
+    "what": "MinimumPasswordAge",
+    "was": "0",
+    "now": "1"
+   },
+   {
+    "what": "MinimumPasswordLength",
+    "was": "0",
+    "now": "7"
+   },
+   {
+    "what": "PasswordHistorySize",
+    "was": "0",
+    "now": "24"
+   }
+  ]
+ },
+ "files": 813,
+ "policies": 0,
+ "errors": [],
+ "used_gb": [
+  23.5,
+  26.4
+ ],
+ "verdict": "ok"
+}
