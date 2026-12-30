@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2022, windows-2025]
+        os: [windows-2022, windows-2025, windows-11-arm]
         shell: [powershell, pwsh]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
@@ -29,13 +29,15 @@ jobs:
           Set-PSRepository PSGallery -InstallationPolicy Trusted
           foreach ($m in 'PSScriptAnalyzer', 'Pester') { if (-not (Get-Module -ListAvailable $m | Where-Object { $m -ne 'Pester' -or $_.Version.Major -ge 5 })) { Install-Module $m -Force -SkipPublisherCheck -Scope CurrentUser } }
           $null = Test-ModuleManifest ./ConsolaAbierta/ConsolaAbierta.psd1
-          $found = Invoke-ScriptAnalyzer -Path . -Recurse -Severity Error, Warning -ExcludeRule PSAvoidUsingWriteHost, PSUseBOMForUnicodeEncodedFile, PSUseSingularNouns, PSReviewUnusedParameter
+          # The analyser itself fails in Windows PowerShell on Arm. The other five machines run it.
+          $found = if ($env:RUNNER_ARCH -ne 'ARM64' -or $PSVersionTable.PSVersion.Major -ge 7) { Invoke-ScriptAnalyzer -Path . -Recurse -Severity Error, Warning -ExcludeRule PSAvoidUsingWriteHost, PSUseBOMForUnicodeEncodedFile, PSUseSingularNouns, PSReviewUnusedParameter }
           $found | Format-Table -AutoSize | Out-String | Write-Host
           if ($found | Where-Object Severity -eq 'Error') { throw 'Script analyser errors' }
           Import-Module Pester -MinimumVersion 5.0
           $r = Invoke-Pester ./tests -PassThru -Output Detailed
           if ($r.FailedCount) { exit 1 }
       - name: Run the scripts that work on any server
+        if: startsWith(matrix.os, 'windows-20')
         run: |
           $ErrorActionPreference = 'Stop'
           ./scripts/inventory.ps1
@@ -43,6 +45,7 @@ jobs:
           ./scripts/Get-WindowsServer2028Readiness.ps1 | Out-Host
           ./scripts/Find-EwsUsage.ps1 | Out-Host
       - name: Install the published module, as a visitor does
+        if: startsWith(matrix.os, 'windows-20')
         run: |
           $ErrorActionPreference = 'Stop'
           Install-Module ConsolaAbierta -Force -Scope CurrentUser
