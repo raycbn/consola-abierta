@@ -16,5 +16,6 @@ while ($true) {
     & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $file > "C:\lab\out-$id.txt" 2>&1; $code = $LASTEXITCODE
     $body = [Text.Encoding]::UTF8.GetBytes([IO.File]::ReadAllText("C:\lab\out-$id.txt"))
     for ($i = 0; $i -lt 20; $i++) { try { Invoke-WebRequest "$hostUrl/done?id=$id&code=$code" -Method Post -Body $body -UseBasicParsing -TimeoutSec 60 | Out-Null; break } catch { Start-Sleep 3 } }
-    if ($code -eq 3010) { Restart-Computer -Force; Start-Sleep 600 }
+    # Right after a role or a domain is set up, the first request to restart can be ignored.
+    if ($code -eq 3010) { while ($true) { Restart-Computer -Force; Start-Sleep 60; & shutdown.exe /r /f /t 0; Start-Sleep 120 } }
 }
