@@ -45,7 +45,6 @@ jobs:
           ./scripts/Get-WindowsServer2028Readiness.ps1 | Out-Host
           ./scripts/Find-EwsUsage.ps1 | Out-Host
       - name: Install the published module, as a visitor does
-        if: startsWith(matrix.os, 'windows-20')
         run: |
           $ErrorActionPreference = 'Stop'
           Install-Module ConsolaAbierta -Force -Scope CurrentUser
