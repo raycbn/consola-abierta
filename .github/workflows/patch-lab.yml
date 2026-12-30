@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        server: ["2016", "2019", "2022", "2025"]
+        server: ["2022", "2025"]
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     steps:

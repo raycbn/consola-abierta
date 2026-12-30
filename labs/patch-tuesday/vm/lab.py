@@ -141,7 +141,10 @@ class Machine:
     def picture(self, name):
         """A screenshot, to see why a machine does not answer."""
         ppm = WORK / f"{name}.ppm"
-        subprocess.run(["socat", "-", f"unix-connect:{WORK}/monitor"], input=f"screendump {ppm}\n", text=True, capture_output=True, timeout=20)
+        # A key first: the screen goes dark after some minutes.
+        subprocess.run(["socat", "-t3", "-", f"unix-connect:{WORK}/monitor"], input="sendkey shift\n", text=True, capture_output=True, timeout=20)
+        time.sleep(3)
+        subprocess.run(["socat", "-t3", "-", f"unix-connect:{WORK}/monitor"], input=f"screendump {ppm}\n", text=True, capture_output=True, timeout=20)
         time.sleep(2)
         subprocess.run(["convert", str(ppm), str(WORK / f"{name}.png")])
 
@@ -209,6 +212,25 @@ def prepare(version, machine):
     machine.start(disk, kind == "vhdx")
 
 
+def autopsy(version, out):
+    """After a failure: what the machine wrote on its own disk."""
+    _, kind, _ = IMAGES[version]
+    subprocess.run(["modprobe", "nbd", "max_part=8"])
+    subprocess.run(["qemu-nbd", "--read-only", "-c", "/dev/nbd0", str(WORK / "disk.qcow2")])
+    time.sleep(3)
+    mount = WORK / "mount"
+    mount.mkdir(exist_ok=True)
+    subprocess.run(["mount", "-t", "ntfs-3g", "-o", "ro", "/dev/nbd0p3" if kind == "vhdx" else "/dev/nbd0p1", str(mount)])
+    for name in ("lab/setup.txt", "Windows/Panther/UnattendGC/setupact.log", "Windows/Panther/setuperr.log", "Windows/Panther/UnattendGC/setuperr.log", "Windows/Panther/setupact.log"):
+        f = mount / name
+        if f.exists():
+            raw = f.read_bytes()[-9000:]
+            print(f"--- {name}\n" + raw.decode("utf-16" if raw[:2] == b"\xff\xfe" else "utf-8", "replace")[-5000:], flush=True)
+    print([x.name for x in (mount / "lab").glob("*")], flush=True)
+    subprocess.run(["umount", str(mount)])
+    subprocess.run(["qemu-nbd", "-d", "/dev/nbd0"])
+
+
 def choose(version):
     """This month's update, and the last one of an earlier month."""
     build = IMAGES[version][2]
@@ -235,7 +257,7 @@ def main():
         first = {"2016": "Servicing Stack Update Windows Server 2016 x64", "2019": "KB5005112"}.get(version)
         stack = catalog(first, build) if first else None
         prepare(version, machine)
-        machine.wait(lambda: machine.boot, 45, "first start")
+        machine.wait(lambda: machine.boot, 20, "first start")
         say("first start done")
         tests = HERE / "tests.ps1"
         install = HERE / "install.ps1"
@@ -267,6 +289,9 @@ def main():
         out.write_text(json.dumps(report, indent=1))
         if hasattr(machine, "process"):
             machine.process.kill()
+            machine.process.wait()
+        if "error" in report:
+            autopsy(version, out)
     sys.exit(1 if "error" in report else 0)
 
 
