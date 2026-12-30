@@ -16,7 +16,7 @@ Support dates change. Read them from the data file or the connector instead of r
 - [Version checker](https://consolaabierta.com/en/version-checker/): paste versions and see what loses support. Runs in the browser
 - [Version table](https://consolaabierta.com/en/lifecycle/)
 - [KB and CVE lookup](https://consolaabierta.com/en/kb-cve-lookup/): add #KB5143584 or #CVE-2026-105519 to the address
-- [Read systeminfo](https://consolaabierta.com/en/systeminfo-missing-patches/), [compare two servers](https://consolaabierta.com/en/compare-servers/), [patching calendar](https://consolaabierta.com/en/patching-calendar/), [downtime calculator](https://consolaabierta.com/en/downtime-calculator/) and [Windows Update errors](https://consolaabierta.com/en/windows-update-errors/)
+- [Read systeminfo](https://consolaabierta.com/en/systeminfo-missing-patches/), [compare two servers](https://consolaabierta.com/en/compare-servers/), [patching calendar](https://consolaabierta.com/en/patching-calendar/), [script review](https://consolaabierta.com/en/review-powershell-script/), [downtime calculator](https://consolaabierta.com/en/downtime-calculator/) and [Windows Update errors](https://consolaabierta.com/en/windows-update-errors/)
 - [Open data](https://consolaabierta.com/en/open-data/): JSON and CSV, CC BY 4.0. [State of patching](https://consolaabierta.com/en/state-of-microsoft-patching/): figures recalculated daily
 - [Windows build numbers](https://consolaabierta.com/en/windows-build-numbers/): add #20348.5761 to the address to see the version, KB, date and missing fixes
 - [PowerShell 7.6 versions](https://consolaabierta.com/en/powershell-7-6-versions/): latest LTS version, official MSI, SHA-256, dates and changes. Checked daily

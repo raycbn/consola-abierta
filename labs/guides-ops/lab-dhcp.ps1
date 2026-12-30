@@ -9,6 +9,11 @@ function State { [ordered]@{ scopes = @(Get-DhcpServerv4Scope | ForEach-Object {
 $before = State; $before
 New-Item -ItemType Directory C:\dhcp -Force | Out-Null; Export-DhcpServer -File C:\dhcp\dhcp.xml -Leases -Force; "export $((Get-Item C:\dhcp\dhcp.xml).Length) bytes"
 Get-DhcpServerv4Scope | Remove-DhcpServerv4Scope -Force; Remove-DhcpServerv4OptionValue -OptionId 66; "emptied: $(@(Get-DhcpServerv4Scope).Count) scopes"
-Import-DhcpServer -File C:\dhcp\dhcp.xml -BackupPath C:\dhcp\before -Leases -ScopeOverwrite -Force
+Select-String C:\dhcp\dhcp.xml -Pattern 'Nap' | ForEach-Object { $_.Line.Trim() }
+try { Import-DhcpServer -File C:\dhcp\dhcp.xml -BackupPath C:\dhcp\before -Leases -ScopeOverwrite -Force; 'import: clean' } catch { "import error: $($_.Exception.Message)"; "after the error: $(@(Get-DhcpServerv4Scope).Count) scopes"
+  Import-DhcpServer -File C:\dhcp\dhcp.xml -BackupPath C:\dhcp\before2 -Leases -ScopeOverwrite -Force -ErrorAction Continue 2>&1 | Out-String; "with ErrorAction Continue: $(@(Get-DhcpServerv4Scope).Count) scopes; same: $((State) -eq $before)"
+  Get-DhcpServerv4Scope | Remove-DhcpServerv4Scope -Force; Remove-DhcpServerv4OptionValue -OptionId 66 -ErrorAction SilentlyContinue
+  [xml]$x = Get-Content C:\dhcp\dhcp.xml -Raw; @($x.SelectNodes("//*[starts-with(local-name(),'Nap')]")) | ForEach-Object { $null = $_.ParentNode.RemoveChild($_) }; $x.Save('C:\dhcp\clean.xml')
+  Import-DhcpServer -File C:\dhcp\clean.xml -BackupPath C:\dhcp\before3 -Leases -ScopeOverwrite -Force; "without Nap elements: $(@(Get-DhcpServerv4Scope).Count) scopes" }
 $after = State; "same after import: $($before -eq $after)"; if ($before -ne $after) { $after; throw 'different' }
 Set-DhcpServerv4Scope -ScopeId 10.50.0.0 -State InActive; "state $((Get-DhcpServerv4Scope).State)"; Get-Command Get-DhcpServerInDC, Add-DhcpServerInDC, Remove-DhcpServerInDC | Format-Table Name | Out-String

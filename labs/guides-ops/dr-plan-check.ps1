@@ -8,7 +8,7 @@ $finish = @{}
 function Get-Finish($name, $trail) {
   if ($trail -contains $name) { return [double]::PositiveInfinity }
   if ($finish.ContainsKey($name)) { return $finish[$name] }
-  $r = $by[$name]; $start = 0
+  $r = $by[$name]; [double]$start = 0
   foreach ($d in $r.depends_on -split ';' | ForEach-Object Trim | Where-Object { $_ -and $by[$_] }) { $start = [math]::Max($start, (Get-Finish $d ($trail + $name))) }
   $own = 0; $null = [int]::TryParse($r.restore_minutes, [ref]$own)
   $finish[$name] = $start + $own; $finish[$name]
