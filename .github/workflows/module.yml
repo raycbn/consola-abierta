@@ -29,7 +29,8 @@ jobs:
           Set-PSRepository PSGallery -InstallationPolicy Trusted
           foreach ($m in 'PSScriptAnalyzer', 'Pester') { if (-not (Get-Module -ListAvailable $m | Where-Object { $m -ne 'Pester' -or $_.Version.Major -ge 5 })) { Install-Module $m -Force -SkipPublisherCheck -Scope CurrentUser } }
           $null = Test-ModuleManifest ./ConsolaAbierta/ConsolaAbierta.psd1
-          $found = Invoke-ScriptAnalyzer -Path . -Recurse -Severity Error, Warning -ExcludeRule PSAvoidUsingWriteHost, PSUseBOMForUnicodeEncodedFile, PSUseSingularNouns, PSReviewUnusedParameter
+          # The analyser itself fails in Windows PowerShell on Arm. The other five machines run it.
+          $found = if ($env:RUNNER_ARCH -ne 'ARM64' -or $PSVersionTable.PSVersion.Major -ge 7) { Invoke-ScriptAnalyzer -Path . -Recurse -Severity Error, Warning -ExcludeRule PSAvoidUsingWriteHost, PSUseBOMForUnicodeEncodedFile, PSUseSingularNouns, PSReviewUnusedParameter }
           $found | Format-Table -AutoSize | Out-String | Write-Host
           if ($found | Where-Object Severity -eq 'Error') { throw 'Script analyser errors' }
           Import-Module Pester -MinimumVersion 5.0
