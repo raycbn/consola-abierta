@@ -172,7 +172,7 @@ class Machine:
         worked = time.time()
         if reboot:
             if code != 3010:
-                raise RuntimeError(f"{what}: code {code}: {out[-1500:]}")
+                raise RuntimeError(f"{what}: code {code}: {out[:200]} … {out[-1200:]}")
             self.wait(lambda: self.boot != self.taken, 60, what + ": restart")
         say(what, f"code {code}", f"{round(worked - began)} s", f"+ {round(time.time() - worked)} s restart" if reboot else "")
         self.times = (round((worked - began) / 60, 1), round((time.time() - worked) / 60, 1))
@@ -271,19 +271,21 @@ def main():
         say("first start done")
         tests = HERE / "tests.ps1"
         install = HERE / "install.ps1"
-        def earlier(kb, build_number, files):
-            """What goes before the test. Windows sometimes fails once and then installs the same file. The update under test gets no second chance here."""
-            for last in (False, True):
+        def update(kb, build_number, files):
+            """Install, and try once more after a failure, as an administrator would. Returns the attempts."""
+            for attempt in (1, 2):
                 try:
-                    return machine.run(install, 150, f"install {kb}", True, KB=kb, BUILD=build_number, FILES=",".join(f["name"] for f in files))
+                    machine.run(install, 180, f"install {kb}", True, KB=kb, BUILD=build_number, FILES=",".join(f["name"] for f in files))
+                    return attempt
                 except RuntimeError as error:
-                    if last or "code" not in str(error):
-                        raise RuntimeError(f"preparation: {error}")
-                    say("one more try:", kb, str(error)[-300:])
+                    if attempt == 2 or ": code " not in str(error):
+                        raise
+                    say("one more try in 5 minutes:", error)
+                    time.sleep(300)
 
         if stack:
-            earlier(stack[2], 0, stack[1])
-        earlier(old[2], f"{build}.{old[0]}", titles[old[2]][1])
+            update(stack[2], 0, stack[1])
+        update(old[2], f"{build}.{old[0]}", titles[old[2]][1])
         machine.run(HERE / "roles.ps1", 40, "roles", True, PASS=machine.password)
         machine.run(HERE / "domain.ps1", 40, "domain", True, PASS=machine.password)
         machine.run(HERE / "services.ps1", 40, "services", True, PASS=machine.password)
@@ -299,7 +301,7 @@ def main():
         stage("first")
         machine.run("exit 3010", 20, "restart", True)
         stage("before")
-        machine.run(install, 180, f"install {new[2]}", True, KB=new[2], BUILD=f"{build}.{new[0]}", FILES=",".join(f["name"] for f in titles[new[2]][1]))
+        report["attempts"] = update(new[2], f"{build}.{new[0]}", titles[new[2]][1])
         report["install"] = {"minutes": machine.times[0], "restart": machine.times[1]}
         stage("after")
         machine.run(HERE / "remove.ps1", 120, f"remove {new[2]}", True, BUILD=f"{build}.{new[0]}")
