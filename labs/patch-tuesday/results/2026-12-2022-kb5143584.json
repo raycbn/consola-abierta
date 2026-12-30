@@ -1,0 +1,43 @@
+{
+ "server": "2022",
+ "kb": "KB5143584",
+ "to": "20348.6019",
+ "from_kb": "KB5131090",
+ "from": "20348.5870",
+ "released": "2026-12-10",
+ "tested": "2026-12-30",
+ "title": "2026-12 Cumulative Update for Microsoft server operating system version 21H2 for x64-based Systems (KB5143584)",
+ "mb": 590,
+ "install": {
+  "minutes": 13.9,
+  "restart": 2.3
+ },
+ "remove": {
+  "minutes": 5.6,
+  "restart": 1.7
+ },
+ "tests": 24,
+ "passed": 24,
+ "broken": [],
+ "already": [],
+ "repaired": [],
+ "answers": [],
+ "settings": {},
+ "stayed": {
+  "security": [
+   {
+    "what": "SYSTEM\\CurrentControlSet\\Control\\SecureBoot\\AvailableUpdates",
+    "was": "0",
+    "now": "1026"
+   }
+  ]
+ },
+ "files": 664,
+ "policies": 0,
+ "errors": [],
+ "used_gb": [
+  21,
+  24.9
+ ],
+ "verdict": "ok"
+}

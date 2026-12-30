@@ -32,7 +32,8 @@ T = {
         "s_next": "El próximo martes de parches es el <strong>{d}</strong>. <a href=\"/assets/resources/martes-de-parches.ics\">Añade los de los próximos doce meses a tu calendario (.ics)</a>.",
         "s_2016": "<strong>El {d} es también el último día con soporte de Windows Server 2016.</strong> Mira <a href=\"/es/analisis/fin-soporte-windows-server-2016/\">qué hacer con cada servidor</a>.",
         "s_2016b": "Windows Server 2016 está sin soporte. La actualización del 12 de enero de 2027 fue la última incluida; las siguientes son solo para quien paga <a href=\"/es/analisis/fin-soporte-windows-server-2016/\">soporte ampliado (ESU)</a>.",
-        "what": "Qué instalar", "when": "Datos del {}.", "h_what": ["Windows Server", "Actualización", "Compilación", "Publicada", "Fallos corregidos en el mes", "Explotados"], "esu": "solo con ESU",
+        "what": "Qué instalar", "when": "Datos del {}.", "h_what": ["Windows Server", "Actualización", "Compilación", "Publicada", "Fallos corregidos en el mes", "Explotados", "Nuestra prueba"], "esu": "solo con ESU",
+        "tested": "En «Nuestra prueba» está lo que pasó al instalarla con un dominio en marcha: <a href=\"/es/pruebas-parches-windows-server/\">qué se rompe, qué cambia y cuánto tarda</a>.",
         "known": "Antes de instalar, abre la página oficial de la actualización: ahí publica Microsoft los problemas conocidos y si hace falta otra antes (SSU).",
         "exp": "Fallos explotados que se corrigen", "exp_p": "Están en la lista de CISA de vulnerabilidades con explotación confirmada. Algunos necesitan un rol que tu servidor puede no tener.", "h_exp": ["Vulnerabilidad", "En la lista desde", "Ransomware", "Afecta a Windows Server"], "yes": "Sí",
         "all": "Todo lo publicado este mes", "h_all": ["Fecha", "Windows Server", "Actualización", "Compilación", "Fallos corregidos"], "tuesday": "martes de parches", "later": "fuera de ese día", "nosec": "Ninguno de seguridad",
@@ -56,7 +57,8 @@ T = {
         "s_next": "The next Patch Tuesday is <strong>{d}</strong>. <a href=\"/assets/resources/patch-tuesday.ics\">Add the next twelve months to your calendar (.ics)</a>.",
         "s_2016": "<strong>{d} is also the last day of support for Windows Server 2016.</strong> See <a href=\"/en/analysis/windows-server-2016-end-of-support/\">what to do with each server</a>.",
         "s_2016b": "Windows Server 2016 is out of support. The update of 12 January 2027 was the last one included; later ones are only for those who pay for <a href=\"/en/analysis/windows-server-2016-end-of-support/\">extended support (ESU)</a>.",
-        "what": "What to install", "when": "Data from {}.", "h_what": ["Windows Server", "Update", "Build", "Published", "Flaws fixed this month", "Exploited"], "esu": "ESU only",
+        "what": "What to install", "when": "Data from {}.", "h_what": ["Windows Server", "Update", "Build", "Published", "Flaws fixed this month", "Exploited", "Our test"], "esu": "ESU only",
+        "tested": "“Our test” is what happened when we installed it with a working domain: <a href=\"/en/windows-server-patch-tests/\">what breaks, what changes and how long it takes</a>.",
         "known": "Before you install, open the official page of the update: Microsoft publishes the known issues there and says whether another one is needed first (SSU).",
         "exp": "Exploited flaws that get fixed", "exp_p": "They are on CISA’s list of vulnerabilities with confirmed exploitation. Some need a role that your server may not have.", "h_exp": ["Vulnerability", "Listed since", "Ransomware", "Affects Windows Server"], "yes": "Yes",
         "all": "Everything published this month", "h_all": ["Date", "Windows Server", "Update", "Build", "Flaws fixed"], "tuesday": "Patch Tuesday", "later": "outside that day", "nosec": "No security fixes",
@@ -70,6 +72,8 @@ T = {
         "ev": "Microsoft Patch Tuesday", "ev_d": "What to install on each version: https://consolaabierta.com/en/windows-server-patches/", "n": lambda v: f"{v:,}",
     },
 }
+TESTS = ROOT / "assets/data/patch-tests.json"  # written by build-patch-tests.py
+VERDICT = {"es": {"ok": "Instálalo", "look": "Mira antes", "bad": "Espera", "none": "En curso"}, "en": {"ok": "Install it", "look": "Look first", "bad": "Wait", "none": "Under way"}}
 CHECK = "$v = Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion'\n\"$($v.CurrentBuild).$($v.UBR)\""
 
 
@@ -120,13 +124,15 @@ def body(data, lang):
         for cve, rev in s["exploited"]:
             if rev in revs:
                 affected.setdefault(cve, []).append(i)
+    tested = {r["kb"]: r for r in json.loads(TESTS.read_text("utf-8"))["results"]} if TESTS.exists() else {}
+    verdict = lambda kb: f'<a href="{tested[kb]["url_" + lang]}">{VERDICT[lang][tested[kb]["verdict"]]}</a>' if kb in tested else VERDICT[lang]["none"]
     paid = lambda i, date: f" ({t['esu']})" if i == "ws2016" and date > END_2016 else ""
     what = []
     for i, name in NAMES.items():
         secure = [r for r in mine[i] if r[3]]
         if secure:
             last = secure[-1]
-            what.append([name + paid(i, last[1]), link(last[2]), f"<code>{servers[i]['build']}.{last[0]}</code>", last[1], t["n"](sum(r[3] for r in secure)), str(sum(i in v for v in affected.values()))])
+            what.append([name + paid(i, last[1]), link(last[2]), f"<code>{servers[i]['build']}.{last[0]}</code>", last[1], t["n"](sum(r[3] for r in secure)), str(sum(i in v for v in affected.values())), verdict(last[2])])
     short = [t["s1"], t["s_exp1"] if len(affected) == 1 else t["s_exp"].format(n=len(affected)) if affected else t["s_none"]]
     if any(r[3] and r[1] > tuesday for v in mine.values() for r in v):
         short.append(t["s_oob"].format(d=int(tuesday[8:]) if lang == "es" else long_date(tuesday, lang)))
@@ -137,7 +143,7 @@ def body(data, lang):
     elif data["version"] > END_2016:
         short.append(t["s_2016b"])
     out = [f"<h2>{t['short']}</h2><ul>" + "".join(f"<li>{x}</li>" for x in short) + "</ul>",
-           f"<h2>{t['what']}</h2><p>{t['when'].format(long_date(data['version'], lang))}</p>" + table(t["h_what"], what) + f"<p>{t['known']}</p>"]
+           f"<h2>{t['what']}</h2><p>{t['when'].format(long_date(data['version'], lang))}</p>" + table(t["h_what"], what) + f"<p>{t['known']}</p><p>{t['tested']}</p>"]
     hot = [f"{NAMES[i]}, <code>{s['build']}.{rev}</code>" for i, s in servers.items() for rev, full in s["hotpatch"] if full in {r[0] for r in mine[i]} and rev != full]
     if hot:
         out.append(f"<p>{t['hot'].format('; '.join(hot))}</p>")

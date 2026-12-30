@@ -52,6 +52,7 @@ Support dates change. Read them from the data file or the connector instead of r
 - [Windows build numbers](https://consolaabierta.com/en/windows-build-numbers/): add #20348.5761 to the address to see the version, KB, date and missing fixes
 - [PowerShell 7.6 versions](https://consolaabierta.com/en/powershell-7-6-versions/): latest LTS version, official MSI, SHA-256, dates and changes. Checked daily
 - [SQL Server](https://consolaabierta.com/en/sql-server-patches/), [Exchange](https://consolaabierta.com/en/exchange-server-patches/) and [Windows 11](https://consolaabierta.com/en/windows-11-patches/) patches
+- [Windows Server update tests](https://consolaabierta.com/en/windows-server-patch-tests/): what happened when we installed this month's update on 2016, 2019, 2022 and 2025 with a domain: install, look first or wait. [JSON](https://consolaabierta.com/assets/data/patch-tests.json)
 - [This month's Windows Server patches](https://consolaabierta.com/en/windows-server-patches/): update, build and exploited flaws per version. Rebuilt daily
 - [Shop](https://consolaabierta.com/en/shop/): paid offline tools
 """

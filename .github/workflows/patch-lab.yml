@@ -1,0 +1,94 @@
+name: Patch lab
+
+# Installs this month's updates on throwaway Windows Server machines and publishes what changes.
+# See labs/patch-tuesday/README.md. It does nothing when every server already has its result.
+on:
+  schedule:
+    # The days after Patch Tuesday, and once a week for updates out of the calendar.
+    - cron: "37 22 8-16 * *"
+    - cron: "37 4 * * 6"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: patch-lab
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      servers: ${{ steps.plan.outputs.servers }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        run: |
+          servers=$(python3 labs/patch-tuesday/vm/lab.py plan)
+          echo "Without a result: $servers"
+          echo "servers=$servers" >> "$GITHUB_OUTPUT"
+  machine:
+    needs: plan
+    if: needs.plan.outputs.servers != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        server: ${{ fromJSON(needs.plan.outputs.servers) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the emulator
+        run: sudo apt-get update -q >/dev/null && sudo apt-get install -yq --no-install-recommends qemu-system-x86 qemu-utils ntfs-3g ovmf mtools socat imagemagick >/dev/null
+      - name: Test the update
+        env:
+          SERVER: ${{ matrix.server }}
+        run: |
+          mkdir -p raw/1 raw/2 results
+          lab() { sudo --preserve-env=RUNNER_TEMP,PATH python3 -u labs/patch-tuesday/vm/lab.py "$SERVER" "raw/$1/$SERVER.json"; }
+          compare() { python3 labs/patch-tuesday/compare.py "$@" results; }
+          lab 1 || true
+          if compare "raw/1/$SERVER.json"; then exit 0; fi
+          echo "::notice::Second run: the first one failed or found something broken"
+          sudo find "$RUNNER_TEMP/lab" -mindepth 1 -delete
+          lab 2 || true
+          compare "raw/1/$SERVER.json" "raw/2/$SERVER.json" || compare "raw/2/$SERVER.json"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "raw-${{ matrix.server }}", path: raw, retention-days: 30 }
+      - uses: actions/upload-artifact@v4
+        with: { name: "result-${{ matrix.server }}", path: results }
+  publish:
+    needs: machine
+    if: ${{ !cancelled() && needs.machine.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "result-*", merge-multiple: true, path: labs/patch-tuesday/results }
+      - name: Build and check
+        run: |
+          python build-patch-tests.py
+          python build-patches.py
+          python build-open-data.py
+          python build-offers.py
+          python build-search-index.py
+          python build-patch-tests.py --check
+          python build-patches.py --check
+          python build-offers.py --check
+          node validate-text-encoding.cjs
+          node validate-structured-data.cjs
+          node validate-internal-links.cjs
+          node validate-page-quality.cjs
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Patch test results"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh workflow run pages.yml --ref main

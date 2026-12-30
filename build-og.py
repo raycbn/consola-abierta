@@ -8,6 +8,9 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent
 # page: (short title, line below, colour)
 PAGES = {
+    "es/pruebas-parches-windows-server": ("Parches del mes: ¿instalar o esperar?", "Probados en Windows Server con un dominio", "#2f6f4e"), "en/windows-server-patch-tests": ("This month’s updates: install or wait?", "Tested on Windows Server with a domain", "#2f6f4e"),
+    "es/hallazgos": ("Lo que hemos encontrado probando Windows Server", "Errores que puedes repetir", "#24566c"), "en/findings": ("What we found testing Windows Server", "Errors you can repeat", "#24566c"),
+    "es/vigilancia-pro": ("Vigilancia Pro", "¿Instalo ya los parches de este mes?", "#a63a22"), "en/watch-pro": ("Watch Pro", "Should I install this month’s updates yet?", "#a63a22"),
     "es/parches-windows-server": ("Parches de Windows Server del mes", "Qué instalar y qué se está explotando", "#24566c"), "en/windows-server-patches": ("This month’s Windows Server patches", "What to install and what is being exploited", "#24566c"),
     "es/parches-sql-server": ("Parches de SQL Server", "CU o GDR: cuál te toca", "#24566c"), "en/sql-server-patches": ("SQL Server patches", "CU or GDR: which one is yours", "#24566c"),
     "es/parches-exchange-server": ("Parches de Exchange Server", "La última de seguridad de cada CU", "#24566c"), "en/exchange-server-patches": ("Exchange Server patches", "The latest security update for each CU", "#24566c"),

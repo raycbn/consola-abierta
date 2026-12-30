@@ -1,0 +1,31 @@
+{
+ "version": "2026-12-30",
+ "about": "Verdicts of the monthly update tests of Consola Abierta. Free to use with a link.",
+ "source": "https://consolaabierta.com/en/windows-server-patch-tests/",
+ "results": [
+  {
+   "server": "2025",
+   "kb": "KB5143580",
+   "build": "26100.34034",
+   "released": "2026-12-10",
+   "tested": "2026-12-30",
+   "verdict": "ok",
+   "es": "Las 24 pruebas que iban bien siguen bien. Instalar: 10,1 min, y 1,6 de reinicio. Se puede quitar.",
+   "en": "The 24 tests that passed still pass. Install: 10.1 min, plus 1.6 to restart. It can be removed.",
+   "url_es": "/es/pruebas-parches-windows-server/#ws2025",
+   "url_en": "/en/windows-server-patch-tests/#ws2025"
+  },
+  {
+   "server": "2022",
+   "kb": "KB5143584",
+   "build": "20348.6019",
+   "released": "2026-12-10",
+   "tested": "2026-12-30",
+   "verdict": "ok",
+   "es": "Las 24 pruebas que iban bien siguen bien. Instalar: 13,9 min, y 2,3 de reinicio. Se puede quitar.",
+   "en": "The 24 tests that passed still pass. Install: 13.9 min, plus 2.3 to restart. It can be removed.",
+   "url_es": "/es/pruebas-parches-windows-server/#ws2022",
+   "url_en": "/en/windows-server-patch-tests/#ws2022"
+  }
+ ]
+}
