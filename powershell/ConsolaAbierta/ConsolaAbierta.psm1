@@ -26,8 +26,8 @@ function Get-CABuild {
     [CmdletBinding()]
     param([string[]]$ComputerName)
     $read = {
-        $v = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
-        [pscustomobject]@{ Computer = $env:COMPUTERNAME; Product = $v.ProductName; Build = "$($v.CurrentBuild).$($v.UBR)" }
+        $version = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
+        [pscustomobject]@{ Computer = $env:COMPUTERNAME; Product = $version.ProductName; Build = "$($version.CurrentBuild).$($version.UBR)" }
     }
     if ($ComputerName) { Invoke-Command -ComputerName $ComputerName -ScriptBlock $read | Select-Object Computer, Product, Build } else { & $read }
 }
@@ -63,10 +63,9 @@ function Test-CAPatchLevel {
         $missing = @($server.releases | Where-Object { $_[0] -gt $revision -and $_[3] -gt 0 })
         $latest = @($server.releases | Where-Object { $_[3] -gt 0 })[-1]
         $exploited = @($server.exploited | Where-Object { $_[1] -gt $revision } | ForEach-Object { $_[0] })
-        $fixes = 0
-        foreach ($r in $missing) { $fixes += $r[3] }
+        $fixes = ($missing | ForEach-Object { $_[3] } | Measure-Object -Sum).Sum
         [pscustomobject]@{
-            Computer = $Computer; Product = $names[$found.Name]; Build = $Build; UpToDate = $missing.Count -eq 0; MissingUpdates = $missing.Count; MissingFixes = $fixes
+            Computer = $Computer; Product = $names[$found.Name]; Build = $Build; UpToDate = $missing.Count -eq 0; MissingUpdates = $missing.Count; MissingFixes = [int]$fixes
             ExploitedCount = $exploited.Count; Exploited = $exploited; Install = $latest[2]; TargetBuild = "$base.$($latest[0])"; DataDate = $data.version
         }
     }
@@ -85,9 +84,9 @@ function Get-CASupportDate {
     param([Parameter(Position = 0)][string]$Name = '*', [string]$DataPath)
     $data = Get-CAData -Name support-dates -Path $DataPath
     foreach ($group in 'windowsServer', 'sqlServer', 'powershell', 'dotnet', 'windowsClient', 'products') {
-        foreach ($p in $data.$group | Where-Object name -Like $Name) {
-            $end = if ($p.end) { [datetime]::ParseExact($p.end, 'yyyy-MM-dd', [cultureinfo]::InvariantCulture) }
-            [pscustomobject]@{ Product = $p.name; EndOfSupport = $end; DaysLeft = if ($end) { ($end - (Get-Date).Date).Days }; Supported = -not $end -or $end -ge (Get-Date).Date; Source = $p.source }
+        foreach ($item in $data.$group | Where-Object name -Like $Name) {
+            $end = if ($item.end) { [datetime]::ParseExact($item.end, 'yyyy-MM-dd', [cultureinfo]::InvariantCulture) }
+            [pscustomobject]@{ Product = $item.name; EndOfSupport = $end; DaysLeft = if ($end) { ($end - (Get-Date).Date).Days }; Supported = -not $end -or $end -ge (Get-Date).Date; Source = $item.source }
         }
     }
 }
