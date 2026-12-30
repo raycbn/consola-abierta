@@ -18,3 +18,24 @@ jobs:
       - uses: actions/checkout@v4
       - shell: powershell
         run: ./labs/guides-ops/lab-${{ matrix.lab }}.ps1
+  wsus:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - shell: powershell
+        run: ./labs/guides-ops/lab-wsus.ps1
+  domain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo DEBIAN_FRONTEND=noninteractive apt-get install -yq samba samba-ad-dc samba-ad-provision samba-dsdb-modules samba-vfs-modules winbind krb5-user ldb-tools smbclient python3-markdown
+      - name: Restore rehearsal
+        run: sudo bash labs/guides-ops/ad-restore.sh
+      - name: Stale accounts
+        run: sudo bash labs/guides-ops/accounts.sh

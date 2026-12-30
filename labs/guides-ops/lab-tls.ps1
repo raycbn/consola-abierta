@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'; "### $((Get-CimInstance Win32_OperatingSystem).
 $root = 'HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL'; "EventLogging before: $((Get-ItemProperty $root).EventLogging)"; Set-ItemProperty $root EventLogging 7 -Type DWord
 $cert = New-SelfSignedCertificate -DnsName localhost -CertStoreLocation Cert:\LocalMachine\My
 if (-not (Get-WindowsFeature Web-Server).Installed) { Install-WindowsFeature Web-Server -IncludeManagementTools | Out-Null }
-Import-Module WebAdministration; Start-Service W3SVC; New-WebSite LabTls -Port 8443 -Ssl -PhysicalPath C:\inetpub\wwwroot -Force | Out-Null; (Get-WebBinding LabTls).AddSslCertificate($cert.Thumbprint, 'My')
+Install-WindowsFeature Web-Http-Logging | Out-Null; Import-Module WebAdministration; Start-Service W3SVC; New-WebSite LabTls -Port 8443 -Ssl -PhysicalPath C:\inetpub\wwwroot -Force | Out-Null; (Get-WebBinding LabTls).AddSslCertificate($cert.Thumbprint, 'My')
 Set-Content C:\inetpub\wwwroot\t.txt hi
 # IIS writes the protocol of each request when this field is on
 Add-WebConfigurationProperty -PSPath MACHINE/WEBROOT/APPHOST -Filter "system.applicationHost/sites/site[@name='LabTls']/logFile/customFields" -Name . -Value @{ logFieldName = 'crypt-protocol'; sourceName = 'CRYPT_PROTOCOL'; sourceType = 'ServerVariable' }
@@ -16,5 +16,5 @@ iisreset | Out-Null; Start-Sleep 5
 Try-Tls 'TLS 1.0' 192; Try-Tls 'TLS 1.1' 768; Try-Tls 'TLS 1.2' 3072
 Start-Sleep 3; $e = Get-WinEvent -FilterHashtable @{ LogName = 'System'; ProviderName = 'Schannel' } -MaxEvents 40 -ErrorAction SilentlyContinue; $e | Group-Object Id | Format-Table Count, Name | Out-String; ($e | Where-Object Id -eq 36880 | Select-Object -First 1).ToXml()
 & "$PSScriptRoot\tls-report.ps1" | Where-Object Kind -eq Used | Format-Table -AutoSize | Out-String
-netsh http flush logbuffer | Out-Null; Start-Sleep 2; $dir = [Environment]::ExpandEnvironmentVariables((Get-ItemProperty IIS:\Sites\LabTls -Name logFile.directory).Value) + "\W3SVC$((Get-Website LabTls).id)"; "log dir $dir"; Get-ChildItem $dir | ForEach-Object { $_.Name; Get-Content $_.FullName | Select-Object -Last 8 }
+netsh http flush logbuffer | Out-Null; Start-Sleep 8; $dir = [Environment]::ExpandEnvironmentVariables((Get-ItemProperty IIS:\Sites\LabTls -Name logFile.directory).Value) + "\W3SVC$((Get-Website LabTls).id)"; "log dir $dir"; Get-ChildItem $dir | ForEach-Object { $_.Name; Get-Content $_.FullName | Select-Object -Last 8 }
 "Off again:"; foreach ($p in 'TLS 1.0', 'TLS 1.1') { Set-ItemProperty "$root\Protocols\$p\Server" Enabled 0 -Type DWord }; Try-Tls 'TLS 1.0 after disabling, no restart' 192; iisreset | Out-Null; Start-Sleep 4; Try-Tls 'TLS 1.0 after iisreset' 192
