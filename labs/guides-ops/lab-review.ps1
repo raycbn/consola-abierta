@@ -1,0 +1,3 @@
+Set-PSRepository PSGallery -InstallationPolicy Trusted; if (-not (Get-Module -ListAvailable PSScriptAnalyzer)) { Install-Module PSScriptAnalyzer -Force -Scope CurrentUser }
+"PSScriptAnalyzer $((Get-Module -ListAvailable PSScriptAnalyzer | Select-Object -First 1).Version)"
+Get-ChildItem $PSScriptRoot\samples\*.ps1 | ForEach-Object { "== $($_.Name)"; Invoke-ScriptAnalyzer $_.FullName | ForEach-Object { "$($_.Line) $($_.Severity) $($_.RuleName)" }; "-- ours"; node --input-type=module -e "import {reviewScript} from './assets/tools/review-script.js'; import {readFileSync} from 'node:fs'; for (const f of reviewScript(readFileSync(process.argv[1],'utf8')).findings) console.log(f.lines.join(','), f.kind, f.id)" $_.FullName }

@@ -1,0 +1,20 @@
+name: Operations guides lab
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: [labs/guides-ops/**, .github/workflows/ops-lab.yml]
+permissions:
+  contents: read
+jobs:
+  windows:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-2025]
+        lab: [tasks, vbs, review, files, dhcp, accounts, tls, plan]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - shell: powershell
+        run: ./labs/guides-ops/lab-${{ matrix.lab }}.ps1

@@ -18,7 +18,7 @@ L = lambda lang, es, en: es if lang == "es" else en
 DATE = "2026-12-30"
 PAGES = {"info": {"es": "es/systeminfo-parches-pendientes", "en": "en/systeminfo-missing-patches"}, "compare": {"es": "es/comparar-servidores", "en": "en/compare-servers"},
          "calendar": {"es": "es/calendario-de-parcheo", "en": "en/patching-calendar"}, "downtime": {"es": "es/calculadora-tiempo-de-parada", "en": "en/downtime-calculator"},
-         "errors": {"es": "es/errores-windows-update", "en": "en/windows-update-errors"}}
+         "errors": {"es": "es/errores-windows-update", "en": "en/windows-update-errors"}, "review": {"es": "es/revisar-script-powershell", "en": "en/review-powershell-script"}}
 DOCS = "https://learn.microsoft.com/en-us/"
 FIX = {
     "store": ("Repara el almacén: <code>DISM /Online /Cleanup-Image /RestoreHealth</code>, después <code>sfc /scannow</code>, y reinicia.", "Repair the store: <code>DISM /Online /Cleanup-Image /RestoreHealth</code>, then <code>sfc /scannow</code>, and restart."),
@@ -220,9 +220,32 @@ const from = normalCode(location.hash.slice(1)); if (from) { $("q").value = from
             "desc": L(lang, f"{len(data)} códigos de error de Windows Update y WSUS explicados en una frase, como 0x80244022 o 0x800f0922, con lo primero que hay que mirar.", f"{len(data)} Windows Update and WSUS error codes explained in one sentence, such as 0x80244022 or 0x800f0922, with the first thing to look at."), "deck": L(lang, "El código, en una frase, y la comprobación que ahorra más tiempo.", "The code in one sentence, and the check that saves the most time.")}, content
 
 
+def review(lang):
+    texts = {"broken": L(lang, "Fallará o dejará de funcionar", "Will fail or stop working"), "risk": L(lang, "Peligroso", "Dangerous"), "change": L(lang, "Cambia algo en el servidor", "Changes something on the server"), "check": L(lang, "Puede esconder un fallo", "May hide a failure"), "line": L(lang, "Línea", "Line"), "lines": L(lang, "Líneas", "Lines"), "src": L(lang, "Fuente", "Source"), "guide": L(lang, "Guía", "Guide"),
+             "none": L(lang, "No hemos encontrado nada de nuestra lista. No significa que sea seguro: léelo antes de ejecutarlo.", "We found nothing from our list. It does not mean it is safe: read it before you run it."), "ro": L(lang, "No vemos órdenes que cambien el servidor.", "We see no commands that change the server."), "rw": L(lang, "Contiene órdenes que cambian el servidor.", "It contains commands that change the server."), "h": L(lang, "Resultado", "Result")}
+    body = """$("find").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const r = reviewScript($("q").value, lang), parts = [el("h2", L.h), el("p", r.readOnly ? L.ro : L.rw)];
+  if (!r.findings.length) parts.push(el("p", L.none));
+  for (const kind of ["broken", "risk", "change", "check"]) {
+    const found = r.findings.filter((f) => f.kind === kind); if (!found.length) continue;
+    parts.push(el("h3", L[kind]), list(found.map((f) => [el("strong", `${f.count > 1 ? L.lines : L.line} ${f.lines.slice(0, 8).join(", ")}${f.count > 8 ? "…" : ""}`), ". " + f.text, ...(f.source ? [" ", link(L.src, f.source)] : []), ...(f.guide ? [" · ", link(L.guide, f.guide)] : [])])));
+  }
+  show(...parts);
+});"""
+    content = f"""<form id="find" class="version-check"><label for="q">{L(lang, "Pega el script (PowerShell, .cmd o .vbs)", "Paste the script (PowerShell, .cmd or .vbs)")}</label><textarea id="q" rows="14" required spellcheck="false" placeholder="wmic os get caption&#10;Get-Service | Where-Object Status -eq Running"></textarea><div class="version-actions"><button class="action-button" type="submit">{L(lang, "Revisar", "Review")}</button></div></form>
+{private(lang)}<div id="answer" tabindex="-1" aria-live="polite"></div>
+<h2>{L(lang, "Qué busca", "What it looks for")}</h2>{ul([L(lang, "<strong>Lo retirado:</strong> WMIC, VBScript, <code>Get-WmiObject</code>, <code>Get-EventLog</code>, los módulos MSOnline y AzureAD, EWS. Una IA los sigue proponiendo porque aprendió de scripts antiguos.", "<strong>What is retired:</strong> WMIC, VBScript, <code>Get-WmiObject</code>, <code>Get-EventLog</code>, the MSOnline and AzureAD modules, EWS. An AI keeps suggesting them because it learned from old scripts."), L(lang, "<strong>Lo peligroso:</strong> descargar y ejecutar sin leer, contraseñas escritas, certificados sin comprobar, protecciones apagadas.", "<strong>What is dangerous:</strong> downloading and running unread, written passwords, unchecked certificates, protections turned off."), L(lang, "<strong>Lo que cambia el servidor:</strong> para saber si de verdad «solo lee».", "<strong>What changes the server:</strong> to know whether it really “only reads”."), L(lang, "<strong>Lo que calla:</strong> errores silenciados que hacen que un fallo parezca un éxito.", "<strong>What stays quiet:</strong> silenced errors that make a failure look like a success.")])}
+<h2>{L(lang, "Lo que no puede hacer", "What it cannot do")}</h2><p>{L(lang, "Busca texto, línea a línea. No ejecuta el script, no entiende lo que pretende y no ve una orden montada por partes. Que no salga nada no es un visto bueno. Para un repaso más completo, usa también <a href=\"https://learn.microsoft.com/en-us/powershell/utility-modules/psscriptanalyzer/overview\" target=\"_blank\" rel=\"noopener\">PSScriptAnalyzer</a>, de Microsoft, y pruébalo en una máquina que puedas perder.", "It searches text, line by line. It does not run the script, does not understand what it is for and does not see a command built in pieces. An empty result is not an approval. For a fuller check, also use Microsoft’s <a href=\"https://learn.microsoft.com/en-us/powershell/utility-modules/psscriptanalyzer/overview\" target=\"_blank\" rel=\"noopener\">PSScriptAnalyzer</a>, and try it on a machine you can afford to lose.")}</p>{code("Install-Module PSScriptAnalyzer -Scope CurrentUser" + chr(10) + "Invoke-ScriptAnalyzer -Path .\\script.ps1")}
+<p>{L(lang, "¿Lo escribe tu asistente? <a href=\"/es/conector-ia/\">El conector</a> le deja pasar esta misma revisión antes de dártelo.", "Does your assistant write it? <a href=\"/en/ai-connector/\">The connector</a> lets it run this same review before giving it to you.")}</p>{cards(lang, ["errors", "check", "month"])}
+{script(lang, texts, body, "reviewScript").replace("quick-tools.js", "review-script.js")}"""
+    return {"title": L(lang, "Revisar un script de PowerShell antes de ejecutarlo", "Review a PowerShell script before you run it"), "h1": L(lang, "Revisa ese script antes de ejecutarlo en un servidor", "Review that script before you run it on a server"), "crumb": L(lang, "Revisar un script", "Review a script"), "kicker": L(lang, "Herramienta gratuita", "Free tool"),
+            "desc": L(lang, "Pega un script tuyo o de una IA y mira qué órdenes están retiradas, cuáles son peligrosas, qué cambia y qué errores calla. En tu navegador.", "Paste a script, yours or from an AI, and see which commands are retired, which are dangerous, what it changes and which errors it hides. In your browser."), "deck": L(lang, "Órdenes retiradas, riesgos y cambios, con su línea y lo que hay que usar en su lugar.", "Retired commands, risks and changes, with their line and what to use instead.")}, content
+
+
 def build():
     files, sitemap = {}, (ROOT / "sitemap.xml").read_text("utf-8")
-    for key, make in {"info": info, "compare": compare, "calendar": calendar, "downtime": downtime, "errors": errors}.items():
+    for key, make in {"info": info, "compare": compare, "calendar": calendar, "downtime": downtime, "errors": errors, "review": review}.items():
         for lang in ("es", "en"):
             meta, content = make(lang)
             files[f"{PAGES[key][lang]}/index.html"] = k.wrap(lang, PAGES[key], meta, content, DATE)

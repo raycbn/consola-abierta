@@ -26,24 +26,8 @@ MEANS = {
     "Denial of Service": ("Permite dejar el servicio sin responder.", "It allows the service to be left unresponsive."),
     "Tampering": ("Permite cambiar datos sin permiso.", "It allows data to be changed without permission."), "Spoofing": ("Permite hacerse pasar por otro.", "It allows someone to pose as another."),
 }
-# What to try after installing, by the component Microsoft names. (words to look for, Spanish, English)
-TESTS = [
-    (("Kerberos", "Active Directory Domain", "LSASS", "Netlogon", "NTLM"), "Inicio de sesión: entra con una cuenta de dominio y comprueba la replicación con <code>repadmin /replsummary</code>.", "Sign-in: sign in with a domain account and check replication with <code>repadmin /replsummary</code>."),
-    (("Print",), "Impresión: imprime una página desde un equipo y desde el servidor de impresión.", "Printing: print a page from a workstation and from the print server."),
-    (("SMB", "Distributed File System", "Offline Files"), "Archivos compartidos: abre, guarda y renombra un archivo en un recurso compartido.", "File shares: open, save and rename a file on a share."),
-    (("Internet Information", "HTTP.sys"), "Webs en IIS: abre cada sitio y mira si hay errores 5xx en el registro.", "IIS sites: open each site and look for 5xx errors in the log."),
-    (("Remote Desktop Services", "Remote Desktop Gateway", "Remote Desktop Licensing"), "Escritorio remoto: abre una sesión nueva, y otra a través de la puerta de enlace si la usas.", "Remote Desktop: open a new session, and another through the gateway if you use one."),
-    (("Remote Access", "RRAS", "SSTP", "Tunneling", "IKE"), "VPN: conecta un equipo desde fuera de la red.", "VPN: connect a device from outside the network."),
-    (("DNS",), "DNS: resuelve un nombre interno y otro externo con <code>Resolve-DnsName</code>.", "DNS: resolve one internal and one external name with <code>Resolve-DnsName</code>."),
-    (("DHCP Server",), "DHCP: renueva la dirección de un equipo y comprueba que recibe la suya.", "DHCP: renew the address of a device and check that it gets one."),
-    (("Hyper-V",), "Hyper-V: arranca una máquina virtual y, si hay clúster, muévela de nodo.", "Hyper-V: start a virtual machine and, in a cluster, move it to another node."),
-    (("Failover Cluster",), "Clúster: mueve un rol a otro nodo y devuélvelo.", "Cluster: move a role to another node and back."),
-    (("Storage", "ReFS", "iSCSI", "NTFS", "BitLocker"), "Almacenamiento: mira que todos los volúmenes estén montados y correctos con <code>Get-Volume</code>.", "Storage: check that every volume is mounted and healthy with <code>Get-Volume</code>."),
-    (("Federation Services",), "AD FS: inicia sesión en una aplicación federada.", "AD FS: sign in to a federated application."),
-    (("Message Queuing",), "MSMQ: comprueba que las colas avanzan.", "MSMQ: check that the queues are moving."),
-    (("Certificate",), "Certificados: pide uno de prueba a tu autoridad de certificación.", "Certificates: request a test one from your certification authority."),
-    (("PowerShell", "Management Instrumentation"), "Automatización: lanza a mano una tarea programada que use PowerShell o WMI.", "Automation: run by hand a scheduled task that uses PowerShell or WMI."),
-]
+# What to try after installing, by the component Microsoft names. The connector reads the same file.
+TESTS = [(t["components"], t["es"], t["en"]) for t in json.loads((k.ROOT / "assets/data/component-tests.json").read_text("utf-8"))["tests"]]
 
 
 def ul(items, tag="ul"):

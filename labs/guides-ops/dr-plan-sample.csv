@@ -1,0 +1,7 @@
+service,depends_on,step,restore_minutes,rto_minutes,owner,last_restore_test
+Network,,1,20,60,Marta,2026-11-04
+Active Directory,Network,2,60,120,Luis,2026-10-20
+SQL Server,Active Directory,3,90,240,Ana,2025-06-02
+ERP,SQL Server;File server,4,45,180,[to be confirmed],2026-09-15
+File server,Active Directory,5,120,240,Luis,
+Intranet,ERP;Reports,6,15,480,Marta,2027-03-01

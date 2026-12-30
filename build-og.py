@@ -29,6 +29,7 @@ PAGES = {
     "es/calendario-de-parcheo": ("Tu calendario de parcheo, en un .ics", "A partir del martes de parches", "#2f6f4e"), "en/patching-calendar": ("Your patching calendar, in an .ics", "Starting from Patch Tuesday", "#2f6f4e"),
     "es/calculadora-tiempo-de-parada": ("Cuánta parada te permite tu objetivo", "Con los reinicios de los parches", "#2f6f4e"), "en/downtime-calculator": ("How much downtime your target allows", "Patching restarts included", "#2f6f4e"),
     "es/errores-windows-update": ("Errores de Windows Update", "Qué significa y qué mirar primero", "#2f6f4e"), "en/windows-update-errors": ("Windows Update errors", "What it means and what to look at first", "#2f6f4e"),
+    "es/revisar-script-powershell": ("Revisa ese script antes de ejecutarlo", "Tuyo o de una IA. No sale de tu navegador", "#2f6f4e"), "en/review-powershell-script": ("Review that script before you run it", "Yours or an AI’s. It stays in your browser", "#2f6f4e"),
     "es/datos-abiertos": ("Soporte y parches de Microsoft, en abierto", "JSON, CSV, tabla e insignias", "#24566c"), "en/open-data": ("Microsoft support and patches, as open data", "JSON, CSV, table and badges", "#24566c"),
     "es/estado-parches-microsoft": ("El estado de los parches, en cifras", "Qué se corrige y qué se explota", "#a63a22"), "en/state-of-microsoft-patching": ("The state of patching, in figures", "What gets fixed and what is exploited", "#a63a22"),
 }
