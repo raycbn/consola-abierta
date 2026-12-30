@@ -231,10 +231,13 @@ def build():
     return {**files, "sitemap.xml": sitemap}
 
 
+# build-offers.py adds its block afterwards, so it does not count as a difference.
+plain = lambda text: re.sub(r"<!--offer-->.*?<!--/offer-->", "", text, flags=re.S)
+
 if __name__ == "__main__":
     made = build()
     if "--check" in sys.argv[1:]:
-        stale = [f for f, text in made.items() if not (ROOT / f).exists() or (ROOT / f).read_bytes().decode("utf-8") != text]
+        stale = [f for f, text in made.items() if not (ROOT / f).exists() or plain((ROOT / f).read_bytes().decode("utf-8")) != plain(text)]
         sys.exit("Outdated, run build-patches.py: " + ", ".join(stale)) if stale else print("PATCH PAGES ARE CURRENT")
     else:
         for f, text in made.items():

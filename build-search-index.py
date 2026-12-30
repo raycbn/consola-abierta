@@ -23,6 +23,7 @@ def fold(text):
 
 def words(page):
     main = page[page.index("<main"):page.index("</main>")]
+    main = re.sub(r"<!--offer-->.*?<!--/offer-->", " ", main, flags=re.S)
     main = re.sub(r"<(script|style)[\s\S]*?</\1>", " ", main)
     text = fold(html.unescape(re.sub(r"<[^>]+>", " ", main)))
     return " ".join(sorted({w.strip("_.-") for w in re.findall(r"[a-z0-9_.-]{3,}", text)} - {""}))
