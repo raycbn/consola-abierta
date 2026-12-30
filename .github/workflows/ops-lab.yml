@@ -11,7 +11,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [windows-2022, windows-2025]
-        lab: [tasks, vbs, review, files, dhcp, accounts, tls, plan]
+        lab: [tasks, vbs, review, files, dhcp, accounts, tls, plan, gone]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     steps:

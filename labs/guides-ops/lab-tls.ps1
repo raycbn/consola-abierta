@@ -6,7 +6,7 @@ if (-not (Get-WindowsFeature Web-Server).Installed) { Install-WindowsFeature Web
 Install-WindowsFeature Web-Http-Logging | Out-Null; Import-Module WebAdministration; Start-Service W3SVC; New-WebSite LabTls -Port 8443 -Ssl -PhysicalPath C:\inetpub\wwwroot -Force | Out-Null; (Get-WebBinding LabTls).AddSslCertificate($cert.Thumbprint, 'My')
 Set-Content C:\inetpub\wwwroot\t.txt hi
 # IIS writes the protocol of each request when this field is on
-Add-WebConfigurationProperty -PSPath MACHINE/WEBROOT/APPHOST -Filter "system.applicationHost/sites/site[@name='LabTls']/logFile/customFields" -Name . -Value @{ logFieldName = 'crypt-protocol'; sourceName = 'CRYPT_PROTOCOL'; sourceType = 'ServerVariable' }
+New-ItemProperty IIS:\Sites\LabTls -Name logFile.customFields.collection -Value @{ logFieldName = 'crypt-protocol'; sourceName = 'CRYPT_PROTOCOL'; sourceType = 'ServerVariable' } | Out-Null; "custom field: $(@((Get-ItemProperty IIS:\Sites\LabTls -Name logFile.customFields.collection)).logFieldName)"
 Start-Sleep 5
 function Try-Tls($name, $p) { try { $c = New-Object Net.Sockets.TcpClient('localhost', 8443); $s = New-Object Net.Security.SslStream($c.GetStream(), $false, { $true }); $s.AuthenticateAsClient('localhost', $null, $p, $false); $b = [Text.Encoding]::ASCII.GetBytes("GET /t.txt HTTP/1.1`r`nHost: localhost`r`nConnection: close`r`n`r`n"); $s.Write($b, 0, $b.Length); $x = New-Object byte[] 100; $null = $s.Read($x, 0, 100); "$name connected as $($s.SslProtocol)"; $c.Close() } catch { "$name refused: $($_.Exception.InnerException.Message)" } }
 Try-Tls 'TLS 1.0' 192; Try-Tls 'TLS 1.1' 768; Try-Tls 'TLS 1.2' 3072
