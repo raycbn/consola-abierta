@@ -61,7 +61,7 @@ function Export-Table($Rows, [string]$Name, [string[]]$Columns) {
 
 New-Item -ItemType Directory -Path $OutputPath -Force | Out-Null
 $now = [datetime]::UtcNow
-$warnings = New-Object System.Collections.Generic.List[object]
+$warnings = [Collections.Generic.List[object]]::new()
 function Add-Finding([string]$Type, [string]$Subject, [string]$Detail) {
     $warnings.Add([pscustomobject]@{ Type = $Type; Subject = $Subject; Detail = $Detail })
 }
