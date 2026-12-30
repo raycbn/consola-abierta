@@ -9,7 +9,7 @@ Assistants often give a wrong end-of-support date or minimum patch with confiden
 ## What it contains
 
 - **Skill `server-support-review`**: how to go from a list of versions to a plan ordered by date, with a source for each item.
-- **Connector `consola-abierta`**: a remote, read-only MCP server with nine tools.
+- **Connector `consola-abierta`**: a remote, read-only MCP server with twelve tools.
 
 | Tool | What it does |
 |---|---|
@@ -17,6 +17,9 @@ Assistants often give a wrong end-of-support date or minimum patch with confiden
 | `plan_patching` | Orders Windows Server builds by urgency, with what to install and what risk is left after each step |
 | `compare_inventories` | Compares two lists of the same machines: what improved and what got worse |
 | `latest_patches` | Says which security update to install now on Windows Server, Windows 11, SQL Server and Exchange |
+| `explain_update` | What a Windows Server update changes, what to test afterwards, how to check it and how to remove it |
+| `change_plan` | The facts of a change request: checks, tests, when to stop and the way back |
+| `review_script` | Retired commands, risks, changes and silenced errors in a script, with their lines |
 | `lookup_fix` | Explains a KB or a CVE: what it fixes, whether it was superseded and whether it is exploited |
 | `list_deadlines` | Lists the 2026-2027 deadlines and their guides |
 | `get_inventory_script` | Returns a read-only PowerShell script that lists the installed versions |
@@ -36,7 +39,7 @@ It covers Windows Server, Windows 10 and 11, SQL Server, Exchange, SharePoint, S
 
 ## What it sends and what it runs
 
-- The connector is at `https://qulqexysemiutguedwny.supabase.co/functions/v1/mcp`. It needs no account or key. It receives only what Claude sends to its tools: product versions, search words or the address of a guide. It does not store them. It adds up uses per tool, language and day.
+- The connector is at `https://qulqexysemiutguedwny.supabase.co/functions/v1/mcp`. It needs no account or key. It receives only what Claude sends to its tools: product versions, search words, the address of a guide or, if you ask for a script review, the text of that script. Take out passwords and server names first. It does not store them. It adds up uses per tool, language and day.
 - The plugin has no hooks, commands or local programs. It runs nothing on your machine.
 - `get_inventory_script` returns text. Whether to run the script is your decision. It only reads, sends nothing and leaves out server names.
 - The skill asks Claude to remove server names, IP addresses and user names before it checks a list. Leave them out if you can.

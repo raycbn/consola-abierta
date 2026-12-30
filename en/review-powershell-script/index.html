@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Review a PowerShell script before you run it | Consola Abierta</title>
+<meta name="description" content="Paste a script, yours or from an AI, and see which commands are retired, which are dangerous, what it changes and which errors it hides. In your browser."><meta name="robots" content="index,follow"><link rel="canonical" href="https://consolaabierta.com/en/review-powershell-script/">
+<link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/revisar-script-powershell/"><link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/review-powershell-script/"><link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/revisar-script-powershell/">
+<link rel="icon" type="image/svg+xml" href="/assets/brand.svg"><script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Consola Abierta"><meta property="og:title" content="Review a PowerShell script before you run it"><meta property="og:description" content="Paste a script, yours or from an AI, and see which commands are retired, which are dangerous, what it changes and which errors it hides. In your browser."><meta property="og:url" content="https://consolaabierta.com/en/review-powershell-script/"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://consolaabierta.com/assets/og/tools/en-review-powershell-script.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://consolaabierta.com/en/review-powershell-script/#webpage",
+  "url": "https://consolaabierta.com/en/review-powershell-script/",
+  "name": "Review that script before you run it on a server",
+  "description": "Paste a script, yours or from an AI, and see which commands are retired, which are dangerous, what it changes and which errors it hides. In your browser.",
+  "inLanguage": "en",
+  "dateModified": "2026-12-30",
+  "isPartOf": {
+    "@id": "https://consolaabierta.com/#website"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://consolaabierta.com/#organization",
+    "name": "Consola Abierta",
+    "url": "https://consolaabierta.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://consolaabierta.com/en/review-powershell-script/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://consolaabierta.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Resources",
+      "item": "https://consolaabierta.com/en/resources/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Review a script"
+    }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5250134414402941" crossorigin="anonymous"></script>
+</head><body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead"><div class="site-shell"><div class="masthead-top"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering &amp; technology</span></span></a><div class="header-meta"><span>Independent publication</span><a href="/es/revisar-script-powershell/" lang="es">ES</a></div></div>
+<nav class="primary-nav" aria-label="Primary navigation"><div class="nav-links"><a href="/en/">Home</a><a href="/en/articles/">Articles</a><a href="/en/labs/">Labs</a><a href="/en/paths/">Learning paths</a><a href="/en/resources/">Resources</a><a href="/en/shop/">Shop</a><a href="/en/about/">About</a><a href="/en/contact/">Contact</a></div></nav></div></header>
+<main id="content" class="site-shell"><header class="article-header"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/en/">Home</a> / <a href="/en/resources/">Resources</a> / <span aria-current="page">Review a script</span></nav><div class="kicker">Free tool</div><h1>Review that script before you run it on a server</h1><p class="article-deck">Retired commands, risks and changes, with their line and what to use instead.</p></header>
+<div class="page-body">
+<form id="find" class="version-check"><label for="q">Paste the script (PowerShell, .cmd or .vbs)</label><textarea id="q" rows="14" required spellcheck="false" placeholder="wmic os get caption&#10;Get-Service | Where-Object Status -eq Running"></textarea><div class="version-actions"><button class="action-button" type="submit">Review</button></div></form>
+<p>It runs in your browser: what you type is not sent.</p><div id="answer" tabindex="-1" aria-live="polite"></div>
+<h2>What it looks for</h2><ul><li><strong>What is retired:</strong> WMIC, VBScript, <code>Get-WmiObject</code>, <code>Get-EventLog</code>, the MSOnline and AzureAD modules, EWS. An AI keeps suggesting them because it learned from old scripts.</li><li><strong>What is dangerous:</strong> downloading and running unread, written passwords, unchecked certificates, protections turned off.</li><li><strong>What changes the server:</strong> to know whether it really “only reads”.</li><li><strong>What stays quiet:</strong> silenced errors that make a failure look like a success.</li></ul>
+<h2>What it cannot do</h2><p>It searches text, line by line. It does not run the script, does not understand what it is for and does not see a command built in pieces. An empty result is not an approval. For a fuller check, also use Microsoft’s <a href="https://learn.microsoft.com/en-us/powershell/utility-modules/psscriptanalyzer/overview" target="_blank" rel="noopener">PSScriptAnalyzer</a>, and try it on a machine you can afford to lose.</p><div class="article-body"><pre><code>Install-Module PSScriptAnalyzer -Scope CurrentUser
+Invoke-ScriptAnalyzer -Path .\script.ps1</code></pre></div>
+<p>Does your assistant write it? <a href="/en/ai-connector/">The connector</a> lets it run this same review before giving it to you.</p><h2>Next step</h2><div class="start-grid"><a class="start-card" href="/en/windows-update-errors/"><strong>Windows Update errors</strong><span>What the code means and what to look at.</span></a><a class="start-card" href="/en/version-checker/"><strong>Check all your servers</strong><span>Paste the whole list. Free.</span></a><a class="start-card" href="/en/windows-server-patches/"><strong>This month’s patches</strong><span>What to install on each version.</span></a></div>
+<script type="module">
+import { reviewScript } from "/assets/tools/review-script.js";
+const L = {"broken": "Will fail or stop working", "risk": "Dangerous", "change": "Changes something on the server", "check": "May hide a failure", "line": "Line", "lines": "Lines", "src": "Source", "guide": "Guide", "none": "We found nothing from our list. It does not mean it is safe: read it before you run it.", "ro": "We see no commands that change the server.", "rw": "It contains commands that change the server.", "h": "Result"};
+const $ = (id) => document.getElementById(id), out = $("answer"), lang = document.documentElement.lang, num = (n, d = 0) => n.toLocaleString(lang, { maximumFractionDigits: d });
+const el = (t, x) => { const n = document.createElement(t); if (x !== undefined) n.textContent = x; return n; }, put = (t, o) => t.replace(/\{(\w+)\}/g, (_, x) => o[x]);
+const show = (...x) => { out.replaceChildren(...x); out.focus(); window.caCount?.("uso"); };
+const load = (f) => fetch("/assets/data/" + f + ".json").then((r) => { if (!r.ok) throw 0; return r.json(); });
+const link = (text, href) => { const a = el("a", text); a.href = href; return a; }, list = (items) => { const u = el("ul"); for (const i of items) { const li = el("li"); li.append(...[].concat(i)); u.append(li); } return u; };
+$("find").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const r = reviewScript($("q").value, lang), parts = [el("h2", L.h), el("p", r.readOnly ? L.ro : L.rw)];
+  if (!r.findings.length) parts.push(el("p", L.none));
+  for (const kind of ["broken", "risk", "change", "check"]) {
+    const found = r.findings.filter((f) => f.kind === kind); if (!found.length) continue;
+    parts.push(el("h3", L[kind]), list(found.map((f) => [el("strong", `${f.count > 1 ? L.lines : L.line} ${f.lines.slice(0, 8).join(", ")}${f.count > 8 ? "…" : ""}`), ". " + f.text, ...(f.source ? [" ", link(L.src, f.source)] : []), ...(f.guide ? [" · ", link(L.guide, f.guide)] : [])])));
+  }
+  show(...parts);
+});
+</script>
+</div>
+</main>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering &amp; technology</span></span></a><p>An independent technical publication.</p></div><div class="footer-links"><a href="/en/articles/">Articles</a><a data-catalog-footer href="/en/labs/">Labs</a><a data-path-footer href="/en/paths/">Learning paths</a><a href="/en/resources/">Resources</a><a href="/en/shop/">Shop</a><a href="/en/about/">About</a><a href="/en/contact/">Editorial contact</a><a href="/en/legal-notice/">Legal notice</a><a href="/en/privacy/">Privacy</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Cookie &amp; privacy settings</a><a href="/en/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© <span data-year>2026</span> Consola Abierta.</div></footer>
+<script src="/assets/site.js" defer></script>
+</body></html>

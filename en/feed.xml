@@ -7,8 +7,96 @@
     <description>Systems engineering, infrastructure and technical operations explained from the inside.</description>
     <language>en</language>
     <generator>Consola Abierta</generator>
-    <lastBuildDate>Tue, 29 Dec 2026 23:12:11 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 01:12:17 +0000</lastBuildDate>
     <atom:link href="https://consolaabierta.com/en/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Move your scheduled tasks from Windows PowerShell 5.1 to PowerShell 7 without breaking them</title>
+      <link>https://consolaabierta.com/en/analysis/scheduled-tasks-powershell-7/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/en/analysis/scheduled-tasks-powershell-7/</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0000</pubDate>
+      <description>An inventory of tasks, three differences we measured and the order for changing them with a way back.</description>
+      <category>Tasks to PowerShell 7</category>
+    </item>
+    <item>
+      <title>VBScript and WMIC are going away: their PowerShell equivalent, checked</title>
+      <link>https://consolaabierta.com/en/analysis/vbscript-wmic-powershell/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/en/analysis/vbscript-wmic-powershell/</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Where each one stands today, a table checked command by command and how to find the scripts that depend on them.</description>
+      <category>VBScript and WMIC</category>
+    </item>
+    <item>
+      <title>WSUS is slow or filling up: what to look at and in which order to clean it</title>
+      <link>https://consolaabierta.com/en/analysis/slow-wsus-maintenance/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/en/analysis/slow-wsus-maintenance/</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0000</pubDate>
+      <description>A one-minute picture of the server, the five steps in their order and the IIS values Microsoft recommends.</description>
+      <category>Slow WSUS</category>
+    </item>
+    <item>
+      <title>You have a backup of Active Directory. Have you tried restoring it?</title>
+      <link>https://consolaabierta.com/en/analysis/test-active-directory-restore/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/en/analysis/test-active-directory-restore/</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0000</pubDate>
+      <description>What to look at in your backups today, how to set up the rehearsal safely and the five checks that prove it worked.</description>
+      <category>Restore Active Directory</category>
+    </item>
+    <item>
+      <title>Your AI has written you a recovery plan. Check this before you sign it</title>
+      <link>https://consolaabierta.com/en/analysis/review-ai-recovery-plan/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/en/analysis/review-ai-recovery-plan/</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Ask for the plan as a table, run a script on it and find what a well-written text hides.</description>
+      <category>Recovery plan with AI</category>
+    </item>
+    <item>
+      <title>Before you run a script written by an AI: seven checks</title>
+      <link>https://consolaabierta.com/en/analysis/review-ai-powershell-script/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/en/analysis/review-ai-powershell-script/</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Two scripts with typical faults, what each reviewer finds and what only you can see.</description>
+      <category>Scripts written by an AI</category>
+    </item>
+    <item>
+      <title>Migrate a file server without losing permissions: two copies and one check</title>
+      <link>https://consolaabierta.com/en/analysis/migrate-file-server/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/en/analysis/migrate-file-server/</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0000</pubDate>
+      <description>The first copy with people working, the second in the window and a script that proves both are the same.</description>
+      <category>Migrate files</category>
+    </item>
+    <item>
+      <title>Migrating DHCP to Windows Server 2025 and the “Network Access Protection” error 20138</title>
+      <link>https://consolaabierta.com/en/analysis/migrate-dhcp-windows-server-2025/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/en/analysis/migrate-dhcp-windows-server-2025/</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0000</pubDate>
+      <description>The error reproduced, why it happens, how to import properly and the check that proves it.</description>
+      <category>Migrate DHCP</category>
+    </item>
+    <item>
+      <title>Forgotten service accounts: where they are used and which ones you can retire</title>
+      <link>https://consolaabierta.com/en/analysis/forgotten-service-accounts/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/en/analysis/forgotten-service-accounts/</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Services, tasks and IIS pools on one side; Active Directory on the other. Match them and decide.</description>
+      <category>Service accounts</category>
+    </item>
+    <item>
+      <title>Who still uses TLS 1.0 or 1.1 on your servers, before you turn them off</title>
+      <link>https://consolaabierta.com/en/analysis/audit-old-tls/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/en/analysis/audit-old-tls/</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0000</pubDate>
+      <description>The event that records the protocol of each connection, a report that adds them up and how to close without cutting anyone off.</description>
+      <category>Audit old TLS</category>
+    </item>
+    <item>
+      <title>What Windows Server 2028 removes and how to tell whether you use it today</title>
+      <link>https://consolaabierta.com/en/analysis/windows-server-2028-removed-features/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/en/analysis/windows-server-2028-removed-features/</guid>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
+      <description>The list of removed and deprecated features, their replacements and a tested script that tells you which ones each server uses.</description>
+      <category>Windows Server 2028</category>
+    </item>
     <item>
       <title>LAPS installed does not mean LAPS working: find the passwords that do not rotate</title>
       <link>https://consolaabierta.com/en/analysis/laps-overdue-passwords/</link>
@@ -40,14 +128,6 @@
       <pubDate>Wed, 30 Dec 2026 09:00:00 +0000</pubDate>
       <description>What stops and when, the report that names the apps, the allow list and a tested script that looks for EWS on your servers.</description>
       <category>End of EWS</category>
-    </item>
-    <item>
-      <title>What Windows Server 2028 removes and how to tell whether you use it today</title>
-      <link>https://consolaabierta.com/en/analysis/windows-server-2028-removed-features/</link>
-      <guid isPermaLink="true">https://consolaabierta.com/en/analysis/windows-server-2028-removed-features/</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
-      <description>The list of removed and deprecated features, their replacements and a tested script that tells you which ones each server uses.</description>
-      <category>Windows Server 2028</category>
     </item>
     <item>
       <title>Microsoft deadlines in 2027 for people who run servers</title>

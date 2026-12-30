@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Migrar DHCP a Windows Server 2025 (error 20138) | Consola Abierta</title>
+<meta name="description" content="Import-DhcpServer da el error 20138 en Windows Server 2025. Qué es, por qué puede dejarte sin ámbitos y cómo migrar DHCP con concesiones. Probado.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://consolaabierta.com/es/analisis/migrar-dhcp-windows-server-2025/">
+<link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/analisis/migrar-dhcp-windows-server-2025/">
+<link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/analysis/migrate-dhcp-windows-server-2025/">
+<link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/analisis/migrar-dhcp-windows-server-2025/">
+<link rel="icon" type="image/svg+xml" href="/assets/brand.svg">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Migrar DHCP a Windows Server 2025 y el error 20138 de «Network Access Protection»">
+<meta property="og:description" content="Import-DhcpServer da el error 20138 en Windows Server 2025. Qué es, por qué puede dejarte sin ámbitos y cómo migrar DHCP con concesiones. Probado.">
+<meta property="og:url" content="https://consolaabierta.com/es/analisis/migrar-dhcp-windows-server-2025/">
+<meta property="og:site_name" content="Consola Abierta"><link rel="alternate" type="application/rss+xml" title="Consola Abierta — RSS" href="/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Migrar DHCP a Windows Server 2025 y el error 20138 de «Network Access Protection»",
+  "description": "Import-DhcpServer da el error 20138 en Windows Server 2025. Qué es, por qué puede dejarte sin ámbitos y cómo migrar DHCP con concesiones. Probado.",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "inLanguage": "es",
+  "author": {
+    "@type": "Person",
+    "@id": "https://consolaabierta.com/#ray-vega",
+    "name": "Ray Vega",
+    "url": "https://consolaabierta.com/es/sobre/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://consolaabierta.com/#organization",
+    "name": "Consola Abierta",
+    "url": "https://consolaabierta.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://consolaabierta.com/es/analisis/migrar-dhcp-windows-server-2025/"
+  },
+  "@id": "https://consolaabierta.com/es/analisis/migrar-dhcp-windows-server-2025/#article",
+  "image": ["https://consolaabierta.com/assets/og/articles/es-migrar-dhcp-windows-server-2025.png"],
+  "articleSection": "Systems Engineering"
+}
+</script>
+<meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://consolaabierta.com/assets/og/articles/es-migrar-dhcp-windows-server-2025.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5250134414402941"
+     crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/assets/article-continuity.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://consolaabierta.com/es/analisis/migrar-dhcp-windows-server-2025/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://consolaabierta.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Systems Engineering",
+      "item": "https://consolaabierta.com/#especialidades"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Migrar DHCP"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="masthead"><div class="site-shell">
+  <div class="masthead-top">
+    <a class="brand" href="/" aria-label="Consola Abierta, inicio"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a>
+    <div class="header-meta"><span>Publicación independiente</span><a href="/en/analysis/migrate-dhcp-windows-server-2025/" lang="en">EN</a></div>
+  </div>
+  <nav class="primary-nav" aria-label="Navegación principal">
+    <div class="nav-links"><a href="/">Inicio</a><a href="/es/articulos/">Artículos</a><a data-catalog-nav href="/es/laboratorios/">Laboratorios</a><a data-path-nav href="/es/rutas/">Rutas</a><a href="/es/recursos/">Recursos</a><a href="/es/tienda/">Tienda</a><a href="/#especialidades">Especialidades</a><a href="/#criterio">Criterio editorial</a></div>
+    <div class="nav-tools"><span class="edition">ANÁLISIS TÉCNICO</span><a class="text-link" href="/">Volver a portada ↗</a></div>
+  </nav>
+</div></header>
+
+<main id="contenido" class="site-shell">
+  <header class="article-header">
+    <div class="breadcrumbs"><a href="/">Inicio</a> / <a href="/#especialidades">Systems Engineering</a> / Migrar DHCP</div><div class="kicker">Systems &amp; Infrastructure · IT Operations</div><h1>Migrar DHCP a Windows Server 2025 y el error 20138 de «Network Access Protection»</h1><p class="article-deck">La orden de importar se queja de una función que ya no existe. Si tu script se para con el primer error, el servidor nuevo se queda vacío.</p><div class="article-meta"><span>Por Ray Vega</span><span>30 diciembre 2026</span><span>4 min de lectura</span></div><div class="status-line">Exportación, error e importación reproducidos en Windows Server 2022 y 2025</div>
+  </header>
+
+  <div class="article-layout">
+    <nav class="toc" aria-label="Contenido del artículo"><div class="toc-title">En este análisis</div><ol><li><a href="#error">El error</a></li><li><a href="#prepare">Preparar</a></li><li><a href="#move">El traslado</a></li><li><a href="#verify">Comprobar</a></li><li><a href="#golive">En marcha</a></li><li><a href="#limits">Límites</a></li><li><a href="#sources">Fuentes</a></li></ol></nav>
+
+    <article class="article-body"><div class="callout"><strong>En resumen</strong><p>En Windows Server 2025, <code>Import-DhcpServer</code> muestra el error 20138, pero sigue e importa todo. Solo falla de verdad si tu consola o tu script se detienen con el primer error. Importa con <code>-ErrorAction SilentlyContinue</code>, guarda los errores y comprueba el resultado.</p></div>
+<h2 id="error">1. El error</h2>
+<pre><code>Import-DhcpServer : Failed to set server configuration on DHCP server SRV-NUEVO. :
+Network Access Protection is not supported by the server. (20138)</code></pre>
+<p>Network Access Protection, NAP, era una función antigua para revisar los equipos antes de darles red. El archivo exportado sigue llevando sus campos, aunque estén desactivados. Windows Server 2025 los rechaza.</p>
+<p>Lo reprodujimos con un archivo exportado en el propio Windows Server 2025. En Windows Server 2022 no sale.</p>
+<table tabindex="0" class="data-table"><thead><tr><th>Cómo se importa</th><th>Resultado en Windows Server 2025</th></tr></thead><tbody><tr><td>Con <code>$ErrorActionPreference = 'Stop'</code> o <code>-ErrorAction Stop</code></td><td>Se para en el error: <strong>0 ámbitos</strong></td></tr><tr><td>Sin parar en los errores</td><td>Dos avisos 20138 y <strong>todo importado</strong></td></tr><tr><td>Quitando los campos de NAP del archivo</td><td>No se puede: el archivo deja de ser válido</td></tr></tbody></table>
+<h2 id="prepare">2. Prepara</h2>
+<ol><li>Instala el papel en el servidor nuevo: <code>Install-WindowsFeature DHCP -IncludeManagementTools</code>.</li><li>Baja el tiempo de concesión unos días antes, si es largo. Los equipos volverán antes a preguntar.</li><li>Apunta quién reenvía las peticiones: los routers con «IP helper» apuntan a la dirección vieja.</li><li>¿Tienes conmutación por error entre dos servidores? Sigue <a href="https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/migrate-existing-dhcp-failover" target="_blank" rel="noopener">la guía de Microsoft para ese caso</a>.</li></ol>
+<h2 id="move">3. Exporta e importa</h2>
+<p>En la ventana. Primero, en el servidor viejo:</p>
+<pre><code># Exporta. No cambia nada todavía.
+Export-DhcpServer -File C:\dhcp\dhcp.xml -Leases -Force
+# Deja de repartir, para que nadie reciba una dirección que el nuevo no conoce.
+Stop-Service DHCPServer; Set-Service DHCPServer -StartupType Disabled</code></pre>
+<p>Copia el archivo al servidor nuevo y allí:</p>
+<pre><code># Cambia el servidor DHCP local.
+New-Item -ItemType Directory C:\dhcp -Force | Out-Null
+Import-DhcpServer -File C:\dhcp\dhcp.xml -BackupPath C:\dhcp\antes -Leases -Force -ErrorAction SilentlyContinue -ErrorVariable problemas
+$problemas | ForEach-Object FullyQualifiedErrorId | Sort-Object -Unique</code></pre>
+<p>Si en esa lista solo sale <code>DHCP 20138</code>, es el aviso conocido. <strong>Si sale otro, para y léelo.</strong></p>
+<h2 id="verify">4. Comprueba</h2>
+<p>Lanza esto en los dos servidores y compara. Solo lee:</p>
+<pre><code>Get-DhcpServerv4Scope | ForEach-Object {
+  [pscustomobject]@{
+    Ambito     = $_.ScopeId; Estado = $_.State
+    Reservas   = @(Get-DhcpServerv4Reservation -ScopeId $_.ScopeId).Count
+    Concesiones = @(Get-DhcpServerv4Lease -ScopeId $_.ScopeId -AllLeases).Count
+    Opciones   = @(Get-DhcpServerv4OptionValue -ScopeId $_.ScopeId -All).Count
+  }
+}
+Get-DhcpServerv4OptionValue -All | Select-Object OptionId, Name, Value</code></pre>
+<p>En la prueba comparamos ámbitos, opciones, exclusiones, reservas y concesiones: idénticos antes y después.</p>
+<h2 id="golive">5. Ponlo en marcha</h2>
+<ol><li>Autorízalo en el dominio: <code>Add-DhcpServerInDC</code>. Quita la autorización del viejo con <code>Remove-DhcpServerInDC</code>.</li><li>Cambia los routers que reenvían peticiones.</li><li>En un equipo: <code>ipconfig /release</code>, <code>ipconfig /renew</code>, y mira en <code>ipconfig /all</code> qué servidor contestó.</li><li>Si algo va mal, para el nuevo, activa el viejo y vuelve a autorizarlo.</li></ol>
+<h2 id="limits">6. Lo que no hemos probado</h2>
+<ul><li>Dos servidores distintos: exportamos, vaciamos e importamos en el mismo. Un archivo de <a href="/es/analisis/fin-soporte-windows-server-2016/">Windows Server 2016</a> o 2022 importado en 2025 debería comportarse igual, pero no lo hemos visto.</li><li>La autorización en un dominio, IPv6, la conmutación por error y las directivas.</li></ul>
+<h2 id="sources">7. Fuentes</h2>
+<p>Leídas el 30 de diciembre de 2026.</p>
+<ol class="reference-list"><li><a href="https://learn.microsoft.com/en-us/powershell/module/dhcpserver/import-dhcpserver" target="_blank" rel="noopener">Microsoft: Import-DhcpServer</a>: parámetros.</li><li><a href="https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/migrate-dhcp-server" target="_blank" rel="noopener">Microsoft: migrar un servidor DHCP</a>: el otro método, con las herramientas de migración, y la vuelta atrás.</li><li><a href="https://github.com/raycbn/consola-abierta/tree/main/labs/guides-ops" target="_blank" rel="noopener">Consola Abierta: laboratorio</a>: <code>lab-dhcp.ps1</code>, con el error reproducido.</li></ol><section class="article-continuity" aria-label="Continúa tu recorrido"><div class="article-continuity-head"><span class="article-continuity-kicker">SIGUIENTE PASO</span><h2>Continúa tu recorrido</h2></div><div class="article-continuity-grid"><div class="article-continuity-card"><p class="article-continuity-label">Del mismo servidor</p><h3><a href="/es/analisis/migrar-servidor-archivos/">Migrar los archivos</a></h3><p>Dos copias y una comparación.</p></div><div class="article-continuity-card"><p class="article-continuity-label">Si vienes de 2016</p><h3><a href="/es/analisis/fin-soporte-windows-server-2016/">Qué hacer con cada servidor</a></h3><p>El soporte acaba el 12 de enero.</p></div><div class="article-continuity-card"><p class="article-continuity-label">Otros códigos</p><h3><a href="/es/errores-windows-update/">Errores de Windows Update</a></h3><p>Qué significa y qué mirar.</p></div></div></section></article>
+    <aside class="article-aside"><div class="toc-title">Ficha técnica</div><p><strong>Producto</strong><br>Servidor DHCP de Windows</p><p><strong>Error</strong><br>20138, Network Access Protection</p><p><strong>Audiencia</strong><br>Administración de sistemas · Redes</p><p><strong>Riesgo principal</strong><br>Dos servidores repartiendo a la vez, o ninguno</p><p><strong>Validación</strong><br>Probado en laboratorio público, en un solo servidor</p></aside>
+  </div>
+</main>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a><p>Una publicación independiente fundada y editada por Ray Vega.</p></div><div class="footer-links"><a href="/es/articulos/">Artículos</a><a data-catalog-footer href="/es/laboratorios/">Laboratorios</a><a data-path-footer href="/es/rutas/">Rutas</a><a href="/es/recursos/">Recursos</a><a href="/es/tienda/">Tienda</a><a href="/es/sobre/">Sobre</a><a href="/es/contacto/">Contacto editorial</a><a href="/es/aviso-legal/">Aviso legal</a><a href="/es/privacidad/">Privacidad</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Configurar cookies y privacidad</a><a href="/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© <span data-year>2026</span> Consola Abierta · Contenido técnico con fuentes y contexto.</div></footer>
+<script src="/assets/site.js" defer></script>
+
+</body></html>

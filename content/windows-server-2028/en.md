@@ -22,7 +22,7 @@ This is [Microsoft's list](https://learn.microsoft.com/en-us/windows-server/get-
 | WSUS | The role can no longer be installed | Microsoft names none. See [the options](/en/analysis/replace-wsus/) |
 | WINS | The role goes away | Name resolution through DNS |
 | SMBv1 | No longer included | SMBv2 or SMBv3 on clients and devices |
-| VBScript | Scripts that depend on it stop working | PowerShell |
+| VBScript | It comes [off by default](https://techcommunity.microsoft.com/blog/windows-itpro-blog/vbscript-deprecation-frequently-asked-questions/4581478): scripts fail unless someone turns it on. It will be removed later | [PowerShell](/en/analysis/vbscript-wmic-powershell/) |
 | WMIC | The `wmic` command goes away; WMI stays | PowerShell |
 | BIOS boot | UEFI is required. Virtual machines must be generation 2 | A new machine with UEFI |
 | DirectAccess | Removed | Always On VPN |

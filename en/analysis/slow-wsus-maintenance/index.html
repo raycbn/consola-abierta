@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Slow or full WSUS: maintenance in order | Consola Abierta</title>
+<meta name="description" content="A read-only check, the WSUS maintenance order that Microsoft gives and the WsusPool settings. Tested on Windows Server 2022 and 2025.">
+<link rel="canonical" href="https://consolaabierta.com/en/analysis/slow-wsus-maintenance/">
+<link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/analisis/mantenimiento-wsus-lento/">
+<link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/analysis/slow-wsus-maintenance/">
+<link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/analisis/mantenimiento-wsus-lento/">
+<link rel="icon" href="/assets/brand.svg"><script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="article"><meta property="og:title" content="WSUS is slow or filling up: what to look at and in which order to clean it"><meta property="og:site_name" content="Consola Abierta">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "WSUS is slow or filling up: what to look at and in which order to clean it",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "@id": "https://consolaabierta.com/#ray-vega",
+    "name": "Ray Vega",
+    "url": "https://consolaabierta.com/en/about/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://consolaabierta.com/#organization",
+    "name": "Consola Abierta",
+    "url": "https://consolaabierta.com/"
+  },
+  "@id": "https://consolaabierta.com/en/analysis/slow-wsus-maintenance/#article",
+  "description": "A read-only check, the WSUS maintenance order that Microsoft gives and the WsusPool settings. Tested on Windows Server 2022 and 2025.",
+  "image": ["https://consolaabierta.com/assets/og/articles/en-slow-wsus-maintenance.png"],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://consolaabierta.com/en/analysis/slow-wsus-maintenance/"
+  },
+  "articleSection": "Systems Engineering"
+}
+</script>
+<link rel="alternate" type="application/rss+xml" title="Consola Abierta — RSS" href="/feed.xml">
+<meta name="twitter:card" content="summary_large_image"><meta property="og:description" content="A read-only check, the WSUS maintenance order that Microsoft gives and the WsusPool settings. Tested on Windows Server 2022 and 2025."><meta property="og:url" content="https://consolaabierta.com/en/analysis/slow-wsus-maintenance/"><meta property="og:image" content="https://consolaabierta.com/assets/og/articles/en-slow-wsus-maintenance.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5250134414402941"
+     crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/assets/article-continuity.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://consolaabierta.com/en/analysis/slow-wsus-maintenance/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://consolaabierta.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Systems Engineering",
+      "item": "https://consolaabierta.com/en/#topics"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Slow WSUS"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead"><div class="site-shell"><div class="masthead-top"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering & technology</span></span></a><div class="header-meta"><span>Independent publication</span><a href="/es/analisis/mantenimiento-wsus-lento/" lang="es">ES</a></div></div><nav class="primary-nav" aria-label="Primary navigation"><div class="nav-links"><a href="/en/">Home</a><a href="/en/articles/">Articles</a><a data-catalog-nav href="/en/labs/">Labs</a><a data-path-nav href="/en/paths/">Learning paths</a><a href="/en/resources/">Resources</a><a href="/en/shop/">Shop</a><a href="/en/#topics">Specialties</a><a href="/en/about/#editorial">Editorial standard</a></div><div class="nav-tools"><span class="edition">TECHNICAL ANALYSIS</span><a class="text-link" href="/en/">Back to edition ↗</a></div></nav></div></header>
+<main id="content" class="site-shell">
+<header class="article-header"><div class="breadcrumbs"><a href="/en/">Home</a> / <a href="/en/#topics">Systems Engineering</a> / Slow WSUS</div><div class="kicker">IT Operations · Systems &amp; Infrastructure</div><h1>WSUS is slow or filling up: what to look at and in which order to clean it</h1><p class="article-deck">It is almost always the same: superseded updates nobody declines, a database without indexes and an IIS pool with factory values.</p><div class="article-meta"><span>By Ray Vega</span><span>30 December 2026</span><span>5 min read</span></div><div class="status-line">Check, cleanup and indexes tested on a freshly installed WSUS, on Windows Server 2022 and 2025</div></header>
+<div class="article-layout">
+<nav class="toc" aria-label="Article contents"><div class="toc-title">In this analysis</div><ol><li><a href="#health">Check</a></li><li><a href="#order">The order</a></li><li><a href="#indexes">Indexes</a></li><li><a href="#decline">Decline</a></li><li><a href="#cleanup">Cleanup</a></li><li><a href="#iis">IIS</a></li><li><a href="#limits">Limits</a></li><li><a href="#sources">Sources</a></li></ol></nav>
+<article class="article-body"><div class="callout"><strong>In short</strong><p>Run the check. Then: database backup, indexes, reindex, decline what is superseded and clean up, in that order. In a hierarchy, decline from the top down and clean from the bottom up.</p></div>
+<h2 id="health">1. A picture in one minute</h2>
+<p>On the WSUS server, as administrator and with Windows PowerShell 5.1. Read-only. The WSUS commands <a href="/en/analysis/scheduled-tasks-powershell-7/">are blocked in PowerShell 7</a>.</p>
+<pre><code># Read-only / Solo lectura. Run on the WSUS server as administrator. What usually makes WSUS slow, in one look.
+$wsus = Get-WsusServer
+$scope = New-Object Microsoft.UpdateServices.Administration.UpdateScope
+Import-Module WebAdministration
+$pool = 'IIS:\AppPools\WsusPool'; $s = $wsus.GetStatus(); $sync = $wsus.GetSubscription().GetLastSynchronizationInfo()
+$clients = New-Object Microsoft.UpdateServices.Administration.ComputerTargetScope; $clients.ToLastReportedStatusTime = (Get-Date).AddDays(-30)
+$drive = (Get-Item $wsus.GetConfiguration().LocalContentCachePath -ErrorAction SilentlyContinue).PSDrive
+[pscustomobject]@{
+  Updates = $s.UpdateCount; Declined = $s.DeclinedUpdateCount; ExpiredNotDeclined = $s.ExpiredUpdateCount
+  Clients = $s.ComputerTargetCount; ClientsSilent30Days = $wsus.GetComputerTargetCount($clients)
+  LastSync = $sync.EndTime; LastSyncResult = $sync.Result
+  PoolState = (Get-WebAppPoolState WsusPool).Value; PoolQueue = (Get-Item $pool).queueLength
+  PoolPrivateMemoryKB = (Get-ItemProperty $pool recycling.periodicrestart.privateMemory).Value
+  FreeContentGB = if ($drive) { [math]::Round($drive.Free / 1GB, 1) }
+}</code></pre>
+<table tabindex="0" class="data-table"><thead><tr><th>If you see…</th><th>Look at</th></tr></thead><tbody><tr><td><code>PoolState</code> other than <code>Started</code></td><td>The IIS pool has gone down: that is why clients get error 503</td></tr><tr><td><code>PoolQueue</code> at 1000 or a limit in <code>PoolPrivateMemoryKB</code></td><td>The factory values. In our new installations, 1000 and 4,294,967 KB</td></tr><tr><td>High <code>ExpiredNotDeclined</code></td><td>Nobody has cleaned up for a while</td></tr><tr><td>High <code>ClientsSilent30Days</code></td><td>Machines that no longer exist or do not report</td></tr></tbody></table>
+<h2 id="order">2. The order Microsoft gives</h2>
+<p>Its <a href="https://learn.microsoft.com/en-us/troubleshoot/mem/configmgr/update-management/wsus-maintenance-guide" target="_blank" rel="noopener">maintenance guide</a> asks for it once a month, without synchronising in the meantime.</p>
+<ol><li><strong>Back up</strong> the SUSDB database.</li><li><strong>Two indexes</strong>, once only.</li><li><strong>Reindex</strong> the database.</li><li><strong>Decline superseded updates.</strong></li><li><strong>Clean up the server.</strong> If you declined many, reindex again.</li></ol>
+<div class="callout"><strong>In a hierarchy, the order depends on the step</strong><p>Decline from the top down, starting with the main server. Clean and reindex from the bottom up, finishing one level before the next. On a replica nothing is declined: it inherits it.</p></div>
+<h2 id="indexes">3. The indexes</h2>
+<p>With SQL Server Management Studio. If you use the internal database, the server is <code>\\.\pipe\MICROSOFT##WID\tsql\query</code>. This script can be run twice without an error:</p>
+<pre><code>USE SUSDB;
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'nclLocalizedPropertyID')
+  CREATE NONCLUSTERED INDEX nclLocalizedPropertyID ON dbo.tbLocalizedPropertyForRevision (LocalizedPropertyID);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'nclSupercededUpdateID')
+  CREATE NONCLUSTERED INDEX nclSupercededUpdateID ON dbo.tbRevisionSupersedesUpdate (SupersededUpdateID);</code></pre>
+<p>Microsoft publishes the reindex script in its guide.</p>
+<h2 id="decline">4. Decline what is superseded</h2>
+<p>Count first. <a href="https://learn.microsoft.com/en-us/troubleshoot/mem/configmgr/update-management/wsus-maintenance-guide" target="_blank" rel="noopener">Above 1,500</a>, Microsoft warns of problems on the server and the clients:</p>
+<pre><code>SELECT COUNT(UpdateID) FROM vwMinimalUpdate WHERE IsSuperseded = 1 AND Declined = 0;</code></pre>
+<p>Use the script in that same guide, <code>Decline-SupersededUpdatesWithExclusionPeriod.ps1</code>, and run it first with <code>-SkipDecline</code>: it says how many it would decline without touching anything. Leave a margin of 30 or 60 days so you do not decline something you are still deploying.</p>
+<h2 id="cleanup">5. The cleanup, step by step</h2>
+<p>The wizard does it all at once and, on a neglected server, it times out. In parts you know which one gets stuck and can repeat it:</p>
+<pre><code># Deletes WSUS data. Take the backup first.
+$wsus = Get-WsusServer
+foreach ($step in 'DeclineExpiredUpdates', 'CleanupObsoleteUpdates', 'CompressUpdates', 'CleanupObsoleteComputers', 'CleanupUnneededContentFiles') {
+  $p = @{ UpdateServer = $wsus; $step = $true }
+  "$step -&gt; $(Invoke-WsusServerCleanup @p)"
+}</code></pre>
+<p>If <code>CleanupObsoleteUpdates</code> times out, repeat it: it gets a little further each time.</p>
+<h2 id="iis">6. The IIS settings</h2>
+<p>In IIS Manager, Application Pools, <code>WsusPool</code>, Advanced Settings. They are <a href="https://learn.microsoft.com/en-us/troubleshoot/mem/configmgr/update-management/windows-server-update-services-best-practices" target="_blank" rel="noopener">Microsoft’s values</a>:</p>
+<table tabindex="0" class="data-table"><thead><tr><th>Setting</th><th>Value</th><th>Factory</th></tr></thead><tbody><tr><td>Queue Length</td><td>2000</td><td>1000</td></tr><tr><td>Idle Time-out (minutes)</td><td>0</td><td>20</td></tr><tr><td>Ping Enabled</td><td>False</td><td>True</td></tr><tr><td>Private Memory Limit (KB)</td><td>0, no limit</td><td>Limited</td></tr><tr><td>Regular Time Interval (minutes)</td><td>0</td><td>1740</td></tr></tbody></table>
+<p>Without a limit, WSUS can use a lot of memory: Microsoft mentions more than 24 GB while it builds the cache with 17,000 updates. If the server does other things, keep an eye on it.</p>
+<h2 id="limits">7. What we have not tested</h2>
+<ul><li>A large, neglected database. We tested the steps on a freshly installed WSUS with no updates: it shows that the commands work, not how long they take on yours.</li><li>A real hierarchy, Microsoft’s decline script or SQL Server on another machine.</li></ul>
+<h2 id="sources">8. Sources</h2>
+<p>Read on 30 December 2026.</p>
+<ol class="reference-list"><li><a href="https://learn.microsoft.com/en-us/troubleshoot/mem/configmgr/update-management/wsus-maintenance-guide" target="_blank" rel="noopener">Microsoft: complete WSUS maintenance guide</a>: order, indexes, scripts and hierarchies.</li><li><a href="https://learn.microsoft.com/en-us/troubleshoot/mem/configmgr/update-management/windows-server-update-services-best-practices" target="_blank" rel="noopener">Microsoft: WSUS best practices</a>: WsusPool values and memory.</li><li><a href="https://github.com/raycbn/consola-abierta/tree/main/labs/guides-ops" target="_blank" rel="noopener">Consola Abierta: lab</a>: <code>lab-wsus.ps1</code>.</li></ol><section class="article-continuity" aria-label="Keep learning"><div class="article-continuity-head"><span class="article-continuity-kicker">NEXT STEP</span><h2>Keep learning</h2></div><div class="article-continuity-grid"><div class="article-continuity-card"><p class="article-continuity-label">And in the medium term</p><h3><a href="/en/analysis/replace-wsus/">Replacing WSUS</a></h3><p>Real deadlines and alternatives.</p></div><div class="article-continuity-card"><p class="article-continuity-label">A specific error</p><h3><a href="/en/windows-update-errors/">Windows Update codes</a></h3><p>What it means and what to look at.</p></div><div class="article-continuity-card"><p class="article-continuity-label">Inventory</p><h3><a href="/en/resources/wsus-inventory-powershell/">What depends on your WSUS</a></h3><p>Read-only script.</p></div></div></section></article>
+<aside class="article-aside"><div class="toc-title">Technical brief</div><p><strong>Product</strong><br>WSUS</p><p><strong>Symptoms</strong><br>Errors 0x80244022 and 0x8024401c, a console that hangs, a full disk</p><p><strong>Audience</strong><br>System administration</p><p><strong>Main risk</strong><br>Cleaning a hierarchy in the wrong order</p><p><strong>Validation</strong><br>Partial, detailed in the text</p></aside>
+</div></main>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering & technology</span></span></a><p>An independent publication founded and edited by Ray Vega.</p></div><div class="footer-links"><a href="/en/articles/">Articles</a><a data-catalog-footer href="/en/labs/">Labs</a><a data-path-footer href="/en/paths/">Learning paths</a><a href="/en/resources/">Resources</a><a href="/en/shop/">Shop</a><a href="/en/about/">About</a><a href="/en/contact/">Editorial contact</a><a href="/en/legal-notice/">Legal notice</a><a href="/en/privacy/">Privacy</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Cookie &amp; privacy settings</a><a href="/en/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© 2026 Consola Abierta.</div></footer>
+<script src="/assets/site.js" defer></script>
+
+</body></html>

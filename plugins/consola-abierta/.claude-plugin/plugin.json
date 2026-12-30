@@ -1,6 +1,6 @@
 {
   "name": "consola-abierta",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "See which exploited vulnerabilities your Windows Server builds still have, what loses support and what to do first. Microsoft and CISA data, updated daily. Read-only.",
   "author": {
     "name": "Consola Abierta",

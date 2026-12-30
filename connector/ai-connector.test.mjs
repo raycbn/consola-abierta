@@ -17,7 +17,7 @@ before(async () => {
 });
 after(() => server?.close());
 const flow = async (c) => {
-  const { tools } = await c.listTools(); assert.deepEqual(tools.map((t) => t.name).sort(), ["check_versions", "compare_inventories", "get_inventory_script", "latest_patches", "list_deadlines", "lookup_fix", "plan_patching", "read_guide", "search_guides"]); assert.ok(tools.every((t) => t.annotations.readOnlyHint));
+  const { tools } = await c.listTools(); assert.deepEqual(tools.map((t) => t.name).sort(), ["change_plan", "check_versions", "compare_inventories", "explain_update", "get_inventory_script", "latest_patches", "list_deadlines", "lookup_fix", "plan_patching", "read_guide", "review_script", "search_guides"]); assert.ok(tools.every((t) => t.annotations.readOnlyHint));
   const r = await c.callTool({ name: "check_versions", arguments: { versions: "Windows Server 2019 10.0.17763.8000\nSQL Server 2016", language: "es" } });
   assert.deepEqual(r.structuredContent.results.map((x) => x.product), ["SQL Server 2016", "Windows Server 2019"]); assert.match(r.structuredContent.results[1].notes.join(), /17763\.9020/);
   const d = await c.callTool({ name: "list_deadlines", arguments: {} }); assert.ok(d.structuredContent.deadlines.some((x) => x.date === "2027-05")); assert.match(d.structuredContent.calendarFile, /\.ics$/);
@@ -27,7 +27,7 @@ const flow = async (c) => {
   assert.match((await c.callTool({ name: "get_inventory_script", arguments: { language: "en" } })).structuredContent.script, /param\(\[string\[\]\]\$ComputerName/);
   for (const [query, language] of [["tienda revisión 2027 servidores", "es"], ["shop wsus migration checker", "en"]]) assert.ok((await c.callTool({ name: "search_guides", arguments: { query, language } })).structuredContent.guides.every((x) => !/tienda|shop|informe-exposicion|exposure-report|revision-2027|comprobador-wsus|migration-checker/.test(x.url)));
   assert.ok((await c.callTool({ name: "read_guide", arguments: { url: "https://consolaabierta.com/es/tienda/" } })).isError);
-  const { prompts } = await c.listPrompts(); assert.deepEqual(prompts.map((x) => x.name).sort(), ["plan_2027", "plan_this_month", "review_my_servers"]);
+  const { prompts } = await c.listPrompts(); assert.deepEqual(prompts.map((x) => x.name).sort(), ["plan_2027", "plan_this_month", "review_my_servers", "write_change_request"]);
   assert.match((await c.getPrompt({ name: "plan_2027", arguments: { language: "en" } })).messages[0].content.text, /month-by-month/);
   const p = (await c.callTool({ name: "plan_patching", arguments: { versions: "2 x Windows Server 2022 20348.4830\nWindows Server 2016 14393.5000\nWindows Server 2019\nWindows Server 2012 R2", language: "en" } })).structuredContent;
   assert.deepEqual(p.steps.map((x) => [x.machines, x.product]), [[1, "Windows Server 2016"], [2, "Windows Server 2022"]]); assert.equal(p.exploitedFlawsNow, p.steps[0].exploited + 2 * p.steps[1].exploited); assert.equal(p.steps.at(-1).exploitedFlawsLeftAfterThisStep, 0); assert.deepEqual([p.needFullBuildNumber.length, p.outOfSupport.length], [1, 1]);
@@ -37,6 +37,12 @@ const flow = async (c) => {
   const k = (await c.callTool({ name: "lookup_fix", arguments: { id: "kb5126651" } })).structuredContent; assert.match(k.updates[0].supersededBy, /^KB\d{7} \(17763\./);
   const v = (await c.callTool({ name: "lookup_fix", arguments: { id: "CVE-2021-34527" } })).structuredContent; assert.ok(v.exploited.ransomware && v.fixedIn.some((x) => x.build === "17763.2029"));
   assert.equal((await c.callTool({ name: "lookup_fix", arguments: { id: "CVE-1999-0001" } })).structuredContent.found, false);
+  const x = (await c.callTool({ name: "explain_update", arguments: { kb: "KB5134635", language: "es" } })).structuredContent;
+  assert.ok(x.found && x.byType["Elevation of Privilege"] > 100 && x.testAfterwards.length > 3 && x.exploited.some((e) => e.cve === "CVE-2026-145705")); assert.match(x.page, /\/es\/kb\/kb5134635\/$/); assert.match(x.remove, /26100\.34029/); assert.match(x.cite.url, /^https:\/\/consolaabierta\.com\//);
+  assert.equal((await c.callTool({ name: "explain_update", arguments: { kb: "KB1234567" } })).structuredContent.found, false);
+  assert.ok((await c.callTool({ name: "explain_update", arguments: { kb: v ? "KB5004947" : "" } })).structuredContent.found);
+  const h = (await c.callTool({ name: "change_plan", arguments: { versions: ["2022", "2016"], language: "es" } })).structuredContent; assert.deepEqual(h.items.map((i) => i.product), ["Windows Server 2016", "Windows Server 2022"]); assert.match(h.items[0].rollback, /^wusa/); assert.match(h.items[1].rollback, /RollupFix/); assert.ok(h.askTheUser.length);
+  const w = (await c.callTool({ name: "review_script", arguments: { script: "wmic os get caption\nRestart-Computer", language: "es" } })).structuredContent; assert.deepEqual(w.findings.map((f) => f.kind), ["broken", "change"]); assert.equal(w.readOnly, false);
   const bad = await c.callTool({ name: "check_versions", arguments: { versions: "" } }).catch((e) => ({ isError: true, e })); assert.ok(bad.isError);
 };
 test("client from 2025", async () => { const c = new Old({ name: "t", version: "1" }); await c.connect(new OldT(url)); await flow(c); await c.close(); });

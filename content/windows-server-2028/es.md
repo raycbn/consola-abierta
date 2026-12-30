@@ -22,7 +22,7 @@ Esta es [la lista de Microsoft](https://learn.microsoft.com/en-us/windows-server
 | WSUS | No se podrá instalar el rol | Microsoft no nombra uno. Mira [las alternativas](/es/analisis/sustituir-wsus/) |
 | WINS | Desaparece el rol | Resolución de nombres por DNS |
 | SMBv1 | Ya no viene incluido | SMBv2 o SMBv3 en clientes y equipos |
-| VBScript | Los scripts que dependan de él dejan de funcionar | PowerShell |
+| VBScript | Viene [desactivado por defecto](https://techcommunity.microsoft.com/blog/windows-itpro-blog/vbscript-deprecation-frequently-asked-questions/4581478): los scripts fallan si nadie lo activa. Se eliminará más adelante | [PowerShell](/es/analisis/vbscript-wmic-powershell/) |
 | WMIC | Desaparece la orden `wmic`; WMI sigue | PowerShell |
 | Arranque en BIOS | Hace falta UEFI. Las máquinas virtuales deben ser de generación 2 | Máquina nueva con UEFI |
 | DirectAccess | Se retira | Always On VPN |
