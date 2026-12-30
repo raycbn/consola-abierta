@@ -20,6 +20,7 @@ jobs:
           python build-exposure.py
           python build-details.py || echo "::warning::Details not read today"
           python build-patches.py
+          python build-open-data.py
       - name: Read the PowerShell releases
         # A problem here must not stop the exposure data.
         continue-on-error: true
@@ -32,6 +33,8 @@ jobs:
           python build-exposure.py --check
           python build-details.py --check
           python build-patches.py --check
+          python build-open-data.py --check
+          node --test connector/quick-tools.test.mjs
           python build-powershell.py --check
           node validate-structured-data.cjs
           node --test connector/check-versions.test.mjs connector/inventory-tools.test.mjs

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Comparar los parches de dos servidores Windows | Consola Abierta</title>
+<meta name="description" content="Escribe la compilación de dos Windows Server y mira cuántas correcciones separan uno de otro, qué fallos explotados y qué actualizaciones."><meta name="robots" content="index,follow"><link rel="canonical" href="https://consolaabierta.com/es/comparar-servidores/">
+<link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/comparar-servidores/"><link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/compare-servers/"><link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/comparar-servidores/">
+<link rel="icon" type="image/svg+xml" href="/assets/brand.svg"><script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Consola Abierta"><meta property="og:title" content="Comparar los parches de dos servidores Windows"><meta property="og:description" content="Escribe la compilación de dos Windows Server y mira cuántas correcciones separan uno de otro, qué fallos explotados y qué actualizaciones."><meta property="og:url" content="https://consolaabierta.com/es/comparar-servidores/"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://consolaabierta.com/assets/og/tools/es-comparar-servidores.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://consolaabierta.com/es/comparar-servidores/#webpage",
+  "url": "https://consolaabierta.com/es/comparar-servidores/",
+  "name": "Qué parches tiene un servidor que el otro no",
+  "description": "Escribe la compilación de dos Windows Server y mira cuántas correcciones separan uno de otro, qué fallos explotados y qué actualizaciones.",
+  "inLanguage": "es",
+  "dateModified": "2026-12-30",
+  "isPartOf": {
+    "@id": "https://consolaabierta.com/#website"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://consolaabierta.com/#organization",
+    "name": "Consola Abierta",
+    "url": "https://consolaabierta.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://consolaabierta.com/es/comparar-servidores/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://consolaabierta.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Recursos",
+      "item": "https://consolaabierta.com/es/recursos/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Comparar servidores"
+    }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5250134414402941" crossorigin="anonymous"></script>
+</head><body>
+<a class="skip-link" href="#content">Saltar al contenido</a>
+<header class="masthead"><div class="site-shell"><div class="masthead-top"><a class="brand" href="/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a><div class="header-meta"><span>Publicación independiente</span><a href="/en/compare-servers/" lang="en">EN</a></div></div>
+<nav class="primary-nav" aria-label="Navegación principal"><div class="nav-links"><a href="/">Inicio</a><a href="/es/articulos/">Artículos</a><a href="/es/laboratorios/">Laboratorios</a><a href="/es/rutas/">Rutas</a><a href="/es/recursos/">Recursos</a><a href="/es/tienda/">Tienda</a><a href="/es/sobre/">Sobre</a><a href="/es/contacto/">Contacto</a></div></nav></div></header>
+<main id="content" class="site-shell"><header class="article-header"><nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="/">Inicio</a> / <a href="/es/recursos/">Recursos</a> / <span aria-current="page">Comparar servidores</span></nav><div class="kicker">Herramienta gratuita</div><h1>Qué parches tiene un servidor que el otro no</h1><p class="article-deck">Dos compilaciones de la misma versión, y la diferencia exacta en correcciones y fallos explotados.</p></header>
+<div class="page-body">
+<form id="find" class="version-check"><label for="a">Compilación del primer servidor</label><input id="a" class="build-input" required autocomplete="off" placeholder="20348.5139"><br><br><label for="b">Compilación del segundo</label><input id="b" class="build-input" required autocomplete="off" placeholder="20348.6019"><div class="version-actions"><button class="action-button" type="submit">Comparar</button></div></form>
+<p>Funciona en tu navegador: lo que escribes no se envía.</p><div id="answer" tabindex="-1" aria-live="polite"></div>
+<h2>Para qué sirve</h2><ul><li><strong>Una aplicación falla en un servidor y en otro no.</strong> Si no llevan los mismos parches, ya tienes una diferencia que mirar.</li><li><strong>Los nodos de un clúster o los controladores de dominio.</strong> Deberían ir iguales, salvo durante la ventana.</li><li><strong>Preproducción y producción.</strong> Una prueba solo vale si las dos llevan lo mismo.</li></ul>
+<h2>Sacar el número de varios a la vez</h2><p>Con PowerShell remoto y permisos de administrador. Solo lee:</p><div class="article-body"><pre><code>Invoke-Command -ComputerName SRV1, SRV2 {
+  $v = Get-ItemProperty &#x27;HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion&#x27;
+  &quot;$($v.CurrentBuild).$($v.UBR)&quot;
+} | Select-Object PSComputerName, @{ n = &#x27;Build&#x27;; e = { $_ } }</code></pre></div>
+<h2>Qué no compara</h2><p>Solo los parches de Windows, desde junio de 2021. No mira roles, controladores, .NET, directivas ni versiones de las aplicaciones. Para una lista entera con dos fechas, usa el comprobador de versiones.</p><h2>Siguiente paso</h2><div class="start-grid"><a class="start-card" href="/es/comprobador-versiones/"><strong>Comprueba todos tus servidores</strong><span>Pega la lista entera. Gratis.</span></a><a class="start-card" href="/es/systeminfo-parches-pendientes/"><strong>Lee tu systeminfo</strong><span>Pégalo y mira qué parches faltan.</span></a><a class="start-card" href="/es/calendario-de-parcheo/"><strong>Calendario de parcheo</strong><span>Tus tandas en un archivo .ics.</span></a></div>
+<script type="module">
+import { compareBuilds } from "/assets/tools/quick-tools.js";
+const L = {"fail": "No se han podido cargar los datos. Recarga la página.", "format": "Escribe las dos compilaciones completas, como 20348.5139 y 20348.6019.", "different": "Son versiones distintas de Windows: sus números no se pueden comparar. Compara dos servidores de la misma versión.", "unknown": "Solo cubrimos Windows Server 2016, 2019, 2022 y 2025.", "same": "Tienen las mismas correcciones de seguridad.", "a": "El primero", "b": "El segundo", "less": "{who} va por detrás: le faltan {n} correcciones que el otro sí tiene.", "kev": "De ellas, de fallos explotados", "nokev": "Ninguna es de un fallo explotado.", "ups": "Actualizaciones de seguridad entre los dos", "row": "{date} · {kb} ({build}). Fallos: {fixes}", "both": "A los dos les faltan otras {n}. La última es {kb} ({build}).", "top": "El más avanzado está al día."};
+const $ = (id) => document.getElementById(id), out = $("answer"), lang = document.documentElement.lang, num = (n, d = 0) => n.toLocaleString(lang, { maximumFractionDigits: d });
+const el = (t, x) => { const n = document.createElement(t); if (x !== undefined) n.textContent = x; return n; }, put = (t, o) => t.replace(/\{(\w+)\}/g, (_, x) => o[x]);
+const show = (...x) => { out.replaceChildren(...x); out.focus(); window.caCount?.("uso"); };
+const load = (f) => fetch("/assets/data/" + f + ".json").then((r) => { if (!r.ok) throw 0; return r.json(); });
+const link = (text, href) => { const a = el("a", text); a.href = href; return a; }, list = (items) => { const u = el("ul"); for (const i of items) { const li = el("li"); li.append(...[].concat(i)); u.append(li); } return u; };
+let data;
+$("find").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  try { data ||= await load("exposure"); } catch { return show(el("p", L.fail)); }
+  const r = compareBuilds($("a").value, $("b").value, data);
+  if (r.error) return show(el("p", L[r.error]));
+  const parts = [el("h2", r.product), el("p", r.behind && r.fixes ? put(L.less, { who: L[r.behind], n: num(r.fixes) }) : L.same)];
+  if (r.fixes) {
+    parts.push(...(r.exploited.length ? [el("h3", `${L.kev}: ${r.exploited.length}`), list(r.exploited.slice(-15).reverse().map((c) => link(c, "/es/buscador-kb-cve/#" + c)))] : [el("p", L.nokev)]));
+    parts.push(el("h3", L.ups), list(r.updates.slice(-12).reverse().map((u) => put(L.row, { ...u, fixes: num(u.fixes) }))));
+  }
+  parts.push(el("p", r.bothMissing ? put(L.both, { n: num(r.bothMissing), ...r.latest }) : L.top));
+  show(...parts);
+});
+</script>
+</div>
+</main>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a><p>Publicación técnica independiente.</p></div><div class="footer-links"><a href="/es/articulos/">Artículos</a><a data-catalog-footer href="/es/laboratorios/">Laboratorios</a><a data-path-footer href="/es/rutas/">Rutas</a><a href="/es/recursos/">Recursos</a><a href="/es/tienda/">Tienda</a><a href="/es/sobre/">Sobre</a><a href="/es/contacto/">Contacto editorial</a><a href="/es/aviso-legal/">Aviso legal</a><a href="/es/privacidad/">Privacidad</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Configurar cookies y privacidad</a><a href="/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© <span data-year>2026</span> Consola Abierta.</div></footer>
+<script src="/assets/site.js" defer></script>
+</body></html>

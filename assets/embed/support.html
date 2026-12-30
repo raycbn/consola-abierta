@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Microsoft support dates</title>
+<style>:root{color-scheme:light dark}body{margin:0;font:15px/1.45 system-ui,sans-serif;color:light-dark(#1b2730,#e8ecea);background:light-dark(#fff,#151c20)}table{width:100%;border-collapse:collapse}th,td{padding:8px 10px;text-align:left;border-bottom:1px solid light-dark(#d5dad6,#36434a)}p{margin:8px 10px;font-size:13px}a{color:light-dark(#24566c,#8cc3db)}.out{color:light-dark(#a63a22,#f0a08c);font-weight:600}</style></head>
+<body><main><table><thead><tr id="head"></tr></thead><tbody id="rows"></tbody></table><p id="by"></p></main>
+<script>
+const q=new URLSearchParams(location.search),es=q.get("lang")==="es",groups={"windows-server":"windowsServer","sql-server":"sqlServer",powershell:"powershell",dotnet:"dotnet",windows:"windowsClient",others:"products"},key=groups[q.get("product")]||"windowsServer",cell=(t,x,c)=>{const n=document.createElement(t);n.textContent=x;if(c)n.className=c;return n;};
+document.documentElement.lang=es?"es":"en";
+fetch("/assets/data/support-dates.json").then(r=>r.json()).then(d=>{const now=new Date().toISOString().slice(0,10);
+document.getElementById("head").append(...(es?["Producto","Fin de soporte"]:["Product","End of support"]).map(x=>{const n=cell("th",x);n.scope="col";return n;}));
+document.getElementById("rows").append(...d[key].map(p=>{const tr=document.createElement("tr"),end=p.end||(es?"Con soporte":"Supported"),out=p.end&&p.end<now;tr.append(cell("td",p.name),cell("td",end+(out?(es?" · sin soporte":" · ended"):""),out?"out":""));return tr;}));
+const a=cell("a",es?"Consola Abierta: datos abiertos":"Consola Abierta: open data");a.href=es?"https://consolaabierta.com/es/datos-abiertos/":"https://consolaabierta.com/en/open-data/";a.target="_blank";document.getElementById("by").append((es?"Actualizado el ":"Updated ")+d.version+". ",a);}).catch(()=>{document.getElementById("by").textContent=es?"No se han podido cargar los datos.":"The data could not be loaded.";});
+</script></body></html>

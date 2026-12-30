@@ -23,6 +23,14 @@ PAGES = {
     "es/comprobador-wsus": ("¿Puedes apagar ya WSUS?", "Quién se quedaría sin parches", "#a63a22"), "en/wsus-migration-checker": ("Can you switch WSUS off yet?", "Who would be left without patches", "#a63a22"),
     "es/para-consultores": ("Una revisión de parches para todos tus clientes", "Pack para consultores", "#a63a22"), "en/for-consultants": ("A patching review for all your clients", "Consultant pack", "#a63a22"),
     "es/recursos/calculadora-esu-windows-server-2016": ("Cuánto cuesta la ESU de Windows Server 2016", "Calculadora gratuita", "#2f6f4e"), "en/resources/windows-server-2016-esu-calculator": ("What Windows Server 2016 ESU costs", "Free calculator", "#2f6f4e"),
+    "es/numeros-compilacion-windows": ("Números de compilación de Windows", "Qué versión es y qué le falta", "#24566c"), "en/windows-build-numbers": ("Windows build numbers", "Which version it is and what it lacks", "#24566c"),
+    "es/systeminfo-parches-pendientes": ("Pega tu systeminfo y mira qué parches faltan", "No sale de tu navegador", "#2f6f4e"), "en/systeminfo-missing-patches": ("Paste your systeminfo and see which patches are missing", "It stays in your browser", "#2f6f4e"),
+    "es/comparar-servidores": ("Qué parches tiene un servidor que el otro no", "Dos compilaciones, la diferencia exacta", "#2f6f4e"), "en/compare-servers": ("Which patches one server has and the other lacks", "Two builds, the exact difference", "#2f6f4e"),
+    "es/calendario-de-parcheo": ("Tu calendario de parcheo, en un .ics", "A partir del martes de parches", "#2f6f4e"), "en/patching-calendar": ("Your patching calendar, in an .ics", "Starting from Patch Tuesday", "#2f6f4e"),
+    "es/calculadora-tiempo-de-parada": ("Cuánta parada te permite tu objetivo", "Con los reinicios de los parches", "#2f6f4e"), "en/downtime-calculator": ("How much downtime your target allows", "Patching restarts included", "#2f6f4e"),
+    "es/errores-windows-update": ("Errores de Windows Update", "Qué significa y qué mirar primero", "#2f6f4e"), "en/windows-update-errors": ("Windows Update errors", "What it means and what to look at first", "#2f6f4e"),
+    "es/datos-abiertos": ("Soporte y parches de Microsoft, en abierto", "JSON, CSV, tabla e insignias", "#24566c"), "en/open-data": ("Microsoft support and patches, as open data", "JSON, CSV, table and badges", "#24566c"),
+    "es/estado-parches-microsoft": ("El estado de los parches, en cifras", "Qué se corrige y qué se explota", "#a63a22"), "en/state-of-microsoft-patching": ("The state of patching, in figures", "What gets fixed and what is exploited", "#a63a22"),
 }
 for n in ("2025", "2022", "2019", "2016"):
     PAGES[f"es/versiones/windows-server-{n}"] = (f"Windows Server {n}", "Última compilación, parches y soporte", "#24566c")
