@@ -7,7 +7,7 @@ Scripts and a small PowerShell module for people who run Windows servers. They *
 ## Which security fixes is this server missing?
 
 ```powershell
-Import-Module ./ConsolaAbierta/ConsolaAbierta.psd1
+Install-Module ConsolaAbierta -Scope CurrentUser   # from the PowerShell Gallery
 
 Test-CAPatchLevel                                             # this server
 Get-CABuild -ComputerName SRV1, SRV2 | Test-CAPatchLevel      # several, with PowerShell remoting
@@ -42,7 +42,7 @@ Something wrong? Open an issue with the output, **without server names or addres
 Scripts y un módulo pequeño de PowerShell para quienes administran servidores Windows. **Solo leen** y **no envían nada de tus servidores**. Léelos antes de ejecutarlos.
 
 ```powershell
-Import-Module ./ConsolaAbierta/ConsolaAbierta.psd1
+Install-Module ConsolaAbierta -Scope CurrentUser   # desde la PowerShell Gallery
 Test-CAPatchLevel                 # qué correcciones le faltan a este servidor
 Get-CASupportDate 'SQL Server*'   # fin de soporte
 Get-CADeadline -Language es       # fechas en las que algo deja de funcionar
