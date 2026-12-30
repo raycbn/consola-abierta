@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Pasar tareas programadas a PowerShell 7 | Consola Abierta</title>
+<meta name="description" content="Encuentra las tareas que usan Windows PowerShell 5.1, qué no es de PowerShell 7 en cada script y el fallo que se queda en 0. Probado en Windows Server.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://consolaabierta.com/es/analisis/tareas-programadas-powershell-7/">
+<link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/analisis/tareas-programadas-powershell-7/">
+<link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/analysis/scheduled-tasks-powershell-7/">
+<link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/analisis/tareas-programadas-powershell-7/">
+<link rel="icon" type="image/svg+xml" href="/assets/brand.svg">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Pasa tus tareas programadas de Windows PowerShell 5.1 a PowerShell 7 sin romperlas">
+<meta property="og:description" content="Encuentra las tareas que usan Windows PowerShell 5.1, qué no es de PowerShell 7 en cada script y el fallo que se queda en 0. Probado en Windows Server.">
+<meta property="og:url" content="https://consolaabierta.com/es/analisis/tareas-programadas-powershell-7/">
+<meta property="og:site_name" content="Consola Abierta"><link rel="alternate" type="application/rss+xml" title="Consola Abierta — RSS" href="/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Pasa tus tareas programadas de Windows PowerShell 5.1 a PowerShell 7 sin romperlas",
+  "description": "Encuentra las tareas que usan Windows PowerShell 5.1, qué no es de PowerShell 7 en cada script y el fallo que se queda en 0. Probado en Windows Server.",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "inLanguage": "es",
+  "author": {
+    "@type": "Person",
+    "@id": "https://consolaabierta.com/#ray-vega",
+    "name": "Ray Vega",
+    "url": "https://consolaabierta.com/es/sobre/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://consolaabierta.com/#organization",
+    "name": "Consola Abierta",
+    "url": "https://consolaabierta.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://consolaabierta.com/es/analisis/tareas-programadas-powershell-7/"
+  },
+  "@id": "https://consolaabierta.com/es/analisis/tareas-programadas-powershell-7/#article",
+  "image": ["https://consolaabierta.com/assets/og/articles/es-tareas-programadas-powershell-7.png"],
+  "articleSection": "Systems Engineering"
+}
+</script>
+<meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://consolaabierta.com/assets/og/articles/es-tareas-programadas-powershell-7.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5250134414402941"
+     crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/assets/article-continuity.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://consolaabierta.com/es/analisis/tareas-programadas-powershell-7/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://consolaabierta.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Systems Engineering",
+      "item": "https://consolaabierta.com/#especialidades"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Tareas a PowerShell 7"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="masthead"><div class="site-shell">
+  <div class="masthead-top">
+    <a class="brand" href="/" aria-label="Consola Abierta, inicio"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a>
+    <div class="header-meta"><span>Publicación independiente</span><a href="/en/analysis/scheduled-tasks-powershell-7/" lang="en">EN</a></div>
+  </div>
+  <nav class="primary-nav" aria-label="Navegación principal">
+    <div class="nav-links"><a href="/">Inicio</a><a href="/es/articulos/">Artículos</a><a data-catalog-nav href="/es/laboratorios/">Laboratorios</a><a data-path-nav href="/es/rutas/">Rutas</a><a href="/es/recursos/">Recursos</a><a href="/es/tienda/">Tienda</a><a href="/#especialidades">Especialidades</a><a href="/#criterio">Criterio editorial</a></div>
+    <div class="nav-tools"><span class="edition">ANÁLISIS TÉCNICO</span><a class="text-link" href="/">Volver a portada ↗</a></div>
+  </nav>
+</div></header>
+
+<main id="contenido" class="site-shell">
+  <header class="article-header">
+    <div class="breadcrumbs"><a href="/">Inicio</a> / <a href="/#especialidades">Systems Engineering</a> / Tareas a PowerShell 7</div><div class="kicker">Automation Engineering · IT Operations</div><h1>Pasa tus tareas programadas de Windows PowerShell 5.1 a PowerShell 7 sin romperlas</h1><p class="article-deck">Cambiar powershell.exe por pwsh.exe es lo fácil. Lo difícil es enterarse de que la tarea ha dejado de hacer su trabajo.</p><div class="article-meta"><span>Por Ray Vega</span><span>30 diciembre 2026</span><span>5 min de lectura</span></div><div class="status-line">Inventario y diferencias probados en Windows Server 2022 y 2025 con PowerShell 7.6.11</div>
+  </header>
+
+  <div class="article-layout">
+    <nav class="toc" aria-label="Contenido del artículo"><div class="toc-title">En este análisis</div><ol><li><a href="#why">Por qué</a></li><li><a href="#find">Inventario</a></li><li><a href="#differences">Diferencias</a></li><li><a href="#change">El cambio</a></li><li><a href="#rollback">Volver atrás</a></li><li><a href="#limits">Límites</a></li><li><a href="#sources">Fuentes</a></li></ol></nav>
+
+    <article class="article-body"><div class="callout"><strong>En resumen</strong><p>Saca la lista de tareas que usan <code>powershell.exe</code> con el script de esta página. Cambia cada una por separado, haz que el script falle de verdad cuando falle y compara lo que produce, no solo el código de salida.</p></div>
+<h2 id="why">1. Por qué ahora</h2>
+<p>Windows PowerShell 5.1 sigue funcionando, pero Microsoft <a href="/es/analisis/windows-server-2028-funciones-eliminadas/">lo marca como obsoleto en Windows Server 2028</a>. No hay fecha de retirada. Hay tiempo para hacerlo bien, tarea a tarea.</p>
+<h2 id="find">2. Encuentra las tareas</h2>
+<p>Como administrador. Solo lee. Salta las tareas propias de Windows y busca en cada script lo que no es de PowerShell 7.</p>
+<pre><code># Read-only / Solo lectura. Scheduled tasks that start Windows PowerShell 5.1, and what in their script PowerShell 7 does not have.
+param([string]$TaskPath = '\*')
+$gone = 'Get-WmiObject|gwmi|Invoke-WmiMethod|Set-WmiInstance|Register-WmiEvent|(?:Get|Write|New|Clear)-EventLog|Register-ScheduledJob|Add-PSSnapin|New-WebServiceProxy|^\s*workflow\s|-Encoding\s+Byte|(?:Get|Start|Test)-DscConfiguration'
+Get-ScheduledTask -TaskPath $TaskPath | Where-Object { $_.TaskPath -notlike '\Microsoft\*' } | ForEach-Object {
+  $task = $_
+  foreach ($a in $task.Actions | Where-Object { $_.Execute -match 'powershell(\.exe)?"?$' }) {
+    $file = if ($a.Arguments -match '-f(?:ile)?\s+(?:"([^"]+)"|(\S+))') { [Environment]::ExpandEnvironmentVariables("$($Matches[1])$($Matches[2])") }
+    $found = if ($file -and (Test-Path -LiteralPath $file)) { (Select-String -LiteralPath $file -Pattern $gone | ForEach-Object { "$($_.LineNumber): $($_.Matches[0].Value.Trim())" }) -join '; ' }
+    [pscustomobject]@{
+      Task = $task.TaskPath + $task.TaskName; State = $task.State; RunAs = $task.Principal.UserId; LastResult = (Get-ScheduledTaskInfo $task).LastTaskResult
+      Script = if ($file) { $file } else { $a.Arguments }; NotIn7 = if ($found) { $found } elseif (-not $file) { 'Inline command: read it' } elseif (-not (Test-Path -LiteralPath $file)) { 'Script not readable from here' } else { '' }
+    }
+  }
+}</code></pre>
+<p>En la prueba, una tarea con dos órdenes antiguas salió así:</p>
+<pre><code>Task   : \LabOld
+RunAs  : SYSTEM
+Script : C:\lab\old.ps1
+NotIn7 : 1: Get-WmiObject; 2: Get-EventLog</code></pre>
+<p><code>Inline command</code> quiere decir que la tarea lleva el código escrito dentro, sin archivo. Léela a mano.</p>
+<h2 id="differences">3. Tres diferencias que hemos medido</h2>
+<h3>1. Get-WmiObject parece funcionar</h3>
+<p>Microsoft <a href="https://learn.microsoft.com/en-us/powershell/scripting/whats-new/differences-from-windows-powershell" target="_blank" rel="noopener">lo quitó de PowerShell 7</a>. Aun así, en nuestra prueba respondió. PowerShell 7 abrió por detrás una sesión de Windows PowerShell 5.1, llamada <code>WinPSCompatSession</code>, y se lo pidió a ella. <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_windows_powershell_compatibility" target="_blank" rel="noopener">Es una función documentada</a>.</p>
+<p>Tiene dos trampas. El resultado es una copia sin métodos: <code>GetOwner()</code> ya no está. Y depende de que la 5.1 siga instalada, que es justo de lo que te quieres separar.</p>
+<table tabindex="0" class="data-table"><thead><tr><th>Orden</th><th>En PowerShell 7.6.11</th><th>Usa</th></tr></thead><tbody><tr><td><code>Get-WmiObject</code>, <code>Invoke-WmiMethod</code></td><td>Por la sesión oculta</td><td><code>Get-CimInstance</code>, <code>Invoke-CimMethod</code></td></tr><tr><td><code>Get-EventLog</code>, <code>Write-EventLog</code></td><td>Por la sesión oculta</td><td><code>Get-WinEvent</code> para leer</td></tr><tr><td><code>New-WebServiceProxy</code></td><td>Por la sesión oculta</td><td><code>Invoke-RestMethod</code></td></tr><tr><td><code>Register-ScheduledJob</code>, <code>Add-PSSnapin</code></td><td>No existe</td><td>Tareas programadas y módulos</td></tr><tr><td>Órdenes de WSUS</td><td>Bloqueadas a propósito</td><td>Déjalas en 5.1</td></tr></tbody></table>
+<h3>2. Una tarea que falla puede decir 0</h3>
+<p>Esto pasa igual en las dos versiones, y es lo que esconde los demás problemas:</p>
+<table tabindex="0" class="data-table"><thead><tr><th>El script…</th><th>5.1</th><th>7</th></tr></thead><tbody><tr><td>Llama a una orden que no existe</td><td>0</td><td>0</td></tr><tr><td>Lo mismo, con <code>$ErrorActionPreference = 'Stop'</code></td><td>1</td><td>1</td></tr><tr><td>Tiene un error que no lo detiene</td><td>0</td><td>0</td></tr><tr><td>Termina con <code>exit 3</code></td><td>3</td><td>3</td></tr></tbody></table>
+<h3>3. Los archivos salen con otra codificación</h3>
+<p><code>Out-File</code> escribe UTF-16 en la 5.1 y UTF-8 sin marca en la 7. Si otro programa lee ese archivo, fija la codificación con <code>-Encoding</code>.</p>
+<h2 id="change">4. El cambio, tarea a tarea</h2>
+<ol><li><strong>Guarda la tarea</strong> para poder volver: <code>Export-ScheduledTask -TaskName 'Informe' | Set-Content .\Informe.xml</code>.</li><li><strong>Haz que el script avise.</strong> Pon <code>$ErrorActionPreference = 'Stop'</code> en la primera línea y pruébalo todavía en la 5.1. Saldrán fallos que ya tenías.</li><li><strong>Sustituye</strong> lo que marque el inventario.</li><li><strong>Cambia el ejecutable:</strong></li></ol>
+<pre><code># Cambia la tarea. Conserva la cuenta y el horario.
+$pwsh = 'C:\Program Files\PowerShell\7\pwsh.exe'
+$new = New-ScheduledTaskAction -Execute $pwsh -Argument '-NoProfile -File "C:\Scripts\informe.ps1"'
+Set-ScheduledTask -TaskName 'Informe' -Action $new</code></pre>
+<ol><li><strong>Compara el resultado</strong>, no el código: el archivo, el correo o las filas que produce, con los de la semana anterior.</li></ol>
+<p>Si la tarea usa una cuenta con contraseña guardada, <code>Set-ScheduledTask</code> puede pedírtela otra vez.</p>
+<h2 id="rollback">5. Para volver atrás</h2>
+<pre><code>Register-ScheduledTask -TaskName 'Informe' -Xml (Get-Content .\Informe.xml -Raw) -Force</code></pre>
+<h2 id="limits">6. Lo que no hemos probado</h2>
+<ul><li>Tareas con cuentas de dominio o cuentas de servicio administradas.</li><li>Módulos de otros fabricantes. Pregunta si admiten PowerShell 7 antes de cambiar.</li><li>Windows Server 2016 y 2019.</li></ul>
+<h2 id="sources">7. Fuentes</h2>
+<p>Leídas el 30 de diciembre de 2026.</p>
+<ol class="reference-list"><li><a href="https://learn.microsoft.com/en-us/powershell/scripting/whats-new/differences-from-windows-powershell" target="_blank" rel="noopener">Microsoft: diferencias entre Windows PowerShell y PowerShell 7</a>: módulos y órdenes que ya no vienen.</li><li><a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_windows_powershell_compatibility" target="_blank" rel="noopener">Microsoft: compatibilidad con Windows PowerShell</a>: la sesión oculta, sus límites y los módulos bloqueados.</li><li><a href="https://github.com/raycbn/consola-abierta/tree/main/labs/guides-ops" target="_blank" rel="noopener">Consola Abierta: laboratorio</a>: <code>lab-tasks.ps1</code> y <code>lab-gone.ps1</code>.</li></ol><section class="article-continuity" aria-label="Continúa tu recorrido"><div class="article-continuity-head"><span class="article-continuity-kicker">SIGUIENTE PASO</span><h2>Continúa tu recorrido</h2></div><div class="article-continuity-grid"><div class="article-continuity-card"><p class="article-continuity-label">Antes de empezar</p><h3><a href="/es/analisis/powershell-7-6-migracion-empresarial/">Qué versión instalar</a></h3><p>MSI, WSUS y despliegue por fases.</p></div><div class="article-continuity-card"><p class="article-continuity-label">También se retira</p><h3><a href="/es/analisis/vbscript-wmic-powershell/">VBScript y WMIC</a></h3><p>Sus equivalentes, comprobados uno a uno.</p></div><div class="article-continuity-card"><p class="article-continuity-label">Antes de ejecutar</p><h3><a href="/es/revisar-script-powershell/">Revisa un script</a></h3><p>Órdenes retiradas y riesgos, en tu navegador.</p></div></div></section></article>
+    <aside class="article-aside"><div class="toc-title">Ficha técnica</div><p><strong>Producto</strong><br>PowerShell 7.6 LTS</p><p><strong>Sustituye a</strong><br>Windows PowerShell 5.1</p><p><strong>Audiencia</strong><br>Administración de sistemas</p><p><strong>Riesgo principal</strong><br>Tareas que fallan y dicen 0</p><p><strong>Validación</strong><br>Probado en laboratorio público</p></aside>
+  </div>
+</main>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a><p>Una publicación independiente fundada y editada por Ray Vega.</p></div><div class="footer-links"><a href="/es/articulos/">Artículos</a><a data-catalog-footer href="/es/laboratorios/">Laboratorios</a><a data-path-footer href="/es/rutas/">Rutas</a><a href="/es/recursos/">Recursos</a><a href="/es/tienda/">Tienda</a><a href="/es/sobre/">Sobre</a><a href="/es/contacto/">Contacto editorial</a><a href="/es/aviso-legal/">Aviso legal</a><a href="/es/privacidad/">Privacidad</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Configurar cookies y privacidad</a><a href="/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© <span data-year>2026</span> Consola Abierta · Contenido técnico con fuentes y contexto.</div></footer>
+<script src="/assets/site.js" defer></script>
+
+</body></html>

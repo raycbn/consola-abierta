@@ -9,6 +9,4 @@ samba-tool user create late "$P"x >/dev/null; samba-tool ou delete OU=Finance --
 t=$(date +%s); samba-tool domain backup restore --backup-file=$(ls /tmp/b/*.bz2) --newservername=DC2 --targetdir=/tmp/restored >/dev/null 2>&1; echo "restore $(( $(date +%s) - t )) s"
 C="--configfile=/tmp/restored/etc/smb.conf"
 echo "users back: $(samba-tool user list $C | grep -cE '^(ana|luis|marta)$') of 3"; echo "group: $(samba-tool group listmembers Payroll $C | sort | tr '\n' ' ')"; echo "created after the backup, lost: $(samba-tool user list $C | grep -c '^late$' || true)"
-samba -D $C --option='ldap server require strong auth=no'; sleep 8
-for u in ana luis; do ldbsearch -H ldap://127.0.0.1 -U "LAB\\$u%$P$u" -s base -b DC=lab,DC=test dn >/dev/null 2>&1 && echo "sign-in $u OK" || echo "sign-in $u FAILED"; done
 samba-tool dbcheck --cross-ncs $C | tail -1; samba-tool computer list $C

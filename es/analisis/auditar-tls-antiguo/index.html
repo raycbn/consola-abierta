@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Auditar TLS 1.0 y 1.1 en Windows Server | Consola Abierta</title>
+<meta name="description" content="Cómo encender el registro de Schannel en Windows Server, un informe de solo lectura con los protocolos usados y el orden para desactivar TLS 1.0 y 1.1.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://consolaabierta.com/es/analisis/auditar-tls-antiguo/">
+<link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/analisis/auditar-tls-antiguo/">
+<link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/analysis/audit-old-tls/">
+<link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/analisis/auditar-tls-antiguo/">
+<link rel="icon" type="image/svg+xml" href="/assets/brand.svg">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Quién usa todavía TLS 1.0 o 1.1 en tus servidores, antes de desactivarlos">
+<meta property="og:description" content="Cómo encender el registro de Schannel en Windows Server, un informe de solo lectura con los protocolos usados y el orden para desactivar TLS 1.0 y 1.1.">
+<meta property="og:url" content="https://consolaabierta.com/es/analisis/auditar-tls-antiguo/">
+<meta property="og:site_name" content="Consola Abierta"><link rel="alternate" type="application/rss+xml" title="Consola Abierta — RSS" href="/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Quién usa todavía TLS 1.0 o 1.1 en tus servidores, antes de desactivarlos",
+  "description": "Cómo encender el registro de Schannel en Windows Server, un informe de solo lectura con los protocolos usados y el orden para desactivar TLS 1.0 y 1.1.",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "inLanguage": "es",
+  "author": {
+    "@type": "Person",
+    "@id": "https://consolaabierta.com/#ray-vega",
+    "name": "Ray Vega",
+    "url": "https://consolaabierta.com/es/sobre/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://consolaabierta.com/#organization",
+    "name": "Consola Abierta",
+    "url": "https://consolaabierta.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://consolaabierta.com/es/analisis/auditar-tls-antiguo/"
+  },
+  "@id": "https://consolaabierta.com/es/analisis/auditar-tls-antiguo/#article",
+  "image": ["https://consolaabierta.com/assets/og/articles/es-auditar-tls-antiguo.png"],
+  "articleSection": "Systems Engineering"
+}
+</script>
+<meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://consolaabierta.com/assets/og/articles/es-auditar-tls-antiguo.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5250134414402941"
+     crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/assets/article-continuity.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://consolaabierta.com/es/analisis/auditar-tls-antiguo/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://consolaabierta.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Systems Engineering",
+      "item": "https://consolaabierta.com/#especialidades"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Auditar TLS antiguo"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="masthead"><div class="site-shell">
+  <div class="masthead-top">
+    <a class="brand" href="/" aria-label="Consola Abierta, inicio"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a>
+    <div class="header-meta"><span>Publicación independiente</span><a href="/en/analysis/audit-old-tls/" lang="en">EN</a></div>
+  </div>
+  <nav class="primary-nav" aria-label="Navegación principal">
+    <div class="nav-links"><a href="/">Inicio</a><a href="/es/articulos/">Artículos</a><a data-catalog-nav href="/es/laboratorios/">Laboratorios</a><a data-path-nav href="/es/rutas/">Rutas</a><a href="/es/recursos/">Recursos</a><a href="/es/tienda/">Tienda</a><a href="/#especialidades">Especialidades</a><a href="/#criterio">Criterio editorial</a></div>
+    <div class="nav-tools"><span class="edition">ANÁLISIS TÉCNICO</span><a class="text-link" href="/">Volver a portada ↗</a></div>
+  </nav>
+</div></header>
+
+<main id="contenido" class="site-shell">
+  <header class="article-header">
+    <div class="breadcrumbs"><a href="/">Inicio</a> / <a href="/#especialidades">Systems Engineering</a> / Auditar TLS antiguo</div><div class="kicker">Systems &amp; Infrastructure · Security</div><h1>Quién usa todavía TLS 1.0 o 1.1 en tus servidores, antes de desactivarlos</h1><p class="article-deck">Desactivarlos es cambiar dos valores. Saber quién se quedará fuera es el trabajo de verdad, y Windows puede decírtelo.</p><div class="article-meta"><span>Por Ray Vega</span><span>30 diciembre 2026</span><span>4 min de lectura</span></div><div class="status-line">Ajustes, registro e informe probados en Windows Server 2022 y 2025 con TLS 1.2 y 1.3 · conexiones con TLS 1.0 sin reproducir</div>
+  </header>
+
+  <div class="article-layout">
+    <nav class="toc" aria-label="Contenido del artículo"><div class="toc-title">En este análisis</div><ol><li><a href="#report">El informe</a></li><li><a href="#log">Registro</a></li><li><a href="#fix">Arreglar</a></li><li><a href="#disable">Cerrar</a></li><li><a href="#limits">Límites</a></li><li><a href="#sources">Fuentes</a></li></ol></nav>
+
+    <article class="article-body"><div class="callout"><strong>En resumen</strong><p>Mira primero si ya están desactivados. Si no lo están, enciende el registro de Schannel, espera un mes, saca el informe y arregla a cada cliente antes de cerrar.</p></div>
+<h2 id="report">1. Cómo está cada servidor</h2>
+<p>Solo lee, como administrador:</p>
+<pre><code># Read-only / Solo lectura. Protocol settings, and who has negotiated TLS 1.0 or 1.1 (needs Schannel event logging on).
+param([int]$Days = 7)
+$root = 'HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL'
+foreach ($p in 'SSL 3.0', 'TLS 1.0', 'TLS 1.1', 'TLS 1.2', 'TLS 1.3') {
+  foreach ($side in 'Server', 'Client') {
+    $k = Get-ItemProperty "$root\Protocols\$p\$side" -ErrorAction SilentlyContinue
+    [pscustomobject]@{ Kind = 'Setting'; Protocol = $p; Side = $side; Value = if ($null -eq $k.Enabled -and $null -eq $k.DisabledByDefault) { 'System default' } else { "Enabled=$($k.Enabled) DisabledByDefault=$($k.DisabledByDefault)" }; Count = $null; Process = $null }
+  }
+}
+Get-WinEvent -FilterHashtable @{ LogName = 'System'; ProviderName = 'Schannel'; Id = 36880; StartTime = (Get-Date).AddDays(-$Days) } -ErrorAction SilentlyContinue |
+  ForEach-Object { $x = @{}; ([xml]$_.ToXml()).Event.UserData.FirstChild.ChildNodes | ForEach-Object { $x[$_.LocalName] = $_.'#text' }; [pscustomobject]@{ P = $x.Protocol; S = $x.Type; I = $x.ProcessId } } |
+  Group-Object P, S, I | ForEach-Object { $g = $_.Group[0]; [pscustomobject]@{ Kind = 'Used'; Protocol = $g.P; Side = $g.S; Value = $null; Count = $_.Count; Process = $g.I } }</code></pre>
+<p>Las filas <code>Setting</code> dicen qué hay configurado. <code>System default</code> significa que nadie lo ha tocado y manda la versión de Windows. Las filas <code>Used</code> dicen qué se ha negociado, y solo salen con el registro encendido:</p>
+<pre><code>Kind Protocol Side   Count
+Used TLS 1.2  client     3
+Used TLS 1.2  server     2
+Used TLS 1.3  client     2</code></pre>
+<p><strong><code>server</code> son los que se conectan a ti; <code>client</code>, a quién llama tu servidor.</strong> Los dos importan: un programa tuyo que habla con un banco también cuenta.</p>
+<h2 id="log">2. Enciende el registro</h2>
+<pre><code># Cambia el registro de eventos de Schannel. Pide reiniciar.
+Set-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL' EventLogging 7 -Type DWord</code></pre>
+<p>El 7 apunta también las conexiones que salen bien. Microsoft dice que <a href="https://learn.microsoft.com/en-us/windows-server/security/tls/tls-registry-settings" target="_blank" rel="noopener">hace falta reiniciar</a>. En la prueba empezó a apuntar sin hacerlo, pero no cuentes con ello.</p>
+<div class="callout"><strong>Ojo con el tamaño</strong><p>En un servidor con mucho tráfico genera muchísimos eventos en el registro Sistema. Amplía su tamaño antes, o enciéndelo unas horas al día.</p></div>
+<p>El evento dice el protocolo, pero no la dirección del cliente. Si aparece TLS 1.0 en el lado <code>server</code>, busca quién se conecta a esa hora en el registro de la aplicación, del cortafuegos o del balanceador.</p>
+<h2 id="fix">3. Arregla antes de cerrar</h2>
+<table tabindex="0" class="data-table"><thead><tr><th>Quién</th><th>Qué suele hacer falta</th></tr></thead><tbody><tr><td>Aplicaciones .NET antiguas</td><td><a href="https://learn.microsoft.com/en-us/dotnet/framework/network-programming/tls" target="_blank" rel="noopener">Que usen lo que decida el sistema</a>, con .NET Framework 4.7 o posterior</td></tr><tr><td>Scripts de PowerShell 5.1</td><td>Quitar <code>SecurityProtocol = Tls</code>. <a href="/es/revisar-script-powershell/">Búscalo aquí</a></td></tr><tr><td>Clientes de SQL Server</td><td>Actualizar el controlador (ODBC, OLE DB o JDBC)</td></tr><tr><td>Impresoras, escáneres y aparatos</td><td>Actualizar el firmware o cambiarlos</td></tr></tbody></table>
+<h2 id="disable">4. Cierra</h2>
+<p>Empieza por el lado <code>Server</code> de un servidor poco importante:</p>
+<pre><code># Cambia los protocolos. Guarda antes una copia de la clave.
+$base = 'SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols'
+reg export "HKLM\$base" C:\schannel.reg /y
+foreach ($p in 'TLS 1.0', 'TLS 1.1') {
+  $k = "HKLM:\$base\$p\Server"
+  New-Item $k -Force | Out-Null
+  Set-ItemProperty $k Enabled 0 -Type DWord
+}</code></pre>
+<p>Reinicia el servicio que atiende las conexiones o, mejor, el servidor. Para volver atrás, borra las dos claves que has creado, importa la copia y reinicia.</p>
+<p>Hazlo por grupos, y deja el lado <code>Client</code> para el final: es el que corta tus propias llamadas a otros.</p>
+<h2 id="limits">5. Lo que no hemos probado</h2>
+<ul><li>Una conexión real con TLS 1.0 o 1.1. Las máquinas de prueba los traían desactivados y no conseguimos reactivarlos sin reiniciar.</li><li>El efecto en SQL Server, Exchange ni en aplicaciones de terceros.</li><li>Los programas que no usan Schannel, como Java, OpenSSL o los navegadores: no salen en este registro.</li></ul>
+<h2 id="sources">6. Fuentes</h2>
+<p>Leídas el 30 de diciembre de 2026.</p>
+<ol class="reference-list"><li><a href="https://learn.microsoft.com/en-us/windows-server/security/tls/tls-registry-settings" target="_blank" rel="noopener">Microsoft: valores de registro de TLS</a>: protocolos y registro de eventos.</li><li><a href="https://learn.microsoft.com/en-us/dotnet/framework/network-programming/tls" target="_blank" rel="noopener">Microsoft: TLS en .NET Framework</a>: qué cambiar en las aplicaciones.</li><li><a href="https://learn.microsoft.com/en-us/windows/whats-new/deprecated-features" target="_blank" rel="noopener">Microsoft: características obsoletas</a>: TLS 1.0 y 1.1, desactivados por defecto en las versiones nuevas de Windows.</li><li><a href="https://github.com/raycbn/consola-abierta/tree/main/labs/guides-ops" target="_blank" rel="noopener">Consola Abierta: laboratorio</a>: <code>lab-tls.ps1</code>.</li></ol><section class="article-continuity" aria-label="Continúa tu recorrido"><div class="article-continuity-head"><span class="article-continuity-kicker">SIGUIENTE PASO</span><h2>Continúa tu recorrido</h2></div><div class="article-continuity-grid"><div class="article-continuity-card"><p class="article-continuity-label">El mismo método</p><h3><a href="/es/analisis/auditar-smb1-windows-server/">Quién usa SMBv1</a></h3><p>Un registro que da la dirección de cada equipo.</p></div><div class="article-continuity-card"><p class="article-continuity-label">Y también</p><h3><a href="/es/analisis/firma-ntlm-obligatoria-mayo-2027/">Firma NTLM en mayo de 2027</a></h3><p>Los clientes que dejarán de entrar.</p></div><div class="article-continuity-card"><p class="article-continuity-label">En tus scripts</p><h3><a href="/es/revisar-script-powershell/">Revisa si fuerzan TLS 1.0</a></h3><p>En tu navegador, sin enviar nada.</p></div></div></section></article>
+    <aside class="article-aside"><div class="toc-title">Ficha técnica</div><p><strong>Producto</strong><br>Windows Server 2016 a 2025</p><p><strong>Registro</strong><br>Evento 36880 de Schannel</p><p><strong>Audiencia</strong><br>Administración de sistemas · Seguridad</p><p><strong>Riesgo principal</strong><br>Aplicaciones .NET y aparatos antiguos</p><p><strong>Validación</strong><br>Parcial, detallada en el texto</p></aside>
+  </div>
+</main>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a><p>Una publicación independiente fundada y editada por Ray Vega.</p></div><div class="footer-links"><a href="/es/articulos/">Artículos</a><a data-catalog-footer href="/es/laboratorios/">Laboratorios</a><a data-path-footer href="/es/rutas/">Rutas</a><a href="/es/recursos/">Recursos</a><a href="/es/tienda/">Tienda</a><a href="/es/sobre/">Sobre</a><a href="/es/contacto/">Contacto editorial</a><a href="/es/aviso-legal/">Aviso legal</a><a href="/es/privacidad/">Privacidad</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Configurar cookies y privacidad</a><a href="/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© <span data-year>2026</span> Consola Abierta · Contenido técnico con fuentes y contexto.</div></footer>
+<script src="/assets/site.js" defer></script>
+
+</body></html>

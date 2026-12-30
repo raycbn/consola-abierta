@@ -2,6 +2,278 @@
   "generated": "2026-12-30",
   "articles": [
     {
+      "labels": "Automation Engineering · IT Operations",
+      "lang": "en",
+      "title": "Move your scheduled tasks from Windows PowerShell 5.1 to PowerShell 7 without breaking them",
+      "url": "/en/analysis/scheduled-tasks-powershell-7/",
+      "summary": "An inventory of tasks, three differences we measured and the order for changing them with a way back.",
+      "topics": [
+        "automation-engineering",
+        "it-operations",
+        "systems-infrastructure"
+      ],
+      "date": "2026-12-30",
+      "read": "5 min"
+    },
+    {
+      "labels": "Automation Engineering · IT Operations",
+      "lang": "es",
+      "title": "Pasa tus tareas programadas de Windows PowerShell 5.1 a PowerShell 7 sin romperlas",
+      "url": "/es/analisis/tareas-programadas-powershell-7/",
+      "summary": "Un inventario de tareas, tres diferencias que hemos medido y el orden para cambiarlas con vuelta atrás.",
+      "topics": [
+        "automation-engineering",
+        "it-operations",
+        "systems-infrastructure"
+      ],
+      "date": "2026-12-30",
+      "read": "5 min"
+    },
+    {
+      "labels": "Automation Engineering · Systems & Infrastructure",
+      "lang": "en",
+      "title": "VBScript and WMIC are going away: their PowerShell equivalent, checked",
+      "url": "/en/analysis/vbscript-wmic-powershell/",
+      "summary": "Where each one stands today, a table checked command by command and how to find the scripts that depend on them.",
+      "topics": [
+        "automation-engineering",
+        "systems-infrastructure",
+        "it-operations"
+      ],
+      "date": "2026-12-30",
+      "read": "5 min"
+    },
+    {
+      "labels": "Automation Engineering · Systems & Infrastructure",
+      "lang": "es",
+      "title": "VBScript y WMIC desaparecen: su equivalente en PowerShell, comprobado",
+      "url": "/es/analisis/vbscript-wmic-powershell/",
+      "summary": "Dónde está cada uno hoy, una tabla comprobada orden a orden y cómo encontrar los scripts que dependen de ellos.",
+      "topics": [
+        "automation-engineering",
+        "systems-infrastructure",
+        "it-operations"
+      ],
+      "date": "2026-12-30",
+      "read": "5 min"
+    },
+    {
+      "labels": "IT Operations · Systems & Infrastructure",
+      "lang": "en",
+      "title": "WSUS is slow or filling up: what to look at and in which order to clean it",
+      "url": "/en/analysis/slow-wsus-maintenance/",
+      "summary": "A one-minute picture of the server, the five steps in their order and the IIS values Microsoft recommends.",
+      "topics": [
+        "it-operations",
+        "systems-infrastructure"
+      ],
+      "date": "2026-12-30",
+      "read": "5 min"
+    },
+    {
+      "labels": "IT Operations · Systems & Infrastructure",
+      "lang": "es",
+      "title": "WSUS va lento o se llena: qué mirar y en qué orden limpiarlo",
+      "url": "/es/analisis/mantenimiento-wsus-lento/",
+      "summary": "Una foto del servidor en un minuto, los cinco pasos en su orden y los valores de IIS que recomienda Microsoft.",
+      "topics": [
+        "it-operations",
+        "systems-infrastructure"
+      ],
+      "date": "2026-12-30",
+      "read": "5 min"
+    },
+    {
+      "labels": "Resilience & Recovery · Systems & Infrastructure",
+      "lang": "en",
+      "title": "You have a backup of Active Directory. Have you tried restoring it?",
+      "url": "/en/analysis/test-active-directory-restore/",
+      "summary": "What to look at in your backups today, how to set up the rehearsal safely and the five checks that prove it worked.",
+      "topics": [
+        "resilience-recovery",
+        "systems-infrastructure",
+        "it-operations"
+      ],
+      "date": "2026-12-30",
+      "read": "5 min"
+    },
+    {
+      "labels": "Resilience & Recovery · Systems & Infrastructure",
+      "lang": "es",
+      "title": "Tienes copia de Active Directory. ¿Has probado a restaurarla?",
+      "url": "/es/analisis/probar-restauracion-active-directory/",
+      "summary": "Qué mirar hoy en tus copias, cómo montar el ensayo sin peligro y las cinco comprobaciones que lo dan por bueno.",
+      "topics": [
+        "resilience-recovery",
+        "systems-infrastructure",
+        "it-operations"
+      ],
+      "date": "2026-12-30",
+      "read": "5 min"
+    },
+    {
+      "labels": "Resilience & Recovery · AI for IT",
+      "lang": "en",
+      "title": "Your AI has written you a recovery plan. Check this before you sign it",
+      "url": "/en/analysis/review-ai-recovery-plan/",
+      "summary": "Ask for the plan as a table, run a script on it and find what a well-written text hides.",
+      "topics": [
+        "resilience-recovery",
+        "ai-for-it",
+        "it-operations"
+      ],
+      "date": "2026-12-30",
+      "read": "4 min"
+    },
+    {
+      "labels": "Resilience & Recovery · AI for IT",
+      "lang": "es",
+      "title": "Tu IA te ha escrito un plan de recuperación. Comprueba esto antes de firmarlo",
+      "url": "/es/analisis/revisar-plan-recuperacion-ia/",
+      "summary": "Pide el plan en una tabla, pásale un script y encuentra lo que un texto bien escrito esconde.",
+      "topics": [
+        "resilience-recovery",
+        "ai-for-it",
+        "it-operations"
+      ],
+      "date": "2026-12-30",
+      "read": "4 min"
+    },
+    {
+      "labels": "AI for IT · Automation Engineering",
+      "lang": "en",
+      "title": "Before you run a script written by an AI: seven checks",
+      "url": "/en/analysis/review-ai-powershell-script/",
+      "summary": "Two scripts with typical faults, what each reviewer finds and what only you can see.",
+      "topics": [
+        "ai-for-it",
+        "automation-engineering",
+        "it-operations"
+      ],
+      "date": "2026-12-30",
+      "read": "5 min"
+    },
+    {
+      "labels": "AI for IT · Automation Engineering",
+      "lang": "es",
+      "title": "Antes de ejecutar un script escrito por una IA: siete comprobaciones",
+      "url": "/es/analisis/revisar-script-powershell-ia/",
+      "summary": "Dos scripts con fallos típicos, lo que encuentra cada revisor y lo que solo ves tú.",
+      "topics": [
+        "ai-for-it",
+        "automation-engineering",
+        "it-operations"
+      ],
+      "date": "2026-12-30",
+      "read": "5 min"
+    },
+    {
+      "labels": "Systems & Infrastructure · IT Operations",
+      "lang": "en",
+      "title": "Migrate a file server without losing permissions: two copies and one check",
+      "url": "/en/analysis/migrate-file-server/",
+      "summary": "The first copy with people working, the second in the window and a script that proves both are the same.",
+      "topics": [
+        "systems-infrastructure",
+        "it-operations"
+      ],
+      "date": "2026-12-30",
+      "read": "5 min"
+    },
+    {
+      "labels": "Systems & Infrastructure · IT Operations",
+      "lang": "es",
+      "title": "Migra un servidor de archivos sin perder permisos: dos copias y una comprobación",
+      "url": "/es/analisis/migrar-servidor-archivos/",
+      "summary": "La primera copia con la gente trabajando, la segunda en la ventana y un script que demuestra que son iguales.",
+      "topics": [
+        "systems-infrastructure",
+        "it-operations"
+      ],
+      "date": "2026-12-30",
+      "read": "5 min"
+    },
+    {
+      "labels": "Systems & Infrastructure · IT Operations",
+      "lang": "en",
+      "title": "Migrating DHCP to Windows Server 2025 and the “Network Access Protection” error 20138",
+      "url": "/en/analysis/migrate-dhcp-windows-server-2025/",
+      "summary": "The error reproduced, why it happens, how to import properly and the check that proves it.",
+      "topics": [
+        "systems-infrastructure",
+        "it-operations"
+      ],
+      "date": "2026-12-30",
+      "read": "4 min"
+    },
+    {
+      "labels": "Systems & Infrastructure · IT Operations",
+      "lang": "es",
+      "title": "Migrar DHCP a Windows Server 2025 y el error 20138 de «Network Access Protection»",
+      "url": "/es/analisis/migrar-dhcp-windows-server-2025/",
+      "summary": "El error reproducido, por qué ocurre, cómo importar bien y la comprobación que lo demuestra.",
+      "topics": [
+        "systems-infrastructure",
+        "it-operations"
+      ],
+      "date": "2026-12-30",
+      "read": "4 min"
+    },
+    {
+      "labels": "Systems & Infrastructure · Security",
+      "lang": "en",
+      "title": "Forgotten service accounts: where they are used and which ones you can retire",
+      "url": "/en/analysis/forgotten-service-accounts/",
+      "summary": "Services, tasks and IIS pools on one side; Active Directory on the other. Match them and decide.",
+      "topics": [
+        "systems-infrastructure",
+        "it-operations",
+        "automation-engineering"
+      ],
+      "date": "2026-12-30",
+      "read": "5 min"
+    },
+    {
+      "labels": "Systems & Infrastructure · Security",
+      "lang": "es",
+      "title": "Cuentas de servicio olvidadas: dónde se usan y cuáles puedes retirar",
+      "url": "/es/analisis/cuentas-servicio-olvidadas/",
+      "summary": "Servicios, tareas y grupos de IIS por un lado; Active Directory por otro. Con el cruce, decides.",
+      "topics": [
+        "systems-infrastructure",
+        "it-operations",
+        "automation-engineering"
+      ],
+      "date": "2026-12-30",
+      "read": "5 min"
+    },
+    {
+      "labels": "Systems & Infrastructure · Security",
+      "lang": "en",
+      "title": "Who still uses TLS 1.0 or 1.1 on your servers, before you turn them off",
+      "url": "/en/analysis/audit-old-tls/",
+      "summary": "The event that records the protocol of each connection, a report that adds them up and how to close without cutting anyone off.",
+      "topics": [
+        "systems-infrastructure",
+        "it-operations"
+      ],
+      "date": "2026-12-30",
+      "read": "4 min"
+    },
+    {
+      "labels": "Systems & Infrastructure · Security",
+      "lang": "es",
+      "title": "Quién usa todavía TLS 1.0 o 1.1 en tus servidores, antes de desactivarlos",
+      "url": "/es/analisis/auditar-tls-antiguo/",
+      "summary": "El evento que apunta el protocolo de cada conexión, un informe que los suma y cómo cerrar sin cortar a nadie.",
+      "topics": [
+        "systems-infrastructure",
+        "it-operations"
+      ],
+      "date": "2026-12-30",
+      "read": "4 min"
+    },
+    {
       "labels": "Systems & Infrastructure · Security",
       "lang": "en",
       "title": "LAPS installed does not mean LAPS working: find the passwords that do not rotate",
