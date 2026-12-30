@@ -1,0 +1,52 @@
+id,product,end_of_support,build,source
+ws2025,Windows Server 2025,2034-11-14,26100,https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2025
+ws2022,Windows Server 2022,2031-10-14,20348,https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2022
+ws2019,Windows Server 2019,2029-01-09,17763,https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2019
+ws2016,Windows Server 2016,2027-01-12,14393,https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016
+ws2012r2,Windows Server 2012 R2,2023-10-10,9600,https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2012-r2
+ws2012,Windows Server 2012,2023-10-10,9200,https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2012
+ws2008r2,Windows Server 2008 R2,2020-01-14,7601,https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2008-r2
+sql2025,SQL Server 2025,2036-01-06,,https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2025
+sql2022,SQL Server 2022,2033-01-11,,https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2022
+sql2019,SQL Server 2019,2030-01-08,,https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2019
+sql2017,SQL Server 2017,2027-10-12,,https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2017
+sql2016,SQL Server 2016,2026-07-14,,https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2016
+sql2014,SQL Server 2014,2024-07-09,,https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2014
+sql2012,SQL Server 2012,2022-07-12,,https://learn.microsoft.com/en-us/lifecycle/products/microsoft-sql-server-2012
+ps7.7,PowerShell 7.7,,,https://learn.microsoft.com/en-us/lifecycle/products/powershell
+ps7.6,PowerShell 7.6 LTS,2028-11-14,,https://learn.microsoft.com/en-us/lifecycle/products/powershell
+ps7.5,PowerShell 7.5,2026-11-10,,https://learn.microsoft.com/en-us/lifecycle/products/powershell
+ps7.4,PowerShell 7.4,2026-11-10,,https://learn.microsoft.com/en-us/lifecycle/products/powershell
+net11,.NET 11,,,https://learn.microsoft.com/en-us/lifecycle/products/microsoft-net-and-net-core
+net10,.NET 10 LTS,2028-11-14,,https://learn.microsoft.com/en-us/lifecycle/products/microsoft-net-and-net-core
+net9,.NET 9,2026-11-10,,https://learn.microsoft.com/en-us/lifecycle/products/microsoft-net-and-net-core
+net8,.NET 8,2026-11-10,,https://learn.microsoft.com/en-us/lifecycle/products/microsoft-net-and-net-core
+w11-26h2,Windows 11 26H2,2029-10-09,26300,https://learn.microsoft.com/en-us/lifecycle/products/windows-11-enterprise-and-education
+w11-26h1,Windows 11 26H1,2029-03-13,28000,https://learn.microsoft.com/en-us/lifecycle/products/windows-11-enterprise-and-education
+w11-25h2,Windows 11 25H2,2028-10-10,26200,https://learn.microsoft.com/en-us/lifecycle/products/windows-11-enterprise-and-education
+w11-24h2,Windows 11 24H2,2027-10-12,26100,https://learn.microsoft.com/en-us/lifecycle/products/windows-11-enterprise-and-education
+w11-23h2,Windows 11 23H2,2026-11-10,22631,https://learn.microsoft.com/en-us/lifecycle/products/windows-11-enterprise-and-education
+w11-22h2,Windows 11 22H2,2025-10-14,22621,https://learn.microsoft.com/en-us/lifecycle/products/windows-11-enterprise-and-education
+w11-21h2,Windows 11 21H2,2024-10-08,22000,https://learn.microsoft.com/en-us/lifecycle/products/windows-11-enterprise-and-education
+w11-ltsc2024,Windows 11 Enterprise LTSC 2024,2029-10-09,26100,https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information
+w10-22h2,Windows 10 22H2,2025-10-14,19045,https://learn.microsoft.com/en-us/lifecycle/products/windows-10-enterprise-and-education
+w10-ltsc2021,Windows 10 Enterprise LTSC 2021,2027-01-12,19044,https://learn.microsoft.com/en-us/lifecycle/products/windows-10-enterprise-ltsc-2021
+w10-ltsc2019,Windows 10 Enterprise LTSC 2019,2029-01-09,17763,https://learn.microsoft.com/en-us/lifecycle/products/windows-10-enterprise-ltsc-2019
+w10-ltsb2016,Windows 10 Enterprise LTSB 2016,2026-10-13,14393,https://learn.microsoft.com/en-us/lifecycle/products/windows-10-2016-ltsb
+exse,Exchange Server SE,,,https://learn.microsoft.com/en-us/lifecycle/products/exchange-server-subscription-edition
+ex2019,Exchange Server 2019,2025-10-14,,https://learn.microsoft.com/en-us/lifecycle/products/exchange-server-2019
+ex2016,Exchange Server 2016,2025-10-14,,https://learn.microsoft.com/en-us/lifecycle/products/exchange-server-2016
+spse,SharePoint Server SE,,,https://learn.microsoft.com/en-us/lifecycle/products/sharepoint-server-subscription-edition
+sp2019,SharePoint Server 2019,2026-07-14,,https://learn.microsoft.com/en-us/lifecycle/products/sharepoint-server-2019
+sp2016,SharePoint Server 2016,2026-07-14,,https://learn.microsoft.com/en-us/lifecycle/products/sharepoint-server-2016
+sc2025,System Center 2025,2035-01-09,,https://learn.microsoft.com/en-us/lifecycle/products/system-center-2025-operations-manager
+sc2022,System Center 2022,2032-04-13,,https://learn.microsoft.com/en-us/lifecycle/products/system-center-2022-operations-manager
+sc2019,System Center 2019,2029-04-09,,https://learn.microsoft.com/en-us/lifecycle/products/system-center-2019-operations-manager
+sc2016,System Center 2016,2027-01-11,,https://learn.microsoft.com/en-us/lifecycle/products/system-center-2016-operations-manager
+off2024,Office LTSC 2024,2029-10-09,,https://learn.microsoft.com/en-us/lifecycle/products/office-ltsc-2024
+offl2021,Office LTSC 2021,2026-10-13,,https://learn.microsoft.com/en-us/lifecycle/products/office-ltsc-2021
+off2021,Office 2021,2026-10-13,,https://learn.microsoft.com/en-us/lifecycle/products/office-2021
+biztalk2016,BizTalk Server 2016,2027-01-11,,https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2027
+tfs2017,Team Foundation Server 2017,2027-01-11,,https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2027
+vs2017,Visual Studio 2017,2027-04-13,,https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2027
+netfx462,.NET Framework 4.6.2,2027-01-12,,https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2027

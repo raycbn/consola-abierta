@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Calculadora de tiempo de parada y disponibilidad | Consola Abierta</title>
+<meta name="description" content="Pasa un 99,9 % a minutos, resta los reinicios de los parches y multiplica las dependencias. Mira si tu objetivo se puede cumplir."><meta name="robots" content="index,follow"><link rel="canonical" href="https://consolaabierta.com/es/calculadora-tiempo-de-parada/">
+<link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/calculadora-tiempo-de-parada/"><link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/downtime-calculator/"><link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/calculadora-tiempo-de-parada/">
+<link rel="icon" type="image/svg+xml" href="/assets/brand.svg"><script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Consola Abierta"><meta property="og:title" content="Calculadora de tiempo de parada y disponibilidad"><meta property="og:description" content="Pasa un 99,9 % a minutos, resta los reinicios de los parches y multiplica las dependencias. Mira si tu objetivo se puede cumplir."><meta property="og:url" content="https://consolaabierta.com/es/calculadora-tiempo-de-parada/"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://consolaabierta.com/assets/og/tools/es-calculadora-tiempo-de-parada.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://consolaabierta.com/es/calculadora-tiempo-de-parada/#webpage",
+  "url": "https://consolaabierta.com/es/calculadora-tiempo-de-parada/",
+  "name": "Cuánta parada te permite tu objetivo de disponibilidad",
+  "description": "Pasa un 99,9 % a minutos, resta los reinicios de los parches y multiplica las dependencias. Mira si tu objetivo se puede cumplir.",
+  "inLanguage": "es",
+  "dateModified": "2026-12-30",
+  "isPartOf": {
+    "@id": "https://consolaabierta.com/#website"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://consolaabierta.com/#organization",
+    "name": "Consola Abierta",
+    "url": "https://consolaabierta.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://consolaabierta.com/es/calculadora-tiempo-de-parada/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://consolaabierta.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Recursos",
+      "item": "https://consolaabierta.com/es/recursos/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Tiempo de parada"
+    }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5250134414402941" crossorigin="anonymous"></script>
+</head><body>
+<a class="skip-link" href="#content">Saltar al contenido</a>
+<header class="masthead"><div class="site-shell"><div class="masthead-top"><a class="brand" href="/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a><div class="header-meta"><span>Publicación independiente</span><a href="/en/downtime-calculator/" lang="en">EN</a></div></div>
+<nav class="primary-nav" aria-label="Navegación principal"><div class="nav-links"><a href="/">Inicio</a><a href="/es/articulos/">Artículos</a><a href="/es/laboratorios/">Laboratorios</a><a href="/es/rutas/">Rutas</a><a href="/es/recursos/">Recursos</a><a href="/es/tienda/">Tienda</a><a href="/es/sobre/">Sobre</a><a href="/es/contacto/">Contacto</a></div></nav></div></header>
+<main id="content" class="site-shell"><header class="article-header"><nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="/">Inicio</a> / <a href="/es/recursos/">Recursos</a> / <span aria-current="page">Tiempo de parada</span></nav><div class="kicker">Calculadora gratuita</div><h1>Cuánta parada te permite tu objetivo de disponibilidad</h1><p class="article-deck">En minutos, restando los reinicios de los parches y contando de qué depende.</p></header>
+<div class="page-body">
+<form id="calc" class="version-check"><p><label for="g">Objetivo de disponibilidad (%)</label><input id="g" class="build-input" inputmode="decimal" value="99,9" autocomplete="off" required></p><p><label for="r">Reinicios previstos al mes</label><input id="r" class="build-input" inputmode="decimal" value="1" autocomplete="off"></p><p><label for="m">Minutos de parada en cada uno</label><input id="m" class="build-input" inputmode="decimal" value="15" autocomplete="off"></p><p><label for="c">Disponibilidad de lo que necesita para funcionar, separada por espacios</label><input id="c" class="build-input" inputmode="decimal" value="99,95 99,9" autocomplete="off"></p><p><label for="e">Coste de una hora parado, en euros (opcional)</label><input id="e" class="build-input" inputmode="decimal" value="" autocomplete="off"></p><div class="version-actions"><button class="action-button" type="submit">Calcular</button></div></form>
+<p>Funciona en tu navegador: lo que escribes no se envía.</p><div id="answer" tabindex="-1" aria-live="polite"></div>
+<h2>Los nueves, en tiempo</h2><div class="table-wrap"><table class="data-table" tabindex="0"><thead><tr><th scope="col">Objetivo</th><th scope="col">Parada al año</th><th scope="col">Parada al mes</th></tr></thead><tbody><tr><td>99 %</td><td>3,65 días</td><td>7,3 h</td></tr><tr><td>99,5 %</td><td>1,83 días</td><td>3,65 h</td></tr><tr><td>99,9 %</td><td>8,76 h</td><td>43,8 min</td></tr><tr><td>99,95 %</td><td>4,38 h</td><td>21,9 min</td></tr><tr><td>99,99 %</td><td>52,6 min</td><td>4,4 min</td></tr></tbody></table></div>
+<h2>Lo que casi nadie suma</h2><ul><li><strong>Los parches.</strong> Un reinicio de 15 minutos al mes son 3 horas al año. Con un solo servidor y un 99,99 %, ya no cumples.</li><li><strong>Las dependencias.</strong> Si tu aplicación necesita un directorio al 99,9 % y una base de datos al 99,9 %, el conjunto queda en un 99,8 %.</li><li><strong>Qué cuenta como parada.</strong> Decide por escrito si la ventana de mantenimiento cuenta y desde dónde se mide.</li></ul>
+<h2>Cómo se calcula</h2><p>Un año de 365 días. Las dependencias se multiplican, lo que supone que fallan por separado: si comparten red, electricidad o proveedor, la realidad es peor. No es un compromiso de servicio ni sustituye a medir.</p><h2>Siguiente paso</h2><div class="start-grid"><a class="start-card" href="/es/calendario-de-parcheo/"><strong>Calendario de parcheo</strong><span>Tus tandas en un archivo .ics.</span></a><a class="start-card" href="/es/comparar-servidores/"><strong>Compara dos servidores</strong><span>Qué corrige uno que el otro no.</span></a><a class="start-card" href="/es/parches-windows-server/"><strong>Parches de este mes</strong><span>Qué instalar en cada versión.</span></a></div>
+<script type="module">
+import { downtime } from "/assets/tools/quick-tools.js";
+const L = {"bad": "El objetivo debe estar entre 0 y 100.", "h2": "Tu objetivo, en tiempo", "day": "Al día", "week": "A la semana", "month": "Al mes", "year": "Al año", "min": "min", "h": "h", "s": "s", "ok": "Los reinicios previstos gastan {p} al año. Te quedan {l} para lo que no está previsto.", "ko": "Los reinicios previstos gastan {p} al año: ya superan el objetivo en {l}, sin contar averías. Hace falta más de un servidor, o pactar que la ventana no cuenta.", "chain": "La cadena de dependencias da un {x} %: hasta {m} de parada al año.", "cok": "Cumple el objetivo.", "cko": "No llega al objetivo aunque tu servidor no falle nunca.", "cost": "Agotar ese margen costaría {c} al año."};
+const $ = (id) => document.getElementById(id), out = $("answer"), lang = document.documentElement.lang, num = (n, d = 0) => n.toLocaleString(lang, { maximumFractionDigits: d });
+const el = (t, x) => { const n = document.createElement(t); if (x !== undefined) n.textContent = x; return n; }, put = (t, o) => t.replace(/\{(\w+)\}/g, (_, x) => o[x]);
+const show = (...x) => { out.replaceChildren(...x); out.focus(); window.caCount?.("uso"); };
+const load = (f) => fetch("/assets/data/" + f + ".json").then((r) => { if (!r.ok) throw 0; return r.json(); });
+const link = (text, href) => { const a = el("a", text); a.href = href; return a; }, list = (items) => { const u = el("ul"); for (const i of items) { const li = el("li"); li.append(...[].concat(i)); u.append(li); } return u; };
+const time = (m) => (m >= 120 ? `${num(m / 60, 1)} ${L.h}` : m >= 1 ? `${num(m, 1)} ${L.min}` : `${num(m * 60, 0)} ${L.s}`), value = (id) => +String($(id).value).replace(",", ".") || 0;
+$("calc").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const chain = $("c").value.split(/[\s;]+|,\s+/).map((x) => +x.replace(",", ".").replace("%", "")).filter((x) => x > 0 && x <= 100);
+  const r = downtime({ target: value("g"), restarts: value("r"), minutes: value("m"), chain, cost: value("e") });
+  if (!r) return show(el("p", L.bad));
+  const parts = [el("h2", L.h2), list(["day", "week", "month", "year"].map((x) => `${L[x]}: ${time(r[x])}`))];
+  if (r.planned) parts.push(el("p", put(r.left >= 0 ? L.ok : L.ko, { p: time(r.planned), l: time(Math.abs(r.left)) })));
+  if (r.chain) parts.push(el("p", put(L.chain, { x: num(r.chain.percent, 3), m: time(r.chain.minutes) }) + " " + (r.chain.meets ? L.cok : L.cko)));
+  if (r.cost) parts.push(el("p", put(L.cost, { c: new Intl.NumberFormat(lang, { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(r.cost) })));
+  show(...parts);
+});
+</script>
+</div>
+</main>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a><p>Publicación técnica independiente.</p></div><div class="footer-links"><a href="/es/articulos/">Artículos</a><a data-catalog-footer href="/es/laboratorios/">Laboratorios</a><a data-path-footer href="/es/rutas/">Rutas</a><a href="/es/recursos/">Recursos</a><a href="/es/tienda/">Tienda</a><a href="/es/sobre/">Sobre</a><a href="/es/contacto/">Contacto editorial</a><a href="/es/aviso-legal/">Aviso legal</a><a href="/es/privacidad/">Privacidad</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Configurar cookies y privacidad</a><a href="/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© <span data-year>2026</span> Consola Abierta.</div></footer>
+<script src="/assets/site.js" defer></script>
+</body></html>

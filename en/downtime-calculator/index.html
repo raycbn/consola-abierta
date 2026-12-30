@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Downtime and availability calculator | Consola Abierta</title>
+<meta name="description" content="Turn 99.9% into minutes, subtract patching restarts and multiply the dependencies. See whether your target can be met."><meta name="robots" content="index,follow"><link rel="canonical" href="https://consolaabierta.com/en/downtime-calculator/">
+<link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/calculadora-tiempo-de-parada/"><link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/downtime-calculator/"><link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/calculadora-tiempo-de-parada/">
+<link rel="icon" type="image/svg+xml" href="/assets/brand.svg"><script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Consola Abierta"><meta property="og:title" content="Downtime and availability calculator"><meta property="og:description" content="Turn 99.9% into minutes, subtract patching restarts and multiply the dependencies. See whether your target can be met."><meta property="og:url" content="https://consolaabierta.com/en/downtime-calculator/"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://consolaabierta.com/assets/og/tools/en-downtime-calculator.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://consolaabierta.com/en/downtime-calculator/#webpage",
+  "url": "https://consolaabierta.com/en/downtime-calculator/",
+  "name": "How much downtime your availability target allows",
+  "description": "Turn 99.9% into minutes, subtract patching restarts and multiply the dependencies. See whether your target can be met.",
+  "inLanguage": "en",
+  "dateModified": "2026-12-30",
+  "isPartOf": {
+    "@id": "https://consolaabierta.com/#website"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://consolaabierta.com/#organization",
+    "name": "Consola Abierta",
+    "url": "https://consolaabierta.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://consolaabierta.com/en/downtime-calculator/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://consolaabierta.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Resources",
+      "item": "https://consolaabierta.com/en/resources/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Downtime"
+    }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5250134414402941" crossorigin="anonymous"></script>
+</head><body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead"><div class="site-shell"><div class="masthead-top"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering &amp; technology</span></span></a><div class="header-meta"><span>Independent publication</span><a href="/es/calculadora-tiempo-de-parada/" lang="es">ES</a></div></div>
+<nav class="primary-nav" aria-label="Primary navigation"><div class="nav-links"><a href="/en/">Home</a><a href="/en/articles/">Articles</a><a href="/en/labs/">Labs</a><a href="/en/paths/">Learning paths</a><a href="/en/resources/">Resources</a><a href="/en/shop/">Shop</a><a href="/en/about/">About</a><a href="/en/contact/">Contact</a></div></nav></div></header>
+<main id="content" class="site-shell"><header class="article-header"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/en/">Home</a> / <a href="/en/resources/">Resources</a> / <span aria-current="page">Downtime</span></nav><div class="kicker">Free calculator</div><h1>How much downtime your availability target allows</h1><p class="article-deck">In minutes, minus patching restarts and counting what it depends on.</p></header>
+<div class="page-body">
+<form id="calc" class="version-check"><p><label for="g">Availability target (%)</label><input id="g" class="build-input" inputmode="decimal" value="99.9" autocomplete="off" required></p><p><label for="r">Planned restarts per month</label><input id="r" class="build-input" inputmode="decimal" value="1" autocomplete="off"></p><p><label for="m">Minutes down in each</label><input id="m" class="build-input" inputmode="decimal" value="15" autocomplete="off"></p><p><label for="c">Availability of what it needs to work, separated by spaces</label><input id="c" class="build-input" inputmode="decimal" value="99.95 99.9" autocomplete="off"></p><p><label for="e">Cost of one hour down, in euros (optional)</label><input id="e" class="build-input" inputmode="decimal" value="" autocomplete="off"></p><div class="version-actions"><button class="action-button" type="submit">Calculate</button></div></form>
+<p>It runs in your browser: what you type is not sent.</p><div id="answer" tabindex="-1" aria-live="polite"></div>
+<h2>The nines, in time</h2><div class="table-wrap"><table class="data-table" tabindex="0"><thead><tr><th scope="col">Target</th><th scope="col">Downtime per year</th><th scope="col">Downtime per month</th></tr></thead><tbody><tr><td>99%</td><td>3.65 days</td><td>7.3 h</td></tr><tr><td>99.5%</td><td>1.83 days</td><td>3.65 h</td></tr><tr><td>99.9%</td><td>8.76 h</td><td>43.8 min</td></tr><tr><td>99.95%</td><td>4.38 h</td><td>21.9 min</td></tr><tr><td>99.99%</td><td>52.6 min</td><td>4.4 min</td></tr></tbody></table></div>
+<h2>What almost nobody adds up</h2><ul><li><strong>Patches.</strong> A 15-minute restart each month is 3 hours a year. With a single server and 99.99%, you already miss it.</li><li><strong>Dependencies.</strong> If your application needs a directory at 99.9% and a database at 99.9%, the whole is at 99.8%.</li><li><strong>What counts as downtime.</strong> Decide in writing whether the maintenance window counts and where it is measured from.</li></ul>
+<h2>How it is calculated</h2><p>A 365-day year. Dependencies are multiplied, which assumes they fail separately: if they share network, power or provider, reality is worse. It is not a service commitment and does not replace measuring.</p><h2>Next step</h2><div class="start-grid"><a class="start-card" href="/en/patching-calendar/"><strong>Patching calendar</strong><span>Your waves in an .ics file.</span></a><a class="start-card" href="/en/compare-servers/"><strong>Compare two servers</strong><span>What one fixes and the other does not.</span></a><a class="start-card" href="/en/windows-server-patches/"><strong>This month’s patches</strong><span>What to install on each version.</span></a></div>
+<script type="module">
+import { downtime } from "/assets/tools/quick-tools.js";
+const L = {"bad": "The target must be between 0 and 100.", "h2": "Your target, in time", "day": "Per day", "week": "Per week", "month": "Per month", "year": "Per year", "min": "min", "h": "h", "s": "s", "ok": "Planned restarts use {p} a year. You have {l} left for the unplanned.", "ko": "Planned restarts use {p} a year: they already exceed the target by {l}, without counting failures. You need more than one server, or an agreement that the window does not count.", "chain": "The chain of dependencies gives {x}%: up to {m} of downtime a year.", "cok": "It meets the target.", "cko": "It misses the target even if your server never fails.", "cost": "Using up that margin would cost {c} a year."};
+const $ = (id) => document.getElementById(id), out = $("answer"), lang = document.documentElement.lang, num = (n, d = 0) => n.toLocaleString(lang, { maximumFractionDigits: d });
+const el = (t, x) => { const n = document.createElement(t); if (x !== undefined) n.textContent = x; return n; }, put = (t, o) => t.replace(/\{(\w+)\}/g, (_, x) => o[x]);
+const show = (...x) => { out.replaceChildren(...x); out.focus(); window.caCount?.("uso"); };
+const load = (f) => fetch("/assets/data/" + f + ".json").then((r) => { if (!r.ok) throw 0; return r.json(); });
+const link = (text, href) => { const a = el("a", text); a.href = href; return a; }, list = (items) => { const u = el("ul"); for (const i of items) { const li = el("li"); li.append(...[].concat(i)); u.append(li); } return u; };
+const time = (m) => (m >= 120 ? `${num(m / 60, 1)} ${L.h}` : m >= 1 ? `${num(m, 1)} ${L.min}` : `${num(m * 60, 0)} ${L.s}`), value = (id) => +String($(id).value).replace(",", ".") || 0;
+$("calc").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const chain = $("c").value.split(/[\s;]+|,\s+/).map((x) => +x.replace(",", ".").replace("%", "")).filter((x) => x > 0 && x <= 100);
+  const r = downtime({ target: value("g"), restarts: value("r"), minutes: value("m"), chain, cost: value("e") });
+  if (!r) return show(el("p", L.bad));
+  const parts = [el("h2", L.h2), list(["day", "week", "month", "year"].map((x) => `${L[x]}: ${time(r[x])}`))];
+  if (r.planned) parts.push(el("p", put(r.left >= 0 ? L.ok : L.ko, { p: time(r.planned), l: time(Math.abs(r.left)) })));
+  if (r.chain) parts.push(el("p", put(L.chain, { x: num(r.chain.percent, 3), m: time(r.chain.minutes) }) + " " + (r.chain.meets ? L.cok : L.cko)));
+  if (r.cost) parts.push(el("p", put(L.cost, { c: new Intl.NumberFormat(lang, { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(r.cost) })));
+  show(...parts);
+});
+</script>
+</div>
+</main>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering &amp; technology</span></span></a><p>An independent technical publication.</p></div><div class="footer-links"><a href="/en/articles/">Articles</a><a data-catalog-footer href="/en/labs/">Labs</a><a data-path-footer href="/en/paths/">Learning paths</a><a href="/en/resources/">Resources</a><a href="/en/shop/">Shop</a><a href="/en/about/">About</a><a href="/en/contact/">Editorial contact</a><a href="/en/legal-notice/">Legal notice</a><a href="/en/privacy/">Privacy</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Cookie &amp; privacy settings</a><a href="/en/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© <span data-year>2026</span> Consola Abierta.</div></footer>
+<script src="/assets/site.js" defer></script>
+</body></html>

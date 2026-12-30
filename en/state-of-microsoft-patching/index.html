@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>The state of Windows Server patching, in figures | Consola Abierta</title>
+<meta name="description" content="Flaws fixed per quarter in Windows Server, what type they are, how many are reachable over the network and how long until they are exploited. Downloadable data."><meta name="robots" content="index,follow"><link rel="canonical" href="https://consolaabierta.com/en/state-of-microsoft-patching/">
+<link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/estado-parches-microsoft/"><link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/state-of-microsoft-patching/"><link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/estado-parches-microsoft/">
+<link rel="icon" type="image/svg+xml" href="/assets/brand.svg"><script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Consola Abierta"><meta property="og:title" content="The state of Windows Server patching, in figures"><meta property="og:description" content="Flaws fixed per quarter in Windows Server, what type they are, how many are reachable over the network and how long until they are exploited. Downloadable data."><meta property="og:url" content="https://consolaabierta.com/en/state-of-microsoft-patching/"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://consolaabierta.com/assets/og/tools/en-state-of-microsoft-patching.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://consolaabierta.com/en/state-of-microsoft-patching/#webpage",
+  "url": "https://consolaabierta.com/en/state-of-microsoft-patching/",
+  "name": "How much gets fixed in Windows Server, what is exploited and how fast",
+  "description": "Flaws fixed per quarter in Windows Server, what type they are, how many are reachable over the network and how long until they are exploited. Downloadable data.",
+  "inLanguage": "en",
+  "dateModified": "2026-12-29",
+  "isPartOf": {
+    "@id": "https://consolaabierta.com/#website"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://consolaabierta.com/#organization",
+    "name": "Consola Abierta",
+    "url": "https://consolaabierta.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://consolaabierta.com/en/state-of-microsoft-patching/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://consolaabierta.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Resources",
+      "item": "https://consolaabierta.com/en/resources/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "State of patching"
+    }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5250134414402941" crossorigin="anonymous"></script>
+</head><body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead"><div class="site-shell"><div class="masthead-top"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering &amp; technology</span></span></a><div class="header-meta"><span>Independent publication</span><a href="/es/estado-parches-microsoft/" lang="es">ES</a></div></div>
+<nav class="primary-nav" aria-label="Primary navigation"><div class="nav-links"><a href="/en/">Home</a><a href="/en/articles/">Articles</a><a href="/en/labs/">Labs</a><a href="/en/paths/">Learning paths</a><a href="/en/resources/">Resources</a><a href="/en/shop/">Shop</a><a href="/en/about/">About</a><a href="/en/contact/">Contact</a></div></nav></div></header>
+<main id="content" class="site-shell"><header class="article-header"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/en/">Home</a> / <a href="/en/resources/">Resources</a> / <span aria-current="page">State of patching</span></nav><div class="kicker">Report with our own data · Updates itself</div><h1>How much gets fixed in Windows Server, what is exploited and how fast</h1><p class="article-deck">Figures calculated every day from Microsoft and CISA data.</p></header>
+<div class="page-body">
+<h2>In short</h2><ul><li>In Q4 2026 (so far), Microsoft fixed <strong>2,480 flaws</strong> in Windows Server 2025. In the same quarter of the year before it was 196.</li><li>Only <strong>405 of 3,848</strong> (11%) are reachable over the network, without an account and without anyone clicking. They are the ones that matter on an exposed server.</li><li>Of the 71 Windows Server flaws that CISA has marked as exploited since 2024, <strong>53 (75%) already were when the patch came out</strong>. For the rest, half took 109 days or fewer.</li></ul>
+<h2>Flaws fixed per quarter</h2><div class="table-wrap"><table class="data-table" tabindex="0"><thead><tr><th scope="col">Quarter</th><th scope="col">Windows Server 2025</th><th scope="col">Windows Server 2022</th><th scope="col">Windows Server 2019</th><th scope="col">Windows Server 2016</th></tr></thead><tbody><tr><td>Q4 2026 (so far)</td><td>2,480</td><td>2,326</td><td>2,193</td><td>1,853</td></tr><tr><td>Q3 2026</td><td>1,311</td><td>1,188</td><td>1,137</td><td>993</td></tr><tr><td>Q2 2026</td><td>299</td><td>279</td><td>250</td><td>210</td></tr><tr><td>Q1 2026</td><td>154</td><td>145</td><td>134</td><td>108</td></tr><tr><td>Q4 2025</td><td>196</td><td>164</td><td>157</td><td>117</td></tr><tr><td>Q3 2025</td><td>228</td><td>212</td><td>201</td><td>182</td></tr><tr><td>Q2 2025</td><td>163</td><td>161</td><td>156</td><td>138</td></tr><tr><td>Q1 2025</td><td>200</td><td>190</td><td>185</td><td>178</td></tr><tr><td>Q4 2024</td><td>89</td><td>146</td><td>165</td><td>115</td></tr></tbody></table></div><p>Columns do not add up: the same flaw is usually in several versions. More flaws fixed does not mean a product is worse: how hard people look also counts.</p>
+<h2>What kind of flaws</h2><p>The 3,848 in Windows Server published since July 2026. Microsoft rates 251 as critical.</p><div class="table-wrap"><table class="data-table" tabindex="0"><thead><tr><th scope="col">Type</th><th scope="col">Flaws</th><th scope="col">%</th></tr></thead><tbody><tr><td>Elevation of Privilege</td><td>2,187</td><td>57%</td></tr><tr><td>Remote Code Execution</td><td>664</td><td>17%</td></tr><tr><td>Information Disclosure</td><td>610</td><td>16%</td></tr><tr><td>Denial of Service</td><td>215</td><td>6%</td></tr><tr><td>Security Feature Bypass</td><td>76</td><td>2%</td></tr><tr><td>Tampering</td><td>62</td><td>2%</td></tr><tr><td>Spoofing</td><td>34</td><td>1%</td></tr></tbody></table></div>
+<h2>Where they are</h2><p>The twelve components with the most fixes, by the name Microsoft gives them.</p><div class="table-wrap"><table class="data-table" tabindex="0"><thead><tr><th scope="col">Component</th><th scope="col">Flaws</th></tr></thead><tbody><tr><td>Windows Kernel</td><td>154</td></tr><tr><td>Windows NTFS</td><td>102</td></tr><tr><td>Windows Hyper-V</td><td>97</td></tr><tr><td>Windows Installer</td><td>96</td></tr><tr><td>Windows DHCP Server</td><td>93</td></tr><tr><td>Windows DNS</td><td>86</td></tr><tr><td>Windows Biometric Service</td><td>84</td></tr><tr><td>Role: DNS Server</td><td>72</td></tr><tr><td>Windows Win32K</td><td>71</td></tr><tr><td>Windows Graphics Kernel</td><td>54</td></tr><tr><td>Microsoft Windows Search Component</td><td>54</td></tr><tr><td>Windows Print Spooler Components</td><td>49</td></tr></tbody></table></div>
+<h2>Exploited, by year</h2><div class="table-wrap"><table class="data-table" tabindex="0"><thead><tr><th scope="col">Year it entered CISA’s list</th><th scope="col">Windows Server flaws</th></tr></thead><tbody><tr><td>2026</td><td>18</td></tr><tr><td>2025</td><td>27</td></tr><tr><td>2024</td><td>26</td></tr><tr><td>2023</td><td>18</td></tr><tr><td>2022</td><td>27</td></tr><tr><td>2021</td><td>15</td></tr></tbody></table></div>
+<h2>What has lost support in six months</h2><ul><li>2026-07-14: SQL Server 2016</li><li>2026-07-14: SharePoint Server 2016</li><li>2026-07-14: SharePoint Server 2019</li><li>2026-10-13: Office 2021</li><li>2026-10-13: Office LTSC 2021</li><li>2026-10-13: Windows 10 Enterprise LTSB 2016</li><li>2026-11-10: .NET 8</li><li>2026-11-10: .NET 9</li><li>2026-11-10: PowerShell 7.4</li><li>2026-11-10: PowerShell 7.5</li><li>2026-11-10: Windows 11 23H2</li></ul>
+<h2>What loses it in the next twelve</h2><ul><li>2027-01-11: BizTalk Server 2016</li><li>2027-01-11: System Center 2016</li><li>2027-01-11: Team Foundation Server 2017</li><li>2027-01-12: .NET Framework 4.6.2</li><li>2027-01-12: Windows 10 Enterprise LTSC 2021</li><li>2027-01-12: Windows Server 2016</li><li>2027-04-13: Visual Studio 2017</li><li>2027-10-12: SQL Server 2017</li><li>2027-10-12: Windows 11 24H2</li></ul>
+<h2>What to do with this</h2><ul><li><strong>Do not wait for the news.</strong> For many exploited flaws the attack existed before the patch: what protects you is installing soon, not finding out sooner.</li><li><strong>Sort by exposure, not by quantity.</strong> Hundreds of fixes come in one update; what changes is which server goes first.</li><li><strong>Set a date for what loses support.</strong> Without patches, this table no longer applies to that server.</li></ul>
+<h2>How it is calculated</h2><ul><li>We count the flaws with a fixed build in Microsoft’s guide, on the first one that fixes them. Type and score are kept since July 2026.</li><li>Time to exploitation runs from the first patch to the entry on CISA’s list. The attack may have started earlier.</li><li>Recalculated every day with <a href="/en/open-data/">data you can download</a>. Last read: 29 December 2026. You may cite it with a link.</li></ul>
+<h2>Next step</h2><div class="start-grid"><a class="start-card" href="/en/windows-server-patches/"><strong>This month’s patches</strong><span>What to install on each version.</span></a><a class="start-card" href="/en/version-checker/"><strong>And your servers</strong><span>Paste the list and see how many they lack.</span></a><a class="start-card" href="/en/watch/"><strong>Get an alert</strong><span>When something you lack is exploited.</span></a></div>
+</div>
+</main>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering &amp; technology</span></span></a><p>An independent technical publication.</p></div><div class="footer-links"><a href="/en/articles/">Articles</a><a data-catalog-footer href="/en/labs/">Labs</a><a data-path-footer href="/en/paths/">Learning paths</a><a href="/en/resources/">Resources</a><a href="/en/shop/">Shop</a><a href="/en/about/">About</a><a href="/en/contact/">Editorial contact</a><a href="/en/legal-notice/">Legal notice</a><a href="/en/privacy/">Privacy</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Cookie &amp; privacy settings</a><a href="/en/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© <span data-year>2026</span> Consola Abierta.</div></footer>
+<script src="/assets/site.js" defer></script>
+</body></html>
