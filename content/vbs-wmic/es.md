@@ -13,7 +13,7 @@ status: Equivalencias comprobadas en Windows Server 2022 y 2025
 aside: Afecta a = Scripts .vbs, .cmd y programas que llaman a wmic | Primera víctima = WMIC en Windows Server 2025 | Audiencia = Administración de sistemas | Riesgo principal = Tareas que fallan sin avisar | Validación = Probado en laboratorio público
 next: El siguiente paso | Tareas a PowerShell 7 | /es/analisis/tareas-programadas-powershell-7/ | El inventario y lo que cambia. || La lista completa | Qué quita Windows Server 2028 | /es/analisis/windows-server-2028-funciones-eliminadas/ | Con un script que dice qué usas. || Comprueba un script | Revisar antes de ejecutar | /es/revisar-script-powershell/ | Encuentra WMIC, VBScript y otros riesgos.
 ---
-> **En resumen** WMIC ya falta en instalaciones nuevas de Windows Server 2025. VBScript viene instalado ahí, y Microsoft lo desactivará por defecto en Windows Server 2028. Busca hoy los scripts que los usan y cámbialos con la tabla de abajo.
+> **En resumen** WMIC ya falta en instalaciones nuevas de Windows Server 2025. VBScript viene instalado ahí, y Microsoft lo desactivará por defecto en Windows Server 2028. Busca hoy los scripts que los usan y cámbialos con la tabla de abajo. Son dos de [las funciones que se retiran](/es/analisis/windows-server-2028-funciones-eliminadas/).
 
 ## En qué punto está cada uno {#status | Situación}
 | | Windows Server 2022 | Windows Server 2025 | Después |

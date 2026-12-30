@@ -16,7 +16,7 @@ next: These need rotating too | LAPS not rotating | /en/analysis/laps-overdue-pa
 > **In short** Run the first script on every server: it says where each account is used. Run the second one in the domain: it says which are dangerous or idle. An idle account with no known use is disabled, left for a month and deleted.
 
 ## Where each account is used {#where | Where they are used}
-Read-only, as administrator. It looks at services, scheduled tasks and IIS application pools. From IIS it reads the account name, never the password.
+Read-only, as administrator. It looks at services, [scheduled tasks](/en/analysis/scheduled-tasks-powershell-7/) and IIS application pools. From IIS it reads the account name, never the password.
 ```
 # Read-only / Solo lectura. Where named accounts are used on this server: services, scheduled tasks and IIS application pools.
 $builtin = '^(?:NT AUTHORITY|NT SERVICE|BUILTIN|IIS APPPOOL|Font Driver Host|Window Manager)\\|^(?:LocalSystem|SYSTEM|LOCAL SERVICE|NETWORK SERVICE|INTERACTIVE|Users|Usuarios|Administrators|Administradores|Authenticated Users|Everyone|S-1-5-(?:4|11|18|19|20|32-\d+))$|^$'

@@ -18,7 +18,7 @@ next: If you come from 2016 | What to do with each server | /en/analysis/windows
 ## Before: decide and write down {#before | Before}
 - **Many servers or many local permissions?** Look at Microsoft’s [Storage Migration Service](https://learn.microsoft.com/en-us/windows-server/storage/storage-migration-service/overview), which also moves the name and address. This page is for one or two servers.
 - **Permissions of local groups.** A permission given to `SERVER\Sales` means nothing on another machine. Change it to a domain group first.
-- **Paths written elsewhere.** Shortcuts, macros, backups and scanners point to the old name.
+- **Paths written elsewhere.** Shortcuts, macros, backups and scanners point to the old name. Some scanners also [only speak SMBv1](/en/analysis/audit-smb1-windows-server/).
 
 ## First copy, with people working {#first | First copy}
 On the new server, as administrator:

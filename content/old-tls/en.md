@@ -74,7 +74,7 @@ Do it in groups, and leave the `Client` side for last: it is the one that cuts y
 
 ## What we have not tested {#limits | Limits}
 - A real TLS 1.0 or 1.1 connection. The test machines came with them off and we could not turn them back on without a restart.
-- The effect on SQL Server, Exchange or third-party applications.
+- The effect on SQL Server ([check your version first](/en/analysis/sql-server-2017-end-of-support/)), Exchange or third-party applications.
 - Programs that do not use Schannel, such as Java, OpenSSL or browsers: they do not appear in this log.
 
 ## Sources {#sources | Sources}

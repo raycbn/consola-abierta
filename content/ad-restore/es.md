@@ -13,7 +13,7 @@ status: Método ensayado en un dominio Samba · sin probar con controladores de 
 aside: Producto = Active Directory Domain Services | Caducidad = La vida de los objetos eliminados de tu bosque | Audiencia = Administración de sistemas · Continuidad | Riesgo principal = Descubrir el fallo el día que hace falta | Validación = Parcial, detallada en el texto
 next: El plan entero | Revisa el plan que escribe tu IA | /es/analisis/revisar-plan-recuperacion-ia/ | Un script que comprueba orden, tiempos y huecos. || Diseñar la prueba | Medir la recuperación | /es/analisis/disenar-prueba-disaster-recovery-medir-recuperacion-servicio/ | Alcance, RTO y evidencias. || Las cuentas | Cuentas de servicio olvidadas | /es/analisis/cuentas-servicio-olvidadas/ | Lo que se romperá al restaurar sin saberlo.
 ---
-> **En resumen** Mira hoy la fecha de la última copia y cuánto vale. Después restaura un controlador en una red sin salida, comprueba cinco cosas y apunta el tiempo. Repítelo cada seis meses o cuando cambies de versión.
+> **En resumen** Mira hoy la fecha de la última copia y cuánto vale. Después restaura un controlador en una red sin salida, comprueba cinco cosas y apunta el tiempo. Repítelo cada seis meses o [cuando cambies de versión](/es/analisis/plan-recuperacion-despues-de-migrar/).
 
 ## Hoy, en cinco minutos {#today | Hoy}
 Solo lee. En un controlador de dominio, como administrador:

@@ -13,7 +13,7 @@ status: Method rehearsed on a Samba domain · not tested with Microsoft domain c
 aside: Product = Active Directory Domain Services | Shelf life = The deleted-object lifetime of your forest | Audience = System administration · Continuity | Main risk = Finding the failure on the day you need it | Validation = Partial, detailed in the text
 next: The whole plan | Review the plan your AI writes | /en/analysis/review-ai-recovery-plan/ | A script that checks order, times and gaps. || Design the test | Measure the recovery | /en/analysis/disaster-recovery-test-design-measuring-service-recovery/ | Scope, RTO and evidence. || The accounts | Forgotten service accounts | /en/analysis/forgotten-service-accounts/ | What will break in a restore without you knowing.
 ---
-> **In short** Look today at the date of the last backup and how long it is good for. Then restore one domain controller on a network with no way out, check five things and write down the time. Repeat every six months or when you change version.
+> **In short** Look today at the date of the last backup and how long it is good for. Then restore one domain controller on a network with no way out, check five things and write down the time. Repeat every six months or [when you change version](/en/analysis/recovery-plan-after-migration/).
 
 ## Today, in five minutes {#today | Today}
 Read-only. On a domain controller, as administrator:

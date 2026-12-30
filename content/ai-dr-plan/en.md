@@ -91,7 +91,7 @@ The fourth is the one you do not see by reading. The ERP takes 45 minutes, well 
 The script assumes that unrelated services are restored at the same time. If there are two of you, the real time will be longer.
 
 ## Afterwards {#next | Afterwards}
-Go back to the AI with the list of failures and ask it to correct only that. Run the script again. When it comes out clean, do a test and replace the estimated times with measured ones.
+Go back to the AI with the list of failures and ask it to correct only that. Run the script again. When it comes out clean, [do a test](/en/analysis/disaster-recovery-test-design-measuring-service-recovery/) and replace the estimated times with measured ones.
 
 ## Sources and limits {#sources | Sources}
 - [Consola Abierta: script, sample plan and test](https://github.com/raycbn/consola-abierta/tree/main/labs/guides-ops): `dr-plan-check.ps1` and `lab-plan.ps1`.

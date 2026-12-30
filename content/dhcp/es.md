@@ -73,7 +73,7 @@ En la prueba comparamos ámbitos, opciones, exclusiones, reservas y concesiones:
 4. Si algo va mal, para el nuevo, activa el viejo y vuelve a autorizarlo.
 
 ## Lo que no hemos probado {#limits | Límites}
-- Dos servidores distintos: exportamos, vaciamos e importamos en el mismo. Un archivo de Windows Server 2016 o 2022 importado en 2025 debería comportarse igual, pero no lo hemos visto.
+- Dos servidores distintos: exportamos, vaciamos e importamos en el mismo. Un archivo de [Windows Server 2016](/es/analisis/fin-soporte-windows-server-2016/) o 2022 importado en 2025 debería comportarse igual, pero no lo hemos visto.
 - La autorización en un dominio, IPv6, la conmutación por error y las directivas.
 
 ## Fuentes {#sources | Fuentes}

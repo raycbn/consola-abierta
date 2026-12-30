@@ -81,7 +81,7 @@
 <nav class="toc" aria-label="Article contents"><div class="toc-title">In this analysis</div><ol><li><a href="#where">Where they are used</a></li><li><a href="#risk">Which to worry about</a></li><li><a href="#decide">Decide</a></li><li><a href="#retire">Retire it</a></li><li><a href="#limits">Limits</a></li><li><a href="#sources">Sources</a></li></ol></nav>
 <article class="article-body"><div class="callout"><strong>In short</strong><p>Run the first script on every server: it says where each account is used. Run the second one in the domain: it says which are dangerous or idle. An idle account with no known use is disabled, left for a month and deleted.</p></div>
 <h2 id="where">1. Where each account is used</h2>
-<p>Read-only, as administrator. It looks at services, scheduled tasks and IIS application pools. From IIS it reads the account name, never the password.</p>
+<p>Read-only, as administrator. It looks at services, <a href="/en/analysis/scheduled-tasks-powershell-7/">scheduled tasks</a> and IIS application pools. From IIS it reads the account name, never the password.</p>
 <pre><code># Read-only / Solo lectura. Where named accounts are used on this server: services, scheduled tasks and IIS application pools.
 $builtin = '^(?:NT AUTHORITY|NT SERVICE|BUILTIN|IIS APPPOOL|Font Driver Host|Window Manager)\\|^(?:LocalSystem|SYSTEM|LOCAL SERVICE|NETWORK SERVICE|INTERACTIVE|Users|Usuarios|Administrators|Administradores|Authenticated Users|Everyone|S-1-5-(?:4|11|18|19|20|32-\d+))$|^$'
 $out = New-Object System.Collections.Generic.List[object]

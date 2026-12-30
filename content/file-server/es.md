@@ -18,7 +18,7 @@ next: Si vienes de 2016 | Qué hacer con cada servidor | /es/analisis/fin-soport
 ## Antes: decide y apunta {#before | Antes}
 - **¿Muchos servidores o muchos permisos locales?** Mira [Storage Migration Service](https://learn.microsoft.com/en-us/windows-server/storage/storage-migration-service/overview), de Microsoft, que también traspasa el nombre y la dirección. Lo de esta página es para uno o dos servidores.
 - **Permisos de grupos locales.** Un permiso dado a `SERVIDOR\Ventas` no significa nada en otra máquina. Cámbialo antes por un grupo del dominio.
-- **Rutas escritas en otros sitios.** Accesos directos, macros, copias de seguridad y escáneres apuntan al nombre viejo.
+- **Rutas escritas en otros sitios.** Accesos directos, macros, copias de seguridad y escáneres apuntan al nombre viejo. Algunos escáneres, además, [solo hablan SMBv1](/es/analisis/auditar-smb1-windows-server/).
 
 ## Primera copia, con la gente trabajando {#first | Primera copia}
 En el servidor nuevo, como administrador:

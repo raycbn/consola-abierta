@@ -74,7 +74,7 @@ Hazlo por grupos, y deja el lado `Client` para el final: es el que corta tus pro
 
 ## Lo que no hemos probado {#limits | Límites}
 - Una conexión real con TLS 1.0 o 1.1. Las máquinas de prueba los traían desactivados y no conseguimos reactivarlos sin reiniciar.
-- El efecto en SQL Server, Exchange ni en aplicaciones de terceros.
+- El efecto en SQL Server ([mira antes qué versión tienes](/es/analisis/fin-soporte-sql-server-2017/)), en Exchange ni en aplicaciones de terceros.
 - Los programas que no usan Schannel, como Java, OpenSSL o los navegadores: no salen en este registro.
 
 ## Fuentes {#sources | Fuentes}

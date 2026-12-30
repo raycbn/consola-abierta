@@ -7,16 +7,8 @@
     <description>Systems engineering, infrastructure and technical operations explained from the inside.</description>
     <language>en</language>
     <generator>Consola Abierta</generator>
-    <lastBuildDate>Wed, 30 Dec 2026 01:09:35 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 01:12:17 +0000</lastBuildDate>
     <atom:link href="https://consolaabierta.com/en/feed.xml" rel="self" type="application/rss+xml"/>
-    <item>
-      <title>What Windows Server 2028 removes and how to tell whether you use it today</title>
-      <link>https://consolaabierta.com/en/analysis/windows-server-2028-removed-features/</link>
-      <guid isPermaLink="true">https://consolaabierta.com/en/analysis/windows-server-2028-removed-features/</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
-      <description>The list of removed and deprecated features, their replacements and a tested script that tells you which ones each server uses.</description>
-      <category>Windows Server 2028</category>
-    </item>
     <item>
       <title>Move your scheduled tasks from Windows PowerShell 5.1 to PowerShell 7 without breaking them</title>
       <link>https://consolaabierta.com/en/analysis/scheduled-tasks-powershell-7/</link>
@@ -96,6 +88,14 @@
       <pubDate>Wed, 30 Dec 2026 09:00:00 +0000</pubDate>
       <description>The event that records the protocol of each connection, a report that adds them up and how to close without cutting anyone off.</description>
       <category>Audit old TLS</category>
+    </item>
+    <item>
+      <title>What Windows Server 2028 removes and how to tell whether you use it today</title>
+      <link>https://consolaabierta.com/en/analysis/windows-server-2028-removed-features/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/en/analysis/windows-server-2028-removed-features/</guid>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
+      <description>The list of removed and deprecated features, their replacements and a tested script that tells you which ones each server uses.</description>
+      <category>Windows Server 2028</category>
     </item>
     <item>
       <title>LAPS installed does not mean LAPS working: find the passwords that do not rotate</title>

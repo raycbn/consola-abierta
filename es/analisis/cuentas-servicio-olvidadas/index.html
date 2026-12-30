@@ -101,7 +101,7 @@
 
     <article class="article-body"><div class="callout"><strong>En resumen</strong><p>Pasa el primer script en todos los servidores: dice dónde se usa cada cuenta. Pasa el segundo en el dominio: dice cuáles son peligrosas o están paradas. Una cuenta parada y sin uso conocido se deshabilita, se espera un mes y se borra.</p></div>
 <h2 id="where">1. Dónde se usa cada cuenta</h2>
-<p>Solo lee, como administrador. Mira servicios, tareas programadas y grupos de aplicaciones de IIS. De IIS lee el nombre de la cuenta, nunca la contraseña.</p>
+<p>Solo lee, como administrador. Mira servicios, <a href="/es/analisis/tareas-programadas-powershell-7/">tareas programadas</a> y grupos de aplicaciones de IIS. De IIS lee el nombre de la cuenta, nunca la contraseña.</p>
 <pre><code># Read-only / Solo lectura. Where named accounts are used on this server: services, scheduled tasks and IIS application pools.
 $builtin = '^(?:NT AUTHORITY|NT SERVICE|BUILTIN|IIS APPPOOL|Font Driver Host|Window Manager)\\|^(?:LocalSystem|SYSTEM|LOCAL SERVICE|NETWORK SERVICE|INTERACTIVE|Users|Usuarios|Administrators|Administradores|Authenticated Users|Everyone|S-1-5-(?:4|11|18|19|20|32-\d+))$|^$'
 $out = New-Object System.Collections.Generic.List[object]

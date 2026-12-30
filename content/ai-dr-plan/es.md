@@ -91,7 +91,7 @@ El cuarto es el que no se ve leyendo. El ERP tarda 45 minutos, muy por debajo de
 El script supone que los servicios sin relación se restauran a la vez. Si sois dos personas, el tiempo real será mayor.
 
 ## Después {#next | Después}
-Vuelve a la IA con la lista de fallos y pídele que corrija solo eso. Pásale el script otra vez. Cuando salga limpio, haz una prueba y sustituye los tiempos estimados por los medidos.
+Vuelve a la IA con la lista de fallos y pídele que corrija solo eso. Pásale el script otra vez. Cuando salga limpio, [haz una prueba](/es/analisis/disenar-prueba-disaster-recovery-medir-recuperacion-servicio/) y sustituye los tiempos estimados por los medidos.
 
 ## Fuentes y límites {#sources | Fuentes}
 - [Consola Abierta: script, plan de ejemplo y prueba](https://github.com/raycbn/consola-abierta/tree/main/labs/guides-ops): `dr-plan-check.ps1` y `lab-plan.ps1`.

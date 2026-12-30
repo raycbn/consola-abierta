@@ -73,7 +73,7 @@ In the test we compared scopes, options, exclusions, reservations and leases: id
 4. If something goes wrong, stop the new one, enable the old one and authorise it again.
 
 ## What we have not tested {#limits | Limits}
-- Two different servers: we exported, emptied and imported on the same one. A file from Windows Server 2016 or 2022 imported into 2025 should behave the same, but we have not seen it.
+- Two different servers: we exported, emptied and imported on the same one. A file from [Windows Server 2016](/en/analysis/windows-server-2016-end-of-support/) or 2022 imported into 2025 should behave the same, but we have not seen it.
 - Authorisation in a domain, IPv6, failover and policies.
 
 ## Sources {#sources | Sources}

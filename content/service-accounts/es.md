@@ -16,7 +16,7 @@ next: También hay que rotar | LAPS sin rotar | /es/analisis/laps-contrasenas-si
 > **En resumen** Pasa el primer script en todos los servidores: dice dónde se usa cada cuenta. Pasa el segundo en el dominio: dice cuáles son peligrosas o están paradas. Una cuenta parada y sin uso conocido se deshabilita, se espera un mes y se borra.
 
 ## Dónde se usa cada cuenta {#where | Dónde se usan}
-Solo lee, como administrador. Mira servicios, tareas programadas y grupos de aplicaciones de IIS. De IIS lee el nombre de la cuenta, nunca la contraseña.
+Solo lee, como administrador. Mira servicios, [tareas programadas](/es/analisis/tareas-programadas-powershell-7/) y grupos de aplicaciones de IIS. De IIS lee el nombre de la cuenta, nunca la contraseña.
 ```
 # Read-only / Solo lectura. Where named accounts are used on this server: services, scheduled tasks and IIS application pools.
 $builtin = '^(?:NT AUTHORITY|NT SERVICE|BUILTIN|IIS APPPOOL|Font Driver Host|Window Manager)\\|^(?:LocalSystem|SYSTEM|LOCAL SERVICE|NETWORK SERVICE|INTERACTIVE|Users|Usuarios|Administrators|Administradores|Authenticated Users|Everyone|S-1-5-(?:4|11|18|19|20|32-\d+))$|^$'

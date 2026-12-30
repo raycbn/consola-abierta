@@ -7,16 +7,8 @@
     <description>Ingeniería y tecnología explicadas desde dentro.</description>
     <language>es</language>
     <generator>Consola Abierta</generator>
-    <lastBuildDate>Wed, 30 Dec 2026 01:09:35 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 01:12:17 +0000</lastBuildDate>
     <atom:link href="https://consolaabierta.com/feed.xml" rel="self" type="application/rss+xml"/>
-    <item>
-      <title>Qué desaparece en Windows Server 2028 y cómo saber si lo usas hoy</title>
-      <link>https://consolaabierta.com/es/analisis/windows-server-2028-funciones-eliminadas/</link>
-      <guid isPermaLink="true">https://consolaabierta.com/es/analisis/windows-server-2028-funciones-eliminadas/</guid>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
-      <description>La lista de funciones retiradas y obsoletas, su sustituto y un script probado que te dice cuáles usas en cada servidor.</description>
-      <category>Windows Server 2028</category>
-    </item>
     <item>
       <title>Pasa tus tareas programadas de Windows PowerShell 5.1 a PowerShell 7 sin romperlas</title>
       <link>https://consolaabierta.com/es/analisis/tareas-programadas-powershell-7/</link>
@@ -96,6 +88,14 @@
       <pubDate>Wed, 30 Dec 2026 09:00:00 +0000</pubDate>
       <description>El evento que apunta el protocolo de cada conexión, un informe que los suma y cómo cerrar sin cortar a nadie.</description>
       <category>Auditar TLS antiguo</category>
+    </item>
+    <item>
+      <title>Qué desaparece en Windows Server 2028 y cómo saber si lo usas hoy</title>
+      <link>https://consolaabierta.com/es/analisis/windows-server-2028-funciones-eliminadas/</link>
+      <guid isPermaLink="true">https://consolaabierta.com/es/analisis/windows-server-2028-funciones-eliminadas/</guid>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
+      <description>La lista de funciones retiradas y obsoletas, su sustituto y un script probado que te dice cuáles usas en cada servidor.</description>
+      <category>Windows Server 2028</category>
     </item>
     <item>
       <title>LAPS instalado no significa LAPS funcionando: encuentra las contraseñas que no rotan</title>
