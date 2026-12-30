@@ -1,0 +1,27 @@
+name: Patch lab
+on:
+  push:
+    branches: [patch-lab]
+permissions:
+  contents: read
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { v: 2016, id: 2195164 }
+          - { v: 2019, id: 2195334 }
+          - { v: 2022, id: 2195166 }
+          - { v: 2025, id: 2293215 }
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - run: |
+          ls -l /dev/kvm; nproc; free -g | head -2; df -h / /mnt; lscpu | grep -E "Model name|Virtual"
+          curl -sSIL "https://go.microsoft.com/fwlink/p/?linkid=${{ matrix.id }}&clcid=0x409&culture=en-us&country=us" | grep -iE "^HTTP|location|content-length|content-type"
+      - run: |
+          sudo apt-get update -q >/dev/null; sudo apt-get install -yq qemu-system-x86 qemu-utils ntfs-3g ovmf >/dev/null
+          cd "$RUNNER_TEMP"; time curl -sSL -o disk.img "https://go.microsoft.com/fwlink/p/?linkid=${{ matrix.id }}&clcid=0x409&culture=en-us&country=us"
+          ls -l disk.img; qemu-img info disk.img; sudo modprobe nbd max_part=8; sudo qemu-nbd --read-only -c /dev/nbd0 disk.img; sleep 3; sudo fdisk -l /dev/nbd0
+          sudo mkdir -p /m; for p in /dev/nbd0p*; do sudo mount -o ro "$p" /m 2>/dev/null && { echo "== $p"; ls /m | head -20; ls /m/Windows/Panther 2>/dev/null | head; sudo find /m/Windows/System32 -maxdepth 3 -iname "license.rtf" | head; sudo umount /m; }; done
