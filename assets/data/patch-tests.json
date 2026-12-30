@@ -26,6 +26,18 @@
    "en": "The 24 tests that passed still pass. Install: 13.9 min, plus 2.3 to restart. It can be removed.",
    "url_es": "/es/pruebas-parches-windows-server/#ws2022",
    "url_en": "/en/windows-server-patch-tests/#ws2022"
+  },
+  {
+   "server": "2016",
+   "kb": "KB5143581",
+   "build": "14393.9784",
+   "released": "2026-12-10",
+   "tested": "2026-12-30",
+   "verdict": "ok",
+   "es": "Las 24 pruebas que iban bien siguen bien. Instalar: 12,9 min, y 4,4 de reinicio. Se puede quitar.",
+   "en": "The 24 tests that passed still pass. Install: 12.9 min, plus 4.4 to restart. It can be removed.",
+   "url_es": "/es/pruebas-parches-windows-server/#ws2016",
+   "url_en": "/en/windows-server-patch-tests/#ws2016"
   }
  ]
 }

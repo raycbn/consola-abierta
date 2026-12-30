@@ -1,0 +1,37 @@
+{
+ "server": "2016",
+ "kb": "KB5143581",
+ "to": "14393.9784",
+ "from_kb": "KB5131291",
+ "from": "14393.9688",
+ "released": "2026-12-10",
+ "tested": "2026-12-30",
+ "title": "2026-12 Cumulative Update for Windows Server 2016 for x64-based Systems (KB5143581)",
+ "mb": 1655,
+ "attempts": 1,
+ "resets": [],
+ "install": {
+  "minutes": 12.9,
+  "restart": 4.4
+ },
+ "remove": {
+  "minutes": 3.2,
+  "restart": 1.6
+ },
+ "tests": 24,
+ "passed": 24,
+ "broken": [],
+ "already": [],
+ "repaired": [],
+ "answers": [],
+ "settings": {},
+ "stayed": {},
+ "files": 600,
+ "policies": 0,
+ "errors": [],
+ "used_gb": [
+  19.4,
+  22.7
+ ],
+ "verdict": "ok"
+}
