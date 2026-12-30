@@ -134,7 +134,7 @@ class Machine:
             sh("cp", "/usr/share/OVMF/OVMF_VARS_4M.fd", str(WORK / "vars.fd"))
             firmware = ["-drive", "if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd", "-drive", f"if=pflash,format=raw,file={WORK}/vars.fd"]
         self.process = subprocess.Popen([
-            "qemu-system-x86_64", "-enable-kvm", "-machine", "q35", "-cpu", "host,hv_relaxed,hv_spinlocks=0x1fff,hv_vapic,hv_time,hv_vpindex,hv_synic,hv_stimer", "-smp", "4", "-m", "10240",
+            "qemu-system-x86_64", "-enable-kvm", "-machine", "q35", "-cpu", "host,hv_relaxed,hv_spinlocks=0x1fff,hv_vapic,hv_time" + (",hv_vpindex,hv_synic,hv_stimer" if uefi else ""), "-smp", "4", "-m", "10240",
             "-drive", f"file={disk},if=none,id=d,cache=unsafe,discard=unmap", "-device", "ide-hd,drive=d,bus=ide.0,bootindex=1", "-netdev", "user,id=n", "-device", "e1000e,netdev=n",
             "-rtc", "base=utc", "-display", "none", "-vga", "std", "-monitor", f"unix:{WORK}/monitor,server,nowait", *firmware, *extra])
 
@@ -173,13 +173,15 @@ class Machine:
         if reboot:
             if code != 3010:
                 raise RuntimeError(f"{what}: code {code}: {out[:200]} … {out[-1200:]}")
-            # These machines sometimes stop at the Windows logo, with or without an update. After 25 minutes, press reset, and count it.
-            for left in (2, 1, 0):
+            # These machines sometimes stop at the Windows logo, with or without an update. Press reset, and count it.
+            # An update can take its time to finish, so it gets longer.
+            waits = [25, 12, 12, 12] if what.startswith(("install", "remove")) else [8] * 7
+            while True:
                 try:
-                    self.wait(lambda: self.boot != self.taken, 25, what + ": restart")
+                    self.wait(lambda: self.boot != self.taken, waits.pop(0), what + ": restart")
                     break
                 except RuntimeError:
-                    if not left or self.process.poll() is not None:
+                    if not waits or self.process.poll() is not None:
                         raise
                     say("reset:", what)
                     self.resets.append(what)

@@ -8,6 +8,7 @@ Describe 'Test-CAPatchLevel' {
     It 'counts a hotpatch as its full update' { (Test-CAPatchLevel -Build 20348.290 -DataPath $data).UpToDate | Should -BeTrue }
     It 'takes builds from the pipeline' { @('20348.100', '20348.300' | Test-CAPatchLevel -DataPath $data).Count | Should -Be 2 }
     It 'refuses a short number' { { Test-CAPatchLevel -Build 20348 -DataPath $data -ErrorAction Stop } | Should -Throw }
+    It 'does not take a workstation for a server' { { [pscustomobject]@{ Computer = 'PC1'; Product = 'Windows 11 Pro'; Build = '20348.100' } | Test-CAPatchLevel -DataPath $data -ErrorAction Stop } | Should -Throw '*Only Windows Server*' }
     It 'refuses a version it does not cover' { { Test-CAPatchLevel -Build 19045.1 -DataPath $data -ErrorAction Stop } | Should -Throw }
 }
 Describe 'Get-CASupportDate and Get-CADeadline' {
