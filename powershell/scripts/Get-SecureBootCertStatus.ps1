@@ -28,7 +28,7 @@ function Get-FirmwareCertificate([string]$Variable) {
         if ($listSize -lt 28 -or $itemSize -le 16 -or $at + $listSize -gt $bytes.Length) { throw "Unexpected data in $Variable" }
         if ($type -eq $x509) {
             for ($i = $at + 28 + $headerSize; $i + $itemSize -le $at + $listSize; $i += $itemSize) {
-                $cert = New-Object Security.Cryptography.X509Certificates.X509Certificate2 (, [byte[]]$bytes[($i + 16)..($i + $itemSize - 1)])
+                $cert = [Security.Cryptography.X509Certificates.X509Certificate2]::new([byte[]]$bytes[($i + 16)..($i + $itemSize - 1)])
                 $cert.GetNameInfo('SimpleName', $false)
             }
         }
@@ -52,13 +52,13 @@ if ($secureBoot -in 'On', 'Off') {
     catch { $problem = $_.Exception.Message }
 }
 
-$missing = @()
+$missing = [Collections.Generic.List[string]]::new()
 if ($firmwareRead) {
-    if ($db -notcontains 'Windows UEFI CA 2023') { $missing += 'DB: Windows UEFI CA 2023' }
-    if ($kek -notcontains 'Microsoft Corporation KEK 2K CA 2023') { $missing += 'KEK: Microsoft Corporation KEK 2K CA 2023' }
+    if ($db -notcontains 'Windows UEFI CA 2023') { $missing.Add('DB: Windows UEFI CA 2023') }
+    if ($kek -notcontains 'Microsoft Corporation KEK 2K CA 2023') { $missing.Add('KEK: Microsoft Corporation KEK 2K CA 2023') }
     # Only needed when the firmware already trusted the 2011 third-party certificate.
     if ($db -contains 'Microsoft Corporation UEFI CA 2011') {
-        foreach ($name in 'Microsoft UEFI CA 2023', 'Microsoft Option ROM UEFI CA 2023') { if ($db -notcontains $name) { $missing += "DB: $name" } }
+        foreach ($name in 'Microsoft UEFI CA 2023', 'Microsoft Option ROM UEFI CA 2023') { if ($db -notcontains $name) { $missing.Add("DB: $name") } }
     }
 }
 
@@ -67,7 +67,7 @@ if ($null -ne $svc.UEFICA2023Error) { $code = [uint32]([int64]$svc.UEFICA2023Err
 $errorText = ''
 if ($code) {
     $errorText = '0x{0:X8}' -f $code
-    if (($code -shr 16) -eq 0x8007) { $errorText += ' ' + (New-Object ComponentModel.Win32Exception ([int]($code -band 0xFFFF))).Message }
+    if (($code -shr 16) -eq 0x8007) { $errorText += ' ' + [ComponentModel.Win32Exception]::new([int]($code -band 0xFFFF)).Message }
 }
 
 $status = "$($svc.UEFICA2023Status)"

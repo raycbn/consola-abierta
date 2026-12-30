@@ -1,6 +1,6 @@
 @{
     RootModule        = 'ConsolaAbierta.psm1'
-    ModuleVersion     = '1.0.0'
+    ModuleVersion     = '1.0.1'
     GUID              = 'b0f7f7c1-5d2e-4a0e-9a53-3a6f2f1c8e47'
     Author            = 'Ray Vega'
     CompanyName       = 'Consola Abierta'
@@ -12,5 +12,5 @@
     CmdletsToExport   = @()
     VariablesToExport = @()
     AliasesToExport   = @()
-    PrivateData       = @{ PSData = @{ Tags = @('WindowsServer', 'Patching', 'Security', 'EndOfSupport', 'CISA', 'KEV', 'SQLServer', 'Windows', 'PSEdition_Desktop', 'PSEdition_Core'); LicenseUri = 'https://github.com/raycbn/consola-abierta/blob/main/powershell/LICENSE'; ProjectUri = 'https://consolaabierta.com/en/open-data/'; ReleaseNotes = 'First version.' } }
+    PrivateData       = @{ PSData = @{ Tags = @('WindowsServer', 'Patching', 'Security', 'EndOfSupport', 'CISA', 'KEV', 'SQLServer', 'Windows', 'PSEdition_Desktop', 'PSEdition_Core'); LicenseUri = 'https://github.com/raycbn/consola-abierta/blob/main/powershell/LICENSE'; ProjectUri = 'https://consolaabierta.com/en/open-data/'; ReleaseNotes = 'Same output. More consistent code style, after feedback.' } }
 }
