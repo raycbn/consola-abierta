@@ -124,7 +124,7 @@ class Machine:
                 self.send_header("Content-Length", "0")
                 self.end_headers()
 
-        self.number = 0
+        self.number, self.resets = 0, []
         (WORK / "www").mkdir(parents=True, exist_ok=True)
         threading.Thread(target=http.server.ThreadingHTTPServer(("127.0.0.1", 8000), Handler).serve_forever, daemon=True).start()
 
@@ -173,7 +173,17 @@ class Machine:
         if reboot:
             if code != 3010:
                 raise RuntimeError(f"{what}: code {code}: {out[:200]} … {out[-1200:]}")
-            self.wait(lambda: self.boot != self.taken, 60, what + ": restart")
+            # These machines sometimes stop at the Windows logo, with or without an update. After 25 minutes, press reset, and count it.
+            for left in (2, 1, 0):
+                try:
+                    self.wait(lambda: self.boot != self.taken, 25, what + ": restart")
+                    break
+                except RuntimeError:
+                    if not left or self.process.poll() is not None:
+                        raise
+                    say("reset:", what)
+                    self.resets.append(what)
+                    subprocess.run(["socat", "-t3", "-", f"unix-connect:{WORK}/monitor"], input="system_reset\n", text=True, capture_output=True, timeout=20)
         say(what, f"code {code}", f"{round(worked - began)} s", f"+ {round(time.time() - worked)} s restart" if reboot else "")
         self.times = (round((worked - began) / 60, 1), round((time.time() - worked) / 60, 1))
         return out
@@ -311,6 +321,7 @@ def main():
         report["error"] = str(error)[:1500]
         say("ERROR", error)
     finally:
+        report["resets"] = machine.resets
         out.write_text(json.dumps(report, indent=1))
         if hasattr(machine, "process"):
             machine.process.kill()

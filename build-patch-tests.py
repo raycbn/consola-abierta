@@ -100,6 +100,8 @@ def section(r, lang):
         parts.append(f'<h3>{L(lang, "Errores nuevos en el registro", "New errors in the log")}</h3>' + ul((f"<code>{q(x)}</code>" for x in r["errors"]), lang, 8))
     if any(r["stayed"].values()):
         parts.append(f'<h3>{L(lang, "Cambió y no volvió al quitar el parche", "It changed and did not go back when we removed the update")}</h3><p>{L(lang, "No sabemos si fue el parche o el propio Windows, así que no cuenta para el veredicto.", "We do not know whether it was the update or Windows itself, so it does not count for the verdict.")}</p>' + ul(stayed(r, lang), lang))
+    if r.get("resets"):
+        parts.append(f'<p>{L(lang, "Un reinicio se quedó en el logotipo de Windows y hubo que forzarlo. A estas máquinas les pasa también sin parche, así que no cuenta.", "One restart stopped at the Windows logo and we had to force it. These machines do that without an update too, so it does not count.")}</p>')
     if r["already"]:
         parts.append(f'<p>{L(lang, "Ya fallaba antes del parche, así que no cuenta: ", "It already failed before the update, so it does not count: ")}{", ".join(name(x, lang) for x in r["already"])}.</p>')
     parts.append(f'<p class="page-end">{L(lang, f"De la compilación {r["from"]} a la {r["to"]}. Descarga: {r["mb"]} MB. Cambian {r["files"]} archivos de sistema. Probado el {k.long_date(r["tested"], lang)}.", f"From build {r["from"]} to {r["to"]}. Download: {r["mb"]} MB. {r["files"]} system files change. Tested on {k.long_date(r["tested"], lang)}.")} <a href="https://github.com/raycbn/consola-abierta/blob/main/labs/patch-tuesday/results/{r["file"]}" rel="noopener">{L(lang, "Datos completos", "Full data")}</a>.</p>')
