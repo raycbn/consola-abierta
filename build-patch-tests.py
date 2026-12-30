@@ -43,6 +43,8 @@ def summary(r, lang):
         out.append(L(lang, f"Cambia {t(n, 'ajuste o respuesta', 'ajustes o respuestas')}.", f"It changes {t(n, 'setting or answer', 'settings or answers')}."))
     if r["errors"]:
         out.append(L(lang, f"Aparece {t(len(r['errors']), 'error nuevo', 'errores nuevos')} en el registro." if len(r["errors"]) == 1 else f"Aparecen {len(r['errors'])} errores nuevos en el registro.", f"{t(len(r['errors']), 'new error', 'new errors')} in the log."))
+    if r.get("attempts", 1) > 1:
+        out.append(L(lang, "Falló la primera vez y se instaló a la segunda.", "It failed the first time and installed on the second attempt."))
     out.append(L(lang, f"Instalar: {num(minutes['minutes'], lang)} min, y {num(minutes['restart'], lang)} de reinicio.", f"Install: {num(minutes['minutes'], lang)} min, plus {num(minutes['restart'], lang)} to restart."))
     out.append(L(lang, "Se puede quitar.", "It can be removed.") if r["remove"] else L(lang, "No pudimos quitarlo.", "We could not remove it."))
     return " ".join(out)
