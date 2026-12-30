@@ -2,13 +2,15 @@
 
 **[consolaabierta.com](https://consolaabierta.com/)**: guides, tested scripts and tools for people who run servers, in [Spanish](https://consolaabierta.com/) and [English](https://consolaabierta.com/en/).
 
+**Read-only PowerShell:** [missing patches, exploited flaws and end of support](powershell/), plus the scripts from the guides. **Open data:** [JSON and CSV](https://consolaabierta.com/en/open-data/).
+
 Independent technical publication about systems engineering, infrastructure, IT operations, resilience, automation, platform engineering and applied AI.
 
 ## Production architecture
 - Static HTML/CSS/JavaScript; no framework, build step or application server.
 - Spanish edition at / and English edition at /en/.
 - Article archives at /es/articulos/ and /en/articles/.
-- 30 article URLs: 15 Spanish articles and their 15 English editions.
+- Every article has a Spanish and an English edition.
 - Language-aware catalogue search powered by /search-index.json and assets/site.js.
 - Seven specialty filters on the archives, including Resilience & Recovery and the LLM Engineering series. Empty specialties show an explicit empty state, not placeholder links.
 - RSS feeds: /feed.xml (Spanish) and /en/feed.xml (English), with an XSLT browser view and Atom self links.
