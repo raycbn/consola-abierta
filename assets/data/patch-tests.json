@@ -28,6 +28,18 @@
    "url_en": "/en/windows-server-patch-tests/#ws2022"
   },
   {
+   "server": "2019",
+   "kb": "KB5143582",
+   "build": "17763.9625",
+   "released": "2026-12-10",
+   "tested": "2026-12-30",
+   "verdict": "ok",
+   "es": "Las 24 pruebas que iban bien siguen bien. Instalar: 9,2 min, y 2 de reinicio. Se puede quitar.",
+   "en": "The 24 tests that passed still pass. Install: 9.2 min, plus 2 to restart. It can be removed.",
+   "url_es": "/es/pruebas-parches-windows-server/#ws2019",
+   "url_en": "/en/windows-server-patch-tests/#ws2019"
+  },
+  {
    "server": "2016",
    "kb": "KB5143581",
    "build": "14393.9784",

@@ -1,0 +1,45 @@
+{
+ "server": "2019",
+ "kb": "KB5143582",
+ "to": "17763.9625",
+ "from_kb": "KB5131085",
+ "from": "17763.9487",
+ "released": "2026-12-10",
+ "tested": "2026-12-30",
+ "title": "2026-12 Cumulative Update for Windows Server 2019 for x64-based Systems (KB5143582)",
+ "mb": 869,
+ "attempts": 1,
+ "resets": [],
+ "install": {
+  "minutes": 9.2,
+  "restart": 2.0
+ },
+ "remove": {
+  "minutes": 1.7,
+  "restart": 1.4
+ },
+ "tests": 24,
+ "passed": 24,
+ "broken": [],
+ "already": [],
+ "repaired": [],
+ "answers": [],
+ "settings": {},
+ "stayed": {
+  "security": [
+   {
+    "what": "SYSTEM\\CurrentControlSet\\Control\\SecureBoot\\AvailableUpdates",
+    "was": "0",
+    "now": "1026"
+   }
+  ]
+ },
+ "files": 665,
+ "policies": 0,
+ "errors": [],
+ "used_gb": [
+  17.8,
+  20.6
+ ],
+ "verdict": "ok"
+}
