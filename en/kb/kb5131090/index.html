@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>KB5131090: Windows Server 2022, build 20348.5870 | Consola Abierta</title>
+<meta name="description" content="KB5131090 takes Windows Server 2022 to 20348.5870. It fixes 601 flaws, 1 exploited. Which components it touches, how to check it and whether there is a newer one."><meta name="robots" content="index,follow"><link rel="canonical" href="https://consolaabierta.com/en/kb/kb5131090/">
+<link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/kb/kb5131090/"><link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/kb/kb5131090/"><link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/kb/kb5131090/">
+<link rel="icon" type="image/svg+xml" href="/assets/brand.svg"><script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Consola Abierta"><meta property="og:title" content="KB5131090: Windows Server 2022, build 20348.5870"><meta property="og:description" content="KB5131090 takes Windows Server 2022 to 20348.5870. It fixes 601 flaws, 1 exploited. Which components it touches, how to check it and whether there is a newer one."><meta property="og:url" content="https://consolaabierta.com/en/kb/kb5131090/"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://consolaabierta.com/assets/og/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://consolaabierta.com/en/kb/kb5131090/#webpage",
+  "url": "https://consolaabierta.com/en/kb/kb5131090/",
+  "name": "KB5131090 for Windows Server 2022: what it fixes and what to test",
+  "description": "KB5131090 takes Windows Server 2022 to 20348.5870. It fixes 601 flaws, 1 exploited. Which components it touches, how to check it and whether there is a newer one.",
+  "inLanguage": "en",
+  "dateModified": "2026-12-10",
+  "isPartOf": {
+    "@id": "https://consolaabierta.com/#website"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://consolaabierta.com/#organization",
+    "name": "Consola Abierta",
+    "url": "https://consolaabierta.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://consolaabierta.com/en/kb/kb5131090/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://consolaabierta.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Resources",
+      "item": "https://consolaabierta.com/en/resources/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "KB5131090"
+    }
+  ]
+}
+</script>
+</head><body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead"><div class="site-shell"><div class="masthead-top"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering &amp; technology</span></span></a><div class="header-meta"><span>Independent publication</span><a href="/es/kb/kb5131090/" lang="es">ES</a></div></div>
+<nav class="primary-nav" aria-label="Primary navigation"><div class="nav-links"><a href="/en/">Home</a><a href="/en/articles/">Articles</a><a href="/en/labs/">Labs</a><a href="/en/paths/">Learning paths</a><a href="/en/resources/">Resources</a><a href="/en/shop/">Shop</a><a href="/en/about/">About</a><a href="/en/contact/">Contact</a></div></nav></div></header>
+<main id="content" class="site-shell"><header class="article-header"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/en/">Home</a> / <a href="/en/resources/">Resources</a> / <span aria-current="page">KB5131090</span></nav><div class="kicker">Updates itself · Daily data</div><h1>KB5131090 for Windows Server 2022: what it fixes and what to test</h1><p class="article-deck">The flaws it fixes, where to start testing and how to know whether you have it.</p></header>
+<div class="page-body">
+<h2>In short</h2><ul><li>It is the <strong>Windows Server 2022</strong> update of 10 November 2026. It takes the server to build <strong><code>20348.5870</code></strong>.</li><li>It fixes <strong>601 flaws</strong>, 30 of them critical according to Microsoft.</li><li><strong>1</strong> is on CISA’s list of exploited flaws: do not wait for the next window on exposed servers.</li><li>It needs a restart. It is cumulative: it includes the earlier ones.</li><li><strong>There is a newer one: <a href="/en/kb/kb5143584/">KB5143584</a></strong> (<code>20348.6019</code>), which fixes 691 more flaws. Install that one.</li></ul>
+<p><a class="action-button" href="https://support.microsoft.com/help/5131090" rel="noopener" target="_blank">Known issues, at Microsoft</a> <a href="https://catalog.update.microsoft.com/Search.aspx?q=KB5131090" rel="noopener" target="_blank">Download it from the catalogue</a></p>
+<h2>Exploited flaws it fixes</h2><div class="table-wrap"><table class="data-table" tabindex="0"><thead><tr><th scope="col">Vulnerability</th><th scope="col">Listed since</th><th scope="col">What it allows</th></tr></thead><tbody><tr><td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-111497" target="_blank" rel="noopener">CVE-2026-111497</a><br>Google Brotli Unchecked Return Value</td><td>2026-10-27</td><td>—</td></tr></tbody></table></div>
+<h2>What kind of flaws it fixes</h2><div class="table-wrap"><table class="data-table" tabindex="0"><thead><tr><th scope="col">Type</th><th scope="col">Flaws</th><th scope="col">Critical</th><th scope="col">What it means</th></tr></thead><tbody><tr><td>Elevation of Privilege</td><td>368</td><td>9</td><td>Someone already inside, even with an ordinary account, can gain more rights. It is the second step of many attacks.</td></tr><tr><td>Information Disclosure</td><td>87</td><td>0</td><td>It allows data that should not be visible, such as pieces of memory, to be read.</td></tr><tr><td>Remote Code Execution</td><td>86</td><td>20</td><td>Someone can run their own code on the server from outside it.</td></tr><tr><td>Denial of Service</td><td>34</td><td>1</td><td>It allows the service to be left unresponsive.</td></tr><tr><td>Security Feature Bypass</td><td>11</td><td>0</td><td>It allows a protection that should stop another attack to be bypassed.</td></tr><tr><td>Tampering</td><td>9</td><td>0</td><td>It allows data to be changed without permission.</td></tr><tr><td>Spoofing</td><td>5</td><td>0</td><td>It allows someone to pose as another.</td></tr></tbody></table></div>
+<h2>The ones reachable over the network, without an account or a click</h2><p>They are 55 of 600, going by Microsoft’s CVSS score. They matter more on an exposed server. Many need a particular role: if it is not installed, they do not affect you.</p><div class="table-wrap"><table class="data-table" tabindex="0"><thead><tr><th scope="col">Vulnerability</th><th scope="col">Component</th><th scope="col">What it allows</th><th scope="col">CVSS</th></tr></thead><tbody><tr><td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-116928" target="_blank" rel="noopener">CVE-2026-116928</a></td><td>Microsoft Windows Search Component</td><td>Remote Code Execution</td><td>9.8</td></tr><tr><td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119958" target="_blank" rel="noopener">CVE-2026-119958</a></td><td>Windows LDAP - Lightweight Directory Access Protocol</td><td>Remote Code Execution</td><td>9.8</td></tr><tr><td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85844" target="_blank" rel="noopener">CVE-2026-85844</a></td><td>Windows Kerberos</td><td>Elevation of Privilege</td><td>9.8</td></tr><tr><td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-88218" target="_blank" rel="noopener">CVE-2026-88218</a></td><td>Windows DNS</td><td>Remote Code Execution</td><td>9.8</td></tr><tr><td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-88234" target="_blank" rel="noopener">CVE-2026-88234</a></td><td>Windows iSCSI</td><td>Remote Code Execution</td><td>9.8</td></tr><tr><td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-88243" target="_blank" rel="noopener">CVE-2026-88243</a></td><td>Windows DHCP Server</td><td>Remote Code Execution</td><td>9.8</td></tr><tr><td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-95882" target="_blank" rel="noopener">CVE-2026-95882</a></td><td>Windows Microsoft DirectMusic</td><td>Remote Code Execution</td><td>9.8</td></tr><tr><td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-95901" target="_blank" rel="noopener">CVE-2026-95901</a></td><td>Windows Microsoft DirectMusic</td><td>Remote Code Execution</td><td>9.8</td></tr><tr><td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-96067" target="_blank" rel="noopener">CVE-2026-96067</a></td><td>Microsoft Color Management</td><td>Remote Code Execution</td><td>9.8</td></tr><tr><td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-96078" target="_blank" rel="noopener">CVE-2026-96078</a></td><td>Microsoft Color Management</td><td>Remote Code Execution</td><td>9.8</td></tr><tr><td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-96157" target="_blank" rel="noopener">CVE-2026-96157</a></td><td>Microsoft Windows Media Foundation</td><td>Remote Code Execution</td><td>9.8</td></tr><tr><td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-95962" target="_blank" rel="noopener">CVE-2026-95962</a></td><td>Windows Virtual Filtering Platform (VFP)</td><td>Remote Code Execution</td><td>9.0</td></tr></tbody></table></div>
+<p>The table shows the 12 with the highest score.</p>
+<h2>What to test after installing it</h2><p>Sorted by how many flaws it touches in each component. It does not mean it will break: it is where to start looking. Skip what you do not use.</p><ul><li>DNS: resolve one internal and one external name with <code>Resolve-DnsName</code>. <em>(27 flaws)</em></li><li>Storage: check that every volume is mounted and healthy with <code>Get-Volume</code>. <em>(24 flaws)</em></li><li>Printing: print a page from a workstation and from the print server. <em>(21 flaws)</em></li><li>Sign-in: sign in with a domain account and check replication with <code>repadmin /replsummary</code>. <em>(17 flaws)</em></li><li>Hyper-V: start a virtual machine and, in a cluster, move it to another node. <em>(14 flaws)</em></li><li>Automation: run by hand a scheduled task that uses PowerShell or WMI. <em>(12 flaws)</em></li><li>MSMQ: check that the queues are moving. <em>(10 flaws)</em></li><li>DHCP: renew the address of a device and check that it gets one. <em>(9 flaws)</em></li></ul>
+<h2>Check that it is installed</h2><p>The build is a better check than the KB: when a later cumulative update goes in, the KB may stop being listed. Read-only:</p><div class="article-body"><pre><code>$v = Get-ItemProperty &#x27;HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion&#x27;
+&quot;$($v.CurrentBuild).$($v.UBR)&quot;
+[int]$v.CurrentBuild -eq 20348 -and $v.UBR -ge 5870</code></pre></div><p>If the last line says <code>True</code>, you have it, or a later one.</p>
+<h2>If you have to remove it</h2><p>Removing it brings back the 601 flaws it fixes. Look for the problem on Microsoft’s page first, and take a backup you know how to restore. The package also carries the servicing stack update, so <code>wusa /uninstall</code> does not work: it is removed with DISM, by package name.</p><div class="article-body"><pre><code># Read-only: find the cumulative package
+Get-WindowsPackage -Online | Where-Object PackageName -like &#x27;*RollupFix*20348.5870*&#x27; | Select-Object PackageName, PackageState</code></pre></div><p>With that name, <code>Remove-WindowsPackage -Online -PackageName …</code> removes it and asks for a restart.</p>
+<h2>Where this comes from and what it does not cover</h2><ul><li>The flaws are the ones Microsoft says are fixed in this build and not in the previous security one, <code>20348.5761</code> (<a href="/en/kb/kb5126655/">KB5126655</a>, 2026-10-13).</li><li>Type, component and score come from <a href="https://msrc.microsoft.com/update-guide" target="_blank" rel="noopener">Microsoft’s Security Update Guide</a>; the exploited ones, from <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA</a>. A program matches them every day.</li><li>We have not installed this update. Only Microsoft publishes the known issues.</li></ul>
+<h2>Next step</h2><div class="start-grid"><a class="start-card" href="/en/lifecycle/windows-server-2022/"><strong>Windows Server 2022</strong><span>All its builds and what each one is missing.</span></a><a class="start-card" href="/en/version-checker/"><strong>Check all your servers</strong><span>Paste the list and see which are behind. Free.</span></a><a class="start-card" href="/en/watch/"><strong>Get an alert</strong><span>An email when your versions lack the fix for a newly exploited flaw.</span></a></div>
+</div>
+</main>
+<footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/en/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Engineering &amp; technology</span></span></a><p>An independent technical publication.</p></div><div class="footer-links"><a href="/en/articles/">Articles</a><a data-catalog-footer href="/en/labs/">Labs</a><a data-path-footer href="/en/paths/">Learning paths</a><a href="/en/resources/">Resources</a><a href="/en/shop/">Shop</a><a href="/en/about/">About</a><a href="/en/contact/">Editorial contact</a><a href="/en/legal-notice/">Legal notice</a><a href="/en/privacy/">Privacy</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Cookie &amp; privacy settings</a><a href="/en/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© <span data-year>2026</span> Consola Abierta.</div></footer>
+<script src="/assets/site.js" defer></script>
+</body></html>

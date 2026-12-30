@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Runbook de test failover y failback | Consola Abierta</title>
-<meta name="description" content="Runbook empresarial para planificar un test failover y un failback: aprobaciones, aislamiento, dependencias, condiciones de aborto, conciliación de datos, cleanup y evidencias."><meta name="robots" content="index,follow">
+<meta name="description" content="Runbook para un test failover y un failback: aprobaciones, aislamiento, dependencias, cuándo abortar, conciliación de datos, limpieza y evidencias."><meta name="robots" content="index,follow">
 <link rel="canonical" href="https://consolaabierta.com/es/analisis/runbook-test-failover-failback-recuperacion-controlada/">
 <link rel="alternate" hreflang="es" href="https://consolaabierta.com/es/analisis/runbook-test-failover-failback-recuperacion-controlada/"><link rel="alternate" hreflang="en" href="https://consolaabierta.com/en/analysis/disaster-recovery-test-failover-failback-runbook/"><link rel="alternate" hreflang="x-default" href="https://consolaabierta.com/es/analisis/runbook-test-failover-failback-recuperacion-controlada/">
 <link rel="icon" type="image/svg+xml" href="/assets/brand.svg"><script>try{document.documentElement.dataset.theme=localStorage.getItem("ca-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script><link rel="stylesheet" href="/assets/site.css">
-<meta property="og:type" content="article"><meta property="og:title" content="Runbook de Test Failover y Failback: aislamiento, validación y retorno controlado | Consola Abierta"><meta property="og:description" content="Runbook empresarial para planificar un test failover y un failback: aprobaciones, aislamiento, dependencias, condiciones de aborto, conciliación de datos, cleanup y evidencias."><meta property="og:url" content="https://consolaabierta.com/es/analisis/runbook-test-failover-failback-recuperacion-controlada/"><meta property="og:site_name" content="Consola Abierta">
+<meta property="og:type" content="article"><meta property="og:title" content="Runbook de Test Failover y Failback: aislamiento, validación y retorno controlado | Consola Abierta"><meta property="og:description" content="Runbook para un test failover y un failback: aprobaciones, aislamiento, dependencias, cuándo abortar, conciliación de datos, limpieza y evidencias."><meta property="og:url" content="https://consolaabierta.com/es/analisis/runbook-test-failover-failback-recuperacion-controlada/"><meta property="og:site_name" content="Consola Abierta">
 <meta property="og:image" content="https://consolaabierta.com/assets/og/articles/es-runbook-test-failover-failback-recuperacion-controlada.png"><meta property="og:image:type" content="image/png"><meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="Consola Abierta RSS" href="/feed.xml">
 <script type="application/ld+json">
@@ -15,7 +15,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Runbook de Test Failover y Failback: aislamiento, validación y retorno controlado",
-  "description": "Runbook empresarial para planificar un test failover y un failback: aprobaciones, aislamiento, dependencias, condiciones de aborto, conciliación de datos, cleanup y evidencias.",
+  "description": "Runbook para un test failover y un failback: aprobaciones, aislamiento, dependencias, cuándo abortar, conciliación de datos, limpieza y evidencias.",
   "datePublished": "2026-11-20",
   "dateModified": "2026-11-20",
   "inLanguage": "es",
@@ -76,7 +76,7 @@
 </div></header>
 <main class="site-shell" id="content">
 <header class="article-header"><div class="breadcrumbs"><a href="/">Inicio</a> / <a href="/es/rutas/#resilience">Resilience &amp; Recovery</a> / Runbook DR</div><div class="kicker">Resilience &amp; Recovery · Runbook operativo · Guía práctica</div>
-<h1>Runbook de Test Failover y Failback: aislamiento, validación y retorno controlado</h1><p class="article-deck">Runbook empresarial para planificar un test failover y un failback: aprobaciones, aislamiento, dependencias, condiciones de aborto, conciliación de datos, cleanup y evidencias.</p>
+<h1>Runbook de Test Failover y Failback: aislamiento, validación y retorno controlado</h1><p class="article-deck">Runbook para un test failover y un failback: aprobaciones, aislamiento, dependencias, cuándo abortar, conciliación de datos, limpieza y evidencias.</p>
 <div class="article-meta"><span>Por Ray Vega</span><span>Publicado 20 noviembre 2026</span><span>14–18 min de lectura</span><span>Mid-senior · Senior · IT Continuity</span></div>
 <div class="status-line">DOCUMENTACIÓN CONTRASTADA · MICROSOFT · AWS · NIST · CISA · LAB OFFLINE VERIFICADO · 12 TESTS · SIN OPERACIONES REALES</div></header>
 <div class="article-layout">

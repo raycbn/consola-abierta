@@ -18,6 +18,7 @@ jobs:
       - name: Read Microsoft and CISA
         run: |
           python build-exposure.py
+          python build-details.py || echo "::warning::Details not read today"
           python build-patches.py
       - name: Read the PowerShell releases
         # A problem here must not stop the exposure data.
@@ -29,6 +30,7 @@ jobs:
         run: |
           python build-search-index.py
           python build-exposure.py --check
+          python build-details.py --check
           python build-patches.py --check
           python build-powershell.py --check
           node validate-structured-data.cjs
