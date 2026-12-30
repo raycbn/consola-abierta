@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'; "### $((Get-CimInstance Win32_OperatingSystem).
 $root = 'HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL'; "EventLogging before: $((Get-ItemProperty $root).EventLogging)"; Set-ItemProperty $root EventLogging 7 -Type DWord
 $cert = New-SelfSignedCertificate -DnsName localhost -CertStoreLocation Cert:\LocalMachine\My
 if (-not (Get-WindowsFeature Web-Server).Installed) { Install-WindowsFeature Web-Server -IncludeManagementTools | Out-Null }
-Install-WindowsFeature Web-Http-Logging | Out-Null; Import-Module WebAdministration; Start-Service W3SVC; New-WebSite LabTls -Port 8443 -Ssl -PhysicalPath C:\inetpub\wwwroot -Force | Out-Null; (Get-WebBinding LabTls).AddSslCertificate($cert.Thumbprint, 'My')
+Install-WindowsFeature Web-Http-Logging, Web-Custom-Logging | Out-Null; Import-Module WebAdministration; Start-Service W3SVC; New-WebSite LabTls -Port 8443 -Ssl -PhysicalPath C:\inetpub\wwwroot -Force | Out-Null; (Get-WebBinding LabTls).AddSslCertificate($cert.Thumbprint, 'My')
 Set-Content C:\inetpub\wwwroot\t.txt hi
 # IIS writes the protocol of each request when this field is on
 New-ItemProperty IIS:\Sites\LabTls -Name logFile.customFields.collection -Value @{ logFieldName = 'crypt-protocol'; sourceName = 'CRYPT_PROTOCOL'; sourceType = 'ServerVariable' } | Out-Null; "custom field: $(@((Get-ItemProperty IIS:\Sites\LabTls -Name logFile.customFields.collection)).logFieldName)"

@@ -15,5 +15,5 @@ try { workflow x { Get-Date } } catch { "workflow: $($_.FullyQualifiedErrorId)" 
 "-- as a scheduled task"; Register-ScheduledTask Probe -Principal (New-ScheduledTaskPrincipal -UserId SYSTEM -LogonType ServiceAccount -RunLevel Highest) -Action (New-ScheduledTaskAction -Execute cmd.exe -Argument "/c `"`"$pwsh`" -NoProfile -File C:\probe2.ps1 > C:\probe.txt 2>&1`"") | Out-Null
 Start-ScheduledTask Probe; Start-Sleep 25; Get-Content C:\probe.txt
 "-- failures and exit codes"
-$cases = [ordered]@{ missing = 'Get-NotHere'; missingStop = "`$ErrorActionPreference='Stop'; Get-NotHere"; throwing = 'throw "x"'; nonTerminating = 'Get-Item C:\nope'; exit3 = 'exit 3' }
-foreach ($k in $cases.Keys) { Set-Content C:\case.ps1 $cases[$k]; $r = foreach ($e in 'powershell', $pwsh) { & $e -NoProfile -ExecutionPolicy Bypass -File C:\case.ps1 *> $null; $LASTEXITCODE }; "{0,-16} 5.1={1} 7={2}" -f $k, $r[0], $r[1] }
+$ErrorActionPreference = 'SilentlyContinue'; $cases = [ordered]@{ missing = 'Get-NotHere'; missingStop = "`$ErrorActionPreference='Stop'; Get-NotHere"; throwing = 'throw "x"'; nonTerminating = 'Get-Item C:\nope'; exit3 = 'exit 3' }
+foreach ($k in $cases.Keys) { Set-Content C:\case.ps1 $cases[$k]; $r = foreach ($e in 'powershell', $pwsh) { & $e -NoProfile -ExecutionPolicy Bypass -File C:\case.ps1 2>&1 | Out-Null; $LASTEXITCODE }; "{0,-16} 5.1={1} 7={2}" -f $k, $r[0], $r[1] }
