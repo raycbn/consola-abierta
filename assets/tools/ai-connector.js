@@ -57,7 +57,7 @@ export function parts(text, size = 14000) {
 
 export function build({ get = fetch, count = () => {}, today } = {}) {
   const server = new McpServer(
-    { name: "consola-abierta", title: "Consola Abierta", version: "1.4.0", websiteUrl: SITE },
+    { name: "consola-abierta", title: "Consola Abierta", version: "1.5.0", websiteUrl: SITE },
     { capabilities: { tools: { listChanged: false }, prompts: { listChanged: false } }, instructions: "Checked support dates, 2027 deadlines, missing security fixes by Windows Server build and tested guides for Windows Server, Windows 10 and 11, SQL Server, Exchange, SharePoint, System Center, Office LTSC, PowerShell, .NET and Entra Connect. Dates and minimum patches change, so look them up here when the user asks about these products. For 'what do I install this month', use latest_patches; for a KB or CVE number, lookup_fix, and explain_update for what a KB changes and what to test; to turn a list into waves, plan_patching; for the change request, change_plan; before the user runs a script, review_script. If the user has no list of versions, get_inventory_script gives a read-only script to make one. Before you send an inventory, remove server names, IP addresses and user names: only product names and version numbers are needed. For how-to questions, search_guides and then read_guide. Give the source link with each date: most answers carry a ready-made cite field." },
   );
   server.registerTool("check_versions", {
@@ -96,15 +96,20 @@ export function build({ get = fetch, count = () => {}, today } = {}) {
     const [dates, exposure] = await Promise.all([load("/assets/data/support-dates.json", get), load("/assets/data/exposure.json", get)]);
     return reply({ dataVersion: exposure.version, countedAs: "exploited flaws added up over machines", ...compareInventories(before, after, dates, { language, exposure, ...(today && { today }) }) });
   });
+  // What happened when we installed the update on a test server with a domain. Missing file or missing KB: nothing to add.
+  const ourTests = async (language) => {
+    const { results } = await load("/assets/data/patch-tests.json", get).catch(() => ({ results: [] }));
+    return (kb) => { const x = results.find((y) => y.kb === kb); return x && { ourTest: { verdict: { ok: "install it", look: "look first", bad: "wait" }[x.verdict], summary: x[language], tested: x.tested, limits: "One small virtual server with a domain. It does not cover the user's applications or hardware.", page: SITE + x[`url_${language}`] } }; };
+  };
   server.registerTool("latest_patches", {
     title: "Latest patches", annotations: readOnly,
-    description: "Says which security update to install now on Windows Server, Windows 11, SQL Server (CU and GDR branches) and Exchange Server, with its build, date and the exploited vulnerabilities it fixes. Read daily from Microsoft and CISA. Use it for 'what do I install this month' or 'what is the latest build of'.",
+    description: "Says which security update to install now on Windows Server, Windows 11, SQL Server (CU and GDR branches) and Exchange Server, with its build, date and the exploited vulnerabilities it fixes. For Windows Server, ourTest says what happened when we installed it on a test server. Read daily from Microsoft and CISA. Use it for 'what do I install this month' or 'what is the latest build of'.",
     inputSchema: z.object({ product: z.enum(["windows-server", "windows-11", "sql-server", "exchange", "all"]).default("windows-server"), language }),
   }, async ({ product, language }) => {
     count("latest_patches", language);
-    const [exposure, patches] = await Promise.all([load("/assets/data/exposure.json", get), load("/assets/data/patches.json", get)]);
+    const [exposure, patches, tested] = await Promise.all([load("/assets/data/exposure.json", get), load("/assets/data/patches.json", get), ourTests(language)]);
     const page = { "windows-server": ["es/parches-windows-server", "en/windows-server-patches"], "windows-11": ["es/parches-windows-11", "en/windows-11-patches"], "sql-server": ["es/parches-sql-server", "en/sql-server-patches"], exchange: ["es/parches-exchange-server", "en/exchange-server-patches"], all: ["es/parches-windows-server", "en/windows-server-patches"] }[product][language === "es" ? 0 : 1];
-    return reply(cited({ dataVersion: exposure.version, updates: latestPatches(product, exposure, patches), page: `${SITE}/${page}/` }, language, exposure.version, `/${page}/`));
+    return reply(cited({ dataVersion: exposure.version, updates: latestPatches(product, exposure, patches).map((x) => ({ ...x, ...tested(x.install) })), page: `${SITE}/${page}/` }, language, exposure.version, `/${page}/`));
   });
   server.registerTool("lookup_fix", {
     title: "Look up a KB or CVE", annotations: readOnly,
@@ -121,14 +126,14 @@ export function build({ get = fetch, count = () => {}, today } = {}) {
   const patchFiles = () => Promise.all(["exposure", "patches", "fixes", "details", "component-tests"].map((f) => load(`/assets/data/${f}.json`, get)));
   server.registerTool("explain_update", {
     title: "Explain an update", annotations: readOnly,
-    description: "Explains a Windows Server KB beyond its title: how many flaws it fixes by type, which are exploited, which can be reached over the network without an account, which components it touches the most and therefore what to test after installing, how to check that it is in and how to remove it. Use it for 'what does KB… do', 'is it safe to install' or 'what do I test after'. The breakdown exists for Windows Server updates since July 2026. Known issues are only on Microsoft's page: link it, do not guess them.",
+    description: "Explains a Windows Server KB beyond its title: how many flaws it fixes by type, which are exploited, which can be reached over the network without an account, which components it touches the most and therefore what to test after installing, how to check that it is in and how to remove it. For the latest updates, ourTest says what happened when we installed and removed it on a test server. Use it for 'what does KB… do', 'is it safe to install' or 'what do I test after'. The breakdown exists for Windows Server updates since July 2026. Known issues are only on Microsoft's page: link it, do not guess them.",
     inputSchema: z.object({ kb: z.string().min(6).max(20).describe("For example KB5134635"), language }),
   }, async ({ kb, language }) => {
     count("explain_update", language);
-    const [exposure, patches, fixes, details, tests] = await patchFiles(), r = explainUpdate(kb, exposure, patches, fixes, details, tests.tests, language);
+    const [exposure, patches, fixes, details, tests] = await patchFiles(), r = explainUpdate(kb, exposure, patches, fixes, details, tests.tests, language), tested = await ourTests(language);
     if (!r.found) count("explain_update_none", language);
     const own = r.exploited && r.updates?.[0]?.date >= "2026-10-01" && r.byType, path = own ? `/${language}/kb/${r.id.toLowerCase()}/` : `/${language === "es" ? "es/buscador-kb-cve" : "en/kb-cve-lookup"}/#${encodeURIComponent(kb.trim())}`;
-    return reply(cited({ dataVersion: exposure.version, ...r, page: SITE + path }, language, exposure.version, path));
+    return reply(cited({ dataVersion: exposure.version, ...r, ...tested(r.id), page: SITE + path }, language, exposure.version, path));
   });
   server.registerTool("change_plan", {
     title: "Change plan", annotations: readOnly,
