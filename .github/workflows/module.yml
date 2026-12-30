@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2022, windows-2025]
+        os: [windows-2022, windows-2025, windows-11-arm]
         shell: [powershell, pwsh]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
@@ -36,6 +36,7 @@ jobs:
           $r = Invoke-Pester ./tests -PassThru -Output Detailed
           if ($r.FailedCount) { exit 1 }
       - name: Run the scripts that work on any server
+        if: startsWith(matrix.os, 'windows-20')
         run: |
           $ErrorActionPreference = 'Stop'
           ./scripts/inventory.ps1
@@ -43,6 +44,7 @@ jobs:
           ./scripts/Get-WindowsServer2028Readiness.ps1 | Out-Host
           ./scripts/Find-EwsUsage.ps1 | Out-Host
       - name: Install the published module, as a visitor does
+        if: startsWith(matrix.os, 'windows-20')
         run: |
           $ErrorActionPreference = 'Stop'
           Install-Module ConsolaAbierta -Force -Scope CurrentUser
