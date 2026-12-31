@@ -39,6 +39,10 @@ The [Test workflow](../.github/workflows/module.yml) runs on Windows Server 2022
 
 Something wrong? Open an issue with the output, **without server names or addresses**.
 
+## Made with AI assistance
+
+The scripts and the module are written with the help of Claude, an AI model by Anthropic. The section above says what has been tested and what has not. Read them before you run them.
+
 ## En español
 
 Scripts y un módulo pequeño de PowerShell para quienes administran Windows. **Solo leen** y **no envían nada de tus servidores**. Léelos antes de ejecutarlos.
@@ -51,6 +55,8 @@ Get-CADeadline -Language es       # fechas en las que algo deja de funcionar
 ```
 
 Las guías, con el paso a paso y lo que no se ha probado, están en [consolaabierta.com](https://consolaabierta.com/). Si prefieres no instalar nada, usa el [comprobador de versiones](https://consolaabierta.com/es/comprobador-versiones/) o [pega tu systeminfo](https://consolaabierta.com/es/systeminfo-parches-pendientes/).
+
+Los scripts y el módulo se escriben con ayuda de Claude, una IA de Anthropic.
 
 ## Licence
 
