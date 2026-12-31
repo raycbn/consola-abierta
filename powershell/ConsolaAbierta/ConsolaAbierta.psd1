@@ -1,6 +1,6 @@
 @{
     RootModule        = 'ConsolaAbierta.psm1'
-    ModuleVersion     = '1.1.0'
+    ModuleVersion     = '1.1.1'
     GUID              = 'b0f7f7c1-5d2e-4a0e-9a53-3a6f2f1c8e47'
     Author            = 'Ray Vega'
     CompanyName       = 'Consola Abierta'
@@ -12,5 +12,12 @@
     CmdletsToExport   = @()
     VariablesToExport = @()
     AliasesToExport   = @()
-    PrivateData       = @{ PSData = @{ Tags = @('WindowsServer', 'Patching', 'Security', 'EndOfSupport', 'CISA', 'KEV', 'SQLServer', 'Windows', 'Windows11', 'Windows10', 'PSEdition_Desktop', 'PSEdition_Core'); LicenseUri = 'https://github.com/raycbn/consola-abierta/blob/main/powershell/LICENSE'; ProjectUri = 'https://consolaabierta.com/en/open-data/'; ReleaseNotes = 'Test-CAPatchLevel also covers Windows 11 (23H2 and later), Windows 10 22H2 and Windows 10 LTSC 2021, with a Note when support has ended. Asked for on r/PowerShell.' } }
+    PrivateData       = @{
+        PSData = @{
+            Tags         = @('WindowsServer', 'Patching', 'Security', 'EndOfSupport', 'CISA', 'KEV', 'SQLServer', 'Windows', 'Windows11', 'Windows10', 'PSEdition_Desktop', 'PSEdition_Core')
+            LicenseUri   = 'https://github.com/raycbn/consola-abierta/blob/main/powershell/LICENSE'
+            ProjectUri   = 'https://consolaabierta.com/en/open-data/'
+            ReleaseNotes = 'Same commands and same output. The code now follows one style, checked on every change.'
+        }
+    }
 }

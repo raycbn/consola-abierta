@@ -35,8 +35,8 @@ P
 cat > /tmp/run.ps1 <<'P'
 param($script)
 $body = (Get-Content -Raw $script) -replace '(?ms)^param\([^\n]*\)\s*', '' -replace '(?m)^\$search.*$|^\$null = \$search.*$', ''
-$body = $body.TrimStart(); $rest = [regex]::Match((Get-Content -Raw $script), '(?ms)^\$search\.FindAll\(\)(.*)$').Groups[1].Value
-$GraceDays = 2
+$body = $body.TrimStart(); $rest = [regex]::Match((Get-Content -Raw $script), '(?ms)^\$search(?:er)?\.FindAll\(\)(.*)$').Groups[1].Value
+$GraceDays = 2; $overdueBefore = (Get-Date).ToUniversalTime().AddDays(-$GraceDays)
 $found = Get-Content -Raw /tmp/rows.json | ConvertFrom-Json -AsHashtable | ForEach-Object { $h = @{}; foreach ($k in 'name','operatingsystem','mslaps-passwordexpirationtime','ms-mcs-admpwdexpirationtime') { $h[$k] = [Collections.ArrayList]@($_[$k] | Where-Object { $_ }) }; [pscustomobject]@{ Properties = $h } }
 $out = Invoke-Expression ('$found' + $rest)
 $out | Format-Table | Out-String
@@ -44,3 +44,7 @@ $got = ($out | ForEach-Object { "$($_.Computer)=$($_.Status)" } | Sort-Object) -
 if ($got -ne 'GOOD=OK LATE=Overdue NEVER=NoPassword') { throw "FAIL $got" } else { "PASS $got" }
 P
 pwsh -NoProfile -File /tmp/run.ps1 "$here/laps-overdue.ps1"
+# The tidy version in the repository has to search and answer the same.
+tidy="$here/../../powershell/scripts/Get-LapsOverdue.ps1"
+[ "$(sed -n 's/^\$filter = "\(.*\)"$/\1/p' "$tidy")" = "$(cat /tmp/f)" ] && echo "PASS the same search"
+pwsh -NoProfile -File /tmp/run.ps1 "$tidy"

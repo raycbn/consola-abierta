@@ -39,21 +39,24 @@ else { Add-Type -AssemblyName 'Microsoft.UpdateServices.Administration, Version=
 $wsus = [Microsoft.UpdateServices.Administration.AdminProxy]::GetUpdateServer($ServerName, [bool]$UseSsl, $Port)
 
 $map = @{}
-function Get-Code([string]$Kind, [string]$Value) {
+function Get-Code {
+    param([string]$Kind, [string]$Value)
     if (-not $Pseudonymize -or [string]::IsNullOrEmpty($Value)) { return $Value }
-    $key = $Kind + '|' + $Value.ToLowerInvariant()
+    $key = "$Kind|$($Value.ToLowerInvariant())"
     if (-not $map.ContainsKey($key)) {
         $number = 1 + @($map.Values | Where-Object { $_.Kind -eq $Kind }).Count
-        $map[$key] = [pscustomobject]@{ Kind = $Kind; Code = ('{0}-{1:0000}' -f $Kind, $number); Original = $Value }
+        $map[$key] = [pscustomobject]@{ Kind = $Kind; Code = '{0}-{1:0000}' -f $Kind, $number; Original = $Value }
     }
     $map[$key].Code
 }
 # WSUS returns UTC. DateTime.MinValue means "never".
-function Get-Date8601($Value) {
+function Get-Date8601 {
+    param($Value)
     if ($null -eq $Value -or $Value -le [datetime]'1900-01-01') { return '' }
     ([datetime]$Value).ToString('yyyy-MM-ddTHH:mm:ssZ')
 }
-function Export-Table($Rows, [string]$Name, [string[]]$Columns) {
+function Export-Table {
+    param($Rows, [string]$Name, [string[]]$Columns)
     $file = Join-Path $OutputPath $Name
     if (@($Rows).Count) { $Rows | Select-Object $Columns | Export-Csv $file -NoTypeInformation -Encoding UTF8 }
     else { Set-Content $file (($Columns | ForEach-Object { '"' + $_ + '"' }) -join ',') -Encoding UTF8 }
@@ -61,9 +64,10 @@ function Export-Table($Rows, [string]$Name, [string[]]$Columns) {
 
 New-Item -ItemType Directory -Path $OutputPath -Force | Out-Null
 $now = [datetime]::UtcNow
-$warnings = [Collections.Generic.List[object]]::new()
-function Add-Finding([string]$Type, [string]$Subject, [string]$Detail) {
-    $warnings.Add([pscustomobject]@{ Type = $Type; Subject = $Subject; Detail = $Detail })
+$findings = [Collections.Generic.List[object]]::new()
+function Add-Finding {
+    param([string]$Type, [string]$Subject, [string]$Detail)
+    $findings.Add([pscustomobject]@{ Type = $Type; Subject = $Subject; Detail = $Detail })
 }
 
 # Server
@@ -80,78 +84,91 @@ $server = [pscustomobject]@{
     LastSyncEndUtc     = if ($sync) { Get-Date8601 $sync.EndTime } else { '' }
     LastSyncResult     = if ($sync) { $sync.Result.ToString() } else { 'NeverRun' }
 }
-if ($server.LastSyncResult -ne 'Succeeded') { Add-Finding 'SyncNotSuccessful' $server.Server $server.LastSyncResult }
+if ($server.LastSyncResult -ne 'Succeeded') { Add-Finding -Type 'SyncNotSuccessful' -Subject $server.Server -Detail $server.LastSyncResult }
 
 # Downstream servers
-$downstream = @($wsus.GetDownstreamServers() | ForEach-Object {
-    [pscustomobject]@{
-        Server = Get-Code 'SERVER' $_.FullDomainName
-        IsReplica = $_.IsReplica
-        WsusVersion = [string]$_.Version
-        LastSyncUtc = Get-Date8601 $_.LastSyncTime
+$downstream = @(
+    $wsus.GetDownstreamServers() | ForEach-Object {
+        [pscustomobject]@{
+            Server      = Get-Code 'SERVER' $_.FullDomainName
+            IsReplica   = $_.IsReplica
+            WsusVersion = [string]$_.Version
+            LastSyncUtc = Get-Date8601 $_.LastSyncTime
+        }
     }
-})
+)
 
 # Groups
 $groupNames = @{}
-$groups = @($wsus.GetComputerTargetGroups() | ForEach-Object {
-    $groupNames[$_.Id] = Get-Code 'GROUP' $_.Name
-    $count = @($_.GetComputerTargets()).Count
-    if ($count -eq 0) { Add-Finding 'EmptyGroup' $groupNames[$_.Id] '' }
-    [pscustomobject]@{ GroupId = $_.Id; Group = $groupNames[$_.Id]; Computers = $count }
-})
+$groups = @(
+    $wsus.GetComputerTargetGroups() | ForEach-Object {
+        $groupNames[$_.Id] = Get-Code 'GROUP' $_.Name
+        $count = @($_.GetComputerTargets()).Count
+        if ($count -eq 0) { Add-Finding -Type 'EmptyGroup' -Subject $groupNames[$_.Id] -Detail '' }
+        [pscustomobject]@{ GroupId = $_.Id; Group = $groupNames[$_.Id]; Computers = $count }
+    }
+)
 
 # Computers, with counts for approved updates only
-$updateScope = New-Object Microsoft.UpdateServices.Administration.UpdateScope
+$updateScope = [Microsoft.UpdateServices.Administration.UpdateScope]::new()
 $updateScope.ApprovedStates = [Microsoft.UpdateServices.Administration.ApprovedStates]::LatestRevisionApproved
-$computerScope = New-Object Microsoft.UpdateServices.Administration.ComputerTargetScope
+$computerScope = [Microsoft.UpdateServices.Administration.ComputerTargetScope]::new()
 $summaries = @{}
 foreach ($item in $wsus.GetSummariesPerComputerTarget($updateScope, $computerScope)) { $summaries[$item.ComputerTargetId] = $item }
-$computers = @($wsus.GetComputerTargets($computerScope) | ForEach-Object {
-    $s = $summaries[$_.Id]
-    $name = Get-Code 'PC' $_.FullDomainName
-    $contact = [datetime]$_.LastSyncTime
-    if ($contact -le [datetime]'1900-01-01') { Add-Finding 'NeverContacted' $name '' }
-    elseif (($now - $contact).TotalDays -gt $StaleDays) { Add-Finding 'NoRecentContact' $name (Get-Date8601 $contact) }
-    [pscustomobject]@{
-        Computer = $name
-        IPAddress = Get-Code 'IP' ([string]$_.IPAddress)
-        OperatingSystem = $_.OSDescription
-        ClientVersion = [string]$_.ClientVersion
-        Groups = (@($_.ComputerTargetGroupIds | ForEach-Object { $groupNames[$_] }) | Sort-Object) -join '; '
-        LastContactUtc = Get-Date8601 $_.LastSyncTime
-        LastReportUtc = Get-Date8601 $_.LastReportedStatusTime
-        ApprovedInstalled = if ($s) { $s.InstalledCount + $s.InstalledPendingRebootCount } else { '' }
-        ApprovedPending = if ($s) { $s.NotInstalledCount + $s.DownloadedCount } else { '' }
-        ApprovedFailed = if ($s) { $s.FailedCount } else { '' }
-        ApprovedUnknown = if ($s) { $s.UnknownCount } else { '' }
-    }
-})
-$computers | Group-Object Computer | Where-Object Count -gt 1 | ForEach-Object { Add-Finding 'DuplicateName' $_.Name ([string]$_.Count) }
-
-# Approvals. The administrator's name is left out on purpose.
-$approvals = @(foreach ($update in $wsus.GetUpdates($updateScope)) {
-    foreach ($approval in $update.GetUpdateApprovals()) {
+$computers = @(
+    $wsus.GetComputerTargets($computerScope) | ForEach-Object {
+        $counts = $summaries[$_.Id]
+        $name = Get-Code 'PC' $_.FullDomainName
+        $contact = [datetime]$_.LastSyncTime
+        if ($contact -le [datetime]'1900-01-01') { Add-Finding -Type 'NeverContacted' -Subject $name -Detail '' }
+        elseif (($now - $contact).TotalDays -gt $StaleDays) { Add-Finding -Type 'NoRecentContact' -Subject $name -Detail (Get-Date8601 $contact) }
         [pscustomobject]@{
-            UpdateId = $update.Id.UpdateId
-            Title = $update.Title
-            KB = (@($update.KnowledgebaseArticles) -join '; ')
-            Classification = $update.UpdateClassificationTitle
-            Group = $groupNames[$approval.ComputerTargetGroupId]
-            Action = $approval.Action.ToString()
-            ApprovedUtc = Get-Date8601 $approval.CreationDate
-            DeadlineUtc = if ($approval.Deadline -ge [datetime]'9999-01-01') { '' } else { Get-Date8601 $approval.Deadline }
+            Computer          = $name
+            IPAddress         = Get-Code 'IP' ([string]$_.IPAddress)
+            OperatingSystem   = $_.OSDescription
+            ClientVersion     = [string]$_.ClientVersion
+            Groups            = (@($_.ComputerTargetGroupIds | ForEach-Object { $groupNames[$_] }) | Sort-Object) -join '; '
+            LastContactUtc    = Get-Date8601 $_.LastSyncTime
+            LastReportUtc     = Get-Date8601 $_.LastReportedStatusTime
+            ApprovedInstalled = if ($counts) { $counts.InstalledCount + $counts.InstalledPendingRebootCount } else { '' }
+            ApprovedPending   = if ($counts) { $counts.NotInstalledCount + $counts.DownloadedCount } else { '' }
+            ApprovedFailed    = if ($counts) { $counts.FailedCount } else { '' }
+            ApprovedUnknown   = if ($counts) { $counts.UnknownCount } else { '' }
         }
     }
-})
+)
+$computers | Group-Object Computer | Where-Object Count -GT 1 | ForEach-Object { Add-Finding -Type 'DuplicateName' -Subject $_.Name -Detail ([string]$_.Count) }
 
-Export-Table @($server) 'server.csv' @('Server','WsusVersion','Role','Upstream','InternalDatabase','UsesSsl','LastSyncEndUtc','LastSyncResult')
-Export-Table $downstream 'downstream.csv' @('Server','IsReplica','WsusVersion','LastSyncUtc')
-Export-Table $groups 'groups.csv' @('GroupId','Group','Computers')
-Export-Table $computers 'computers.csv' @('Computer','IPAddress','OperatingSystem','ClientVersion','Groups','LastContactUtc','LastReportUtc','ApprovedInstalled','ApprovedPending','ApprovedFailed','ApprovedUnknown')
-Export-Table $approvals 'approvals.csv' @('UpdateId','Title','KB','Classification','Group','Action','ApprovedUtc','DeadlineUtc')
-Export-Table $warnings.ToArray() 'warnings.csv' @('Type','Subject','Detail')
-if ($Pseudonymize) { Export-Table @($map.Values | Sort-Object Kind, Code) 'private-map.csv' @('Kind','Code','Original') }
+# Approvals. The administrator's name is left out on purpose.
+$approvals = @(
+    foreach ($update in $wsus.GetUpdates($updateScope)) {
+        foreach ($approval in $update.GetUpdateApprovals()) {
+            [pscustomobject]@{
+                UpdateId       = $update.Id.UpdateId
+                Title          = $update.Title
+                KB             = (@($update.KnowledgebaseArticles) -join '; ')
+                Classification = $update.UpdateClassificationTitle
+                Group          = $groupNames[$approval.ComputerTargetGroupId]
+                Action         = $approval.Action.ToString()
+                ApprovedUtc    = Get-Date8601 $approval.CreationDate
+                DeadlineUtc    = if ($approval.Deadline -ge [datetime]'9999-01-01') { '' } else { Get-Date8601 $approval.Deadline }
+            }
+        }
+    }
+)
+
+$tables = @(
+    @{ Name = 'server.csv'; Rows = @($server); Columns = 'Server', 'WsusVersion', 'Role', 'Upstream', 'InternalDatabase', 'UsesSsl', 'LastSyncEndUtc', 'LastSyncResult' }
+    @{ Name = 'downstream.csv'; Rows = $downstream; Columns = 'Server', 'IsReplica', 'WsusVersion', 'LastSyncUtc' }
+    @{ Name = 'groups.csv'; Rows = $groups; Columns = 'GroupId', 'Group', 'Computers' }
+    @{ Name = 'computers.csv'; Rows = $computers; Columns = 'Computer', 'IPAddress', 'OperatingSystem', 'ClientVersion', 'Groups', 'LastContactUtc', 'LastReportUtc', 'ApprovedInstalled', 'ApprovedPending', 'ApprovedFailed', 'ApprovedUnknown' }
+    @{ Name = 'approvals.csv'; Rows = $approvals; Columns = 'UpdateId', 'Title', 'KB', 'Classification', 'Group', 'Action', 'ApprovedUtc', 'DeadlineUtc' }
+    @{ Name = 'warnings.csv'; Rows = $findings.ToArray(); Columns = 'Type', 'Subject', 'Detail' }
+)
+if ($Pseudonymize) {
+    $tables += @{ Name = 'private-map.csv'; Rows = @($map.Values | Sort-Object -Property Kind, Code); Columns = 'Kind', 'Code', 'Original' }
+}
+foreach ($table in $tables) { Export-Table @table }
 
 $summary = [ordered]@{
     schema = 1
@@ -159,7 +176,7 @@ $summary = [ordered]@{
     pseudonymized = [bool]$Pseudonymize
     staleDays = $StaleDays
     server = $server
-    counts = [ordered]@{ computers = $computers.Count; groups = $groups.Count; downstream = $downstream.Count; approvals = $approvals.Count; warnings = $warnings.Count }
+    counts = [ordered]@{ computers = $computers.Count; groups = $groups.Count; downstream = $downstream.Count; approvals = $approvals.Count; warnings = $findings.Count }
 }
 $summary | ConvertTo-Json -Depth 5 | Set-Content (Join-Path $OutputPath 'summary.json') -Encoding UTF8
 [pscustomobject]$summary.counts

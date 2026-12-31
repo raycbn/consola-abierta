@@ -19,25 +19,37 @@ param(
     [switch]$All
 )
 
-$log = 'Microsoft-Windows-NTLM/Operational'
-$info = Get-WinEvent -ListLog $log -ErrorAction Stop
-if (-not $info.IsEnabled) { Write-Warning "The log $log is turned off: an empty result proves nothing." }
-$oldest = Get-WinEvent -LogName $log -Oldest -MaxEvents 1 -ErrorAction SilentlyContinue
-$from = (Get-Date).AddDays(-$Days)
-if ($oldest -and $oldest.TimeCreated -gt $from) {
-    Write-Warning "The log only goes back to $($oldest.TimeCreated.ToString('s')). It holds $([math]::Round($info.MaximumSizeInBytes / 1MB)) MB at most."
+$logName = 'Microsoft-Windows-NTLM/Operational'
+# Both bits are needed for a signed session.
+$signFlag = 0x10
+$keyExchangeFlag = 0x40000000
+
+$log = Get-WinEvent -ListLog $logName -ErrorAction Stop
+if (-not $log.IsEnabled) { Write-Warning "The log $logName is turned off: an empty result proves nothing." }
+
+$startTime = (Get-Date).AddDays(-$Days)
+$oldest = Get-WinEvent -LogName $logName -Oldest -MaxEvents 1 -ErrorAction SilentlyContinue
+if ($oldest -and $oldest.TimeCreated -gt $startTime) {
+    $sizeInMB = [math]::Round($log.MaximumSizeInBytes / 1MB)
+    Write-Warning "The log only goes back to $($oldest.TimeCreated.ToString('s')). It holds $sizeInMB MB at most."
 }
 
-$rows = Get-WinEvent -FilterHashtable @{ LogName = $log; Id = 4022, 4023; StartTime = $from } -ErrorAction SilentlyContinue | ForEach-Object {
+$filter = @{
+    LogName   = $logName
+    Id        = 4022, 4023
+    StartTime = $startTime
+}
+$sessions = Get-WinEvent -FilterHashtable $filter -ErrorAction SilentlyContinue | ForEach-Object {
     $data = @{}
-    foreach ($d in ([xml]$_.ToXml()).Event.EventData.Data) { $data[$d.Name] = $d.'#text' }
+    foreach ($field in ([xml]$_.ToXml()).Event.EventData.Data) { $data[$field.Name] = $field.'#text' }
     if ("$($data.NegotiatedFlags)" -notmatch '^(0x)?[0-9a-fA-F]+$') { return }
+
     $flags = [Convert]::ToInt64(($data.NegotiatedFlags -replace '^0x', ''), 16)
-    # Both bits are needed: SIGN (0x10) and KEY_EXCH (0x40000000).
-    $signed = (($flags -band 0x10) -ne 0) -and (($flags -band 0x40000000) -ne 0)
-    $client = if ($data.RemoteClientMachine -and $data.RemoteClientMachine -ne 'Null') { $data.RemoteClientMachine } else { '(not given)' }
+    $client = $data.RemoteClientMachine
+    if (-not $client -or $client -eq 'Null') { $client = '(not given)' }
+
     [pscustomobject]@{
-        Signed  = $signed
+        Signed  = ($flags -band $signFlag) -ne 0 -and ($flags -band $keyExchangeFlag) -ne 0
         Client  = $client
         IP      = $data.ClientIP
         User    = $data.Username
@@ -46,8 +58,26 @@ $rows = Get-WinEvent -FilterHashtable @{ LogName = $log; Id = 4022, 4023; StartT
         Time    = $_.TimeCreated
     }
 }
-if (-not $rows) { Write-Warning "No events 4022 or 4023 in the last $Days days."; return }
-$rows | Where-Object { $All -or -not $_.Signed } | Group-Object Client, IP, User, Process, Signed | ForEach-Object {
-    $last = $_.Group | Sort-Object Time | Select-Object -Last 1
-    [pscustomobject]@{ Server = $env:COMPUTERNAME; Signed = $last.Signed; Client = $last.Client; IP = $last.IP; User = $last.User; Process = $last.Process; Flags = $last.Flags; Count = $_.Count; LastSeen = $last.Time }
-} | Sort-Object Signed, @{ Expression = 'Count'; Descending = $true }
+if (-not $sessions) {
+    Write-Warning "No events 4022 or 4023 in the last $Days days."
+    return
+}
+
+$sessions |
+    Where-Object { $All -or -not $_.Signed } |
+    Group-Object -Property Client, IP, User, Process, Signed |
+    ForEach-Object {
+        $last = $_.Group | Sort-Object -Property Time | Select-Object -Last 1
+        [pscustomobject]@{
+            Server   = $env:COMPUTERNAME
+            Signed   = $last.Signed
+            Client   = $last.Client
+            IP       = $last.IP
+            User     = $last.User
+            Process  = $last.Process
+            Flags    = $last.Flags
+            Count    = $_.Count
+            LastSeen = $last.Time
+        }
+    } |
+    Sort-Object -Property Signed, @{ Expression = 'Count'; Descending = $true }
