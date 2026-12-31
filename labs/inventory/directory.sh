@@ -20,7 +20,7 @@ add OFF1 "Windows Server 2019 Standard" 1 disabled
 add PC1 "Windows 11 Enterprise" 1
 add CLU1 "Windows Server 2022 Datacenter" 1
 printf 'dn: CN=CLU1,CN=Computers,DC=lab,DC=test\nchangetype: modify\nadd: servicePrincipalName\nservicePrincipalName: MSClusterVirtualServer/clu1.lab.test\n' | ldbmodify -H "$DB" --relax >/dev/null
-FILTER=$(grep -oP 'DirectorySearcher\(\$root, "\K[^"]+' "$(dirname "$0")/../../assets/tools/inventory.ps1" | sed "s/\\\$since/$(stamp 60)/")
+FILTER=$(grep -oP '^\s*\$filter = "\K[^"]+' "$(dirname "$0")/../../assets/tools/inventory.ps1" | sed "s/\\\$since/$(stamp 60)/")
 echo "$FILTER"
 samba -D
 for _ in $(seq 20); do ldbsearch -H ldap://127.0.0.1 -U "administrator%$PASS" -s base -b "" >/dev/null 2>&1 && break; sleep 2; done

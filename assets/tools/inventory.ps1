@@ -1,60 +1,111 @@
 <#
-Consola Abierta - version inventory / inventario de versiones
-Read-only. Sends nothing. Solo lee y no envia nada.
-
-This computer:   powershell -File .\inventory.ps1
-Several servers: .\inventory.ps1 -ComputerName (Get-Content .\servers.txt)
-Whole domain:    .\inventory.ps1 -FromActiveDirectory   (enabled servers active in the last 60 days / servidores activos)
-Prints totals without server names. -WithNames adds them: keep that list to yourself.
+.SYNOPSIS
+    Version inventory of Windows, SQL Server, PowerShell, .NET and other Microsoft products.
+    Inventario de versiones de Windows, SQL Server, PowerShell, .NET y otros productos de Microsoft.
+.DESCRIPTION
+    Read-only. Sends nothing. / Solo lee y no envia nada.
+    Prints totals without server names. -WithNames adds them: keep that list to yourself.
+    Muestra totales sin nombres de servidor. -WithNames los anade: no compartas esa lista.
+    Consola Abierta - https://consolaabierta.com
+.PARAMETER ComputerName
+    Servers to read through PowerShell remoting. / Servidores que se leen por PowerShell remoto.
+.PARAMETER FromActiveDirectory
+    Reads the enabled servers active in the domain in the last days. / Lee los servidores activos del dominio.
+.EXAMPLE
+    powershell -File .\inventory.ps1
+.EXAMPLE
+    .\inventory.ps1 -ComputerName (Get-Content .\servers.txt)
+.EXAMPLE
+    .\inventory.ps1 -FromActiveDirectory
 #>
 [CmdletBinding()]
-param([string[]]$ComputerName, [switch]$WithNames, [switch]$FromActiveDirectory, [string]$SearchBase, [int]$ActiveDays = 60)
+param(
+    [string[]]$ComputerName,
+    [switch]$WithNames,
+    [switch]$FromActiveDirectory,
+    [string]$SearchBase,
+    [int]$ActiveDays = 60
+)
 
-$read = {
-  $os = Get-CimInstance Win32_OperatingSystem
-  $cv = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
-  $release = if ($os.ProductType -eq 1 -and $cv.DisplayVersion) { " $($cv.DisplayVersion)" } else { '' }
-  $revision = if ($null -ne $cv.UBR) { ".$($cv.UBR)" } else { '' }
-  "$($os.Caption.Trim())$release $($os.Version)$revision"
+# Runs on every server, so it only uses what old versions of PowerShell already have.
+$readVersions = {
+    $system = Get-CimInstance -ClassName Win32_OperatingSystem
+    $version = Get-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
+    $isWorkstation = $system.ProductType -eq 1
 
-  $sql = 'HKLM:\SOFTWARE\Microsoft\Microsoft SQL Server'
-  $names = Get-ItemProperty "$sql\Instance Names\SQL" -ErrorAction SilentlyContinue
-  if ($names) {
-    foreach ($p in $names.PSObject.Properties | Where-Object { $_.Name -notlike 'PS*' }) {
-      $s = Get-ItemProperty "$sql\$($p.Value)\Setup" -ErrorAction SilentlyContinue
-      if ($s) { "SQL Server $($s.PatchLevel) $($s.Edition)" }
+    $release = ''
+    if ($isWorkstation -and $version.DisplayVersion) { $release = " $($version.DisplayVersion)" }
+    $revision = ''
+    if ($null -ne $version.UBR) { $revision = ".$($version.UBR)" }
+    "$($system.Caption.Trim())$release $($system.Version)$revision"
+
+    $sqlRoot = 'HKLM:\SOFTWARE\Microsoft\Microsoft SQL Server'
+    $instances = Get-ItemProperty -Path "$sqlRoot\Instance Names\SQL" -ErrorAction SilentlyContinue
+    if ($instances) {
+        foreach ($instance in $instances.PSObject.Properties | Where-Object { $_.Name -notlike 'PS*' }) {
+            $setup = Get-ItemProperty -Path "$sqlRoot\$($instance.Value)\Setup" -ErrorAction SilentlyContinue
+            if ($setup) { "SQL Server $($setup.PatchLevel) $($setup.Edition)" }
+        }
     }
-  }
-  foreach ($f in Get-Item "$env:ProgramFiles\PowerShell\*\pwsh.exe" -ErrorAction SilentlyContinue) {
-    "PowerShell $(($f.VersionInfo.ProductVersion -split '[ +]')[0])"
-  }
-  foreach ($d in Get-ChildItem "$env:ProgramFiles\dotnet\shared\Microsoft.NETCore.App" -Directory -ErrorAction SilentlyContinue) { ".NET $($d.Name)" }
 
-  $installed = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*'
-  Get-ItemProperty $installed -ErrorAction SilentlyContinue | ForEach-Object {
-    if ($_.DisplayName -match '^Microsoft (Entra|Azure AD) Connect( Sync)?$') { "Entra Connect Sync $($_.DisplayVersion)" }
-    elseif ($_.DisplayName -match '^Microsoft (Exchange Server (2016|2019|Subscription)|SharePoint Server (2016|2019|Subscription)|Office LTSC|System Center \d{4})') { $_.DisplayName }
-  } | Select-Object -Unique
+    foreach ($file in Get-Item -Path "$env:ProgramFiles\PowerShell\*\pwsh.exe" -ErrorAction SilentlyContinue) {
+        "PowerShell $(($file.VersionInfo.ProductVersion -split '[ +]')[0])"
+    }
+
+    foreach ($folder in Get-ChildItem -Path "$env:ProgramFiles\dotnet\shared\Microsoft.NETCore.App" -Directory -ErrorAction SilentlyContinue) {
+        ".NET $($folder.Name)"
+    }
+
+    $uninstallKeys = @(
+        'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*'
+        'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*'
+    )
+    $serverProducts = '^Microsoft (Exchange Server (2016|2019|Subscription)|SharePoint Server (2016|2019|Subscription)|Office LTSC|System Center \d{4})'
+    Get-ItemProperty -Path $uninstallKeys -ErrorAction SilentlyContinue | ForEach-Object {
+        if ($_.DisplayName -match '^Microsoft (Entra|Azure AD) Connect( Sync)?$') { "Entra Connect Sync $($_.DisplayVersion)" }
+        elseif ($_.DisplayName -match $serverProducts) { $_.DisplayName }
+    } | Select-Object -Unique
+}
+
+function Get-DirectoryServer {
+    # Plain LDAP, so the ActiveDirectory module is not needed. It skips disabled accounts and clusters' virtual names.
+    param([string]$SearchBase, [int]$ActiveDays)
+
+    $root = [adsi]$SearchBase
+    $since = (Get-Date).AddDays(-$ActiveDays).ToFileTimeUtc()
+    $filter = "(&(objectCategory=computer)(operatingSystem=*Server*)(!(userAccountControl:1.2.840.113556.1.4.803:=2))(!(servicePrincipalName=MSClusterVirtualServer/*))(lastLogonTimestamp>=$since))"
+
+    $searcher = [System.DirectoryServices.DirectorySearcher]::new($root, $filter)
+    $searcher.PageSize = 500
+    $searcher.PropertiesToLoad.AddRange([string[]]('dNSHostName', 'name'))
+
+    $searcher.FindAll() | ForEach-Object {
+        $dnsName = $_.Properties['dnshostname']
+        if ($dnsName.Count) { [string]$dnsName[0] } else { [string]$_.Properties['name'][0] }
+    } | Sort-Object -Unique
 }
 
 if ($FromActiveDirectory) {
-  # Plain LDAP, so the ActiveDirectory module is not needed. It skips disabled accounts and clusters' virtual names.
-  $root = if ($SearchBase) { [adsi]$SearchBase } else { [adsi]'' }
-  $since = (Get-Date).AddDays(-$ActiveDays).ToFileTimeUtc()
-  $search = New-Object System.DirectoryServices.DirectorySearcher($root, "(&(objectCategory=computer)(operatingSystem=*Server*)(!(userAccountControl:1.2.840.113556.1.4.803:=2))(!(servicePrincipalName=MSClusterVirtualServer/*))(lastLogonTimestamp>=$since))")
-  $search.PageSize = 500
-  $null = $search.PropertiesToLoad.AddRange([string[]]('dNSHostName', 'name'))
-  $ComputerName = @($search.FindAll() | ForEach-Object { if ($_.Properties['dnshostname'].Count) { [string]$_.Properties['dnshostname'][0] } else { [string]$_.Properties['name'][0] } } | Sort-Object -Unique)
-  if (-not $ComputerName) { throw 'No servers found in Active Directory / No hay servidores en Active Directory' }
-  Write-Warning "$($ComputerName.Count) servers in Active Directory / servidores en Active Directory"
+    $ComputerName = @(Get-DirectoryServer -SearchBase $SearchBase -ActiveDays $ActiveDays)
+    if (-not $ComputerName) { throw 'No servers found in Active Directory / No hay servidores en Active Directory' }
+    Write-Warning "$($ComputerName.Count) servers in Active Directory / servidores en Active Directory"
 }
+
 if ($ComputerName) {
-  $found = Invoke-Command -ComputerName $ComputerName -ScriptBlock $read -ErrorAction SilentlyContinue -ErrorVariable failed |
-    ForEach-Object { [pscustomobject]@{ Name = $_.PSComputerName; Line = [string]$_ } }
-  $silent = @($ComputerName | Where-Object { $_ -notin @($found | ForEach-Object Name) })
-  if ($silent.Count) { Write-Warning "$($silent.Count) not read / sin leer. They are missing from the list / faltan en la lista." }
-} else {
-  $found = & $read | ForEach-Object { [pscustomobject]@{ Name = $env:COMPUTERNAME; Line = [string]$_ } }
+    $found = Invoke-Command -ComputerName $ComputerName -ScriptBlock $readVersions -ErrorAction SilentlyContinue |
+        ForEach-Object { [pscustomobject]@{ Name = $_.PSComputerName; Line = [string]$_ } }
+
+    $answered = @($found | ForEach-Object { $_.Name })
+    $silent = @($ComputerName | Where-Object { $_ -notin $answered })
+    if ($silent.Count) { Write-Warning "$($silent.Count) not read / sin leer. They are missing from the list / faltan en la lista." }
 }
-if ($WithNames) { $found | ForEach-Object { "$($_.Name), $($_.Line)" } }
-else { $found | Group-Object Line | Sort-Object Name | ForEach-Object { "$($_.Count) x $($_.Name)" } }
+else {
+    $found = & $readVersions | ForEach-Object { [pscustomobject]@{ Name = $env:COMPUTERNAME; Line = [string]$_ } }
+}
+
+if ($WithNames) {
+    $found | ForEach-Object { "$($_.Name), $($_.Line)" }
+}
+else {
+    $found | Group-Object -Property Line | Sort-Object -Property Name | ForEach-Object { "$($_.Count) x $($_.Name)" }
+}

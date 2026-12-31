@@ -4,15 +4,67 @@
 $script:Site = 'https://consolaabierta.com/assets/data/'
 $script:Cache = @{}
 
+# Private functions
+
 function Get-CAData {
-    param([Parameter(Mandatory)][ValidateSet('support-dates', 'exposure', 'workstations')][string]$Name, [string]$Path)
-    if ($Path) { return Get-Content -LiteralPath (Join-Path $Path "$Name.json") -Raw -Encoding UTF8 | ConvertFrom-Json }
+    param(
+        [Parameter(Mandatory)]
+        [ValidateSet('support-dates', 'exposure', 'workstations')]
+        [string]$Name,
+
+        [string]$Path
+    )
+
+    if ($Path) {
+        $file = Join-Path -Path $Path -ChildPath "$Name.json"
+        return Get-Content -LiteralPath $file -Raw -Encoding UTF8 | ConvertFrom-Json
+    }
     if (-not $script:Cache[$Name]) {
+        # Windows PowerShell 5.1 does not always offer TLS 1.2.
         [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
         $script:Cache[$Name] = Invoke-RestMethod -Uri "$script:Site$Name.json" -UseBasicParsing
     }
     $script:Cache[$Name]
 }
+
+function ConvertFrom-CARelease {
+    # The published file stores each release as an array to stay small: revision, date, KB, fixes.
+    param([Parameter(ValueFromPipeline)]$Release)
+
+    process {
+        [pscustomobject]@{
+            Revision = [int]$Release[0]
+            Date     = $Release[1]
+            KB       = $Release[2]
+            Fixes    = [int]$Release[3]
+        }
+    }
+}
+
+function Get-CASupportNote {
+    # What the number of fixes cannot say about a version whose support has ended.
+    param(
+        [Parameter(Mandatory)]$Version,
+        [string]$Product,
+        [Parameter(Mandatory)][string]$Today,
+        [string]$LastSecurityUpdate
+    )
+
+    $ends = $Version.ends
+    $isLtsc = $Product -match 'LTS[BC]'
+    if (-not $isLtsc -and -not $ends.enterprise) { return 'Only the LTSC edition of this version still gets updates.' }
+
+    $isEnterprise = -not $Product -or ($Product -match 'Enterprise|Education' -and $Product -notmatch 'Pro Education')
+    $end = if ($isLtsc) { $ends.ltsc } elseif ($isEnterprise) { $ends.enterprise } else { $ends.pro }
+
+    if (-not $end -or $end -ge $Today) { return '' }
+    if ($Version.name -like 'Windows 10*' -and $LastSecurityUpdate -gt $end) {
+        return "Support ended on $end. Later updates need Extended Security Updates."
+    }
+    "No more updates for this edition since $end. Move to a newer version."
+}
+
+# Public functions
 
 function Get-CABuild {
     <#
@@ -25,27 +77,27 @@ function Get-CABuild {
     #>
     [CmdletBinding()]
     param([string[]]$ComputerName)
-    $read = {
-        $version = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
-        # Windows 11 still calls itself Windows 10 in this value.
-        $product = if ([int]$version.CurrentBuild -ge 22000 -and $version.InstallationType -eq 'Client') { $version.ProductName -replace 'Windows 10', 'Windows 11' } else { $version.ProductName }
-        [pscustomobject]@{ Computer = $env:COMPUTERNAME; Product = $product; Build = "$($version.CurrentBuild).$($version.UBR)" }
-    }
-    if ($ComputerName) { Invoke-Command -ComputerName $ComputerName -ScriptBlock $read | Select-Object Computer, Product, Build } else { & $read }
-}
 
-# What the count of fixes cannot say about a version whose support has ended. Not exported.
-function Get-CASupportNote {
-    param([Parameter(Mandatory)]$Version, [string]$Product, [Parameter(Mandatory)][string]$Today)
-    $ends = $Version.ends
-    if ($Product -match 'LTS[BC]') { $end = $ends.ltsc }
-    elseif (-not $ends.enterprise) { return 'Only the LTSC edition of this version still gets updates.' }
-    elseif (-not $Product) { $end = $ends.enterprise }
-    else { $end = if ($Product -match 'Enterprise|Education' -and $Product -notmatch 'Pro Education') { $ends.enterprise } else { $ends.pro } }
-    if (-not $end -or $end -ge $Today) { return '' }
-    $last = @($Version.releases | Where-Object { $_[3] -gt 0 })[-1][1]
-    if ($Version.name -like 'Windows 10*' -and $last -gt $end) { return "Support ended on $end. Later updates need Extended Security Updates." }
-    "No more updates for this edition since $end. Move to a newer version."
+    $readBuild = {
+        $version = Get-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
+        $product = $version.ProductName
+        # Windows 11 still calls itself Windows 10 in this value.
+        if ($version.InstallationType -eq 'Client' -and [int]$version.CurrentBuild -ge 22000) {
+            $product = $product -replace 'Windows 10', 'Windows 11'
+        }
+        [pscustomobject]@{
+            Computer = $env:COMPUTERNAME
+            Product  = $product
+            Build    = "$($version.CurrentBuild).$($version.UBR)"
+        }
+    }
+
+    if ($ComputerName) {
+        Invoke-Command -ComputerName $ComputerName -ScriptBlock $readBuild | Select-Object -Property Computer, Product, Build
+    }
+    else {
+        & $readBuild
+    }
 }
 
 function Test-CAPatchLevel {
@@ -68,37 +120,88 @@ function Test-CAPatchLevel {
     Test-CAPatchLevel -Build 26100.7623 -Product 'Windows 11 Pro'
     #>
     [CmdletBinding()]
-    param([Parameter(ValueFromPipelineByPropertyName, ValueFromPipeline)][string]$Build, [Parameter(ValueFromPipelineByPropertyName)][string]$Computer, [Parameter(ValueFromPipelineByPropertyName)][string]$Product, [string]$DataPath)
+    param(
+        [Parameter(ValueFromPipeline, ValueFromPipelineByPropertyName)]
+        [string]$Build,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Computer,
+
+        [Parameter(ValueFromPipelineByPropertyName)]
+        [string]$Product,
+
+        [string]$DataPath
+    )
+
+    begin {
+        $serverNames = @{
+            14393 = 'Windows Server 2016'
+            17763 = 'Windows Server 2019'
+            20348 = 'Windows Server 2022'
+            26100 = 'Windows Server 2025'
+        }
+    }
+
     process {
-        if (-not $Build) { $local = Get-CABuild; $Build = $local.Build; $Computer = $local.Computer; $Product = $local.Product }
-        if ($Build -notmatch '^(?:10\.0\.)?(\d{5})\.(\d+)$') { Write-Error "Not a full build number: '$Build'. Example: 20348.5761"; return }
-        $base, $revision = [int]$Matches[1], [int]$Matches[2]
-        $names = @{ ws2016 = 'Windows Server 2016'; ws2019 = 'Windows Server 2019'; ws2022 = 'Windows Server 2022'; ws2025 = 'Windows Server 2025' }
+        if (-not $Build) {
+            $thisComputer = Get-CABuild
+            $Build = $thisComputer.Build
+            $Computer = $thisComputer.Computer
+            $Product = $thisComputer.Product
+        }
+        if ($Build -notmatch '^(?:10\.0\.)?(?<base>\d{5})\.(?<revision>\d+)$') {
+            Write-Error "Not a full build number: '$Build'. Example: 20348.5761"
+            return
+        }
+        $base = [int]$Matches.base
+        $revision = [int]$Matches.revision
+
         # The name decides: Windows 10 and 11 share some build numbers with Windows Server.
-        $isServer = if ($Product) { $Product -match 'Server' } else { $base -in 14393, 17763, 20348, 26100 }
-        $note = ''
+        $isServer = if ($Product) { $Product -match 'Server' } else { $serverNames.ContainsKey($base) }
         if ($isServer) {
             $data = Get-CAData -Name exposure -Path $DataPath
-            $found = $data.servers.PSObject.Properties | Where-Object { $_.Value.build -eq $base }
-            if (-not $found) { Write-Error "Build $base is not covered: only Windows Server 2016, 2019, 2022 and 2025."; return }
-            $server, $title = $found.Value, $names[$found.Name]
-        } else {
-            $data = Get-CAData -Name workstations -Path $DataPath
-            $server = $data.workstations."$base"
-            if (-not $server) { Write-Error "Build $base is not covered: only Windows 11 23H2 and later, Windows 10 22H2 and Windows 10 LTSC 2021."; return }
-            $title = $server.name
-            $note = Get-CASupportNote -Version $server -Product $Product -Today $data.version
+            $version = $data.servers.PSObject.Properties.Value | Where-Object build -EQ $base
+            $title = $serverNames[$base]
+            $covered = 'Windows Server 2016, 2019, 2022 and 2025'
         }
+        else {
+            $data = Get-CAData -Name workstations -Path $DataPath
+            $version = $data.workstations."$base"
+            $title = $version.name
+            $covered = 'Windows 11 23H2 and later, Windows 10 22H2 and Windows 10 LTSC 2021'
+        }
+        if (-not $version) {
+            Write-Error "Build $base is not covered: only $covered."
+            return
+        }
+
         # A hotpatch has a lower number and the same fixes as that month's full update.
-        $hot = $server.hotpatch | Where-Object { $_[0] -eq $revision } | Select-Object -First 1
-        if ($hot) { $revision = $hot[1] }
-        $missing = @($server.releases | Where-Object { $_[0] -gt $revision -and $_[3] -gt 0 })
-        $latest = @($server.releases | Where-Object { $_[3] -gt 0 })[-1]
-        $exploited = @($server.exploited | Where-Object { $_[1] -gt $revision } | ForEach-Object { $_[0] })
-        $fixes = ($missing | ForEach-Object { $_[3] } | Measure-Object -Sum).Sum
+        $hotpatch = $version.hotpatch | Where-Object { $_[0] -eq $revision } | Select-Object -First 1
+        if ($hotpatch) { $revision = $hotpatch[1] }
+
+        $securityUpdates = @($version.releases | ConvertFrom-CARelease | Where-Object Fixes -GT 0)
+        $latest = $securityUpdates[-1]
+        $missing = @($securityUpdates | Where-Object Revision -GT $revision)
+        $exploited = @($version.exploited | Where-Object { $_[1] -gt $revision } | ForEach-Object { $_[0] })
+
+        $note = ''
+        if (-not $isServer) {
+            $note = Get-CASupportNote -Version $version -Product $Product -Today $data.version -LastSecurityUpdate $latest.Date
+        }
+
         [pscustomobject]@{
-            Computer = $Computer; Product = $title; Build = $Build; UpToDate = $missing.Count -eq 0 -and $note -notlike 'No more updates*'; MissingUpdates = $missing.Count; MissingFixes = [int]$fixes
-            ExploitedCount = $exploited.Count; Exploited = $exploited; Install = $latest[2]; TargetBuild = "$base.$($latest[0])"; DataDate = $data.version; Note = $note
+            Computer       = $Computer
+            Product        = $title
+            Build          = $Build
+            UpToDate       = $missing.Count -eq 0 -and $note -notlike 'No more updates*'
+            MissingUpdates = $missing.Count
+            MissingFixes   = [int]($missing | Measure-Object -Property Fixes -Sum).Sum
+            ExploitedCount = $exploited.Count
+            Exploited      = $exploited
+            Install        = $latest.KB
+            TargetBuild    = "$base.$($latest.Revision)"
+            DataDate       = $data.version
+            Note           = $note
         }
     }
 }
@@ -106,19 +209,38 @@ function Test-CAPatchLevel {
 function Get-CASupportDate {
     <#
     .SYNOPSIS
-    End of support of Microsoft server products. / Fin de soporte de productos de Microsoft.
+    End of support of Microsoft products. / Fin de soporte de productos de Microsoft.
     .EXAMPLE
     Get-CASupportDate 'SQL Server*'
     .EXAMPLE
     Get-CASupportDate | Where-Object DaysLeft -lt 365
     #>
     [CmdletBinding()]
-    param([Parameter(Position = 0)][string]$Name = '*', [string]$DataPath)
+    param(
+        [Parameter(Position = 0)]
+        [string]$Name = '*',
+
+        [string]$DataPath
+    )
+
+    $today = (Get-Date).Date
     $data = Get-CAData -Name support-dates -Path $DataPath
+
     foreach ($group in 'windowsServer', 'sqlServer', 'powershell', 'dotnet', 'windowsClient', 'products') {
-        foreach ($item in $data.$group | Where-Object name -Like $Name) {
-            $end = if ($item.end) { [datetime]::ParseExact($item.end, 'yyyy-MM-dd', [cultureinfo]::InvariantCulture) }
-            [pscustomobject]@{ Product = $item.name; EndOfSupport = $end; DaysLeft = if ($end) { ($end - (Get-Date).Date).Days }; Supported = -not $end -or $end -ge (Get-Date).Date; Source = $item.source }
+        foreach ($product in $data.$group | Where-Object name -Like $Name) {
+            $end = $null
+            $daysLeft = $null
+            if ($product.end) {
+                $end = [datetime]::ParseExact($product.end, 'yyyy-MM-dd', [cultureinfo]::InvariantCulture)
+                $daysLeft = ($end - $today).Days
+            }
+            [pscustomobject]@{
+                Product      = $product.name
+                EndOfSupport = $end
+                DaysLeft     = $daysLeft
+                Supported    = -not $end -or $end -ge $today
+                Source       = $product.source
+            }
         }
     }
 }
@@ -131,12 +253,29 @@ function Get-CADeadline {
     Get-CADeadline -Language es
     #>
     [CmdletBinding()]
-    param([ValidateSet('en', 'es')][string]$Language = 'en', [switch]$IncludePast, [string]$DataPath)
-    $today = (Get-Date).ToString('yyyy-MM-dd')
-    (Get-CAData -Name support-dates -Path $DataPath).events |
+    param(
+        [ValidateSet('en', 'es')]
+        [string]$Language = 'en',
+
+        [switch]$IncludePast,
+
+        [string]$DataPath
+    )
+
+    $today = Get-Date -Format 'yyyy-MM-dd'
+    $data = Get-CAData -Name support-dates -Path $DataPath
+
+    foreach ($deadline in $data.events) {
         # A date without a day ("2027-05") counts until the month ends.
-        Where-Object { $IncludePast -or $(if ($_.date.Length -eq 7) { "$($_.date)-31" } else { $_.date }) -ge $today } |
-        ForEach-Object { [pscustomobject]@{ Date = $_.date; What = $_.$Language; Guide = $_.guide.$Language } }
+        $lastDay = if ($deadline.date.Length -eq 7) { "$($deadline.date)-31" } else { $deadline.date }
+        if (-not $IncludePast -and $lastDay -lt $today) { continue }
+
+        [pscustomobject]@{
+            Date  = $deadline.date
+            What  = $deadline.$Language
+            Guide = $deadline.guide.$Language
+        }
+    }
 }
 
 Export-ModuleMember -Function Get-CABuild, Test-CAPatchLevel, Get-CASupportDate, Get-CADeadline
