@@ -8,7 +8,9 @@ $errors = $null
 $ast = [System.Management.Automation.Language.Parser]::ParseFile($script, [ref]$null, [ref]$errors)
 if ($errors) { throw "Syntax: $errors" }
 $allowed = 'GetUpdateServer','GetConfiguration','GetSubscription','GetLastSynchronizationInfo','GetDatabaseConfiguration','GetDownstreamServers','GetComputerTargetGroups','GetComputerTargets','GetSummariesPerComputerTarget','GetUpdates','GetUpdateApprovals','ToString','ToArray','ToLowerInvariant','ContainsKey','IsNullOrEmpty','Add'
-$calls = $ast.FindAll({ $args[0] -is [System.Management.Automation.Language.InvokeMemberExpressionAst] }, $true) | ForEach-Object { $_.Member.Extent.Text } | Sort-Object -Unique
+# Constructors only make an object in memory, and only these three are expected.
+$constructed = 'Collections.Generic.List[object]', 'Microsoft.UpdateServices.Administration.UpdateScope', 'Microsoft.UpdateServices.Administration.ComputerTargetScope'
+$calls = $ast.FindAll({ $args[0] -is [System.Management.Automation.Language.InvokeMemberExpressionAst] }, $true) | Where-Object { -not ($_.Static -and $_.Member.Extent.Text -eq 'new' -and $_.Expression.Extent.Text.Trim('[', ']') -in $constructed.Trim('[', ']')) } | ForEach-Object { $_.Member.Extent.Text } | Sort-Object -Unique
 $bad = $calls | Where-Object { $_ -notin $allowed }
 if ($bad) { throw "Unexpected method calls: $bad" }
 "Static check OK: $($calls -join ', ')"
