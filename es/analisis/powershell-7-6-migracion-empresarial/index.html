@@ -24,7 +24,7 @@
   "headline": "PowerShell 7.4 y 7.5 llegan al fin de soporte: cómo planificar la migración empresarial a 7.6 LTS",
   "description": "Por qué elegir PowerShell 7.6 LTS y no 7.7 en Windows Server: instalador MSI, actualización por WSUS, inventario, despliegue por anillos y reversión.",
   "datePublished": "2026-11-11",
-  "dateModified": "2026-12-29",
+  "dateModified": "2027-01-01",
   "inLanguage": "es",
   "author": {
     "@type": "Person",
@@ -97,8 +97,8 @@
     <div class="kicker">Systems Engineering · Lifecycle Management</div>
     <h1>PowerShell 7.4 y 7.5 llegan al fin de soporte: cómo planificar la migración empresarial a 7.6 LTS</h1>
     <p class="article-deck">El 10 de noviembre de 2026 se cerró el soporte de PowerShell 7.4 y 7.5. La respuesta profesional no es ejecutar un instalador a escala: es identificar dónde se ejecuta PowerShell, qué depende de él y cómo validar el cambio antes de extenderlo.</p>
-    <div class="article-meta"><span>Por Ray Vega</span><span>11 noviembre 2026</span><span>Actualizado 29 diciembre 2026</span><span>12–15 min de lectura</span><span>Mid-senior · Senior</span></div>
-    <div class="status-line">Documentación oficial contrastada · comandos de inventario revisables · no declarado como lab verified</div>
+    <div class="article-meta"><span>Por Ray Vega</span><span>11 noviembre 2026</span><span>Actualizado 1 enero 2027</span><span>12–15 min de lectura</span><span>Mid-senior · Senior</span></div>
+    <div class="status-line">Documentación oficial contrastada · comandos de inventario revisables · instalación del MSI probada en Windows Server 2022 y 2025 · el resto, sin probar en laboratorio</div>
   </header>
 
   <div class="article-layout">
@@ -157,7 +157,7 @@
       <p>El alcance no debería definirse como “actualizar todos los servidores Windows”, sino como “identificar cada ejecución de PowerShell 7.4/7.5 y migrar las cargas compatibles, manteniendo una ruta controlada para las que todavía dependen de 5.1”.</p>
       <ul>
         <li>Consolas y estaciones administrativas.</li>
-        <li>Scripts programados en Task Scheduler y tareas de mantenimiento.</li>
+        <li>Scripts programados en Task Scheduler y tareas de mantenimiento. Aquí tienes <a href="/es/analisis/tareas-programadas-powershell-7/">cómo encontrar las tareas que usan la 5.1 y pasarlas una a una</a>.</li>
         <li>Servicios, agentes y procesos que invocan <code>pwsh.exe</code>.</li>
         <li>Runners de CI/CD, herramientas de configuración y automatización remota.</li>
         <li>Contenedores e imágenes base que incluyen PowerShell.</li>
@@ -260,7 +260,8 @@ Get-FileHash .\PowerShell-7.6.11-win-x64.msi -Algorithm SHA256
       <p>En MSI, propiedades como <code>USE_MU</code>, <code>ENABLE_MU</code>, <code>ENABLE_PSREMOTING</code>, <code>REGISTER_MANIFEST</code> y <code>ADD_PATH</code> afectan al resultado de instalación y a la operación posterior. No habilites remoting ni modifiques PATH en toda la flota sin una decisión de seguridad y operación.</p>
 
       <h3>5.2 Instalación silenciosa del MSI</h3>
-      <p>Este ejemplo parte de las propiedades documentadas por Microsoft. No se ha ejecutado para esta guía: pruébalo antes en una máquina representativa.</p>
+      <p>El 29 de diciembre de 2026 instalamos este MSI en silencio en máquinas de prueba de GitHub con Windows Server 2022 y 2025. El SHA-256 coincidía, la firma de Microsoft era válida, el instalador devolvió 0 y Windows PowerShell 5.1 seguía en su sitio. Usamos <code>/quiet ADD_PATH=1 USE_MU=1 ENABLE_MU=1</code>, después de quitar el PowerShell 7 que traía la imagen.</p>
+      <p>El ejemplo de abajo añade otras propiedades documentadas. No hemos ejecutado esa combinación exacta ni una actualización desde la 7.4 o la 7.5: pruébala antes en una máquina representativa.</p>
       <pre><code>$msi = @(
   '/package', 'PowerShell-7.6.11-win-x64.msi',
   '/quiet', '/norestart', '/log', 'C:\Temp\pwsh-7.6.11.log',
@@ -320,7 +321,7 @@ $p.ExitCode   # 0 = correcto; 3010 = correcto, falta reiniciar</code></pre>
       <li><a href="https://devblogs.microsoft.com/powershell/powershell-msi-deprecation/" target="_blank" rel="noopener">PowerShell Team — PowerShell MSI package deprecation</a>. Retirada del MSI desde 7.7 y límites actuales de MSIX.</li>
         <li><a href="https://learn.microsoft.com/en-us/powershell/scripting/install/microsoft-update-faq" target="_blank" rel="noopener">Microsoft Learn — Microsoft Update for PowerShell</a>. Requisitos, canales y reglas de actualización por WSUS.</li>
       </ol>
-      <p class="page-end">Última revisión documental: 11 noviembre 2026. Guía de planificación contrastada con documentación pública; no se afirma validación práctica en una flota real. Prueba los comandos en un entorno representativo antes de usarlos en producción. <strong>Actualización del 28 de diciembre de 2026: versión LTS vigente, PowerShell 7.7, anuncio de PowerShell 7 en Windows y corrección del inventario remoto, que perdía columnas al exportar a CSV. Actualización del 29 de diciembre de 2026: retirada del MSI en PowerShell 7.7, instalación silenciosa y límites de la actualización por WSUS.</strong></p>
+      <p class="page-end">Última revisión documental: 11 noviembre 2026. Guía de planificación contrastada con documentación pública; no se afirma validación práctica en una flota real. Prueba los comandos en un entorno representativo antes de usarlos en producción. <strong>Actualización del 28 de diciembre de 2026: versión LTS vigente, PowerShell 7.7, anuncio de PowerShell 7 en Windows y corrección del inventario remoto, que perdía columnas al exportar a CSV. Actualización del 29 de diciembre de 2026: retirada del MSI en PowerShell 7.7, instalación silenciosa y límites de la actualización por WSUS. Actualización del 1 de enero de 2027: resultado de nuestra prueba de instalación y enlace a la guía de tareas programadas.</strong></p>
     <section class="article-continuity" aria-label="Continúa tu recorrido" data-learning-route="systems" data-learning-step="2">
 <div class="article-continuity-head"><span class="article-continuity-kicker">SIGUIENTE PASO DE APRENDIZAJE</span><h2>Continúa tu recorrido</h2></div>
 <div class="article-continuity-grid">
@@ -329,7 +330,7 @@ $p.ExitCode   # 0 = correcto; 3010 = correcto, falta reiniciar</code></pre>
 <div class="article-continuity-card is-complete"><p class="article-continuity-label">Tu ruta</p><h3><a href="/es/rutas/#systems-02">Systems &amp; IT Operations · etapa 2 de 3</a></h3><p>Controlar cambios: inventariar instalaciones y dependencias antes del despliegue.</p><a class="article-continuity-link" href="/es/rutas/#systems-02">Ver esta etapa en la ruta ↗</a></div>
 </div></section>
 </article>
-    <aside class="article-aside"><div class="toc-title">Ficha técnica</div><p><strong>Producto</strong><br>PowerShell 7.x</p><p><strong>Cambio</strong><br>Lifecycle / actualización</p><p><strong>Audiencia</strong><br>Mid-senior · Senior · Platform</p><p><strong>Riesgo principal</strong><br>Compatibilidad de módulos y automatizaciones</p><p><strong>Validación</strong><br>Documentación oficial contrastada</p></aside>
+    <aside class="article-aside"><div class="toc-title">Ficha técnica</div><p><strong>Producto</strong><br>PowerShell 7.x</p><p><strong>Cambio</strong><br>Lifecycle / actualización</p><p><strong>Audiencia</strong><br>Mid-senior · Senior · Platform</p><p><strong>Riesgo principal</strong><br>Compatibilidad de módulos y automatizaciones</p><p><strong>Validación</strong><br>Documentación oficial contrastada; instalación del MSI probada en Windows Server 2022 y 2025</p></aside>
   </div>
 </main>
 <footer class="site-footer"><div class="site-shell footer-inner"><div class="footer-brand"><a class="brand" href="/"><img width="42" height="42" class="brand-mark" src="/assets/brand.svg" alt=""><span><span class="brand-name">Consola Abierta</span><span class="brand-subtitle">Ingeniería y tecnología</span></span></a><p>Una publicación independiente fundada y editada por Ray Vega.</p></div><div class="footer-links"><a href="/es/articulos/">Artículos</a><a data-catalog-footer href="/es/laboratorios/">Laboratorios</a><a data-path-footer href="/es/rutas/">Rutas</a><a href="/es/recursos/">Recursos</a><a href="/es/tienda/">Tienda</a><a href="/es/sobre/">Sobre</a><a href="/es/contacto/">Contacto editorial</a><a href="/es/aviso-legal/">Aviso legal</a><a href="/es/privacidad/">Privacidad</a><a href="#privacy-settings" id="privacy-settings-link" data-privacy-settings hidden>Configurar cookies y privacidad</a><a href="/feed.xml">RSS</a></div></div><div class="site-shell footer-bottom">© <span data-year>2026</span> Consola Abierta · Contenido técnico con fuentes y contexto.</div></footer>

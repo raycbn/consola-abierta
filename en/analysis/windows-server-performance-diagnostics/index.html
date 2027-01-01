@@ -19,7 +19,7 @@
   "headline": "Windows Server under pressure: advanced CPU, memory, storage and network diagnostics",
   "description": "An evidence-led method for diagnosing CPU, memory, storage and network bottlenecks with PerfMon, logman, PowerShell, ETW and Pktmon.",
   "datePublished": "2026-11-11",
-  "dateModified": "2026-12-28",
+  "dateModified": "2027-01-01",
   "inLanguage": "en",
   "author": {
     "@type": "Person",
@@ -83,7 +83,7 @@
 <header class="article-header"><div class="breadcrumbs"><a href="/en/">Home</a> / <a href="/en/#topics">Systems & Infrastructure</a> / Windows Server</div><div class="kicker">Systems Engineering · Performance Diagnostics</div>
 <h1>Windows Server under pressure: advanced CPU, memory, storage and network diagnostics</h1>
 <p class="article-deck">A slow server is not a diagnosis. Investigation starts by correlating service impact, workload, topology and subsystem signals. This guide develops a capture and analysis method to distinguish actual saturation, contention, latency and secondary symptoms.</p>
-<div class="article-meta"><span>By Ray Vega</span><span>Published 11 November 2026</span><span>Updated 28 December 2026</span><span>25-29 min read</span><span>Mid-senior · Senior · Specialist</span></div>
+<div class="article-meta"><span>By Ray Vega</span><span>Published 11 November 2026</span><span>Updated 1 January 2027</span><span>25-29 min read</span><span>Mid-senior · Senior · Specialist</span></div>
 <div class="status-line">Partial lab evidence: virtualised Windows Server 2025 &middot; CPU, memory, storage and guest-to-guest TCP measured &middot; VMnet1 Host-only network &middot; network PerfMon captured at 5-second intervals &middot; no physical-link capacity test &middot; storage I/O anomaly root cause unconfirmed</div></header>
 <div class="article-layout">
 <nav class="toc" aria-label="Article contents"><div class="toc-title">In this analysis</div><ol>
@@ -187,6 +187,16 @@ logman stop WS-Perf-Baseline</code></pre>
 <h3>4.2 Investigate trends, not snapshots</h3>
 <p>Look for Private Bytes growth without release, persistently declining Available MBytes, rising commit, trimmed working sets and sustained hard faults. If kernel memory is suspected, first establish which pool is growing; then escalate to tools that can attribute allocations by tag and driver. Nonpaged pool cannot be evicted to the page file in the same way as paged pool.</p>
 <p>In virtualised environments, include dynamic memory policy, ballooning or hypervisor reclamation where applicable. The memory assigned in VM configuration does not prove the guest always has the same effective headroom during host contention.</p>
+<h3 id="hard-faults">4.3 Hard faults per second: what they mean and when to worry</h3>
+<p>A hard fault is a page that Windows has to read from disk because it is not in memory. It is <strong>not an error</strong>, and it does not always mean that RAM is short: <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/how-to-determine-the-appropriate-page-file-size-for-64-bit-versions-of-windows" target="_blank" rel="noopener">Microsoft describes it</a> as a standard function of the system. It also happens when Windows loads parts of an <code>.exe</code> or <code>.dll</code>, or reads a memory-mapped file.</p>
+<p>That is why the number alone does not decide anything. Microsoft's own example: a sustained 100 hard faults per second is about 400 KB per second of disk transfers, at 4 KB each. Check these together:</p>
+<ul>
+<li><strong>A spike when a program or service starts, then it drops.</strong> Normal loading from disk.</li>
+<li><strong>Sustained hard faults, plenty of Available MBytes.</strong> Look for file reads, such as mapped files, before buying RAM.</li>
+<li><strong>Sustained hard faults, low Available MBytes and rising disk latency.</strong> Memory pressure worth investigating by process.</li>
+</ul>
+<p>To see how much it costs the disk, multiply <code>Memory\Pages/sec</code> by <code>PhysicalDisk\Avg. Disk sec/Transfer</code>. Above 0.1, paging takes more than 10% of disk access time, according to <a href="https://learn.microsoft.com/en-us/biztalk/technical-guides/system-level-bottlenecks" target="_blank" rel="noopener">Microsoft's bottleneck guide for BizTalk Server</a>. For example, 50 pages per second at 4 ms gives 0.2. The same guide treats more than five sustained pages per second as a bottleneck. Do not use that figure as a general alarm: compare it with your own baseline.</p>
+<p>If the server runs WSUS, check its IIS application pool as well: here is <a href="/en/analysis/slow-wsus-maintenance/">what to look at when WSUS is slow</a>.</p>
 
 <h2 id="storage">5. Storage: separate volume, device and I/O path</h2>
 <p>When an application blocks waiting for I/O, CPU utilisation may fall. Separate the logical volume used by the workload from the physical or virtual device backing it. Observe reads and writes independently:</p>
@@ -200,6 +210,9 @@ logman stop WS-Perf-Baseline</code></pre>
 <p>Do not turn indicative values into a universal SLA. Microsoft's guidance provides latency references for general scenarios, but the actual criterion depends on storage type, queue depth, I/O profile, service tier and that workload's baseline. A short spike is not equivalent to sustained latency throughout a critical window.</p>
 <p>When latency rises, ask what changed: IOPS, throughput, block size, random/sequential pattern, read/write mix, flushes, snapshots, backup, antivirus, deduplication, multipath or array contention. In a VM, guest counters may not expose datastore queueing, vSAN/SAN latency or host-side waits. Correlate with hypervisor, array and multipath telemetry, respecting the boundaries of each support domain.</p>
 <p>DiskSpd is a storage workload generator maintained by Microsoft's engineering teams. Use it to characterise a design or reproduce a pattern in a controlled environment, not as a first response against an active production volume: a poorly sized test can compete with live work and contaminate the evidence under investigation.</p>
+<h3 id="system-pid-4">5.1 When the process using the disk is System (PID 4)</h3>
+<p>System always has process ID 4. It represents the kernel and its drivers, <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/troubleshoot-performance-problems-in-windows" target="_blank" rel="noopener">including the antivirus filter driver</a>. So high disk use under PID 4 tells you the layer, not the culprit, and Performance Monitor gives little detail about it. Do not try to end it.</p>
+<ol><li>Note the exact time and compare it with backup, antivirus, deduplication and snapshot jobs.</li><li>Find out which volume is busy, and whether it is reads or writes.</li><li>If it repeats, <a href="#etw">capture an ETW trace</a> during the problem to attribute the activity to a file or driver.</li></ol>
 
 <h2 id="network">6. Network: throughput is not connection health</h2>
 <p><code>Network Interface(*)\Bytes Total/sec</code> estimates traffic processed by a NIC. Compare it with effective capacity rather than only the advertised link speed, and distinguish sent from received traffic. An interface far from saturation can still experience drops, retransmissions, incorrect MTU, queueing, offload issues or loss in a virtual or physical component.</p>
@@ -334,9 +347,11 @@ wpr -stop C:\PerfLogs\cpu-investigation.etl "CPU contention during request laten
 <li><a href="https://learn.microsoft.com/en-us/windows-server/networking/technologies/pktmon/pktmon" target="_blank" rel="noopener">Microsoft Learn — Packet Monitor (Pktmon)</a>. Multi-layer capture, drop detection and counters.</li>
 <li><a href="https://learn.microsoft.com/en-us/windows-server/networking/technologies/pktmon/pktmon-syntax" target="_blank" rel="noopener">Microsoft Learn — Pktmon syntax</a>. Filters, capture and analysis commands.</li>
 <li><a href="https://learn.microsoft.com/en-us/powershell/module/netadapter/get-netadapterstatistics?view=windowsserver2025-ps" target="_blank" rel="noopener">Microsoft Learn — Get-NetAdapterStatistics</a>. Interface statistics, errors and discards.</li>
+<li><a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/how-to-determine-the-appropriate-page-file-size-for-64-bit-versions-of-windows" target="_blank" rel="noopener">Microsoft Learn — Page file sizing</a>. What hard page faults are and which counters measure them.</li>
+<li><a href="https://learn.microsoft.com/en-us/biztalk/technical-guides/system-level-bottlenecks" target="_blank" rel="noopener">Microsoft Learn — System-level bottlenecks (BizTalk Server)</a>. Paging cost formula and thresholds.</li>
 <li><a href="https://github.com/microsoft/diskspd" target="_blank" rel="noopener">Microsoft — DiskSpd</a>. Storage workload generator for controlled characterisation.</li>
 </ol>
-<p class="page-end">Documentation review: 11 November 2026 &middot; lab measurements: 12 November 2026 &middot; ETW review: 13 November 2026. Primary scope: Windows Server 2019, 2022 and 2025; counter and feature availability depends on build, locale, role and drivers. CPU, memory and storage tests ran in an isolated VM; TCP transfers were measured between two guests on VMnet1 Host-only. These results are not a production benchmark or a physical NIC capacity measurement. ETW confirms the write events and latency percentiles, but does not identify a root cause in the driver, hypervisor or physical-device layer. Adapt paths and parameters to the target system before use. <strong>Correction, 28 December 2026: sequential read equals 8.2 GiB/s, not 8.3.</strong></p>
+<p class="page-end">Documentation review: 11 November 2026 &middot; lab measurements: 12 November 2026 &middot; ETW review: 13 November 2026. Primary scope: Windows Server 2019, 2022 and 2025; counter and feature availability depends on build, locale, role and drivers. CPU, memory and storage tests ran in an isolated VM; TCP transfers were measured between two guests on VMnet1 Host-only. These results are not a production benchmark or a physical NIC capacity measurement. ETW confirms the write events and latency percentiles, but does not identify a root cause in the driver, hypervisor or physical-device layer. Adapt paths and parameters to the target system before use. <strong>Correction, 28 December 2026: sequential read equals 8.2 GiB/s, not 8.3. Updated 1 January 2027: hard faults per second and the System process (PID 4), from Microsoft documentation; not measured in our lab.</strong></p>
 <section class="article-continuity" aria-label="Keep learning" data-learning-route="systems" data-learning-step="1">
 <div class="article-continuity-head"><span class="article-continuity-kicker">CONTINUE YOUR LEARNING</span><h2>Keep learning</h2></div>
 <div class="article-continuity-grid">
